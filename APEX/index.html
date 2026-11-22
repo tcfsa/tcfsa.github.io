@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <!-- Google Tag Manager -->
+      <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-KMRR2PSP');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Google tag (gtag.js) -->
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-8BZT5VSZS3"></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+      
+        gtag('config', 'G-8BZT5VSZS3');
+      </script>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+
+      .h-c-i {
+        margin: 0 20px 20px 20px !important;
+      }
+
+      body {
+        margin: 0;
+        /*height: 100vh;*/
+        /*display: flex;*/
+        /*justify-content: center;*/
+        align-items: center;
+        background: #f1f5f9;
+        /*font-family: system-ui, sans-serif;*/
+
+        font-family: "Google Sans Flex", sans-serif;
+          font-optical-sizing: auto;
+              font-weight: 500;
+          font-style: normal;
+          font-variation-settings: "slnt" 0, "wdth" 100, "GRAD" 0, "ROND" 0;
+      }
+
+      .card {
+        margin-inline: auto;
+        margin-bottom: 40px;
+        width: 450px;
+        /*height: 320px;*/
+        height: 469px;
+        background: #fff;
+        border-radius: 18px;
+        padding: 16px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .title {
+        /*font-size: 14px;*/
+        font-size: 19px;
+        font-weight: 600 !important;
+      }
+
+      .totals {
+        /*font-size: 12px;*/
+        font-size: 17px;
+        margin-top: 6px;
+        color: #0f172a;
+      }
+
+      /* Zone qui permet de déplacer le graphique horizontalement */
+      .chart-scroll {
+        flex: 1;
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        cursor: grab;
+        user-select: none;
+      }
+
+      .chart-scroll:active {
+        cursor: grabbing;
+      }
+
+      /* Graphique */
+      .chart {
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-start;
+
+        /* Important : le graphique peut être plus large que la carte */
+        width: max-content;
+        min-width: 100%;
+
+        height: 100%;
+      }
+
+      /* Chaque mois garde une largeur fixe */
+      .col {
+        /*width: 55px;*/
+        width: 62px;
+        min-width: 55px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+      }
+
+      /* Groupe de barres */
+      .bar-group {
+        display: flex;
+        gap: 4px;
+        align-items: flex-end;
+        height: 150px;
+      }
+
+      /* Wrapper */
+      .bar-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* Valeur */
+      .value {
+        /*font-size: 9px;*/
+        font-size: 16px;
+        margin-bottom: 3px;
+        color: #0f172a;
+      }
+
+      /* Barres */
+      .bar {
+        /*width: 9px;*/
+        width: 13px;
+        border-radius: 2px;
+        transform: scaleY(0);
+        transform-origin: bottom;
+        animation: grow 0.6s ease forwards;
+      }
+
+      .views {
+        background: linear-gradient(180deg, #22c55e, #16a34a);
+      }
+
+      .users {
+        background: linear-gradient(180deg, #3b82f6, #2563eb);
+      }
+
+      /* Mois */
+      .label {
+        /*font-size: 9px;*/
+        font-size: 16px;
+        color: #94a3b8;
+        margin-top: 6px;
+        white-space: nowrap;
+      }
+
+      /* Légende */
+      .legend {
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        /*font-size: 11px;*/
+        font-size: 18px;
+        margin-top: 10px;
+        color: #475569;
+        flex-shrink: 0;
+      }
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .square {
+        /*width: 8px;
+        height: 8px;*/
+        width: 12px;
+        height: 12px;
+
+        border-radius: 2px;
+      }
+
+      @keyframes grow {
+        to {
+          transform: scaleY(1);
+        }
+      }
+
+      /* Scrollbar horizontale */
+      .chart-scroll::-webkit-scrollbar {
+        height: 6px;
+      }
+
+      .chart-scroll::-webkit-scrollbar-track {
+        background: #f1f5f9;
+        border-radius: 10px;
+      }
+
+      .chart-scroll::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+      }
+
+      .chart-scroll::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+      }
+
+      /* Firefox */
+      .chart-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: #cbd5e1 #f1f5f9;
+      }
+
+
+    </style>
+
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../home-styles.css">
+    <link rel="stylesheet" href="../search-bar.css">
+    <script src="../main.js"></script>
+    <script src="../btns.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap" rel="stylesheet">
+
+    <!-- Fonts of the ichh -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Sora:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+    <title>APEX</title>
+
+    <!-- <meta name="description" content="Accédez aux archives complètes de physique pour la filière SMP à la Faculté des Sciences d'Agadir. Cours, TD, et examens corrigés."> -->
+
+    <!-- 3. Explicitly tell search engines to index your site -->
+    <!-- <meta name="robots" content="index, follow"> -->
+    
+    <!-- Recommended: Clean up your canonical URL -->
+    <!-- <link rel="canonical" href="https://www.smpfsa.com/"> -->
+
+    <!-- Meta Keywords (Helps contextualize the university and modules) -->
+    <!-- <meta name="keywords" content="FSA Agadir, Faculté des Sciences Agadir, PC-P, PC, Physics, SMP, Examens corrigés, Travaux Dirigés, TD, Ibn Zohr"> -->
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <!-- <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.smpfsa.com/">
+    <meta property="og:title" content="PC-P Nouvelle Réforme | FSA Agadir (2023-2026)">
+    <meta property="og:description" content="Accédez aux archives complètes de physique pour la filière SMP à la Faculté des Sciences d'Agadir. Cours, TD, et examens corrigés.">
+    <meta property="og:image" content="https://www.smpfsa.com/icons/apple-touch-icon-152x152.png">
+    <meta property="og:site_name" content="PC-P Nouvelle Réforme | FSA Agadir (2023-2026)"> -->
+
+    <!-- Changes the address bar color in mobile browsers (Chrome, Safari) to match your brand -->
+    <!-- <meta name="theme-color" content="#f9f9f9"> -->
+
+    <!-- Declares the site language explicitly to help translation bots -->
+    <meta http-equiv="content-language" content="fr">
+
+    <link rel="apple-touch-icon" sizes="57x57" href="../icons/apple-touch-icon-57x57.png"> 
+    <link rel="apple-touch-icon" sizes="60x60" href="../icons/apple-touch-icon-60x60.png"> 
+    <link rel="apple-touch-icon" sizes="72x72" href="../icons/apple-touch-icon-72x72.png"> 
+    <link rel="apple-touch-icon" sizes="76x76" href="../icons/apple-touch-icon-76x76.png"> 
+    <link rel="apple-touch-icon" sizes="114x114" href="../icons/apple-touch-icon-114x114.png"> 
+    <link rel="apple-touch-icon" sizes="120x120" href="../icons/apple-touch-icon-120x120.png"> 
+    <link rel="apple-touch-icon" sizes="144x144" href="../icons/apple-touch-icon-144x144.png"> 
+    <link rel="apple-touch-icon" sizes="152x152" href="../icons/apple-touch-icon-152x152.png"> 
+    <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon-180x180.png"> 
+    <link rel="icon" type="image/png" href="../icons/favicon-32x32.png" sizes="32x32"> 
+    <link rel="icon" type="image/png" href="../icons/android-chrome-192x192.png" sizes="192x192"> 
+    <link rel="icon" type="image/png" href="../icons/favicon-96x96.png" sizes="96x96"> 
+    <link rel="icon" type="image/png" href="../icons/favicon-16x16.png" sizes="16x16">
+
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="icon.png" sizes="192x192">
+    <!-- <link rel="manifest" href="/site.webmanifest"> -->
+    <!-- <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "PC-P Nouvelle Réforme | FSA Agadir (2023-2026)",
+      "alternateName": "FSA Agadir Physique",
+      "url": "https://www.smpfsa.com/"
+    }
+    </script> -->
+  </head>
+
+  <body>
+   <!-- style="padding-top: 0px;"> -->
+
+    <!-- Google Tag Manager (noscript) -->
+      <!-- <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KMRR2PSP"
+      height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript> -->
+    <!-- End Google Tag Manager (noscript) -->
+
+    
+    <!-- Main Course List -->
+    <div class="course-container" id="frst-course-container" style="
+    padding: 20px 0px;
+    padding-top: 40px;
+    /*margin: 0px 20px;*/
+    margin: 0px auto;
+    ">
+
+      <!-- <div class="search-container">
+
+        <div id="searchBar" class="search-bar">
+          <img src="icons/favicon-32x32.png" alt="Search" class="search-icon">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Rechercher un module"
+                onkeyup="filterResults()"
+                autocomplete="off"
+                onkeydown="expand_results_list(event)">
+
+            <div id="xIcon" class="itemclassa" style="display:none">
+              <div class="itemclassb">
+                <div class="itemclassc itemclassd">
+                  <span class="itemclasse">
+                    <svg focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                      <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z">
+                      </path>
+                    </svg>
+                  </span>
+                </div>
+                <span class="itemclassg itemclassc"></span>
+              </div>
+            </div> -->
+
+            <!-- <span class="search-icon">🔍</span> -->
+            <!--  aria-label="Rechercher" role="button" -->
+
+            <!-- <div class="itemclassf">
+              <span class="itemclasse">
+                <svg focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z">
+                  </path>
+                </svg>
+              </span>
+            </div>
+        </div>
+
+        <div class="results hide-scrollbar" id="results">
+        </div>
+
+      </div> -->
+        
+
+      <div class="course-item h-c-i cicada-course-item" onclick="toggleSec('sec5')"
+      style="   /* padding: 22px; */ "
+      >
+
+        <h3 style="font-size: 23px;">Recources by CiCADA</h3>
+
+        <ul id="sec5" class="semester-list">
+
+          <img src="../apex.png" width="120" height="120"> 
+
+
+          <a target="_blank" href="https://pcpapex.vercel.app/">
+            <li class="semester-item cicada" onclick="keep('sec5')">
+              Siteweb
+            </li>
+          </a>
+
+
+          <a target="_blank" href="https://drive.google.com/drive/folders/11LTu06XaKbjNzCQcEJyGR5D39ZFfxeyI">
+            <li class="semester-item cicada" onclick="keep('sec5')">
+              Drive PCP APEX
+              <br>
+              (From S1 to S6)
+            </li>
+          </a>
+
+          <a target="_blank" href="https://www.smpfsa.com/s1apex">
+            <li class="semester-item cicada" onclick="keep('sec5')">
+              DDE APEX 1.0 S1-26
+              <br>
+              (Physique S1)
+            </li>
+          </a>
+
+          <a target="_blank" href="https://www.smpfsa.com/s2apex">
+            <li class="semester-item cicada" onclick="keep('sec5')">
+              DDE APEX 1.0 S2-26
+              <br>
+              (Physique S2)
+            </li>
+          </a>
+
+          <a target="_blank" href="https://www.smpfsa.com/s3apex">
+            <li class="semester-item cicada" onclick="keep('sec5')">
+              DDE APEX 2.0
+              <br>
+              (Physique S3)
+            </li>
+          </a>
+
+          <a target="_blank" href="https://www.smpfsa.com/s4apexv2">
+            <li class="semester-item cicada" onclick="keep('sec5')">
+              DDE APEX 2.0 S4-26
+              <br>
+              (Physique S4) (version 2)
+            </li>
+          </a>
+
+
+          <a target="_blank" href="https://www.smpfsa.com/s4apexv1">
+            <li class="semester-item cicada" onclick="keep('sec5')">
+              DDE APEX Archives - S4
+              <br>
+              (Physique S4) (version 1)
+            </li>
+          </a>
+
+        </ul>
+      </div>
+
+      
+
+    </div>
+
+    <script type="text/javascript">
+      toggleSec('sec5');
+    </script>
+
+  </body>
+</html>
