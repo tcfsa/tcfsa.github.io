@@ -3,6 +3,8 @@ let addressesXurls = [];
 let aXu_others = [
 	
 	["/d-p", "https://drive.google.com/drive/folders/100sHKEs5lAdWoDZjxesw7GwibhQY5r7M?usp=sharing"],
+	
+	["/s1_trc_2e2i_mpc", "https://drive.google.com/drive/u/4/folders/1OmrmOGsGP1NTnjpoi4kcPgZHsjbxfjrO"],
 
 	["/a1", "https://drive.google.com/drive/folders/1FmS3pFvWcfHvP_aLFMY6Icfe6nV-5_qg"],
 	["/a2", "https://drive.google.com/drive/folders/1wnJgrB-ADvwvKkuyk8baLPrEvAbZJCQI"],
