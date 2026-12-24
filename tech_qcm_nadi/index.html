@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=G-8BZT5VSZS3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QCM Niveau Examen — Questions Difficiles & Réponses Rédigées (35 Questions)</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --accent: #7c3aed;
+      --accent-soft: #f5f3ff;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warn-bg: #fef9c3;
+      --warn-text: #854d0e;
+      --info-bg: #f0f9ff;
+      --info-border: #bae6fd;
+      --info-text: #0369a1;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --accent: #a78bfa;
+      --accent-soft: rgba(167, 139, 250, 0.15);
+      --success: #4ade80;
+      --success-bg: rgba(34, 197, 94, 0.16);
+      --success-border: rgba(74, 222, 128, 0.45);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --danger-border: rgba(248, 113, 113, 0.45);
+      --warn-bg: rgba(234, 179, 8, 0.16);
+      --warn-text: #fde047;
+      --info-bg: rgba(56, 189, 248, 0.12);
+      --info-border: rgba(56, 189, 248, 0.35);
+      --info-text: #7dd3fc;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 20px;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: border-color 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--primary); }
+
+    .chapter-bar {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .chap-btn {
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chap-btn:hover { border-color: var(--primary); }
+    .chap-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .progress-wrap {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .progress-bar {
+      flex: 1 1 160px;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .live-score {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-weight: 700;
+    }
+
+    .badge-ok { color: var(--success); }
+    .badge-ko { color: var(--danger); }
+
+    main {
+      max-width: 980px;
+      margin: 24px auto 72px;
+      padding: 0 20px;
+    }
+
+    .intro-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .intro-banner h2 {
+      margin: 0 0 4px;
+      font-size: 1.08rem;
+    }
+
+    .intro-banner p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .tag-mode {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease;
+    }
+
+    .question-card.is-correct { border-color: var(--success-border); }
+    .question-card.is-wrong { border-color: var(--danger-border); }
+
+    .q-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 10px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .q-chap-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      font-weight: 700;
+      font-size: 1.04rem;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      font-size: 0.94rem;
+      text-align: left;
+    }
+
+    .option-label:hover:not(.locked) {
+      border-color: var(--primary);
+    }
+
+    .option-label.locked { cursor: default; }
+
+    .option-label input[type="radio"] {
+      margin-top: 5px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      width: 17px;
+      height: 17px;
+    }
+
+    .option-letter {
+      font-weight: 800;
+      color: var(--muted);
+      min-width: 20px;
+      margin-top: 1px;
+    }
+
+    .option-body {
+      flex: 1;
+      line-height: 1.55;
+    }
+
+    .option-label.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-label.opt-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--text);
+    }
+
+    .option-label.opt-correct .option-letter { color: var(--success); }
+
+    .option-label.opt-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--text);
+    }
+
+    .option-label.opt-wrong .option-letter { color: var(--danger); }
+
+    .card-footer {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .validate-q-btn {
+      align-self: flex-start;
+      padding: 9px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .validate-q-btn:hover:not(:disabled) { background: var(--primary-hover); }
+    .validate-q-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .q-feedback {
+      display: none;
+      padding: 13px 16px;
+      border-radius: 11px;
+      font-size: 0.92rem;
+    }
+
+    .q-feedback.show { display: block; }
+
+    .q-feedback.ok {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+    }
+
+    .q-feedback.ko {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+    }
+
+    .fb-title {
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .q-feedback.ok .fb-title { color: var(--success); }
+    .q-feedback.ko .fb-title { color: var(--danger); }
+
+    .fb-correct-text {
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .fb-tip {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: var(--info-text);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .actions-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 26px;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn {
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--primary); }
+
+    .results-section {
+      display: none;
+      margin-top: 28px;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .results-section.visible { display: block; }
+
+    .score-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .score-big {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .score-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .stat-chip { padding: 6px 12px; border-radius: 999px; }
+    .stat-ok { background: var(--success-bg); color: var(--success); }
+    .stat-ko { background: var(--danger-bg); color: var(--danger); }
+    .stat-skip { background: var(--warn-bg); color: var(--warn-text); }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .solutions-list { display: grid; gap: 12px; }
+
+    .sol-item {
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.91rem;
+    }
+
+    .sol-item.ok { border-left: 4px solid var(--success); }
+    .sol-item.ko { border-left: 4px solid var(--danger); }
+    .sol-item.skip { border-left: 4px solid #eab308; }
+
+    .sol-q { font-weight: 700; margin-bottom: 6px; }
+    .sol-good { color: var(--success); font-weight: 600; margin-bottom: 4px; }
+    .sol-user-wrong { color: var(--danger); font-size: 0.88rem; margin-top: 4px; }
+    .sol-tip { color: var(--muted); font-size: 0.85rem; margin-top: 6px; font-style: italic; }
+
+    @media print {
+      header, .actions-bar, .filter-row, .validate-q-btn { display: none !important; }
+      body { background: #fff; color: #000; }
+      .question-card, .results-section { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="top-row">
+        <h1>🎯 QCM Difficile — Réponses Rédigées d'Examen</h1>
+        <div class="header-actions">
+          <button class="pill-btn" id="reshuffleBtn" type="button">🔀 Nouveau tirage</button>
+          <button class="pill-btn" id="themeToggle" type="button">🌙 Mode sombre</button>
+        </div>
+      </div>
+      <div class="chapter-bar" role="tablist" aria-label="Filtrer par chapitre">
+        <button class="chap-btn active" data-chap="all" type="button">Tous les chapitres (35)</button>
+        <button class="chap-btn" data-chap="1" type="button">Ch. 1 Monophasé</button>
+        <button class="chap-btn" data-chap="2" type="button">Ch. 2 Triphasé</button>
+        <button class="chap-btn" data-chap="3" type="button">Ch. 3 Magnétisme</button>
+        <button class="chap-btn" data-chap="4" type="button">Ch. 4 Transformateur</button>
+        <button class="chap-btn" data-chap="5" type="button">Ch. 5 Machines</button>
+        <button class="chap-btn" data-chap="6" type="button">Ch. 6 Électr. Puissance</button>
+        <button class="chap-btn" data-chap="7" type="button">Ch. 7 Redresseurs</button>
+      </div>
+      <div class="progress-wrap">
+        <span id="progressText">0 / 35 validées</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="live-score" id="liveScore">
+          <span class="badge-ok">✓ 0</span>
+          <span class="badge-ko">✗ 0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro-banner">
+      <div>
+        <h2 id="bannerTitle">35 questions de rédaction converties en QCM à choix unique</h2>
+        <p>Chaque proposition est une réponse complète de type examen : repérez les pièges subtils (formules inversées, concepts permutés, causes erronées) et mémorisez la rédaction attendue.</p>
+      </div>
+      <span class="tag-mode">Correction immédiate • Ordre 100% aléatoire</span>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <div class="actions-bar">
+      <div class="btn-group">
+        <button class="btn btn-primary" id="summaryBtn" type="button">📊 Afficher le bilan &amp; fiches réponses</button>
+        <button class="btn btn-secondary" id="resetBtn" type="button">🔄 Recommencer (ordre aléatoire)</button>
+      </div>
+      <button class="btn btn-secondary" id="scrollTopBtn" type="button">⬆️ Haut de page</button>
+    </div>
+
+    <section class="results-section" id="resultsSection" aria-live="polite">
+      <div class="score-banner">
+        <div>
+          <div style="font-size:0.88rem;color:var(--muted);font-weight:700;">BILAN D'ENTRAÎNEMENT &amp; RÉPONSES RÉDIGÉES</div>
+          <div class="score-big" id="scoreBig">0 / 0 (0%)</div>
+        </div>
+        <div class="score-stats" id="scoreStats"></div>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active" data-filter="all" type="button">Toutes les questions</button>
+        <button class="filter-btn" data-filter="errors" type="button">Uniquement mes erreurs / non validées</button>
+      </div>
+      <div class="solutions-list" id="solutionsList"></div>
+    </section>
+  </main>
+
+  <script>
+    const BASE_QUESTIONS = [{"id": 1, "chapter": 1, "chapterName": "Ch. 1 — Système monophasé", "q": "Définir rigoureusement la valeur efficace d'un signal alternatif et expliquer ce qui la distingue de sa valeur maximale.", "options": ["La valeur efficace d'un signal alternatif est la valeur du courant continu (ou de la tension continue) qui produirait exactement la même puissance par effet Joule dans une même résistance. Elle caractérise l'effet énergétique équivalent en continu, tandis que la valeur maximale représente simplement l'amplitude crête atteinte par le signal sinusoïdal.", "La valeur efficace d'un signal alternatif correspond à la moyenne arithmétique de ses valeurs instantanées calculée sur une période complète afin d'évaluer sa composante continue équivalente. Elle se distingue de la valeur maximale qui représente la différence totale entre la crête positive et la crête négative mesurée sur une période entière.", "La valeur efficace d'un signal alternatif est la valeur du courant continu qui produirait le même champ magnétique moyen dans une bobine parfaite sans résistance ohmique. Elle diffère de la valeur maximale qui désigne la puissance instantanée moyenne dissipée par effet Joule dans un dipôle inductif au cours d'une demi-période.", "La valeur efficace d'un signal alternatif représente l'amplitude maximale atteinte par la tension au sommet de l'alternance positive aux bornes d'une résistance parfaite. Elle se distingue de la valeur maximale qui correspond à la valeur moyenne temporelle du signal divisée par sa pulsation angulaire."], "answer": 0, "explanation": "Ne pas confondre valeur efficace (équivalence énergétique par effet Joule en continu) et valeur moyenne (nulle sur une période pour une sinusoïde pure). La valeur maximale est l'amplitude."}, {"id": 2, "chapter": 1, "chapterName": "Ch. 1 — Système monophasé", "q": "Expliquer en détail la différence entre la puissance active P et la puissance réactive Q en régime sinusoïdal monophasé, en précisant leurs unités respectives.", "options": ["La puissance active P est la puissance effectivement consommée par le récepteur et transformée en travail mécanique ou en chaleur ; elle s'exprime en watts (W). La puissance réactive Q correspond à l'énergie périodiquement échangée entre la source et les bobines ou condensateurs ; elle s'exprime en voltampères réactifs (VAR).", "La puissance active P correspond à l'énergie périodiquement échangée entre la source et les éléments inductifs ou capacitifs du circuit sans être dissipée ; elle s'exprime en voltampères (VA). La puissance réactive Q représente au contraire la puissance utile réellement convertie en chaleur ou en travail par les résistances ; elle s'exprime en watts (W).", "La puissance active P désigne la puissance maximale instantanée fournie au démarrage d'une installation électrique monophasée ; elle s'exprime en voltampères réactifs (VAR). La puissance réactive Q correspond exclusivement aux pertes par effet Joule dans les conducteurs de ligne et les bobinages ; elle s'exprime en voltampères (VA).", "La puissance active P représente la puissance utile transformée en travail ou en chaleur et s'exprime en voltampères (VA) dans le Système International. La puissance réactive Q correspond à la somme des puissances dissipées dans les résistances et les condensateurs et s'exprime en watts (W)."], "answer": 0, "explanation": "Triptyque exact : Active P → travail/chaleur (W) ; Réactive Q → échange source / bobines et condensateurs (VAR) ; Apparente S → dimensionnement (VA)."}, {"id": 3, "chapter": 1, "chapterName": "Ch. 1 — Système monophasé", "q": "Énoncer le théorème de Boucherot et préciser la précaution indispensable concernant la puissance apparente.", "options": ["Le théorème de Boucherot indique que la puissance active totale d'un système électrique est égale à la somme des puissances actives de ses éléments, et qu'il en est de même pour la puissance réactive. En revanche, la puissance apparente scalaire n'est pas additive et ne peut pas s'obtenir en additionnant directement les puissances apparentes individuelles.", "Le théorème de Boucherot établit que la puissance apparente totale d'une installation électrique est toujours égale à la somme arithmétique des puissances apparentes de chaque récepteur connecté. En revanche, les puissances actives et réactives ne sont pas additives directement et doivent être combinées quadratiquement avant tout bilan.", "Le théorème de Boucherot stipule que seule la puissance active est conservative et additive dans un réseau sinusoïdal monophasé ou triphasé, tandis que la puissance réactive et la puissance apparente ne peuvent jamais être additionnées entre plusieurs dipôles, même à la même fréquence.", "Le théorème de Boucherot énonce que la puissance active totale et la puissance apparente totale s'additionnent algébriquement entre tous les éléments d'un circuit sinusoïdal. La puissance réactive totale est quant à elle systématiquement nulle dès lors que l'installation comporte des bobines et des résistances."], "answer": 0, "explanation": "Erreur n°1 en examen : P et Q s'additionnent (P_tot = ΣP_i, Q_tot = ΣQ_i), mais S_tot ≠ ΣS_i ; on calcule S_tot = √(P_tot² + Q_tot²)."}, {"id": 4, "chapter": 1, "chapterName": "Ch. 1 — Système monophasé", "q": "Pourquoi cherche-t-on à améliorer le facteur de puissance d'une installation électrique ? Donner l'ensemble des justifications techniques.", "options": ["On cherche à améliorer le facteur de puissance pour diminuer l'intensité du courant appelé sur le réseau à puissance active constante. Cela permet de réduire les pertes par effet Joule dans les conducteurs, de limiter les chutes de tension en ligne et d'éviter le surdimensionnement des équipements électriques.", "On cherche à améliorer le facteur de puissance principalement pour augmenter le courant appelé sur le réseau afin de maximiser le couple de démarrage de l'ensemble des récepteurs. Cette hausse du courant permet également d'élever la fréquence du signal sinusoïdal et de réduire la puissance active facturée par le fournisseur.", "On améliore le facteur de puissance dans le but de supprimer totalement la puissance active absorbée par les charges industrielles au profit de la puissance réactive. Cela évite les pertes par hystérésis dans les câbles en cuivre et empêche la tension du réseau de dépasser sa valeur efficace nominale.", "L'amélioration du facteur de puissance sert avant tout à transformer une installation monophasée en réseau triphasé équilibré sans modifier le câblage existant. Elle permet ainsi de supprimer le conducteur de neutre, de réduire la tension simple d'alimentation et d'annuler la résistance des enroulements."], "answer": 0, "explanation": "P = U·I·cos(φ) : à P et U constants, augmenter cos(φ) diminue I, ce qui réduit les pertes Joule (RI²), limite les chutes de tension et évite de surdimensionner les équipements."}, {"id": 5, "chapter": 1, "chapterName": "Ch. 1 — Système monophasé", "q": "Caractériser précisément le déphasage entre tension et courant dans les trois dipôles parfaits (résistance, inductance, condensateur) et expliquer l'intérêt de la notation complexe.", "options": ["Dans une résistance parfaite, tension et courant sont en phase (φ = 0) ; dans une inductance parfaite, le courant est en retard de π/2 sur la tension ; dans un condensateur parfait, il est en avance de π/2. La représentation complexe facilite les calculs en régime sinusoïdal permanent grâce à <u>U<\/u> = <u>Z<\/u>·<u>I<\/u> et <u>Y<\/u> = 1/<u>Z<\/u>.", "Dans une résistance parfaite, tension et courant sont en opposition de phase ; dans une inductance parfaite, le courant est en avance de π/2 sur la tension ; dans un condensateur parfait, le courant est en retard de π/2 sur la tension. La notation complexe permet de supprimer la notion d'impédance en appliquant <u>I<\/u> = <u>Z<\/u>·<u>U<\/u> et <u>Y<\/u> = −<u>Z<\/u>.", "Dans une résistance parfaite, tension et courant sont en phase ; dans une inductance parfaite, le courant est en avance de π/2 sur la tension ; dans un condensateur parfait, le courant est en retard de π/2 sur la tension. La représentation complexe sert uniquement à calculer la puissance instantanée p(t) lors des régimes transitoires non périodiques.", "Dans une résistance parfaite, le courant est en retard de π/2 sur la tension ; dans une inductance et un condensateur parfaits, tension et courant restent toujours en phase mais leurs valeurs efficaces s'inversent. La notation complexe s'utilise grâce à la relation généralisée <u>U<\/u> = <u>Y<\/u>·<u>I<\/u> avec <u>Y<\/u> = <u>Z<\/u>²."], "answer": 0, "explanation": "Mnémotechnique : bobine (L) → courant « Lent » (retard de π/2 sur u) ; condensateur (C) → courant « Court-devant » (avance de π/2 sur u)."}, {"id": 6, "chapter": 2, "chapterName": "Ch. 2 — Système triphasé", "q": "Définir un système de tensions triphasé équilibré direct en précisant toutes les conditions qu'il doit satisfaire.", "options": ["Un système triphasé équilibré direct est constitué d'un ensemble de trois tensions sinusoïdales de même fréquence et de même valeur efficace, déphasées régulièrement de 120° (soit 2π/3 rad) les unes par rapport aux autres, et dont les phases se succèdent dans l'ordre direct prévu.", "Un système triphasé équilibré direct est composé de trois tensions sinusoïdales de fréquences multiples entre elles et de valeurs efficaces proportionnelles, déphasées de 90° (π/2 rad) les unes par rapport aux autres afin d'assurer un courant maximal dans le conducteur neutre.", "Un système triphasé équilibré direct regroupe trois tensions alternatives de même fréquence mais d'amplitudes différentes, toutes rigoureusement en phase entre elles (déphasage nul) afin que leur somme instantanée fournisse une tension triple sur le conducteur de retour.", "Un système triphasé équilibré direct désigne un ensemble de trois tensions continues de même amplitude décalées de 180° dans le temps, raccordées obligatoirement en triangle pour garantir l'ordre direct des phases sans utiliser de point commun."], "answer": 0, "explanation": "4 critères indispensables : 3 tensions sinusoïdales + même fréquence + même valeur efficace + déphasage de 120° (2π/3 rad) dans l'ordre direct."}, {"id": 7, "chapter": 2, "chapterName": "Ch. 2 — Système triphasé", "q": "Présenter les principaux avantages du système triphasé par rapport au système monophasé, notamment pour le transport et les machines électriques.", "options": ["Le système triphasé permet une économie de conducteurs, le transport de puissances importantes, l'alimentation des moteurs triphasés et la production facile d'un champ magnétique tournant. Il offre aussi une meilleure puissance massique : à puissance égale, le volume d'une machine triphasée est inférieur à celui d'une monophasée.", "Le système triphasé permet de réduire le nombre de conducteurs à un seul fil actif et d'éliminer complètement les pertes par effet Joule sur les lignes de transport haute tension. En revanche, à puissance égale, une machine triphasée possède un volume nettement supérieur et une puissance massique plus faible qu'une machine monophasée.", "Le système triphasé présente l'avantage de supprimer totalement la puissance réactive dans les réseaux industriels et d'éviter l'utilisation de transformateurs élévateurs ou abaisseurs. Toutefois, il ne peut pas produire de champ magnétique tournant sans recourir à un redresseur mécanique auxiliaire.", "Le système triphasé n'apporte aucun avantage économique sur le transport d'énergie ni sur la masse des machines par rapport au monophasé, mais il est exclusivement utilisé parce que sa tension composée est toujours inférieure à sa tension simple, diminuant l'isolation des bobinages."], "answer": 0, "explanation": "Point piège sur le volume : à puissance égale, une machine triphasée a une meilleure puissance massique, donc un volume INFÉRIEUR à une machine monophasée."}, {"id": 8, "chapter": 2, "chapterName": "Ch. 2 — Système triphasé", "q": "Expliquer précisément pourquoi le conducteur neutre peut être supprimé dans un système triphasé équilibré.", "options": ["Dans un système triphasé équilibré, les trois courants de phase ont la même valeur efficace et sont déphasés de 120° les uns par rapport aux autres, de sorte que leur somme vectorielle est rigoureusement nulle. Le courant circulant dans le conducteur neutre étant ainsi nul, ce conducteur peut être supprimé.", "Dans un système triphasé équilibré, la tension simple entre chaque phase et le neutre devient strictement égale à zéro, ce qui empêche tout courant de traverser les récepteurs reliés au neutre. Le neutre n'ayant plus de potentiel défini, on peut donc le supprimer.", "Dans un système triphasé équilibré, les trois courants de ligne sont rigoureusement en phase les uns avec les autres et s'annulent mutuellement par effet d'induction dans les câbles. Le courant de retour passe alors par la terre, ce qui autorise la suppression du conducteur neutre.", "Dans un système triphasé équilibré, le courant dans le neutre est égal à √3 fois le courant de phase, mais comme la puissance active totale est nulle dans le conducteur de retour, il ne provoque aucun échauffement par effet Joule et peut être retiré de l'installation."], "answer": 0, "explanation": "Phrase clé attendue : la somme vectorielle des trois courants de phase est nulle → le courant dans le neutre est nul → on peut supprimer le neutre."}, {"id": 9, "chapter": 2, "chapterName": "Ch. 2 — Système triphasé", "q": "Expliquer la différence structurelle entre le couplage étoile et le couplage triangle pour un générateur ou un récepteur triphasé équilibré.", "options": ["En couplage étoile, une extrémité de chacun des trois éléments est reliée à un point commun appelé point neutre, les autres extrémités allant aux lignes. En couplage triangle, les trois éléments sont connectés bout à bout pour former une boucle fermée dont les sommets sont raccordés aux lignes.", "Dans le couplage étoile, les trois éléments de la charge sont raccordés bout à bout pour former une boucle fermée sans aucun point commun, tandis que dans le couplage triangle une extrémité de chaque phase est réunie au point neutre afin de diviser par √3 la tension aux bornes.", "Dans le couplage étoile, les trois éléments sont placés en série les uns à la suite des autres sur une seule phase et reliés directement à la terre, alors que dans le couplage triangle ils sont tous branchés en parallèle entre la première phase et le conducteur neutre.", "Dans le couplage étoile, seuls deux éléments sont connectés au réseau triphasé et le troisième sert de réserve de sécurité, tandis que dans le couplage triangle les trois éléments sont totalement isolés électriquement les uns des autres afin d'empêcher tout courant de phase."], "answer": 0, "explanation": "Étoile (Y) = point commun (neutre) ; Triangle (Δ) = raccordement bout à bout en boucle fermée (pas de neutre)."}, {"id": 10, "chapter": 2, "chapterName": "Ch. 2 — Système triphasé", "q": "Différencier tension simple, tension composée, courant de ligne et courant de phase, et donner les relations qui les lient dans un couplage étoile équilibré.", "options": ["La tension simple V se mesure entre une phase et le neutre et la tension composée U entre deux phases ; le courant de ligne I circule dans un fil de ligne et le courant de phase J traverse un élément de charge. Dans un couplage étoile équilibré, on vérifie I = J et U = √3 · V.", "La tension simple V est mesurée entre deux phases, tandis que la tension composée U est mesurée entre une phase et le neutre ; le courant de ligne I circule dans un élément de charge et le courant de phase J dans le conducteur neutre. En couplage étoile équilibré, on a donc V = √3 · U et I = J / √3.", "La tension simple V est mesurée entre phase et neutre et la tension composée U entre deux phases, tandis que le courant de ligne I circule dans le fil de ligne et le courant de phase J dans un élément de charge. En couplage étoile équilibré, les tensions sont égales (U = V) et on a I = √3 · J.", "La tension simple V correspond à la tension continue aux bornes d'une phase et la tension composée U à sa valeur efficace alternative ; le courant de ligne I est toujours trois fois supérieur au courant de phase J. En couplage étoile équilibré, on obtient U = 3 · V et I = J / 3."], "answer": 0, "explanation": "En ÉTOILE, le fil de ligne entre directement dans l'élément de charge → I = J (même courant !), et U = √3·V. En TRIANGLE, U = V_élément et I = √3·J."}, {"id": 11, "chapter": 3, "chapterName": "Ch. 3 — Circuits magnétiques", "q": "Énoncer la loi d'Hopkinson et détailler son analogie complète avec la loi d'Ohm des circuits électriques.", "options": ["La loi d'Hopkinson s'écrit NI = ℜΦ : la force magnétomotrice NI égale le produit de la réluctance magnétique ℜ par le flux magnétique Φ qui traverse le circuit. Par analogie avec la loi d'Ohm U = RI, la force magnétomotrice NI correspond à la tension U, le flux Φ au courant I, et la réluctance ℜ à la résistance R.", "La loi d'Hopkinson s'écrit Φ = ℜ · NI : elle exprime que le flux magnétique dans le noyau est proportionnel au produit de la réluctance par la force magnétomotrice. Par analogie avec U = RI, la force magnétomotrice correspond au courant I, le flux magnétique correspond à la tension U et la réluctance à la conductance 1/R.", "La loi d'Hopkinson s'écrit NI = Φ / ℜ : elle montre que la force magnétomotrice est égale au quotient du flux magnétique par la réluctance du noyau. Dans l'analogie avec U = RI, la force magnétomotrice joue le rôle de la résistance R, la réluctance celui de la tension U et le flux celui de la puissance électrique P.", "La loi d'Hopkinson s'écrit ℜ = NI · Φ : elle indique que la réluctance d'un circuit magnétique augmente proportionnellement au courant d'excitation et au flux créé. Par analogie avec la loi d'Ohm, la réluctance correspond à la tension U, le flux Φ à la résistance R et la force magnétomotrice NI au courant électrique I."], "answer": 0, "explanation": "Alignez les deux équations terme à terme : U = R · I  ↔  (NI) = ℜ · Φ. Donc NI ↔ U, ℜ ↔ R, et Φ ↔ I."}, {"id": 12, "chapter": 3, "chapterName": "Ch. 3 — Circuits magnétiques", "q": "Définir la réluctance magnétique, indiquer les paramètres physiques dont elle dépend pour un circuit uniforme et expliquer l'influence de la section et de la perméabilité.", "options": ["La réluctance ℜ mesure l'opposition d'un circuit au passage du flux magnétique et vaut ℜ = L / (μS) pour un circuit uniforme. Elle dépend de sa longueur L, de la perméabilité μ (facilité de passage du champ) et de sa section S : augmenter S ou μ diminue donc la réluctance.", "La réluctance magnétique ℜ représente la facilité avec laquelle un matériau ferromagnétique conduit le champ magnétique et s'exprime par ℜ = (μS) / L. Elle dépend directement du nombre de spires N, du courant I et de la fréquence f : ainsi, une section S plus grande augmente fortement la réluctance.", "La réluctance magnétique ℜ mesure l'énergie magnétique stockée par unité de volume dans un noyau et s'écrit ℜ = μL / S. Elle dépend principalement de la longueur L et de la résistivité électrique du cuivre des bobines : une perméabilité μ plus élevée entraîne une hausse de la réluctance.", "La réluctance magnétique ℜ désigne l'opposition d'une bobine aux variations de courant continu et s'écrit ℜ = N·I / S. Elle dépend exclusivement du nombre de spires N et du courant d'alimentation I, tandis que la section S et la longueur L du noyau n'ont aucune influence."], "answer": 0, "explanation": "La réluctance ℜ = L/(μS) dépend uniquement de L, μ et S — elle ne dépend PAS de N ou I (qui forment la f.m.m. NI)."}, {"id": 13, "chapter": 3, "chapterName": "Ch. 3 — Circuits magnétiques", "q": "Expliquer précisément l'origine physique des pertes par hystérésis et des pertes par courants de Foucault dans un circuit magnétique.", "options": ["Les pertes par hystérésis résultent de l'aimantation et de la désaimantation répétées d'un matériau ferromagnétique soumis à un champ alternatif. Les pertes par courants de Foucault sont dues aux courants induits circulant dans la masse conductrice soumise à un champ variable, créant des pertes par effet Joule.", "Les pertes par hystérésis sont dues aux courants induits circulant dans le cuivre des bobinages sous l'effet d'un champ magnétique constant, tandis que les pertes par courants de Foucault proviennent uniquement des frottements de l'air dans l'entrefer et de la désaimantation du matériau.", "Les pertes par hystérésis correspondent aux pertes par effet Joule dans la résistance ohmique des enroulements primaires et secondaires, alors que les pertes par courants de Foucault sont provoquées par le retournement cyclique des domaines magnétiques dans un isolant soumis à un courant continu.", "Les pertes par hystérésis et par courants de Foucault apparaissent exclusivement en régime continu permanent lorsque le flux magnétique reste constant : les premières sont liées à la longueur du noyau et les secondes à la chute de tension dans les semi-conducteurs de commande."], "answer": 0, "explanation": "Deux mécanismes distincts formant les pertes fer : Hystérésis = aimantation/désaimantation répétée du ferromagnétique ; Foucault = courants induits dans la masse conductrice → effet Joule."}, {"id": 14, "chapter": 3, "chapterName": "Ch. 3 — Circuits magnétiques", "q": "Pourquoi réalise-t-on les circuits magnétiques soumis à des flux variables à l'aide de tôles feuilletées isolées entre elles plutôt qu'avec un bloc de fer massif ?", "options": ["On utilise des tôles feuilletées isolées électriquement entre elles afin de limiter la circulation des courants de Foucault dans la masse du noyau magnétique. En fractionnant les chemins conducteurs offerts à ces courants induits, on réduit fortement les pertes par effet Joule dans le circuit magnétique.", "On utilise des tôles feuilletées isolées entre elles principalement pour supprimer totalement la perméabilité magnétique du noyau et augmenter sa réluctance afin de bloquer le flux magnétique. Cela empêche le phénomène d'induction électromagnétique entre le primaire et le secondaire.", "On empile des tôles feuilletées isolées entre elles dans le but de favoriser la circulation des courants de Foucault dans tout le volume du noyau afin d'évacuer plus rapidement les pertes cuivre des bobinages et de renforcer la résistance mécanique du circuit contre la saturation.", "Le feuilletage par tôles isolées sert exclusivement à éliminer les pertes par effet Joule dans les fils de cuivre des enroulements en empêchant le courant électrique de passer directement du circuit primaire au circuit secondaire par contact mécanique."], "answer": 0, "explanation": "Le feuilletage (tôles minces isolées entre elles) cible spécifiquement la réduction des courants de Foucault (donc des pertes Joule dans le fer)."}, {"id": 15, "chapter": 3, "chapterName": "Ch. 3 — Circuits magnétiques", "q": "Expliquer le lien entre courant électrique, loi d'Ampère, loi de Faraday et phénomène d'induction électromagnétique, en précisant les unités du flux Φ et de l'induction B.", "options": ["Un courant crée un champ magnétique autour du conducteur ; la loi d'Ampère relie la circulation du champ magnétique aux courants traversant le contour. L'induction électromagnétique est l'apparition d'une tension induite quand un flux magnétique (en webers, Wb) varie : la loi de Faraday relie cette f.é.m. induite à la variation temporelle du flux, et l'induction B s'exprime en teslas (T).", "La loi d'Ampère relie la force électromotrice induite à la variation temporelle de l'induction magnétique (exprimée en webers, Wb), tandis que la loi de Faraday relie la circulation du champ magnétique aux courants continus traversant le contour. L'induction électromagnétique apparaît dès qu'un flux magnétique constant (en teslas, T) traverse une bobine immobile.", "Un courant électrique ne crée un champ magnétique que si le flux magnétique (exprimé en henrys, H) varie au cours du temps, ce qu'exprime la loi de Faraday. La loi d'Ampère traduit quant à elle l'apparition d'une tension induite proportionnelle à l'induction magnétique B (exprimée en ampères par mètre) lors d'un fonctionnement en régime continu.", "La loi d'Ampère établit l'équivalence directe entre le flux magnétique (en teslas, T) et la tension d'alimentation primaire, alors que la loi de Faraday exprime uniquement les pertes par hystérésis dans un matériau conducteur. Le phénomène d'induction électromagnétique désigne l'échauffement ohmique d'un conducteur parcouru par un courant constant."], "answer": 0, "explanation": "Loi d'Ampère (courant → champ magnétique) vs Loi de Faraday (variation temporelle du flux → f.é.m. induite). Unités : Flux Φ en weber (Wb), Induction B en tesla (T)."}, {"id": 16, "chapter": 4, "chapterName": "Ch. 4 — Transformateur monophasé", "q": "Définir le transformateur monophasé, expliquer son principe physique de fonctionnement et préciser le rôle exact de son circuit magnétique.", "options": ["Un transformateur monophasé est un convertisseur statique qui modifie la valeur d'une tension alternative par induction électromagnétique tout en conservant la même fréquence. Le courant alternatif primaire crée un flux variable canalisé par le circuit magnétique vers le secondaire, y induisant une tension qui alimente la charge.", "Un transformateur monophasé est une machine électrique tournante qui modifie à la fois la valeur efficace et la fréquence d'une tension alternative grâce à un entrefer magnétique. Le courant continu injecté au primaire crée un flux constant que le circuit magnétique transforme en tension alternative au secondaire par conduction directe.", "Un transformateur monophasé est un convertisseur statique destiné à transformer une tension alternative en tension continue unidirectionnelle tout en divisant sa fréquence par deux. Son circuit magnétique sert à isoler les deux bobinages du flux magnétique afin que l'énergie soit transmise par liaison capacitive.", "Un transformateur monophasé est un appareil statique qui convertit l'énergie électrique du secondaire en énergie mécanique au primaire sans modifier la valeur efficace de la tension. Le circuit magnétique a pour rôle principal de dissiper par effet Joule les surtensions du réseau avant qu'elles n'atteignent la charge."], "answer": 0, "explanation": "Mots-clés : dispositif STATIQUE + modifie la valeur d'une tension alternative + par induction + MÊME fréquence + circuit magnétique canalise le flux commun."}, {"id": 17, "chapter": 4, "chapterName": "Ch. 4 — Transformateur monophasé", "q": "Expliquer de manière complète la différence entre l'essai à vide et l'essai en court-circuit d'un transformateur monophasé (conditions expérimentales et grandeurs déterminées).", "options": ["L'essai à vide consiste à alimenter l'enroulement primaire à sa tension nominale tandis que le secondaire reste ouvert : il permet principalement de déterminer les pertes fer. L'essai en court-circuit consiste à court-circuiter le secondaire et à alimenter le primaire sous tension réduite : il permet principalement de déterminer les pertes cuivre.", "L'essai à vide consiste à court-circuiter le secondaire et à alimenter le primaire sous tension réduite afin de mesurer directement les pertes cuivre par effet Joule dans les enroulements. L'essai en court-circuit consiste au contraire à laisser le secondaire ouvert sous tension nominale primaire pour évaluer les pertes fer dans le noyau.", "L'essai à vide s'effectue en alimentant le primaire sous une tension très réduite avec le secondaire fermé sur une charge résistive nominale afin de mesurer le rendement maximal. L'essai en court-circuit consiste à appliquer la pleine tension nominale au primaire avec le secondaire court-circuité pour déterminer les pertes par hystérésis.", "L'essai à vide et l'essai en court-circuit sont tous deux réalisés à la pleine tension nominale primaire : l'essai à vide sert uniquement à compter le nombre de spires du secondaire, tandis que l'essai en court-circuit permet de mesurer simultanément les pertes fer, les pertes mécaniques et la fréquence du réseau."], "answer": 0, "explanation": "Essai à vide = secondaire ouvert + U₁ nominale → Pertes FER. Essai en court-circuit = secondaire court-circuité + U₁ réduite → Pertes CUIVRE."}, {"id": 18, "chapter": 4, "chapterName": "Ch. 4 — Transformateur monophasé", "q": "Définir le rendement d'un transformateur monophasé et présenter les principales sources de pertes qui distinguent un transformateur réel d'un transformateur idéal.", "options": ["Le rendement d'un transformateur est le rapport entre la puissance utile au secondaire et la puissance absorbée au primaire : η = P₂ / P₁. Contrairement au transformateur idéal sans pertes, le transformateur réel présente des pertes fer dans le noyau (hystérésis et courants de Foucault) et des pertes cuivre par effet Joule dans les enroulements.", "Le rendement d'un transformateur est défini par le rapport entre la puissance absorbée au primaire et la puissance délivrée au secondaire : η = P₁ / P₂. Un transformateur réel se distingue du transformateur idéal principalement par des pertes mécaniques de frottement dans l'entrefer et par des pertes de commutation dans les diodes.", "Le rendement d'un transformateur correspond au rapport entre la tension efficace secondaire et la tension efficace primaire : η = U₂ / U₁. Ses principales pertes proviennent exclusivement de la résistance ohmique du noyau en fer, les bobinages en cuivre ne générant aucune perte thermique en régime alternatif.", "Le rendement d'un transformateur s'exprime par η = (P₁ − P₂) / P₁ et mesure la fraction de puissance dissipée en chaleur dans le noyau. Le transformateur idéal ne possède que des pertes fer constantes, tandis que le transformateur réel y ajoute des pertes réactives dans les condensateurs de filtrage."], "answer": 0, "explanation": "η = P_utile / P_absorbée = P₂ / P₁ (≤ 1). Pas de pertes mécaniques car le transformateur est STATIQUE !"}, {"id": 19, "chapter": 4, "chapterName": "Ch. 4 — Transformateur monophasé", "q": "Décrire le modèle électrique équivalent d'un transformateur réel et expliquer précisément le rôle de la résistance de pertes fer et de la branche magnétisante.", "options": ["Le modèle équivalent d'un transformateur réel inclut les résistances des enroulements, les réactances de fuite et la branche parallèle magnétisante / pertes fer. La résistance de pertes fer modélise les pertes actives dans le noyau magnétique, et la branche magnétisante représente le courant nécessaire à l'établissement du flux dans le noyau.", "Le modèle électrique équivalent d'un transformateur réel se résume à une unique résistance en série avec la charge alimentée. La résistance de pertes fer y modélise les pertes par effet Joule dans les spires en cuivre du primaire, et la branche magnétisante représente le courant de court-circuit circulant au secondaire.", "Le modèle électrique équivalent d'un transformateur réel comporte uniquement des condensateurs de couplage et des interrupteurs statiques. La résistance de pertes fer modélise la puissance active consommée par la charge extérieure, tandis que la branche magnétisante sert à éliminer le flux résiduel à vide.", "Dans le modèle électrique équivalent d'un transformateur réel, les réactances de fuite représentent les pertes actives du noyau, la résistance de pertes fer représente l'énergie stockée sans perte dans le champ magnétique, et la branche magnétisante modélise l'échauffement ohmique des câbles de liaison avec le réseau."], "answer": 0, "explanation": "Branche parallèle : R_f = pertes actives dans le noyau (pertes fer) ; L_m = courant nécessaire pour établir le flux dans le noyau."}, {"id": 20, "chapter": 4, "chapterName": "Ch. 4 — Transformateur monophasé", "q": "Définir le rapport de transformation d'un transformateur idéal, donner sa relation avec les nombres de spires, et expliquer pourquoi un transformateur ne fonctionne pas en courant continu.", "options": ["Le rapport de transformation compare les tensions ou les nombres de spires primaire et secondaire : pour un transformateur idéal, U₂ / U₁ = N₂ / N₁. En courant continu, le flux créé dans le noyau reste constant et sa dérivée temporelle est nulle, si bien qu'aucune tension n'est induite au secondaire d'après la loi de Faraday.", "Pour un transformateur idéal, le rapport de transformation obéit à la relation inverse U₂ / U₁ = N₁ / N₂, ce qui signifie qu'augmenter le nombre de spires au secondaire abaisse la tension de sortie. Il ne fonctionne pas en courant continu uniquement parce que les tôles feuilletées bloquent tout flux magnétique constant.", "Le rapport de transformation d'un transformateur idéal est donné par U₂ / U₁ = (N₂ / N₁)² et fixe le rapport entre la fréquence de sortie et la fréquence d'entrée. Il peut néanmoins fonctionner en courant continu à condition de court-circuiter le secondaire pour maintenir le flux constamment variable.", "Pour un transformateur idéal, les tensions et les nombres de spires vérifient toujours U₁ · N₂ = U₂ · N₁, indépendamment de la forme temporelle du signal. En courant continu, un transformateur fonctionne même avec un rendement de 100 % puisque les pertes fer par hystérésis et par courants de Foucault disparaissent."], "answer": 0, "explanation": "Transformateur idéal : U₂/U₁ = N₂/N₁. En continu : dΦ/dt = 0 → e₂ = 0 (aucune induction !)."}, {"id": 21, "chapter": 5, "chapterName": "Ch. 5 — Machines tournantes", "q": "Définir une machine électrique tournante, distinguer ses deux modes de fonctionnement et expliquer sa propriété de réversibilité.", "options": ["Une machine électrique tournante est un dispositif convertissant l'énergie électrique en énergie mécanique (mode moteur) ou l'énergie mécanique en énergie électrique (mode génératrice). La réversibilité signifie qu'une même machine peut assurer cette conversion dans les deux sens selon les conditions de fonctionnement.", "Une machine électrique tournante est un convertisseur statique qui adapte la valeur efficace de la tension entre deux circuits électriques sans mouvement mécanique. En mode moteur, elle transforme l'énergie mécanique en énergie électrique, et en mode génératrice elle fait l'inverse ; la réversibilité signifie qu'elle fonctionne sans pertes.", "Une machine électrique tournante convertit l'énergie électrique uniquement en énergie mécanique en mode moteur, tandis que la conversion inverse nécessite obligatoirement une machine physiquement différente appelée génératrice. La réversibilité désigne uniquement la possibilité d'inverser deux phases pour inverser le sens de rotation.", "Une machine électrique tournante est un appareil électromécanique qui transforme du courant alternatif en courant continu grâce à la rotation de son stator. La réversibilité indique que son stator et son rotor peuvent échanger physiquement leur fonction mécanique afin de maintenir un rendement égal à 100 %."], "answer": 0, "explanation": "Réversibilité = une MÊME machine peut fonctionner en moteur (électrique → mécanique) ou en génératrice (mécanique → électrique)."}, {"id": 22, "chapter": 5, "chapterName": "Ch. 5 — Machines tournantes", "q": "Définir avec précision le stator, le rotor et l'entrefer d'une machine électrique tournante, et expliquer comment s'effectue leur interaction.", "options": ["Le stator est la partie fixe de la machine et le rotor est la partie mobile qui effectue le mouvement de rotation à l'intérieur du stator. L'entrefer est l'espace situé entre le stator et le rotor, traversé par le champ magnétique qui assure leur interaction à distance par voie magnétique.", "Le stator est la partie mobile entraînée par l'arbre mécanique, tandis que le rotor constitue la carcasse extérieure fixe de la machine. L'entrefer correspond à l'ensemble des engrenages reliant directement le rotor au stator afin de transmettre l'énergie mécanique par contact direct.", "Le stator est le circuit électronique de commande externe et le rotor est le noyau feuilleté immobile où circule le courant d'alimentation. L'entrefer est l'isolant solide séparant les spires de cuivre d'un même bobinage, l'interaction s'effectuant par conduction thermique entre les deux parties.", "Le stator et le rotor sont deux parties mobiles tournant toujours en sens opposé autour du même axe mécanique. L'entrefer désigne l'espace extérieur entourant la carcasse de la machine pour assurer sa ventilation, sans aucun rôle dans la transmission du champ magnétique."], "answer": 0, "explanation": "Stator = fixe ; Rotor = mobile en rotation ; Entrefer = espace entre stator et rotor, siège de l'interaction par voie magnétique."}, {"id": 23, "chapter": 5, "chapterName": "Ch. 5 — Machines tournantes", "q": "Définir le circuit inducteur et le circuit induit dans une machine électrique tournante en précisant le rôle électromagnétique de chacun.", "options": ["Dans une machine électrique tournante, le circuit inducteur est le circuit qui crée le champ magnétique nécessaire au fonctionnement de la machine. Le circuit induit est celui qui, soumis à ce champ magnétique, est le siège de la tension ou du courant induit assurant le transfert électromécanique d'énergie.", "Le circuit inducteur est le circuit chargé uniquement de dissiper les pertes par effet Joule et les pertes fer vers l'extérieur de la machine pour éviter son échauffement, tandis que le circuit induit correspond au système mécanique de roulements et d'arbre transmettant le couple à la charge.", "Le circuit inducteur est toujours le siège de la tension induite produite par la variation de flux dans l'entrefer, alors que le circuit induit a exclusivement pour fonction de créer un champ magnétique continu constant dans la carcasse extérieure sans jamais être parcouru par un courant.", "Le circuit inducteur désigne le convertisseur statique placé en amont de la machine pour redresser la tension du réseau triphasé, tandis que le circuit induit regroupe l'ensemble des protections thermiques, des borniers de raccordement et des câbles d'alimentation."], "answer": 0, "explanation": "INDUCTEUR = crée le champ magnétique ; INDUIT = siège de la tension ou du courant induit."}, {"id": 24, "chapter": 5, "chapterName": "Ch. 5 — Machines tournantes", "q": "Citer les principales familles de machines électriques tournantes du cours et expliquer précisément ce qui différencie une machine synchrone d'une machine asynchrone.", "options": ["Les principales familles de machines électriques tournantes sont les machines à courant continu, les machines synchrones et les machines asynchrones. Dans une machine synchrone, le rotor tourne exactement à la même vitesse que le champ magnétique tournant, tandis que dans une machine asynchrone il tourne à une vitesse différente.", "Les principales familles de machines électriques tournantes sont les redresseurs, les hacheurs et les onduleurs. Une machine synchrone se distingue d'une machine asynchrone par le fait que son rotor reste complètement immobile, alors que celui de la machine asynchrone tourne à la vitesse exacte du champ magnétique.", "Les principales familles de machines tournantes sont les machines résistives, inductives et capacitives. Dans une machine synchrone, le rotor tourne toujours plus lentement que le champ magnétique tournant, tandis que dans une machine asynchrone le rotor est synchronisé mécaniquement avec la fréquence du réseau.", "Les principales familles de machines tournantes sont les machines à courant continu, les transformateurs monophasés et les machines asynchrones. La différence entre synchrone et asynchrone tient uniquement au fait que la machine synchrone n'a pas de stator alors que la machine asynchrone n'a pas de rotor."], "answer": 0, "explanation": "Ne pas confondre familles de machines tournantes (CC, synchrones, asynchrones) et familles de convertisseurs statiques (redresseurs, hacheurs, onduleurs) !"}, {"id": 25, "chapter": 5, "chapterName": "Ch. 5 — Machines tournantes", "q": "Définir la vitesse de rotation n et la vitesse angulaire Ω d'une machine tournante, préciser leurs unités et établir la relation qui permet de passer de l'une à l'autre.", "options": ["La vitesse de rotation n indique le nombre de tours effectués par unité de temps et s'exprime usuellement en tours par minute (tr/min), tandis que la vitesse angulaire Ω s'exprime dans le Système International en radians par seconde (rad/s). Comme un tour vaut 2π radians et une minute 60 secondes, on a Ω = 2πn / 60.", "La vitesse de rotation n s'exprime en radians par seconde (rad/s) dans le Système International et la vitesse angulaire Ω s'exprime usuellement en tours par minute (tr/min). Comme une minute vaut 60 secondes et un tour 2π radians, la relation de conversion entre les deux grandeurs s'écrit Ω = 60n / (2π).", "La vitesse de rotation n s'exprime en hertz (Hz) et correspond à la fréquence électrique du stator, tandis que la vitesse angulaire Ω s'exprime en tours par minute (tr/min). Pour convertir n en Ω, il faut multiplier la vitesse de rotation par 60 et par 2π selon la relation Ω = 2π · 60 · n.", "La vitesse de rotation n (exprimée en tr/min) et la vitesse angulaire Ω (exprimée en rad/s) sont des grandeurs strictement identiques à un facteur 60 près, reliées par la formule Ω = n / 60, car un tour complet du rotor correspond exactement à un radian."], "answer": 0, "explanation": "1 tour = 2π rad et 1 min = 60 s ⇒ n tr/min = 2πn / 60 rad/s."}, {"id": 26, "chapter": 6, "chapterName": "Ch. 6 — Électronique de puissance", "q": "Définir l'électronique de puissance et expliquer le rôle ainsi que le principe général d'un convertisseur statique.", "options": ["L'électronique de puissance étudie la conversion statique et le contrôle de l'énergie électrique par des composants de puissance. Un convertisseur statique adapte la forme et les caractéristiques de l'énergie électrique entre une source et un récepteur de natures différentes, sans aucune conversion mécanique intermédiaire.", "L'électronique de puissance est une branche de la mécanique qui étudie la conversion d'énergie électrique en énergie mécanique par l'intermédiaire de pièces tournantes. Un convertisseur statique utilise un moteur couplé mécaniquement à une génératrice pour modifier la tension entre la source et la charge.", "L'électronique de puissance a pour unique objectif l'amplification linéaire de signaux de très faible puissance (audio ou radio) afin de transmettre des informations numériques sans distorsion. Un convertisseur statique agit alors comme une résistance variable qui dissipe l'excédent d'énergie en chaleur.", "L'électronique de puissance étudie exclusivement le transport de l'énergie en haute tension sur les lignes triphasées aériennes. Un convertisseur statique est un transformateur magnétique qui ne peut fonctionner qu'entre deux réseaux alternatifs de même fréquence sans modifier la forme d'onde."], "answer": 0, "explanation": "Mots-clés : conversion STATIQUE (sans pièces mécaniques en mouvement) + contrôle du transfert d'énergie entre source et charge."}, {"id": 27, "chapter": 6, "chapterName": "Ch. 6 — Électronique de puissance", "q": "Expliquer pourquoi les composants semi-conducteurs de puissance fonctionnent en commutation et pourquoi les pertes de commutation doivent être limitées.", "options": ["Les semi-conducteurs de puissance fonctionnent en commutation (alternant état passant et bloqué) pour limiter les pertes de puissance et améliorer le rendement. Il faut limiter les pertes de commutation lors des transitions car elles diminuent le rendement global et provoquent un échauffement nuisible des composants.", "Les semi-conducteurs de puissance fonctionnent en commutation afin de maintenir simultanément une tension élevée et un courant élevé à leurs bornes, ce qui maximise la puissance dissipée dans le composant. Les pertes de commutation doivent être limitées uniquement pour éviter de modifier la fréquence du réseau.", "Les semi-conducteurs de puissance fonctionnent en régime linéaire continu plutôt qu'en commutation afin d'éviter toute variation brusque de courant dans la charge. Si des commutations se produisent, les pertes associées améliorent le rendement global mais empêchent tout transfert d'énergie vers le récepteur.", "Le fonctionnement en commutation est imposé uniquement parce que les semi-conducteurs ne supportent pas le courant continu. Les pertes de commutation n'ont aucune incidence thermique ni sur le rendement du convertisseur, mais elles sont limitées pour réduire le volume de l'entrefer des bobines."], "answer": 0, "explanation": "Passant → v ≈ 0 (p ≈ 0) ; Bloqué → i ≈ 0 (p ≈ 0). Les pertes lors des transitions (commutations) réduisent le rendement et provoquent un échauffement."}, {"id": 28, "chapter": 6, "chapterName": "Ch. 6 — Électronique de puissance", "q": "Comparer de manière précise le comportement d'un interrupteur de puissance à l'état passant et à l'état bloqué, en indiquant ce que donne le modèle de l'interrupteur idéal.", "options": ["À l'état passant, l'interrupteur laisse circuler le courant avec une faible chute de tension (nulle en idéal) ; à l'état bloqué, il empêche pratiquement le courant de passer (nul en idéal) tout en supportant la tension appliquée. Un interrupteur idéal ne présente aucune perte dans ces deux états.", "À l'état passant, l'interrupteur idéal empêche tout courant de circuler (courant nul) tout en supportant la pleine tension d'alimentation à ses bornes. À l'état bloqué, il laisse passer librement le courant avec une chute de tension nulle, ce qui le fait se comporter comme un court-circuit parfait.", "À l'état passant comme à l'état bloqué, un interrupteur idéal présente simultanément une tension nulle et un courant nul à ses bornes afin de garantir l'absence totale de pertes par effet Joule. Dans le modèle réel, la tension et le courant deviennent tous deux infinis pendant la conduction.", "À l'état passant, l'interrupteur de puissance se comporte comme une résistance infinie qui limite le courant appelé par la charge, tandis qu'à l'état bloqué il se comporte comme une faible résistance dissipant volontairement la moitié de la puissance active fournie par la source."], "answer": 0, "explanation": "Passant : court-circuit idéal (v = 0, i passe). Bloqué : circuit ouvert idéal (i = 0, v supportée). Aucune perte dans les deux états pour le modèle idéal."}, {"id": 29, "chapter": 6, "chapterName": "Ch. 6 — Électronique de puissance", "q": "Expliquer la différence entre une commutation naturelle et une commutation forcée en électronique de puissance.", "options": ["La commutation est le passage d'un interrupteur de l'état passant à bloqué ou inversement. Elle est naturelle lorsqu'elle résulte spontanément de l'évolution naturelle des tensions et courants dans le circuit, et forcée lorsqu'elle nécessite une action de commande ou un circuit adapté pour changer d'état.", "La commutation naturelle nécessite obligatoirement un signal de commande externe fourni par un circuit logique pour bloquer l'interrupteur à un instant choisi, alors que la commutation forcée se produit spontanément lorsque la tension alternative du réseau passe naturellement par zéro.", "La commutation naturelle désigne le fonctionnement des interrupteurs sur une charge purement mécanique entraînée par un rotor, tandis que la commutation forcée correspond uniquement au claquage thermique d'une diode polarisée en inverse lorsque la tension dépasse sa limite maximale.", "La commutation naturelle ne peut avoir lieu qu'en courant continu grâce à des transistors commandés à la fermeture et à l'ouverture, alors que la commutation forcée est une propriété exclusive des diodes non commandées qui changent d'état sous l'effet de la fréquence du secteur."], "answer": 0, "explanation": "Naturelle = provoquée spontanément par les tensions/courants du circuit. Forcée = imposée par une action de commande ou un circuit adapté."}, {"id": 30, "chapter": 6, "chapterName": "Ch. 6 — Électronique de puissance", "q": "Classer les principaux convertisseurs statiques de l'électronique de puissance selon la nature (alternative ou continue) de leur entrée et de leur sortie.", "options": ["Selon la nature électrique de l'entrée et de la sortie, on distingue notamment les redresseurs (conversion alternatif vers continu), les onduleurs (conversion continu vers alternatif) et les hacheurs (conversion continu vers continu permettant d'adapter la valeur d'une tension continue).", "Selon la nature électrique de l'entrée et de la sortie, on distingue les redresseurs qui convertissent le continu en alternatif (DC → AC), les onduleurs qui convertissent l'alternatif en continu (AC → DC), et les hacheurs qui convertissent directement l'énergie mécanique en courant triphasé.", "Les convertisseurs statiques se classent principalement en machines synchrones (alternatif vers continu), machines asynchrones (continu vers alternatif) et machines à courant continu (continu vers continu), selon la vitesse de rotation de leur rotor par rapport au champ magnétique.", "On distingue uniquement deux familles de convertisseurs statiques : les redresseurs, qui élèvent la fréquence d'un signal sinusoïdal sans en changer la nature alternative, et les onduleurs, qui suppriment l'ondulation d'une tension continue pour la rendre parfaitement constante."], "answer": 0, "explanation": "Redresseur : AC → DC ; Onduleur : DC → AC ; Hacheur : DC → DC."}, {"id": 31, "chapter": 7, "chapterName": "Ch. 7 — Les redresseurs", "q": "Définir le redressement et le rôle d'un redresseur, puis expliquer la différence entre un redresseur non commandé et un redresseur commandé.", "options": ["Le redressement convertit une tension ou un courant alternatif en une grandeur continue ou unidirectionnelle grâce à un redresseur. Le redresseur non commandé utilise des diodes (conduction naturelle selon la polarité), tandis que le redresseur commandé permet de contrôler l'instant d'amorçage des composants.", "Le redressement consiste à transformer une tension continue constante en tension sinusoïdale de fréquence réglable. Un redresseur non commandé permet de choisir librement l'instant d'amorçage grâce à des diodes, alors qu'un redresseur commandé laisse passer les deux alternances sans contrôle possible.", "Un redresseur est un convertisseur qui inverse la polarité d'un signal continu à chaque période afin d'alimenter un transformateur. La différence entre non commandé et commandé réside uniquement dans le nombre d'alternances : le non commandé est toujours simple alternance et le commandé double alternance.", "Le redressement consiste à supprimer les pertes fer d'un transformateur en filtrant le courant primaire. Un redresseur commandé utilise exclusivement des diodes idéales polarisées en inverse, tandis qu'un redresseur non commandé nécessite un circuit de commande forcée pour se bloquer."], "answer": 0, "explanation": "Non commandé = diodes (commutation naturelle). Commandé = contrôle de l'instant d'amorçage."}, {"id": 32, "chapter": 7, "chapterName": "Ch. 7 — Les redresseurs", "q": "Expliquer étape par étape le fonctionnement d'un redresseur monophasé non commandé à simple alternance débitant sur une charge résistive (en précisant l'état de la diode sur chaque alternance).", "options": ["Pendant l'alternance positive, la diode est polarisée en direct et conduit (court-circuit idéal), transmettant l'alternance à la charge résistive. Pendant l'alternance négative, elle est polarisée en inverse et se bloque (circuit ouvert idéal), annulant courant et tension en sortie : on obtient des impulsions sur une seule alternance.", "Pendant l'alternance positive de la tension d'entrée, la diode est polarisée en inverse et se comporte comme un circuit ouvert idéal, ce qui annule totalement la tension aux bornes de la charge. Pendant l'alternance négative, elle est polarisée en direct et inverse le signe de la tension afin de délivrer une impulsion positive.", "Dans un redresseur monophasé simple alternance sur charge résistive, la diode conduit en permanence pendant l'alternance positive comme pendant l'alternance négative, se comportant toujours comme un court-circuit idéal ; c'est la résistance de charge qui bloque le courant négatif pour rendre la tension unidirectionnelle.", "Pendant l'alternance positive, la diode se comporte comme un court-circuit idéal et transmet l'intégralité de la tension à la charge résistive ; pendant l'alternance négative, elle reste conductrice mais divise l'amplitude par deux, ce qui produit une tension de sortie parfaitement continue et sans ondulation."], "answer": 0, "explanation": "Alternance positive → diode polarisée en direct, passante (court-circuit idéal) → u_s = u_e. Alternance négative → inverse, bloquée (circuit ouvert idéal) → u_s = 0."}, {"id": 33, "chapter": 7, "chapterName": "Ch. 7 — Les redresseurs", "q": "Comparer le redressement simple alternance et le redressement double alternance, présenter les inconvénients du simple alternance et expliquer le principe du redresseur double alternance avec transformateur à point milieu.", "options": ["Le simple alternance n'utilise qu'une alternance, entraînant une forte ondulation et un facteur de forme moins favorable, tandis que le double alternance exploite les deux alternances en inversant la polarité de l'une d'elles. Avec un transformateur à point milieu, celui-ci fournit deux tensions en opposition de phase permettant aux deux diodes de conduire alternativement.", "Le redressement simple alternance offre une ondulation beaucoup plus faible et un meilleur facteur de forme que le double alternance, mais il nécessite un transformateur à point milieu fournissant deux tensions en phase. Dans le montage double alternance, les deux diodes conduisent simultanément pendant l'alternance positive puis se bloquent toutes les deux pendant la négative.", "La différence entre simple et double alternance réside uniquement dans la fréquence d'entrée : le double alternance bloque trois alternances sur quatre pour réduire l'échauffement des diodes. Dans le montage avec transformateur à point milieu, une seule diode suffit car le point milieu redresse déjà directement l'alternance négative sans composant électronique.", "Le redressement simple alternance utilise les deux alternances en les laissant de signes opposés, tandis que le double alternance supprime totalement la composante continue de la sortie pour améliorer le rendement. Le transformateur à point milieu sert exclusivement à relier la charge résistive au neutre du réseau triphasé afin d'équilibrer les courants."], "answer": 0, "explanation": "Transformateur à point milieu : deux tensions en OPPOSITION de phase → les deux diodes conduisent ALTERNATIVEMENT → redressement double alternance."}, {"id": 34, "chapter": 7, "chapterName": "Ch. 7 — Les redresseurs", "q": "Définir la valeur moyenne et la valeur efficace d'une tension redressée, puis donner leurs expressions exactes pour un redresseur monophasé simple alternance sinusoïdal à charge résistive.", "options": ["La valeur moyenne U<sub>moy<\/sub> est la moyenne temporelle de la tension sur une période et la valeur efficace U<sub>eff<\/sub> est la racine carrée de la moyenne du carré de la tension sur une période. Pour un redresseur monophasé simple alternance sinusoïdal sur charge résistive, on a U<sub>moy<\/sub> = U<sub>max<\/sub> / π et U<sub>eff<\/sub> = U<sub>max<\/sub> / 2.", "La valeur moyenne U<sub>moy<\/sub> est la racine carrée de la moyenne du carré de la tension sur une période complète, tandis que la valeur efficace U<sub>eff<\/sub> est la moyenne arithmétique simple de la tension sur une période. Pour un redresseur simple alternance sinusoïdal à charge résistive, on obtient U<sub>moy<\/sub> = U<sub>max<\/sub> / 2 et U<sub>eff<\/sub> = U<sub>max<\/sub> / π.", "La valeur moyenne U<sub>moy<\/sub> est la moyenne temporelle de la tension sur une période et la valeur efficace U<sub>eff<\/sub> la racine carrée de la moyenne du carré sur une période. Pour un montage simple alternance sinusoïdal débitant sur une charge résistive, ces grandeurs valent U<sub>moy<\/sub> = 2U<sub>max<\/sub> / π et U<sub>eff<\/sub> = U<sub>max<\/sub> / √2.", "La valeur moyenne U<sub>moy<\/sub> représente l'amplitude maximale du signal redressé sur une alternance positive et la valeur efficace U<sub>eff<\/sub> la différence entre les valeurs crêtes. Pour un redresseur monophasé simple alternance sinusoïdal à charge résistive, on a U<sub>moy<\/sub> = U<sub>max<\/sub> / √2 et U<sub>eff<\/sub> = 2U<sub>max<\/sub> / π."], "answer": 0, "explanation": "Ne pas confondre simple alternance (U_moy = U_max/π ; U_eff = U_max/2) et double alternance (U_moy = 2U_max/π ; U_eff = U_max/√2) !"}, {"id": 35, "chapter": 7, "chapterName": "Ch. 7 — Les redresseurs", "q": "Définir le facteur de forme F et le taux d'ondulation β d'une tension redressée, donner leurs expressions et préciser ce qu'ils caractérisent physiquement.", "options": ["Le facteur de forme F est défini comme le rapport entre la valeur efficace et la valeur moyenne de la tension redressée : F = U<sub>eff<\/sub> / U<sub>moy<\/sub>. Le taux d'ondulation β caractérise l'importance de la composante alternative résiduelle autour de la valeur moyenne et s'exprime par β = √(F² − 1).", "Le facteur de forme F est défini comme le rapport entre la valeur moyenne et la valeur efficace de la tension redressée : F = U<sub>moy<\/sub> / U<sub>eff<\/sub>. Le taux d'ondulation β mesure quant à lui le rendement énergétique des diodes du redresseur et vérifie la relation β = √(F² + 1).", "Le facteur de forme F est égal au produit de la valeur efficace par la valeur moyenne de la tension redressée : F = U<sub>eff<\/sub> · U<sub>moy<\/sub>. Le taux d'ondulation β représente le rapport entre la fréquence de sortie et la fréquence d'entrée du redresseur et s'écrit β = F² − 1.", "Le facteur de forme F est défini par F = U<sub>max<\/sub> / U<sub>eff<\/sub> et caractérise le déphasage introduit par la diode lors de sa commutation naturelle. Le taux d'ondulation β mesure uniquement la valeur moyenne continue de la tension de sortie et s'exprime par β = 1 / √(F² − 1)."], "answer": 0, "explanation": "F = U_eff / U_moy (≥ 1) et β = √(F² − 1). Plus F → 1, plus β → 0 et meilleur est le redressement."}];
+    const LETTERS = ["A", "B", "C", "D"];
+
+    function secureRandomInt(maxExclusive) {
+      if (window.crypto && window.crypto.getRandomValues) {
+        const arr = new Uint32Array(1);
+        const limit = Math.floor(0x100000000 / maxExclusive) * maxExclusive;
+        let val;
+        do {
+          window.crypto.getRandomValues(arr);
+          val = arr[0];
+        } while (val >= limit);
+        return val % maxExclusive;
+      }
+      return Math.floor(Math.random() * maxExclusive);
+    }
+
+    function shuffleArray(array) {
+      const copy = array.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = secureRandomInt(i + 1);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildShuffledSet(chapFilter) {
+      const pool = chapFilter === "all"
+        ? BASE_QUESTIONS
+        : BASE_QUESTIONS.filter((item) => String(item.chapter) === String(chapFilter));
+
+      return shuffleArray(pool).map((item, idx) => {
+        const tagged = item.options.map((text, optIdx) => ({
+          text,
+          isCorrect: optIdx === item.answer
+        }));
+        const mixedOpts = shuffleArray(tagged);
+        const newAnsIdx = mixedOpts.findIndex((o) => o.isCorrect);
+        return {
+          uid: idx + 1,
+          origId: item.id,
+          chapter: item.chapter,
+          chapterName: item.chapterName,
+          q: item.q,
+          options: mixedOpts.map((o) => o.text),
+          answer: newAnsIdx,
+          explanation: item.explanation
+        };
+      });
+    }
+
+    const state = {
+      chapFilter: "all",
+      questions: [],
+      selected: {},
+      validated: {},
+      showSummary: false,
+      summaryFilter: "all"
+    };
+
+    const container = document.getElementById("questionsContainer");
+    const bannerTitle = document.getElementById("bannerTitle");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const liveScore = document.getElementById("liveScore");
+    const resultsSection = document.getElementById("resultsSection");
+    const scoreBig = document.getElementById("scoreBig");
+    const scoreStats = document.getElementById("scoreStats");
+    const solutionsList = document.getElementById("solutionsList");
+
+    function startFreshSession(chapFilter) {
+      state.chapFilter = chapFilter;
+      state.questions = buildShuffledSet(chapFilter);
+      state.selected = {};
+      state.validated = {};
+      state.showSummary = false;
+      state.summaryFilter = "all";
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
+
+      if (chapFilter === "all") {
+        bannerTitle.textContent = `${state.questions.length} questions difficiles de rédaction converties en QCM`;
+      } else {
+        const name = state.questions[0] ? state.questions[0].chapterName : `Chapitre ${chapFilter}`;
+        bannerTitle.textContent = `${name} — ${state.questions.length} questions difficiles à réponses rédigées`;
+      }
+
+      renderQuiz();
+    }
+
+    function computeStats() {
+      let ok = 0, ko = 0, pending = 0;
+      state.questions.forEach((item) => {
+        if (!state.validated[item.uid]) {
+          pending++;
+        } else if (state.selected[item.uid] === item.answer) {
+          ok++;
+        } else {
+          ko++;
+        }
+      });
+      return { ok, ko, pending, validatedCount: ok + ko, total: state.questions.length };
+    }
+
+    function updateProgress() {
+      const stats = computeStats();
+      progressText.textContent = `${stats.validatedCount} / ${stats.total} validées`;
+      progressFill.style.width = stats.total ? `${Math.round((stats.validatedCount / stats.total) * 100)}%` : "0%";
+      liveScore.innerHTML = `<span class="badge-ok">✓ ${stats.ok}</span><span class="badge-ko">✗ ${stats.ko}</span>`;
+
+      if (stats.total > 0 && stats.validatedCount === stats.total && !state.showSummary) {
+        state.showSummary = true;
+        renderSummary();
+      } else if (state.showSummary) {
+        renderSummary();
+      }
+    }
+
+    function applyValidationUI(card, item, chosenIdx) {
+      const isRight = chosenIdx === item.answer;
+      card.classList.remove("is-correct", "is-wrong");
+      card.classList.add(isRight ? "is-correct" : "is-wrong");
+
+      const labels = card.querySelectorAll(".option-label");
+      labels.forEach((label, idx) => {
+        label.classList.add("locked");
+        label.classList.remove("selected", "opt-correct", "opt-wrong");
+        const radio = label.querySelector('input[type="radio"]');
+        if (radio) radio.disabled = true;
+
+        if (idx === item.answer) {
+          label.classList.add("opt-correct");
+        } else if (idx === chosenIdx && !isRight) {
+          label.classList.add("opt-wrong");
+        }
+      });
+
+      const valBtn = card.querySelector(".validate-q-btn");
+      if (valBtn) valBtn.style.display = "none";
+
+      const fb = card.querySelector(".q-feedback");
+      if (fb) {
+        fb.classList.remove("ok", "ko");
+        fb.classList.add("show", isRight ? "ok" : "ko");
+        let html = "";
+        if (isRight) {
+          html += `<div class="fb-title">✅ Excellente réponse !</div>`;
+        } else {
+          html += `<div class="fb-title">❌ Réponse incorrecte (vous avez choisi ${LETTERS[chosenIdx]}).</div>`;
+          html += `<div class="fb-correct-text"><strong>Bonne rédaction attendue (${LETTERS[item.answer]}) :</strong> ${item.options[item.answer]}</div>`;
+        }
+        html += `<div class="fb-tip">💡 Point clé d'examen : ${item.explanation}</div>`;
+        fb.innerHTML = html;
+      }
+    }
+
+    function renderQuiz() {
+      const frag = document.createDocumentFragment();
+
+      state.questions.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "question-card";
+        card.id = `card-${item.uid}`;
+
+        const chosen = state.selected[item.uid];
+        const isValidated = !!state.validated[item.uid];
+
+        const metaRow = document.createElement("div");
+        metaRow.className = "q-meta-row";
+        metaRow.innerHTML = `<span class="q-num">Question ${item.uid} / ${state.questions.length}</span><span class="q-chap-badge">${item.chapterName}</span>`;
+        card.appendChild(metaRow);
+
+        const qText = document.createElement("div");
+        qText.className = "q-text";
+        qText.innerHTML = item.q;
+        card.appendChild(qText);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "options";
+
+        const footer = document.createElement("div");
+        footer.className = "card-footer";
+
+        const valBtn = document.createElement("button");
+        valBtn.type = "button";
+        valBtn.className = "validate-q-btn";
+        valBtn.textContent = "Valider cette question";
+        valBtn.disabled = chosen === undefined;
+
+        const feedback = document.createElement("div");
+        feedback.className = "q-feedback";
+
+        item.options.forEach((optText, optIdx) => {
+          const label = document.createElement("label");
+          label.className = "option-label";
+          if (!isValidated && chosen === optIdx) label.classList.add("selected");
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = `q-${item.uid}`;
+          radio.value = optIdx;
+          radio.checked = chosen === optIdx;
+          radio.disabled = isValidated;
+
+          radio.addEventListener("change", () => {
+            if (state.validated[item.uid]) return;
+            state.selected[item.uid] = optIdx;
+            optsWrap.querySelectorAll(".option-label").forEach((el) => el.classList.remove("selected"));
+            label.classList.add("selected");
+            valBtn.disabled = false;
+          });
+
+          const letterSpan = document.createElement("span");
+          letterSpan.className = "option-letter";
+          letterSpan.textContent = LETTERS[optIdx] + ".";
+
+          const bodySpan = document.createElement("span");
+          bodySpan.className = "option-body";
+          bodySpan.innerHTML = optText;
+
+          label.appendChild(radio);
+          label.appendChild(letterSpan);
+          label.appendChild(bodySpan);
+          optsWrap.appendChild(label);
+        });
+
+        valBtn.addEventListener("click", () => {
+          const currentChoice = state.selected[item.uid];
+          if (currentChoice === undefined) return;
+          state.validated[item.uid] = true;
+          applyValidationUI(card, item, currentChoice);
+          updateProgress();
+        });
+
+        footer.appendChild(valBtn);
+        footer.appendChild(feedback);
+
+        card.appendChild(optsWrap);
+        card.appendChild(footer);
+
+        if (isValidated) {
+          applyValidationUI(card, item, chosen);
+        }
+
+        frag.appendChild(card);
+      });
+
+      container.innerHTML = "";
+      container.appendChild(frag);
+      updateProgress();
+
+      if (state.showSummary) {
+        renderSummary();
+      } else {
+        resultsSection.classList.remove("visible");
+      }
+    }
+
+    function renderSummary() {
+      const stats = computeStats();
+      const pct = stats.total ? Math.round((stats.ok / stats.total) * 100) : 0;
+      scoreBig.textContent = `${stats.ok} / ${stats.total} (${pct}%)`;
+      scoreStats.innerHTML = `
+        <span class="stat-chip stat-ok">✓ ${stats.ok} correcte${stats.ok > 1 ? "s" : ""}</span>
+        <span class="stat-chip stat-ko">✗ ${stats.ko} fausse${stats.ko > 1 ? "s" : ""}</span>
+        <span class="stat-chip stat-skip">• ${stats.pending} non validée${stats.pending > 1 ? "s" : ""}</span>
+      `;
+
+      const rows = state.questions.map((item) => {
+        const isVal = !!state.validated[item.uid];
+        const chosen = state.selected[item.uid];
+        let status = "skip";
+        if (isVal) status = chosen === item.answer ? "ok" : "ko";
+        return { item, chosen, status };
+      });
+
+      const filtered = state.summaryFilter === "errors"
+        ? rows.filter((r) => r.status !== "ok")
+        : rows;
+
+      solutionsList.innerHTML = "";
+      if (filtered.length === 0) {
+        solutionsList.innerHTML = `<div class="sol-item ok"><strong>Sans faute !</strong> Toutes vos réponses sont exactes 🎉</div>`;
+      } else {
+        const frag = document.createDocumentFragment();
+        filtered.forEach(({ item, chosen, status }) => {
+          const div = document.createElement("div");
+          div.className = `sol-item ${status}`;
+          const icon = status === "ok" ? "✅" : (status === "ko" ? "❌" : "⚠️");
+          let html = `<div class="sol-q">${icon} Q${item.uid} (${item.chapterName}) — ${item.q}</div>`;
+          html += `<div class="sol-good">Réponse rédigée (${LETTERS[item.answer]}) : ${item.options[item.answer]}</div>`;
+          if (status === "ko") {
+            html += `<div class="sol-user-wrong">Votre choix (${LETTERS[chosen]}) : ${item.options[chosen]}</div>`;
+          } else if (status === "skip") {
+            html += `<div class="sol-user-wrong" style="color:var(--muted);">Question pas encore validée</div>`;
+          }
+          html += `<div class="sol-tip">💡 ${item.explanation}</div>`;
+          div.innerHTML = html;
+          frag.appendChild(div);
+        });
+        solutionsList.appendChild(frag);
+      }
+
+      resultsSection.classList.add("visible");
+    }
+
+    document.querySelectorAll(".chap-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chap-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        startFreshSession(btn.dataset.chap);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("reshuffleBtn").addEventListener("click", () => {
+      startFreshSession(state.chapFilter);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      startFreshSession(state.chapFilter);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("summaryBtn").addEventListener("click", () => {
+      state.showSummary = true;
+      renderSummary();
+      resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("scrollTopBtn").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.summaryFilter = btn.dataset.filter;
+        renderSummary();
+      });
+    });
+
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeToggle.textContent = isDark ? "🌙 Mode sombre" : "☀️ Mode clair";
+    });
+
+    startFreshSession("all");
+  </script>
+</body>
+</html>
