@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QCM Électrotechnique & Électronique de Puissance (3 Tests)</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warn-bg: #fef9c3;
+      --warn-text: #854d0e;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --success: #4ade80;
+      --success-bg: rgba(34, 197, 94, 0.16);
+      --success-border: rgba(74, 222, 128, 0.45);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --danger-border: rgba(248, 113, 113, 0.45);
+      --warn-bg: rgba(234, 179, 8, 0.16);
+      --warn-text: #fde047;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .theme-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .theme-btn:hover { border-color: var(--primary); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      flex: 1 1 190px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .tab-btn:hover { border-color: var(--primary); }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .progress-wrap {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.2s ease;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 24px auto 64px;
+      padding: 0 20px;
+    }
+
+    .quiz-meta {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .quiz-meta h2 {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+    }
+
+    .quiz-meta p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .question-card.is-correct {
+      border-color: var(--success-border);
+    }
+
+    .question-card.is-wrong {
+      border-color: var(--danger-border);
+    }
+
+    .q-header {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+
+    .q-num {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .q-text {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .option-label:hover {
+      border-color: var(--primary);
+    }
+
+    .option-label input[type="radio"] {
+      margin-top: 4px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+    }
+
+    .option-letter {
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 18px;
+    }
+
+    .option-label.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-label.opt-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--text);
+    }
+
+    .option-label.opt-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--text);
+    }
+
+    .actions-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--primary); }
+
+    .results-section {
+      display: none;
+      margin-top: 28px;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .results-section.visible { display: block; }
+
+    .score-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .score-big {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .score-stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .stat-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .stat-ok { background: var(--success-bg); color: var(--success); }
+    .stat-ko { background: var(--danger-bg); color: var(--danger); }
+    .stat-skip { background: var(--warn-bg); color: var(--warn-text); }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .solutions-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .sol-item {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.92rem;
+    }
+
+    .sol-item.ok { border-left: 4px solid var(--success); }
+    .sol-item.ko { border-left: 4px solid var(--danger); }
+    .sol-item.skip { border-left: 4px solid #eab308; }
+
+    .sol-q { font-weight: 700; margin-bottom: 4px; }
+    .sol-good { color: var(--success); font-weight: 600; }
+    .sol-user-wrong { color: var(--danger); font-size: 0.88rem; margin-top: 2px; }
+
+    @media print {
+      header, .actions-bar, .filter-row { display: none !important; }
+      body { background: #fff; color: #000; }
+      .question-card, .results-section { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="top-row">
+        <h1>⚡ QCM Électrotechnique &amp; Électronique de Puissance</h1>
+        <button class="theme-btn" id="themeToggle" type="button">🌙 Mode sombre</button>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-quiz="qcm1" role="tab">QCM 1 — Essentiel (10 Q)</button>
+        <button class="tab-btn" data-quiz="qcm2" role="tab">QCM 2 — Approfondissement (25 Q)</button>
+        <button class="tab-btn" data-quiz="qcm3" role="tab">QCM 3 — Banque intégrale (128 Q)</button>
+      </div>
+      <div class="progress-wrap">
+        <span id="progressText">0 / 10 répondues</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="quiz-meta">
+      <div>
+        <h2 id="quizTitle"></h2>
+        <p id="quizSubtitle"></p>
+      </div>
+      <span class="pill">Choix unique • Solutions affichées à la fin</span>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <div class="actions-bar">
+      <div class="btn-group">
+        <button class="btn btn-primary" id="submitBtn" type="button">✅ Valider et afficher les solutions</button>
+        <button class="btn btn-secondary" id="resetBtn" type="button">🔄 Recommencer ce QCM</button>
+      </div>
+      <button class="btn btn-secondary" id="scrollTopBtn" type="button">⬆️ Haut de page</button>
+    </div>
+
+    <section class="results-section" id="resultsSection" aria-live="polite">
+      <div class="score-banner">
+        <div>
+          <div style="font-size:0.9rem;color:var(--muted);font-weight:600;">RÉSULTAT &amp; CORRIGÉ COMPLET</div>
+          <div class="score-big" id="scoreBig">0 / 0 (0%)</div>
+        </div>
+        <div class="score-stats" id="scoreStats"></div>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active" data-filter="all" type="button">Toutes les solutions</button>
+        <button class="filter-btn" data-filter="errors" type="button">Uniquement mes erreurs / non répondues</button>
+      </div>
+      <div class="solutions-list" id="solutionsList"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZZES = {"qcm1": {"title": "QCM 1 — Essentiel (10 questions)", "subtitle": "Électrotechnique et électronique de puissance • Chapitres 1 à 7", "questions": [{"id": 1, "q": "En régime sinusoïdal monophasé, quel est le déphasage du courant par rapport à la tension dans un condensateur parfait ?", "options": ["Le courant et la tension sont en phase (φ = 0)", "Le courant et la tension sont en opposition de phase (φ = π)", "Le courant est en retard de π/2 sur la tension", "Le courant est en avance de π/2 sur la tension"], "answer": 3}, {"id": 2, "q": "D'après le théorème de Boucherot, quelle grandeur électrique n'est PAS additive pour un ensemble de dipôles ?", "options": ["La puissance apparente scalaire S", "La puissance instantanée totale p(t)", "La puissance réactive Q", "La puissance active P"], "answer": 0}, {"id": 3, "q": "Dans un système triphasé équilibré, pourquoi peut-on supprimer le conducteur neutre ?", "options": ["Parce que la somme vectorielle des trois courants de phase est nulle", "Parce que la tension entre phases devient nulle", "Parce que les trois courants ont la même phase", "Parce que le couplage triangle impose un neutre isolé"], "answer": 0}, {"id": 4, "q": "Dans un récepteur triphasé équilibré couplé en étoile, quelle relation lie la tension composée U et la tension simple V ?", "options": ["U = 3 · V", "U = V", "U = √3 · V", "U = V / √3"], "answer": 2}, {"id": 5, "q": "Par analogie entre la loi d'Hopkinson (NI = ℜΦ) et la loi d'Ohm (U = RI), à quelle grandeur électrique correspond la réluctance magnétique ℜ ?", "options": ["Au courant électrique I", "À la puissance électrique P", "À la tension U", "À la résistance R"], "answer": 3}, {"id": 6, "q": "Pourquoi utilise-t-on des tôles feuilletées isolées entre elles pour fabriquer les circuits magnétiques ?", "options": ["Pour augmenter la résistance mécanique du noyau", "Pour supprimer totalement le flux magnétique de fuite", "Pour réduire les courants de Foucault", "Pour augmenter la réluctance du circuit magnétique"], "answer": 2}, {"id": 7, "q": "Que permet principalement de déterminer l'essai en court-circuit d'un transformateur monophasé ?", "options": ["La résistance de la branche magnétisante", "Les pertes fer", "Les pertes cuivre", "Le rapport de transformation à vide"], "answer": 2}, {"id": 8, "q": "Dans une machine électrique tournante, quelle relation lie la vitesse angulaire Ω (en rad/s) et la vitesse de rotation n (en tr/min) ?", "options": ["Ω = 2πn / 60", "Ω = πn / 60", "Ω = 60n / 2π", "Ω = 2π · 60 · n"], "answer": 0}, {"id": 9, "q": "En électronique de puissance, qu'est-ce qui caractérise une commutation forcée par rapport à une commutation naturelle ?", "options": ["Elle se produit uniquement avec des diodes", "Elle nécessite une action de commande pour changer d'état", "Elle résulte uniquement du passage naturel du courant par zéro", "Elle n'engendre aucune perte de commutation"], "answer": 1}, {"id": 10, "q": "Pour un redresseur monophasé non commandé simple alternance débitant sur une charge résistive, quelle est l'expression de la valeur moyenne U<sub>moy<\/sub> de la tension redressée ?", "options": ["U<sub>moy<\/sub> = U<sub>max<\/sub> / √2", "U<sub>moy<\/sub> = 2U<sub>max<\/sub> / π", "U<sub>moy<\/sub> = U<sub>max<\/sub> / π", "U<sub>moy<\/sub> = U<sub>max<\/sub> / 2"], "answer": 2}]}, "qcm2": {"title": "QCM 2 — Approfondissement (25 questions)", "subtitle": "Électrotechnique et électronique de puissance • Révision approfondie", "questions": [{"id": 1, "q": "Comment définit-on la valeur efficace d'un signal alternatif ?", "options": ["La différence entre la valeur maximale et la valeur minimale du signal", "La valeur du courant continu qui produirait la même puissance par effet Joule dans une résistance", "La moyenne arithmétique de la grandeur sur une période complète", "L'amplitude maximale atteinte par le signal au cours d'une alternance"], "answer": 1}, {"id": 2, "q": "Quelle est la relation entre la pulsation ω et la fréquence f d'une grandeur sinusoïdale ?", "options": ["ω = πf", "ω = f / 2π", "ω = 2πf", "ω = 2π / f"], "answer": 2}, {"id": 3, "q": "Dans une inductance parfaite en régime sinusoïdal permanent, quel est le déphasage du courant par rapport à la tension ?", "options": ["Le courant est en retard de π/2 sur la tension", "Le courant est en opposition de phase avec la tension", "Le courant est en avance de π/2 sur la tension", "Le courant et la tension sont en phase"], "answer": 0}, {"id": 4, "q": "En notation complexe, quelle est la relation entre l'admittance Y et l'impédance Z d'un dipôle ?", "options": ["Y = jωZ", "Y = −Z", "Y = Z²", "Y = 1 / Z"], "answer": 3}, {"id": 5, "q": "En quelle unité s'exprime la puissance réactive Q ?", "options": ["En joules (J)", "En voltampères (VA)", "En watts (W)", "En voltampères réactifs (VAR)"], "answer": 3}, {"id": 6, "q": "Quel est l'objectif principal de l'amélioration du facteur de puissance d'une installation électrique ?", "options": ["Diminuer le courant appelé et réduire les pertes par effet Joule", "Augmenter la puissance réactive consommée par le réseau", "Doubler la fréquence de la tension d'alimentation", "Supprimer complètement la puissance active absorbée"], "answer": 0}, {"id": 7, "q": "Quel est le déphasage entre deux tensions simples successives d'un système triphasé équilibré ?", "options": ["120° (2π/3 rad)", "90° (π/2 rad)", "180° (π rad)", "60° (π/3 rad)"], "answer": 0}, {"id": 8, "q": "Dans un couplage en triangle d'un récepteur triphasé, comment sont raccordés les trois éléments de la charge ?", "options": ["Ils sont tous reliés à un point commun appelé point neutre", "Ils sont isolés électriquement les uns des autres", "Ils sont mis en parallèle entre la phase 1 et le neutre", "Ils sont connectés bout à bout pour former une boucle fermée"], "answer": 3}, {"id": 9, "q": "Quelle est la différence entre une tension simple et une tension composée ?", "options": ["La tension simple est mesurée entre deux phases, la composée entre phase et terre", "La tension simple est continue et la tension composée est alternative", "La tension simple est mesurée entre phase et neutre, la tension composée entre deux phases", "La tension simple est toujours supérieure à la tension composée"], "answer": 2}, {"id": 10, "q": "Dans un récepteur triphasé équilibré couplé en étoile, quelle relation lie le courant de ligne I et le courant de phase J ?", "options": ["I = J / √3", "I = J", "I = √3 · J", "I = 3 · J"], "answer": 1}, {"id": 11, "q": "Quelle est l'unité du flux magnétique Φ dans le Système International ?", "options": ["Le tesla (T)", "Le henry (H)", "Le weber (Wb)", "L'ampère-tour (At)"], "answer": 2}, {"id": 12, "q": "De quels paramètres dépend la réluctance magnétique ℜ d'un circuit magnétique uniforme ?", "options": ["De sa longueur L, de sa perméabilité μ et de sa section S", "Du nombre de spires N et du courant I", "De la fréquence f et de la tension primaire U₁", "De la résistivité électrique ρ et de la température"], "answer": 0}, {"id": 13, "q": "Quelle est l'influence d'une augmentation de la section S d'un circuit magnétique sur sa réluctance ℜ ?", "options": ["La réluctance diminue", "La réluctance augmente proportionnellement à S", "La réluctance devient infinie", "La réluctance reste inchangée"], "answer": 0}, {"id": 14, "q": "À quoi sont dues les pertes par hystérésis dans un circuit magnétique ?", "options": ["À l'aimantation et à la désaimantation répétées du matériau ferromagnétique", "Aux courants induits circulant dans la masse conductrice du noyau", "Aux frottements mécaniques de l'air dans l'entrefer", "À l'échauffement par effet Joule des bobinages en cuivre"], "answer": 0}, {"id": 15, "q": "Que modifie un transformateur monophasé entre son entrée et sa sortie ?", "options": ["Une tension continue en tension alternative", "La valeur de la tension alternative tout en conservant la fréquence", "La fréquence du signal tout en conservant la tension efficace", "L'énergie mécanique en énergie électrique"], "answer": 1}, {"id": 16, "q": "Quel est le rôle principal du circuit magnétique dans un transformateur ?", "options": ["Redresser la tension alternative en tension continue", "Canaliser le flux créé par le primaire vers le secondaire", "Dissiper l'excès d'énergie sous forme de chaleur", "Relier électriquement le primaire et le secondaire"], "answer": 1}, {"id": 17, "q": "Pour un transformateur idéal, quelle relation lie les tensions (U₁, U₂) et les nombres de spires (N₁, N₂) ?", "options": ["U₁ · N₂ = U₂ · N₁", "U₂ / U₁ = N₁ / N₂", "U₂ / U₁ = (N₂ / N₁)²", "U₂ / U₁ = N₂ / N₁"], "answer": 3}, {"id": 18, "q": "Que permet principalement de mesurer l'essai à vide d'un transformateur monophasé ?", "options": ["La réactance de fuite en court-circuit", "Les pertes fer", "Les pertes cuivre nominales", "Le rendement maximal en pleine charge"], "answer": 1}, {"id": 19, "q": "Dans une machine électrique tournante, que désigne l'entrefer ?", "options": ["L'espace situé entre le stator et le rotor", "La carcasse métallique extérieure du stator", "L'arbre mécanique transmettant le couple", "L'ensemble des bobinages de l'induit"], "answer": 0}, {"id": 20, "q": "Que signifie la propriété de réversibilité d'une machine électrique tournante ?", "options": ["Qu'elle peut fonctionner aussi bien en mode moteur qu'en mode génératrice", "Qu'elle ne peut tourner que dans un seul sens de rotation", "Qu'elle fonctionne sans aucune perte énergétique", "Qu'elle peut convertir directement du triphasé en monophasé"], "answer": 0}, {"id": 21, "q": "Qu'est-ce qui différencie une machine synchrone d'une machine asynchrone ?", "options": ["La machine synchrone n'a pas de stator", "Dans une machine synchrone, le rotor tourne à la même vitesse que le champ magnétique tournant", "La machine asynchrone fonctionne exclusivement en courant continu", "Dans une machine asynchrone, le rotor reste totalement immobile"], "answer": 1}, {"id": 22, "q": "Pourquoi les composants semi-conducteurs de puissance fonctionnent-ils en commutation ?", "options": ["Pour limiter les pertes de puissance et améliorer le rendement", "Pour supprimer le besoin de circuit de commande", "Pour amplifier linéairement de faibles signaux audio", "Pour augmenter la chute de tension à l'état passant"], "answer": 0}, {"id": 23, "q": "En électronique de puissance, quel est le rôle d'un onduleur ?", "options": ["Isoler galvaniquement deux circuits alternatifs sans changer la forme", "Modifier la valeur moyenne d'une tension continue uniquement", "Convertir une grandeur alternative en grandeur continue", "Convertir une grandeur continue en grandeur alternative"], "answer": 3}, {"id": 24, "q": "Dans un redresseur monophasé non commandé à simple alternance débitant sur une charge résistive, quelle est la valeur efficace U<sub>eff<\/sub> de la tension redressée ?", "options": ["U<sub>eff<\/sub> = U<sub>max<\/sub> / π", "U<sub>eff<\/sub> = U<sub>max<\/sub> / √2", "U<sub>eff<\/sub> = U<sub>max<\/sub> / 2", "U<sub>eff<\/sub> = 2U<sub>max<\/sub> / π"], "answer": 2}, {"id": 25, "q": "Quelle formule relie le taux d'ondulation β et le facteur de forme F d'une tension redressée ?", "options": ["β = F² − 1", "β = √(F² + 1)", "β = √(F² − 1)", "β = 1 / √(F² − 1)"], "answer": 2}]}, "qcm3": {"title": "QCM 3 — Banque intégrale (128 questions)", "subtitle": "Intégralité des 28 questions de cours + 100 questions de la banque de révision", "questions": [{"id": 1, "q": "Comment définit-on la valeur efficace d'un signal alternatif ?", "options": ["La moitié de la valeur crête à crête du signal", "La valeur du courant continu qui produirait la même puissance par effet Joule dans une résistance", "La valeur moyenne du signal calculée sur une période complète", "La puissance instantanée maximale dissipée dans une inductance"], "answer": 1}, {"id": 2, "q": "Quelle est la différence entre la puissance active P et la puissance réactive Q ?", "options": ["P est consommée et transformée en travail ou chaleur, Q est échangée avec les bobines et condensateurs", "P est échangée avec les éléments réactifs et Q est dissipée en chaleur", "P n'existe qu'en courant continu et Q uniquement en triphasé", "P s'exprime en VAR et Q s'exprime en watts (W)"], "answer": 0}, {"id": 3, "q": "Selon le théorème de Boucherot, quelle grandeur électrique n'est PAS additive ?", "options": ["La puissance réactive", "La puissance apparente scalaire", "La somme algébrique des pertes actives", "La puissance active"], "answer": 1}, {"id": 4, "q": "Pourquoi cherche-t-on à améliorer le facteur de puissance d'une installation électrique ?", "options": ["Pour réduire la puissance active utile disponible pour la charge", "Pour augmenter le courant circulant dans les câbles d'alimentation", "Pour modifier la fréquence du réseau électrique", "Pour diminuer le courant appelé, les pertes Joule et les chutes de tension"], "answer": 3}, {"id": 5, "q": "Qu'est-ce qu'un système triphasé équilibré ?", "options": ["Trois tensions continues de même amplitude et de même signe", "Trois tensions sinusoïdales déphasées de 90° les unes par rapport aux autres", "Trois tensions sinusoïdales en phase et de fréquences différentes", "Trois tensions sinusoïdales de même fréquence, même valeur efficace et déphasées de 120°"], "answer": 3}, {"id": 6, "q": "Parmi les suivants, quel est un avantage majeur du système triphasé par rapport au monophasé ?", "options": ["Il élimine tout déphasage entre tension et courant", "Il ne nécessite qu'un seul fil conducteur pour fonctionner", "Il permet de produire facilement un champ magnétique tournant", "Il supprime totalement le besoin de transformateurs"], "answer": 2}, {"id": 7, "q": "Pourquoi le neutre peut-il être supprimé dans un système triphasé équilibré ?", "options": ["Parce que la somme vectorielle des trois courants de phase est nulle", "Parce que les trois tensions simples sont nulles", "Parce que la puissance active est nulle", "Parce que le courant dans chaque phase est nul"], "answer": 0}, {"id": 8, "q": "Comment sont connectés les trois éléments d'une charge dans un couplage en étoile ?", "options": ["Placés tous en série sur une seule phase", "Reliés uniquement à la terre sans connexion entre eux", "Reliés à un point commun appelé point neutre", "Connectés bout à bout pour former une boucle fermée"], "answer": 2}, {"id": 9, "q": "Quelle est la formulation de la loi d'Hopkinson ?", "options": ["Φ = ℜ · NI", "NI = ℜΦ", "NI = Φ / ℜ", "ℜ = NI · Φ"], "answer": 1}, {"id": 10, "q": "De quels paramètres dépend la réluctance magnétique ℜ = L / (μS) d'un circuit uniforme ?", "options": ["Du nombre de spires N, du flux Φ et de la fréquence f", "De la longueur L, de la perméabilité μ et de la section S", "De la masse m, de la vitesse Ω et du volume V", "De la tension U, de la résistance R et du courant I"], "answer": 1}, {"id": 11, "q": "Quelle est la cause des pertes par hystérésis ?", "options": ["Les fuites de courant dans l'isolation des bobines", "Les courants induits circulant dans la masse conductrice", "L'aimantation et la désaimantation répétées du matériau ferromagnétique", "La résistance ohmique des fils de cuivre"], "answer": 2}, {"id": 12, "q": "Pourquoi utilise-t-on des tôles feuilletées isolées entre elles dans les circuits magnétiques ?", "options": ["Pour réduire la perméabilité magnétique du fer", "Pour éviter d'utiliser des enroulements en cuivre", "Pour réduire les courants de Foucault et les pertes par effet Joule associées", "Pour augmenter les courants induits dans le noyau"], "answer": 2}, {"id": 13, "q": "Quelle grandeur un transformateur monophasé conserve-t-il entre le primaire et le secondaire ?", "options": ["Le nombre de spires", "La fréquence", "La valeur efficace de la tension", "L'intensité du courant en toute circonstance"], "answer": 1}, {"id": 14, "q": "Quel est le rôle du circuit magnétique dans un transformateur ?", "options": ["Limiter le courant primaire par effet Joule", "Canaliser le flux créé par le primaire pour le coupler au secondaire", "Convertir la tension alternative en tension continue", "Assurer une connexion électrique directe entre primaire et secondaire"], "answer": 1}, {"id": 15, "q": "Que permet principalement de déterminer l'essai en court-circuit d'un transformateur ?", "options": ["La fréquence du réseau", "La tension à vide secondaire", "Les pertes fer", "Les pertes cuivre"], "answer": 3}, {"id": 16, "q": "Comment définit-on le rendement η d'un transformateur ?", "options": ["η = U₂ / U₁", "η = (P₁ − P₂) / P₂", "η = P₁ / P₂", "η = P₂ / P₁"], "answer": 3}, {"id": 17, "q": "Que réalise une machine électrique tournante ?", "options": ["La conversion d'énergie thermique directement en courant continu", "Uniquement l'élévation de la tension alternative sans pièces mobiles", "Le stockage électrostatique d'énergie dans un diélectrique", "La conversion entre énergie électrique et énergie mécanique"], "answer": 3}, {"id": 18, "q": "Quelle est la différence entre le mode moteur et le mode génératrice ?", "options": ["Le moteur convertit l'énergie électrique en mécanique, la génératrice fait l'inverse", "Le moteur fonctionne en triphasé et la génératrice uniquement en continu", "Le moteur n'a pas d'entrefer contrairement à la génératrice", "Le moteur possède un stator fixe et la génératrice un stator tournant"], "answer": 0}, {"id": 19, "q": "Dans une machine électrique tournante, que désigne l'entrefer ?", "options": ["L'espace entre deux spires d'une bobine", "L'espace situé entre le stator et le rotor", "Le noyau feuilleté du rotor", "Le ventilateur de refroidissement de la machine"], "answer": 1}, {"id": 20, "q": "Que signifie la propriété de réversibilité d'une machine tournante ?", "options": ["Son stator et son rotor peuvent échanger physiquement leur place", "Elle peut fonctionner aussi bien en moteur qu'en génératrice", "Elle fonctionne sans aucune perte fer ni perte cuivre", "Elle transforme automatiquement le continu en alternatif"], "answer": 1}, {"id": 21, "q": "Quel est le rôle principal de l'électronique de puissance ?", "options": ["Le transport haute tension sur de très longues distances par lignes aériennes", "La conversion statique de l'énergie électrique entre une source et un récepteur", "L'amplification de signaux radiofréquences de très faible puissance", "La production d'énergie mécanique par rotation d'un rotor"], "answer": 1}, {"id": 22, "q": "Pourquoi les semi-conducteurs de puissance fonctionnent-ils en commutation ?", "options": ["Pour limiter les pertes de puissance et améliorer le rendement", "Pour dissiper un maximum de chaleur dans les radiateurs", "Pour maintenir en permanence une tension et un courant élevés simultanément", "Pour empêcher le courant de changer de valeur"], "answer": 0}, {"id": 23, "q": "Comment se comporte un interrupteur à l'état passant ?", "options": ["Il bloque totalement le courant et supporte toute la tension", "Il laisse circuler le courant avec une faible chute de tension", "Il se comporte comme une résistance infinie", "Il consomme autant de puissance que la charge"], "answer": 1}, {"id": 24, "q": "Qu'est-ce qui caractérise une commutation forcée par rapport à une commutation naturelle ?", "options": ["Elle se produit seulement lorsque la tension réseau s'annule", "Elle a lieu spontanément sans aucun signal de commande", "Elle est uniquement possible avec des diodes non commandées", "Elle nécessite une action de commande pour changer l'état de l'interrupteur"], "answer": 3}, {"id": 25, "q": "Quel est le rôle d'un redresseur ?", "options": ["Transformer une tension continue en tension alternative", "Faire varier la fréquence d'une tension sinusoïdale", "Supprimer totalement la composante continue d'un signal", "Transformer une tension alternative en tension continue ou unidirectionnelle"], "answer": 3}, {"id": 26, "q": "Que fait la diode dans un redresseur monophasé simple alternance ?", "options": ["Elle inverse la polarité de l'alternance négative", "Elle reste bloquée pendant les deux alternances", "Elle conduit en permanence sur toute la période", "Elle laisse passer une seule alternance et bloque l'autre"], "answer": 3}, {"id": 27, "q": "Quelle est la différence entre un redresseur simple alternance et double alternance ?", "options": ["Le simple alternance délivre une tension continue parfaitement lisse", "Le double alternance utilise les deux alternances en inversant la polarité de l'une d'elles", "Le double alternance supprime complètement une alternance sur deux", "Le simple alternance nécessite au moins quatre diodes"], "answer": 1}, {"id": 28, "q": "Comment est défini le facteur de forme F d'une tension redressée ?", "options": ["F = U<sub>moy<\/sub> / U<sub>eff<\/sub>", "F = U<sub>eff<\/sub> / U<sub>moy<\/sub>", "F = U<sub>max<\/sub> / U<sub>eff<\/sub>", "F = U<sub>eff<\/sub> · U<sub>moy<\/sub>"], "answer": 1}, {"id": 29, "q": "Qu'est-ce que la fréquence d'une grandeur sinusoïdale ?", "options": ["L'écart angulaire entre deux signaux", "Le nombre de périodes par seconde", "L'amplitude maximale de la sinusoïde", "La durée d'un cycle complet"], "answer": 1}, {"id": 30, "q": "Quelle relation lie la période T et la fréquence f ?", "options": ["f = T / 2", "f = T²", "f = 1 / T", "f = 2πT"], "answer": 2}, {"id": 31, "q": "Quelle relation lie la pulsation ω et la fréquence f ?", "options": ["ω = 2πf", "ω = 2π / f", "ω = f / (2π)", "ω = f²"], "answer": 0}, {"id": 32, "q": "Que représente la valeur maximale d'un signal sinusoïdal ?", "options": ["Sa fréquence fondamentale", "Sa valeur moyenne sur une période", "Son amplitude", "Son déphasage à l'origine"], "answer": 2}, {"id": 33, "q": "Comment définit-on le déphasage entre deux grandeurs sinusoïdales ?", "options": ["Le produit de leurs valeurs efficaces", "Le rapport de leurs valeurs maximales", "L'écart angulaire entre deux grandeurs sinusoïdales de même fréquence", "La différence entre leurs fréquences respectives"], "answer": 2}, {"id": 34, "q": "Quel est l'intérêt de la représentation vectorielle (Fresnel) d'une grandeur sinusoïdale ?", "options": ["Représenter amplitude et phase par un vecteur", "Remplacer le régime alternatif par un régime continu pur", "Calculer les pertes par hystérésis d'un noyau", "Mesurer la fréquence d'un signal non périodique"], "answer": 0}, {"id": 35, "q": "À quoi sert principalement la représentation complexe des grandeurs sinusoïdales ?", "options": ["À faciliter les calculs en régime sinusoïdal permanent", "À étudier uniquement les signaux carrés", "À supprimer la notion d'impédance dans les circuits", "À mesurer la puissance mécanique d'un moteur"], "answer": 0}, {"id": 36, "q": "Comment définit-on l'impédance complexe <u>Z<\/u> d'un dipôle ?", "options": ["<u>Z<\/u> = <u>U<\/u> · <u>I<\/u>", "<u>Z<\/u> = <u>I<\/u> / <u>U<\/u>", "<u>Z<\/u> = <u>U<\/u> / <u>I<\/u>", "<u>Z<\/u> = <u>U<\/u> + <u>I<\/u>"], "answer": 2}, {"id": 37, "q": "Quelle relation lie l'admittance complexe <u>Y<\/u> et l'impédance complexe <u>Z<\/u> ?", "options": ["<u>Y<\/u> = −<u>Z<\/u>", "<u>Y<\/u> = 1 / <u>Z<\/u>", "<u>Y<\/u> = <u>Z<\/u>", "<u>Y<\/u> = <u>Z<\/u>²"], "answer": 1}, {"id": 38, "q": "Quelle est la généralisation de la loi d'Ohm en notation complexe ?", "options": ["<u>I<\/u> = <u>Z<\/u> · <u>U<\/u>", "<u>Z<\/u> = <u>U<\/u> · <u>I<\/u>", "<u>U<\/u> = <u>Z<\/u> · <u>I<\/u>", "<u>U<\/u> = <u>Y<\/u> · <u>I<\/u>"], "answer": 2}, {"id": 39, "q": "Quelle est la relation tension-courant d'une résistance parfaite en régime sinusoïdal ?", "options": ["u = i / R", "i = C · du/dt", "u = Ri", "u = L · di/dt"], "answer": 2}, {"id": 40, "q": "Quel est le déphasage entre tension et courant dans une résistance parfaite ?", "options": ["Ils sont en phase (φ = 0)", "Le courant est en retard de π/2", "Le courant est en avance de π/2", "Ils sont en opposition de phase (φ = π)"], "answer": 0}, {"id": 41, "q": "Quel est le déphasage du courant par rapport à la tension dans une inductance parfaite ?", "options": ["En avance de π/2", "En retard de π/2", "En phase (0 rad)", "En opposition de phase (π rad)"], "answer": 1}, {"id": 42, "q": "Quel est le déphasage du courant par rapport à la tension dans un condensateur parfait ?", "options": ["En phase (0 rad)", "En retard de π/4", "En retard de π/2", "En avance de π/2"], "answer": 3}, {"id": 43, "q": "Comment définit-on la puissance instantanée p(t) ?", "options": ["p(t) = u(t) / i(t)", "p(t) = u(t) · i(t)", "p(t) = u(t) + i(t)", "p(t) = U · I · sin(φ)"], "answer": 1}, {"id": 44, "q": "Un système triphasé équilibré direct comporte trois tensions sinusoïdales :", "options": ["Déphasées de 90° avec une tension neutre non nulle", "De fréquences multiples et d'amplitudes décroissantes", "De même valeur efficace et en phase les unes avec les autres", "De même fréquence, même valeur efficace et déphasées de 120°"], "answer": 3}, {"id": 45, "q": "Quel est le déphasage entre deux tensions simples successives d'un système triphasé équilibré ?", "options": ["2π/3 rad (120°)", "π/3 rad (60°)", "π rad (180°)", "π/2 rad (90°)"], "answer": 0}, {"id": 46, "q": "À quoi correspond la notion d'ordre direct des phases ?", "options": ["L'inversion volontaire de deux phases pour freiner un moteur", "La succession des phases dans l'ordre prévu du système triphasé", "Le raccordement direct d'une phase au neutre", "L'alignement en phase des trois vecteurs de tension"], "answer": 1}, {"id": 47, "q": "Quel avantage le triphasé apporte-t-il en termes de puissance massique ?", "options": ["Il réduit la puissance utile disponible par kilogramme", "Il n'a aucun effet sur le dimensionnement des machines", "Il impose des machines plus lourdes à puissance égale", "Il offre une meilleure puissance massique des machines"], "answer": 3}, {"id": 48, "q": "À puissance égale, comment se compare le volume d'une machine triphasée par rapport à une monophasée ?", "options": ["Il est trois fois supérieur", "Il est strictement identique", "Il est inférieur", "Il est deux fois supérieur"], "answer": 2}, {"id": 49, "q": "Que signifie le couplage des phases d'un générateur triphasé ?", "options": ["Le redressement des trois tensions en une tension continue", "L'augmentation de la fréquence par un multiplicateur mécanique", "La mise en court-circuit des trois bornes de sortie", "L'association des trois phases selon une configuration donnée (étoile ou triangle)"], "answer": 3}, {"id": 50, "q": "Comment est réalisé le couplage étoile d'un générateur triphasé ?", "options": ["Chaque phase alimente un circuit totalement isolé sans point commun", "Les trois phases sont branchées bout à bout en boucle fermée", "Les trois phases sont connectées en parallèle sur deux bornes", "Une extrémité de chaque phase est reliée à un point commun"], "answer": 3}, {"id": 51, "q": "Comment est réalisé le couplage triangle d'un générateur triphasé ?", "options": ["Une extrémité de chaque phase est reliée au point neutre", "Les trois phases sont raccordées bout à bout pour former une boucle fermée", "Toutes les phases sont reliées à la terre par un point commun", "Deux phases sont mises en série et la troisième est laissée ouverte"], "answer": 1}, {"id": 52, "q": "Quand dit-on qu'un récepteur triphasé est équilibré ?", "options": ["Uniquement lorsqu'il est purement résistif et couplé en triangle", "Lorsque ses trois phases présentent les mêmes caractéristiques", "Lorsque le courant dans le neutre est maximal", "Lorsque chaque phase absorbe une puissance différente"], "answer": 1}, {"id": 53, "q": "Quelle est la différence entre tension simple et tension composée ?", "options": ["Elles ont toujours exactement la même valeur efficace", "La tension simple est entre phase et neutre, la composée entre deux phases", "La tension simple est entre deux phases, la composée entre phase et neutre", "La tension simple est alternative, la composée est continue"], "answer": 1}, {"id": 54, "q": "Quelle relation lie tension composée U et tension simple V en étoile équilibrée ?", "options": ["U = V", "U = 3 · V", "U = V / √3", "U = √3 · V"], "answer": 3}, {"id": 55, "q": "Quelle est la différence entre courant de ligne et courant de phase ?", "options": ["Le courant de ligne circule dans le neutre, le courant de phase dans la terre", "Le courant de ligne est toujours inférieur au courant de phase", "Le courant de ligne circule dans un fil de ligne, le courant de phase traverse un élément de phase", "Le courant de ligne est continu et le courant de phase est alternatif"], "answer": 2}, {"id": 56, "q": "Quels sont les deux modes de couplage possibles d'un récepteur triphasé équilibré ?", "options": ["Série et dérivation simple", "Monophasé et biphasé", "Direct et inverse", "Étoile et triangle"], "answer": 3}, {"id": 57, "q": "Dans un couplage étoile, quelle relation lie le courant de ligne I et le courant de phase J ?", "options": ["I = √3 · J", "I = 3 · J", "I = J", "I = J / √3"], "answer": 2}, {"id": 58, "q": "Quelle est l'unité du flux magnétique Φ ?", "options": ["Le weber (Wb)", "Le henry (H)", "Le tesla (T)", "L'ampère par mètre (A/m)"], "answer": 0}, {"id": 59, "q": "Quelle est l'unité de l'induction magnétique B ?", "options": ["Le volt (V)", "Le watt (W)", "Le weber (Wb)", "Le tesla (T)"], "answer": 3}, {"id": 60, "q": "Qu'est-ce que le champ magnétique ?", "options": ["La grandeur vectorielle décrivant l'action magnétique dans l'espace", "L'énergie mécanique stockée dans un rotor", "La résistance électrique d'un conducteur en cuivre", "Une grandeur scalaire mesurant la puissance thermique d'une bobine"], "answer": 0}, {"id": 61, "q": "Que crée un courant électrique parcourant un conducteur ?", "options": ["Une diminution de la perméabilité du vide", "Un champ magnétique autour de celui-ci", "Un flux lumineux proportionnel à la fréquence", "Une suppression de la résistance du conducteur"], "answer": 1}, {"id": 62, "q": "Que relie la loi d'Ampère dans un circuit magnétique ?", "options": ["La circulation du champ magnétique aux courants traversant le contour", "La tension induite à la dérivée temporelle du flux", "La vitesse de rotation à la fréquence d'alimentation", "La puissance active au facteur de puissance"], "answer": 0}, {"id": 63, "q": "Que relie la loi de Faraday ?", "options": ["La force électromotrice induite à la variation temporelle du flux magnétique", "La réluctance à la longueur et à la section du noyau", "La circulation du champ magnétique au nombre de spires", "Le courant de ligne au courant de phase en couplage triangle"], "answer": 0}, {"id": 64, "q": "Qu'est-ce que l'induction électromagnétique ?", "options": ["Le blocage d'une diode polarisée en inverse", "L'échauffement d'une résistance traversée par un courant continu", "L'accumulation de charges électriques sur les armatures d'un condensateur", "L'apparition d'une tension induite lorsqu'un flux magnétique varie"], "answer": 3}, {"id": 65, "q": "Quelle est l'expression de la force magnétomotrice F d'une bobine de N spires parcourue par un courant I ?", "options": ["F = N² · I", "F = I / N", "F = N / I", "F = NI"], "answer": 3}, {"id": 66, "q": "Énoncer la loi d'Hopkinson sous sa forme symbolique :", "options": ["Φ = F · ℜ", "F = ℜΦ", "F = Φ / ℜ", "ℜ = F · Φ"], "answer": 1}, {"id": 67, "q": "Dans l'analogie Hopkinson / Ohm, à quoi correspond le flux magnétique Φ ?", "options": ["Au courant électrique I", "À la puissance dissipée P", "À la tension électrique U", "À la résistance électrique R"], "answer": 0}, {"id": 68, "q": "Que mesure la réluctance magnétique ?", "options": ["La chute de tension aux bornes d'une bobine en courant continu", "La capacité d'un matériau à stocker des charges électriques", "La vitesse de rotation du champ tournant", "L'opposition d'un circuit au passage du flux magnétique"], "answer": 3}, {"id": 69, "q": "La réluctance d'un circuit magnétique uniforme dépend :", "options": ["Du nombre de phases du générateur", "De la longueur, de la perméabilité et de la section", "De la tension d'alimentation et de la fréquence", "Uniquement de la masse du circuit"], "answer": 1}, {"id": 70, "q": "Que caractérise la perméabilité magnétique μ d'un matériau ?", "options": ["Son opposition au passage du courant électrique", "Sa capacité à conduire la chaleur par convection", "Sa rigidité diélectrique sous haute tension", "La facilité avec laquelle il se laisse traverser par le champ magnétique"], "answer": 3}, {"id": 71, "q": "Quel est l'effet d'une augmentation de la section S sur la réluctance ℜ ?", "options": ["Elle augmente la réluctance", "Elle ne modifie pas la réluctance", "Elle annule la perméabilité du matériau", "Elle diminue la réluctance"], "answer": 3}, {"id": 72, "q": "Qu'est-ce qu'un transformateur monophasé ?", "options": ["Un convertisseur statique transférant l'énergie entre deux circuits par induction", "Une machine tournante produisant de l'énergie mécanique", "Un filtre passif supprimant la fréquence fondamentale", "Un convertisseur transformant du continu en alternatif"], "answer": 0}, {"id": 73, "q": "Quel est le principe physique de fonctionnement d'un transformateur ?", "options": ["Les électrons traversent directement le noyau de fer du primaire au secondaire", "Un rotor interne entraîne magnétiquement l'enroulement secondaire", "Un courant continu primaire crée un flux constant qui induit une tension continue", "Le courant alternatif primaire crée un flux variable qui induit une tension au secondaire"], "answer": 3}, {"id": 74, "q": "Que compare le rapport de transformation ?", "options": ["Les tensions ou les nombres de spires primaire et secondaire", "La résistance du noyau et la section du fil", "Les fréquences primaire et secondaire", "Les pertes fer et les pertes mécaniques"], "answer": 0}, {"id": 75, "q": "Pour un transformateur idéal, quelle relation lie les tensions et les nombres de spires ?", "options": ["U₂ · N₂ = U₁ · N₁", "U₂ / U₁ = N₁ / N₂", "U₂ / U₁ = N₂ / N₁", "U₂ / U₁ = √(N₂ / N₁)"], "answer": 2}, {"id": 76, "q": "Quel est le rôle du circuit magnétique dans un transformateur ?", "options": ["Court-circuiter les spires du secondaire", "Absorber la totalité de la puissance active", "Canaliser le flux commun aux enroulements", "Isoler mécaniquement le transformateur du sol"], "answer": 2}, {"id": 77, "q": "Quelle est la différence entre le primaire et le secondaire d'un transformateur ?", "options": ["Le primaire n'est pas couplé au circuit magnétique", "Le primaire fonctionne en continu et le secondaire en alternatif", "Le primaire a toujours moins de spires que le secondaire", "Le primaire reçoit l'énergie électrique, le secondaire la délivre à la charge"], "answer": 3}, {"id": 78, "q": "Quelle est la différence fondamentale entre un transformateur idéal et un réel ?", "options": ["Le transformateur idéal modifie la fréquence, le réel la conserve", "Le transformateur idéal possède un rotor mobile", "Le transformateur idéal est sans pertes, le réel présente des pertes fer et cuivre", "Le transformateur réel ne fonctionne qu'en courant continu"], "answer": 2}, {"id": 79, "q": "D'où proviennent principalement les pertes dans un transformateur réel ?", "options": ["De la commutation des diodes de redressement", "Des frottements des roulements et de la ventilation du rotor", "Uniquement des pertes optiques par rayonnement", "Du noyau magnétique et de l'effet Joule dans les enroulements"], "answer": 3}, {"id": 80, "q": "À quoi sont liées les pertes fer dans un transformateur ?", "options": ["À l'hystérésis et aux courants de Foucault dans le noyau", "À la charge mécanique accouplée sur l'arbre", "À la résistance ohmique des conducteurs en cuivre", "Aux chutes de tension dans les interrupteurs statiques"], "answer": 0}, {"id": 81, "q": "Que sont les pertes cuivre dans un transformateur ?", "options": ["Les pertes par hystérésis dans les tôles magnétiques", "Les pertes aérodynamiques dans l'entrefer", "Les pertes par effet Joule dans les enroulements", "Les pertes par courants de Foucault dans le noyau"], "answer": 2}, {"id": 82, "q": "Que représente le modèle électrique équivalent d'un transformateur réel ?", "options": ["Trois sources de tension continue montées en étoile", "Résistances, réactances de fuite et branche magnétisante / pertes fer", "Un pont de diodes associé à un condensateur de filtrage", "Uniquement une résistance pure en série avec la charge"], "answer": 1}, {"id": 83, "q": "Quel est le rôle de la résistance R<sub>f<\/sub> dans le modèle équivalent ?", "options": ["Modéliser les pertes actives dans le noyau magnétique", "Modéliser la charge extérieure alimentée par le transformateur", "Modéliser la résistance des fils en cuivre du secondaire", "Représenter la réactance de fuite magnétique"], "answer": 0}, {"id": 84, "q": "Quel est le rôle de la branche magnétisante (L<sub>m<\/sub>) du modèle équivalent ?", "options": ["Modéliser les pertes par effet Joule dans le primaire", "Assurer le filtrage des harmoniques de tension", "Limiter le courant de court-circuit secondaire", "Représenter le courant nécessaire à l'établissement du flux dans le noyau"], "answer": 3}, {"id": 85, "q": "Quel est le principe de l'essai à vide d'un transformateur ?", "options": ["Déconnecter le primaire et alimenter le noyau en courant continu", "Alimenter un enroulement tandis que l'autre reste ouvert", "Charger le secondaire avec sa puissance nominale maximale", "Court-circuiter le secondaire et alimenter sous tension nominale"], "answer": 1}, {"id": 86, "q": "Qu'est-ce qu'une machine électrique tournante ?", "options": ["Un appareil mesurant uniquement le déphasage d'un réseau", "Un dispositif convertissant énergie électrique et énergie mécanique", "Un composant semi-conducteur commandé en commutation", "Un convertisseur statique sans aucune pièce en mouvement"], "answer": 1}, {"id": 87, "q": "Quels sont les deux modes de fonctionnement d'une machine tournante ?", "options": ["Moteur et génératrice", "Redresseur et onduleur", "Étoile et triangle", "Passant et bloqué"], "answer": 0}, {"id": 88, "q": "En mode génératrice, quel sens prend la conversion d'énergie ?", "options": ["Énergie mécanique vers énergie électrique", "Énergie électrique continue vers énergie alternative", "Énergie thermique vers énergie mécanique", "Énergie électrique vers énergie mécanique"], "answer": 0}, {"id": 89, "q": "Que signifie la réversibilité d'une machine électrique ?", "options": ["Qu'elle possède un rendement strictement égal à 100 %", "Qu'elle ne peut fonctionner que comme moteur", "Qu'une même machine peut convertir la puissance dans les deux sens", "Qu'elle ne consomme aucune puissance réactive"], "answer": 2}, {"id": 90, "q": "Quel est le rôle du stator ?", "options": ["C'est la partie fixe de la machine", "C'est le convertisseur électronique d'alimentation", "C'est la partie mobile entraînée par l'arbre", "C'est l'espace d'air séparant les bobinages"], "answer": 0}, {"id": 91, "q": "Quel est le rôle du rotor ?", "options": ["C'est la partie mobile qui tourne à l'intérieur du stator", "C'est la carcasse extérieure immobile", "C'est le circuit magnétique fixe d'un transformateur", "C'est l'isolant placé entre les tôles feuilletées"], "answer": 0}, {"id": 92, "q": "Que sépare l'entrefer ?", "options": ["L'anode et la cathode d'une diode", "Deux phases consécutives d'une ligne triphasée", "Le rotor et le stator", "Le primaire et le secondaire d'un transformateur"], "answer": 2}, {"id": 93, "q": "Comment s'effectue l'interaction entre le rotor et le stator ?", "options": ["Par conduction thermique à travers la carcasse", "Par voie magnétique", "Par liaison optique sans champ magnétique", "Par contact mécanique direct par engrenages"], "answer": 1}, {"id": 94, "q": "Qu'est-ce que le circuit inducteur ?", "options": ["Celui qui crée le champ magnétique", "Celui qui dissipe uniquement les pertes par frottement", "L'ensemble des ailettes de refroidissement", "Le câble reliant la machine au disjoncteur"], "answer": 0}, {"id": 95, "q": "Quelles sont les principales familles de machines électriques tournantes mentionnées ?", "options": ["Redresseurs, hacheurs et onduleurs", "Monophasées idéales, réelles et à point milieu", "Résistives, inductives et capacitives", "Courant continu, synchrones et asynchrones"], "answer": 3}, {"id": 96, "q": "Qu'est-ce qui différencie une machine synchrone d'une asynchrone ?", "options": ["Dans la machine synchrone le rotor reste toujours à l'arrêt", "La machine asynchrone ne peut tourner qu'en courant continu", "La machine synchrone n'a pas de rotor contrairement à l'asynchrone", "Dans la synchrone le rotor tourne à la vitesse du champ ; dans l'asynchrone à une vitesse différente"], "answer": 3}, {"id": 97, "q": "Quelle est l'unité usuelle de la vitesse de rotation n ?", "options": ["Radians par seconde (rad/s)", "Newton-mètre (N·m)", "Tours par minute (tr/min)", "Hertz par mètre (Hz/m)"], "answer": 2}, {"id": 98, "q": "Quelle est l'unité SI de la vitesse angulaire Ω ?", "options": ["Tours par minute (tr/min)", "Mètres par seconde (m/s)", "Degrés par heure (°/h)", "Radians par seconde (rad/s)"], "answer": 3}, {"id": 99, "q": "Quelle relation lie Ω (rad/s) et n (tr/min) ?", "options": ["Ω = 60n / (2π)", "Ω = 2πn / 60", "Ω = n / 60", "Ω = 60 · 2πn"], "answer": 1}, {"id": 100, "q": "Qu'étudie l'électronique de puissance ?", "options": ["Le traitement numérique d'images à très basse consommation", "La conversion et le contrôle de l'énergie électrique par des composants de puissance", "La conception mécanique des arbres et roulements de moteurs", "La chimie des accumulateurs électrochimiques uniquement"], "answer": 1}, {"id": 101, "q": "Quel est le rôle général d'un convertisseur statique ?", "options": ["Transformer l'énergie électrique en énergie mécanique de rotation", "Augmenter les pertes Joule pour stabiliser le réseau", "Produire de l'électricité à partir d'une turbine hydraulique", "Adapter la forme de l'énergie électrique entre une source et une charge"], "answer": 3}, {"id": 102, "q": "Comment les composants de puissance contrôlent-ils le transfert d'énergie ?", "options": ["En commutant entre des états de fonctionnement", "En faisant varier la vitesse mécanique d'un rotor interne", "En agissant comme des résistances variables dissipant l'excédent", "En modifiant physiquement la section des câbles"], "answer": 0}, {"id": 103, "q": "Quelle est la caractéristique d'un interrupteur idéal ?", "options": ["Il présente une chute de tension constante de 5 V à l'état passant", "Il dissipe la moitié de la puissance de la charge", "Il ne présente aucune perte à l'état passant ou bloqué", "Il laisse passer un fort courant de fuite à l'état bloqué"], "answer": 2}, {"id": 104, "q": "Que vaut la tension aux bornes d'un interrupteur idéal à l'état passant ?", "options": ["Nulle", "Égale à la tension de la source", "Égale au produit R · I", "Infinie"], "answer": 0}, {"id": 105, "q": "Que vaut le courant traversant un interrupteur idéal à l'état bloqué ?", "options": ["Égal au courant de court-circuit", "Nul", "Infini", "Égal au courant nominal de la charge"], "answer": 1}, {"id": 106, "q": "Comparez le modèle idéal d'un interrupteur passant vs bloqué :", "options": ["Passant : courant nul ; bloqué : tension nulle", "Passant : tension et courant nuls ; bloqué : tension et courant infinis", "Passant : tension nulle ; bloqué : courant nul", "Passant : résistance infinie ; bloqué : court-circuit parfait"], "answer": 2}, {"id": 107, "q": "Qu'est-ce que la commutation d'un interrupteur ?", "options": ["Le passage d'un état passant à bloqué ou inversement", "La mesure de la valeur efficace du courant", "Le maintien permanent à l'état passant", "Le couplage étoile-triangle d'un moteur"], "answer": 0}, {"id": 108, "q": "Qu'est-ce qui provoque la commutation naturelle ?", "options": ["L'ouverture manuelle d'un sectionneur mécanique", "L'évolution naturelle des tensions et courants", "L'échauffement thermique du semi-conducteur", "Une impulsion forcée envoyée par un microcontrôleur uniquement"], "answer": 1}, {"id": 109, "q": "Pourquoi faut-il limiter les pertes de commutation ?", "options": ["Parce qu'elles empêchent le redressement double alternance", "Parce qu'elles diminuent le rendement et provoquent un échauffement", "Parce qu'elles annulent le flux magnétique du circuit", "Parce qu'elles augmentent la fréquence du réseau alternatif"], "answer": 1}, {"id": 110, "q": "Comment fonctionne un convertisseur statique dans son principe général ?", "options": ["Il utilise uniquement des résistances chauffantes en série", "Il repose exclusivement sur des pièces tournantes dans un entrefer", "Il modifie les caractéristiques électriques sans conversion mécanique intermédiaire", "Il entraîne un alternateur à l'aide d'un moteur électrique"], "answer": 2}, {"id": 111, "q": "Parmi ces familles, laquelle classe les convertisseurs selon entrée/sortie ?", "options": ["Hystérésis, Foucault et effet Joule", "Tensions simples, composées et homopolaires", "Stators, rotors et entrefers", "Redresseurs, onduleurs et hacheurs"], "answer": 3}, {"id": 112, "q": "Que convertit un redresseur ?", "options": ["Une grandeur mécanique en grandeur thermique", "Une grandeur alternative en grandeur continue", "Une grandeur continue en grandeur alternative", "Une grandeur continue en grandeur continue d'une autre valeur"], "answer": 1}, {"id": 113, "q": "Que convertit un onduleur ?", "options": ["Une puissance mécanique en flux magnétique", "Une grandeur continue en grandeur alternative", "Une tension triphasée en courant continu pur", "Une grandeur alternative en grandeur continue"], "answer": 1}, {"id": 114, "q": "Quel est le rôle du redressement ?", "options": ["Inverser le sens de rotation d'une génératrice", "Élever la fréquence d'un signal sinusoïdal", "Convertir une tension ou un courant alternatif en une grandeur unidirectionnelle", "Créer un champ magnétique tournant dans un stator"], "answer": 2}, {"id": 115, "q": "Quelle est la différence entre un redresseur commandé et non commandé ?", "options": ["Le non commandé ne fonctionne qu'en continu, le commandé en alternatif", "Le commandé n'a besoin d'aucun signal de gâchette ou commande", "Le non commandé utilise des diodes, le commandé permet de contrôler l'amorçage", "Le non commandé permet de régler librement l'angle de retard à l'amorçage"], "answer": 2}, {"id": 116, "q": "Comment se comporte une diode idéale à l'état passant ?", "options": ["Comme un court-circuit", "Comme un condensateur chargé", "Comme un circuit ouvert", "Comme une source de tension inverse"], "answer": 0}, {"id": 117, "q": "Comment se comporte une diode idéale à l'état bloqué ?", "options": ["Comme une bobine parfaite", "Comme une résistance nulle", "Comme un court-circuit", "Comme un circuit ouvert"], "answer": 3}, {"id": 118, "q": "En simple alternance résistif, que fait la diode sur une période ?", "options": ["Elle conduit pendant les deux alternances", "Elle bloque pendant l'alternance positive et conduit pendant la négative", "Elle conduit pendant l'alternance positive et bloque pendant la négative", "Elle reste bloquée sur l'ensemble de la période"], "answer": 2}, {"id": 119, "q": "Pendant l'alternance positive d'un redresseur simple alternance, la diode est :", "options": ["Polarisée en direct et conductrice", "Polarisée en inverse et bloquée", "En régime de claquage permanent", "Polarisée en direct et bloquée"], "answer": 0}, {"id": 120, "q": "Pendant l'alternance négative d'un redresseur simple alternance, la diode est :", "options": ["Polarisée en direct et conductrice", "Traversée par le courant maximal de la charge", "Polarisée en inverse et bloquée", "Passante avec une tension nulle à ses bornes"], "answer": 2}, {"id": 121, "q": "Qu'est-ce que la valeur moyenne d'une tension redressée ?", "options": ["L'écart entre la tension maximale et la tension minimale", "La valeur maximale atteinte à la crête du signal", "La racine carrée de la moyenne du carré de la tension", "La moyenne temporelle de la tension sur une période"], "answer": 3}, {"id": 122, "q": "Qu'est-ce que la valeur efficace d'une tension redressée ?", "options": ["La moyenne arithmétique simple de la tension sur une période", "La racine carrée de la moyenne du carré de la tension sur une période", "La différence entre la composante continue et l'amplitude", "Le rapport de la valeur maximale par π"], "answer": 1}, {"id": 123, "q": "Pour un redresseur monophasé simple alternance sinusoïdal à charge résistive, que vaut U<sub>moy<\/sub> ?", "options": ["U<sub>moy<\/sub> = U<sub>max<\/sub> / π", "U<sub>moy<\/sub> = U<sub>max<\/sub> / 2", "U<sub>moy<\/sub> = U<sub>max<\/sub> / √2", "U<sub>moy<\/sub> = 2U<sub>max<\/sub> / π"], "answer": 0}, {"id": 124, "q": "Pour ce même redresseur simple alternance sinusoïdal, que vaut U<sub>eff<\/sub> ?", "options": ["U<sub>eff<\/sub> = U<sub>max<\/sub> / 2", "U<sub>eff<\/sub> = 2U<sub>max<\/sub> / π", "U<sub>eff<\/sub> = U<sub>max<\/sub> / π", "U<sub>eff<\/sub> = U<sub>max<\/sub> / √2"], "answer": 0}, {"id": 125, "q": "Quel est le facteur de forme F d'une tension redressée ?", "options": ["F = U<sub>max<\/sub> / U<sub>moy<\/sub>", "F = U<sub>eff<\/sub> / U<sub>moy<\/sub>", "F = U<sub>moy<\/sub> / U<sub>eff<\/sub>", "F = √(U<sub>eff<\/sub>² − U<sub>moy<\/sub>²)"], "answer": 1}, {"id": 126, "q": "Que mesure le taux d'ondulation β ?", "options": ["Les pertes par effet Joule dans les diodes du redresseur", "L'importance de la composante alternative résiduelle par rapport à la composante moyenne", "Le déphasage entre le courant primaire et le flux magnétique", "Le rapport entre la fréquence de sortie et la fréquence d'entrée"], "answer": 1}, {"id": 127, "q": "Quels sont les principaux inconvénients du redressement simple alternance ?", "options": ["Ondulation importante et facteur de forme moins favorable", "Inversion permanente du signe de la tension de sortie", "Complexité excessive nécessitant au moins six diodes", "Impossibilité d'alimenter une charge résistive"], "answer": 0}, {"id": 128, "q": "Quel est le principe du redresseur double alternance avec transformateur à point milieu ?", "options": ["Une seule diode suffit car le point milieu redresse déjà l'alternance négative", "Les deux diodes conduisent exactement en même temps pendant l'alternance positive", "Le point milieu fournit deux tensions en opposition de phase permettant aux deux diodes de conduire alternativement", "Le point milieu sert à supprimer complètement la composante continue de la sortie"], "answer": 2}]}};
+    const LETTERS = ["A", "B", "C", "D"];
+
+    const state = {
+      activeQuiz: "qcm1",
+      answers: { qcm1: {}, qcm2: {}, qcm3: {} },
+      submitted: { qcm1: false, qcm2: false, qcm3: false },
+      filter: "all"
+    };
+
+    const container = document.getElementById("questionsContainer");
+    const quizTitle = document.getElementById("quizTitle");
+    const quizSubtitle = document.getElementById("quizSubtitle");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const resultsSection = document.getElementById("resultsSection");
+    const scoreBig = document.getElementById("scoreBig");
+    const scoreStats = document.getElementById("scoreStats");
+    const solutionsList = document.getElementById("solutionsList");
+
+    function updateProgress() {
+      const qKey = state.activeQuiz;
+      const total = QUIZZES[qKey].questions.length;
+      const answered = Object.keys(state.answers[qKey]).length;
+      progressText.textContent = `${answered} / ${total} répondues`;
+      progressFill.style.width = `${Math.round((answered / total) * 100)}%`;
+    }
+
+    function renderQuiz() {
+      const qKey = state.activeQuiz;
+      const quiz = QUIZZES[qKey];
+      const userAns = state.answers[qKey];
+      const isSubmitted = state.submitted[qKey];
+
+      quizTitle.textContent = quiz.title;
+      quizSubtitle.textContent = quiz.subtitle;
+
+      const frag = document.createDocumentFragment();
+
+      quiz.questions.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "question-card";
+        card.id = `card-${qKey}-${item.id}`;
+
+        const selected = userAns[item.id];
+        if (isSubmitted) {
+          if (selected === item.answer) card.classList.add("is-correct");
+          else card.classList.add("is-wrong");
+        }
+
+        const header = document.createElement("div");
+        header.className = "q-header";
+        header.innerHTML = `<span class="q-num">Q${item.id}</span><div class="q-text">${item.q}</div>`;
+        card.appendChild(header);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "options";
+
+        item.options.forEach((optText, optIdx) => {
+          const label = document.createElement("label");
+          label.className = "option-label";
+
+          if (!isSubmitted && selected === optIdx) {
+            label.classList.add("selected");
+          } else if (isSubmitted) {
+            if (optIdx === item.answer) label.classList.add("opt-correct");
+            else if (selected === optIdx && selected !== item.answer) label.classList.add("opt-wrong");
+          }
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = `q-${qKey}-${item.id}`;
+          radio.value = optIdx;
+          radio.checked = selected === optIdx;
+          radio.disabled = isSubmitted;
+
+          radio.addEventListener("change", () => {
+            state.answers[qKey][item.id] = optIdx;
+            optsWrap.querySelectorAll(".option-label").forEach((el) => el.classList.remove("selected"));
+            label.classList.add("selected");
+            updateProgress();
+          });
+
+          const letterSpan = document.createElement("span");
+          letterSpan.className = "option-letter";
+          letterSpan.textContent = LETTERS[optIdx] + ".";
+
+          const textSpan = document.createElement("span");
+          textSpan.innerHTML = optText;
+
+          label.appendChild(radio);
+          label.appendChild(letterSpan);
+          label.appendChild(textSpan);
+          optsWrap.appendChild(label);
+        });
+
+        card.appendChild(optsWrap);
+        frag.appendChild(card);
+      });
+
+      container.innerHTML = "";
+      container.appendChild(frag);
+      updateProgress();
+
+      if (isSubmitted) {
+        renderSolutions();
+      } else {
+        resultsSection.classList.remove("visible");
+      }
+    }
+
+    function renderSolutions() {
+      const qKey = state.activeQuiz;
+      const quiz = QUIZZES[qKey];
+      const userAns = state.answers[qKey];
+      const total = quiz.questions.length;
+
+      let ok = 0, ko = 0, skip = 0;
+      const rows = [];
+
+      quiz.questions.forEach((item) => {
+        const chosen = userAns[item.id];
+        let status = "skip";
+        if (chosen === undefined) {
+          skip++;
+          status = "skip";
+        } else if (chosen === item.answer) {
+          ok++;
+          status = "ok";
+        } else {
+          ko++;
+          status = "ko";
+        }
+        rows.push({ item, chosen, status });
+      });
+
+      const pct = Math.round((ok / total) * 100);
+      scoreBig.textContent = `${ok} / ${total} (${pct}%)`;
+      scoreStats.innerHTML = `
+        <span class="stat-chip stat-ok">✓ ${ok} correcte${ok > 1 ? "s" : ""}</span>
+        <span class="stat-chip stat-ko">✗ ${ko} fausse${ko > 1 ? "s" : ""}</span>
+        <span class="stat-chip stat-skip">• ${skip} non répondue${skip > 1 ? "s" : ""}</span>
+      `;
+
+      const filtered = state.filter === "errors"
+        ? rows.filter((r) => r.status !== "ok")
+        : rows;
+
+      solutionsList.innerHTML = "";
+      if (filtered.length === 0) {
+        solutionsList.innerHTML = `<div class="sol-item ok"><strong>Parfait !</strong> Aucune erreur sur ce QCM 🎉</div>`;
+      } else {
+        const frag = document.createDocumentFragment();
+        filtered.forEach(({ item, chosen, status }) => {
+          const div = document.createElement("div");
+          div.className = `sol-item ${status}`;
+          const icon = status === "ok" ? "✅" : (status === "ko" ? "❌" : "⚠️");
+          let html = `<div class="sol-q">${icon} Q${item.id}. ${item.q}</div>`;
+          html += `<div class="sol-good">Bonne réponse (${LETTERS[item.answer]}) : ${item.options[item.answer]}</div>`;
+          if (status === "ko") {
+            html += `<div class="sol-user-wrong">Votre réponse (${LETTERS[chosen]}) : ${item.options[chosen]}</div>`;
+          } else if (status === "skip") {
+            html += `<div class="sol-user-wrong" style="color:var(--muted);">Aucune réponse sélectionnée</div>`;
+          }
+          div.innerHTML = html;
+          frag.appendChild(div);
+        });
+        solutionsList.appendChild(frag);
+      }
+
+      resultsSection.classList.add("visible");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.activeQuiz = btn.dataset.quiz;
+        state.filter = "all";
+        document.querySelectorAll(".filter-btn").forEach((f) => f.classList.toggle("active", f.dataset.filter === "all"));
+        renderQuiz();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("submitBtn").addEventListener("click", () => {
+      const qKey = state.activeQuiz;
+      state.submitted[qKey] = true;
+      renderQuiz();
+      resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      const qKey = state.activeQuiz;
+      state.answers[qKey] = {};
+      state.submitted[qKey] = false;
+      state.filter = "all";
+      document.querySelectorAll(".filter-btn").forEach((f) => f.classList.toggle("active", f.dataset.filter === "all"));
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("scrollTopBtn").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.filter = btn.dataset.filter;
+        renderSolutions();
+      });
+    });
+
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeToggle.textContent = isDark ? "🌙 Mode sombre" : "☀️ Mode clair";
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
