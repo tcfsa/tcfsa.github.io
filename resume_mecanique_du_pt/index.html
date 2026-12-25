@@ -1,0 +1,3329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=G-8BZT5VSZS3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Mécanique du Point 1 — Synthèse Intégrale, Démonstrations &amp; Laboratoires</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 2. Shared Design Foundation Tokens */
+      --positive: #2b6e52;
+      --warning: #b45309;
+      --focus: #1f4e5f;
+
+      --positive-tint: color-mix(in srgb, var(--positive) 10%, var(--surface-container-low));
+      --warning-tint: color-mix(in srgb, var(--primary-container) 18%, var(--surface-container-low));
+      --error-tint: color-mix(in srgb, var(--error) 9%, var(--surface-container-low));
+      --secondary-tint: color-mix(in srgb, var(--secondary) 10%, var(--surface-container-low));
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.08rem);
+      --label-size: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography & Briefing Signature Treatments */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      max-width: 24ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      max-width: 65ch;
+      line-height: 1.45;
+    }
+    .prose-lead {
+      max-width: 68ch;
+      color: var(--on-surface);
+      margin-top: var(--space-md);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+    }
+    .section-deck {
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+      max-width: 68ch;
+    }
+
+    /* Key Figures Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+      line-height: 1.1;
+    }
+    .figure-card .kpi-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+    .progress-track {
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Sommaire / Navigation Dossier */
+    .sommaire-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .sommaire-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-md);
+    }
+    .sommaire-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .sommaire-link {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+    }
+    .sommaire-link:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.4rem;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+    .sommaire-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.3;
+    }
+    .sommaire-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: 0.15rem;
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    button {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.88rem;
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: 0.5rem 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+    .btn-secondary.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-mastered {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .btn-mastered:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-mastered.is-done {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Chapter Section Layout */
+    .chapter-section {
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Aside Methodology Box (Briefing treatment 5) */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Formula Card (Core Unit: Relation + Méthode + Démonstration) */
+    .formula-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .formula-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .formula-card.is-mastered {
+      border-left: 4px solid var(--positive);
+    }
+    .formula-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .formula-title-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .formula-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .formula-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      background: var(--warning-tint);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      margin-top: 0.25rem;
+    }
+
+    .formula-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+      align-items: start;
+    }
+    .relation-box {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    .block-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .method-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .method-box ul, .method-box ol {
+      margin: var(--space-xs) 0 0 0;
+      padding-left: 1.25rem;
+    }
+    .method-box li + li {
+      margin-top: var(--space-xs);
+    }
+
+    /* Proof Accordion */
+    .proof-wrap {
+      margin-top: var(--space-md);
+      border-top: 1px dashed var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+    .proof-toggle {
+      background: transparent;
+      border: 1px solid var(--outline-variant);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.4rem 0.8rem;
+      min-height: 44px;
+    }
+    .proof-toggle:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .proof-content {
+      display: none;
+      margin-top: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow-x: auto;
+    }
+    .proof-content.is-open {
+      display: block;
+    }
+    .proof-step {
+      margin-bottom: var(--space-sm);
+    }
+    .proof-step:last-child {
+      margin-bottom: 0;
+    }
+    .proof-step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-right: var(--space-xs);
+    }
+
+    /* Interactive Laboratories */
+    .lab-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .viz-frame {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .viz-frame svg, .viz-frame canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .field-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+    }
+    .mono-readout {
+      font-family: var(--font-label);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+    input[type="number"], select {
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.5rem 0.7rem;
+      min-height: 44px;
+      width: 100%;
+    }
+    select {
+      padding-right: 2rem;
+    }
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .readout-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .readout-tile .r-label {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .readout-tile .r-val {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-top: 0.15rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tables */
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: var(--section-rule);
+    }
+    td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .num-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    /* Quiz Section */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-opt {
+      justify-content: flex-start;
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-weight: 500;
+      padding: 0.55rem 0.85rem;
+    }
+    .quiz-opt:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      font-size: 0.9rem;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+    .quiz-feedback.ok {
+      background: var(--positive-tint);
+      color: var(--positive);
+    }
+    .quiz-feedback.ko {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+
+    /* SVG Class Tokens (zero inline hex outside :root) */
+    .svg-axis { stroke: var(--on-surface-variant); stroke-width: 1.3; }
+    .svg-grid { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 3 3; }
+    .svg-circle-ref { stroke: var(--outline-variant); stroke-width: 1.5; fill: none; stroke-dasharray: 4 3; }
+    .svg-traj { stroke: var(--data-context); stroke-width: 2; fill: none; }
+    .svg-vec-1 { stroke: var(--data-1); stroke-width: 2.5; fill: none; }
+    .svg-vec-2 { stroke: var(--data-2); stroke-width: 2.5; fill: none; }
+    .svg-vec-3 { stroke: var(--data-3); stroke-width: 2.5; fill: none; }
+    .svg-vec-4 { stroke: var(--data-4); stroke-width: 2.5; fill: none; }
+    .svg-fill-1 { fill: var(--data-1); }
+    .svg-fill-2 { fill: var(--data-2); }
+    .svg-fill-3 { fill: var(--data-3); }
+    .svg-fill-4 { fill: var(--data-4); }
+    .svg-fill-ink { fill: var(--on-surface); }
+    .svg-label { font-family: var(--font-label); font-size: 11px; font-weight: 600; fill: var(--on-surface); }
+    .svg-label-1 { font-family: var(--font-label); font-size: 11px; font-weight: 600; fill: var(--data-1); }
+    .svg-label-2 { font-family: var(--font-label); font-size: 11px; font-weight: 600; fill: var(--tertiary); }
+    .svg-label-3 { font-family: var(--font-label); font-size: 11px; font-weight: 600; fill: var(--data-3); }
+    .svg-label-4 { font-family: var(--font-label); font-size: 11px; font-weight: 600; fill: var(--data-4); }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .formula-body, .lab-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .formula-card, .lab-card, .sommaire-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .footer-note {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO & DOSSIER HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Module PC · P1</span>
+          <span class="dossier-meta">Cours · Travaux Dirigés · Travaux Pratiques</span>
+        </div>
+        <span class="dossier-meta" id="header-progress-text">0 / 21 relations révisées</span>
+      </div>
+
+      <h1 class="hero-title">Mécanique du Point Matériel 1</h1>
+      <p class="standfirst">Dossier de synthèse intégral : calcul vectoriel, cinématique, changement de référentiel, dynamique newtonienne, théorèmes généraux et exploitation expérimentale du pendule simple.</p>
+      <p class="prose-lead">
+        Chaque relation fondamentale ci-dessous est accompagnée de sa <strong>méthode de calcul pratique</strong> (choix du repère, projections, pièges classiques des TD) et de sa <strong>démonstration mathématique détaillée</strong>. Cinq laboratoires interactifs intégrés permettent de visualiser les bases locales, la décomposition de Frenet, les forces d'inertie, les puits de potentiel et les incertitudes du TP1.
+      </p>
+
+      <!-- KEY METRICS -->
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <div class="kpi-label">Périmètre du module</div>
+          <div class="value">6 Chapitres + TP1</div>
+          <div class="kpi-sub">3 parties · Cours, TD &amp; Fascicule</div>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">Relations maîtrisées</div>
+          <div class="value" id="kpi-mastered">0 / 21</div>
+          <div class="progress-track"><div class="progress-fill" id="kpi-mastered-bar"></div></div>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">Score diagnostic TD/TP</div>
+          <div class="value" id="kpi-quiz">0 / 6</div>
+          <div class="kpi-sub" id="kpi-quiz-sub">Auto-évaluation en fin de dossier</div>
+        </div>
+      </div>
+
+      <!-- SOMMAIRE & CONTROLES GLOBAUX -->
+      <nav class="sommaire-panel" aria-label="Sommaire du module">
+        <div class="sommaire-header">
+          <div>
+            <div class="aside-title">Navigation rapide &amp; Mode révision</div>
+            <strong>Accès direct aux chapitres et contrôle global des démonstrations</strong>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-secondary" onclick="toggleAllProofs(true)">
+              <i data-lucide="chevrons-down" aria-hidden="true"></i> Déplier toutes les démonstrations
+            </button>
+            <button type="button" class="btn-secondary" onclick="toggleAllProofs(false)">
+              <i data-lucide="chevrons-up" aria-hidden="true"></i> Replier tout
+            </button>
+            <button type="button" class="btn-secondary" id="btn-reset-progress" onclick="resetProgress(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i> Réinitialiser le suivi
+            </button>
+          </div>
+        </div>
+
+        <div class="sommaire-grid">
+          <a class="sommaire-link" href="#chap-1">
+            <span class="index-num">01</span>
+            <div>
+              <div class="sommaire-title">Grandeurs &amp; Calcul vectoriel</div>
+              <div class="sommaire-sub">Dimensions, produits scalaire/vectoriel, moment</div>
+            </div>
+          </a>
+          <a class="sommaire-link" href="#chap-2">
+            <span class="index-num">02</span>
+            <div>
+              <div class="sommaire-title">Dérivation, Opérateurs &amp; Bases</div>
+              <div class="sommaire-sub">Gradient, rotationnel, bases cylindrique &amp; sphérique</div>
+            </div>
+          </a>
+          <a class="sommaire-link" href="#chap-3">
+            <span class="index-num">03</span>
+            <div>
+              <div class="sommaire-title">Cinématique du point</div>
+              <div class="sommaire-sub">Vitesse, accélération, bases locales, Frenet</div>
+            </div>
+          </a>
+          <a class="sommaire-link" href="#chap-4">
+            <span class="index-num">04</span>
+            <div>
+              <div class="sommaire-title">Changement de référentiel</div>
+              <div class="sommaire-sub">Composition des vitesses, entraînement &amp; Coriolis</div>
+            </div>
+          </a>
+          <a class="sommaire-link" href="#chap-5">
+            <span class="index-num">05</span>
+            <div>
+              <div class="sommaire-title">Lois de Newton &amp; Réf. non galiléen</div>
+              <div class="sommaire-sub">PFD, forces d'inertie, pesanteur effective</div>
+            </div>
+          </a>
+          <a class="sommaire-link" href="#chap-6">
+            <span class="index-num">06</span>
+            <div>
+              <div class="sommaire-title">Théorèmes généraux</div>
+              <div class="sommaire-sub">TMC, TEC, TEM, équilibre &amp; stabilité</div>
+            </div>
+          </a>
+          <a class="sommaire-link" href="#synthese-td">
+            <span class="index-num">TD</span>
+            <div>
+              <div class="sommaire-title">Matrice de décision &amp; Quiz</div>
+              <div class="sommaire-sub">Choisir la bonne loi + 6 questions corrigées</div>
+            </div>
+          </a>
+          <a class="sommaire-link" href="#tp-1">
+            <span class="index-num">TP1</span>
+            <div>
+              <div class="sommaire-title">Pendule simple &amp; Incertitudes</div>
+              <div class="sommaire-sub">Petites/grandes oscillations, Borda, droites extrêmes</div>
+            </div>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ================================================================ -->
+    <!-- PARTIE I : CHAPITRE 1 -->
+    <!-- ================================================================ -->
+    <section id="chap-1" class="chapter-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Partie I · Chapitre 01</span>
+            <span class="dossier-meta">Outils Mathématiques</span>
+          </div>
+          <span class="dossier-meta">4 relations fondamentales</span>
+        </div>
+        <h2 class="section-title">Grandeurs physiques, dimensions et calcul vectoriel</h2>
+        <p class="section-deck">Contrôler l'homogénéité de toute équation avant le calcul numérique et manipuler projections, moments et produits vectoriels sans erreur de signe.</p>
+      </div>
+
+      <div class="formula-stack">
+        <!-- R1.1 -->
+        <article class="formula-card" id="card-r1-1">
+          <div class="formula-head">
+            <div class="formula-title-wrap">
+              <span class="index-num">R1.1</span>
+              <div>
+                <h3 class="formula-title">Équation aux dimensions et critère d'homogénéité</h3>
+                <span class="formula-tag">Analyse dimensionnelle · Cours Ch.1 &amp; TP1</span>
+              </div>
+            </div>
+            <button type="button" class="btn-mastered" data-rel="r1-1" onclick="toggleMastered('r1-1', this)">À réviser</button>
+          </div>
+          <div class="formula-body">
+            <div class="relation-box">
+              <div class="block-kicker">Relation à mémoriser</div>
+              \[
+                [G] = L^\alpha M^\beta T^\gamma \qquad
+                [v] = L T^{-1}, \quad [\gamma] = L T^{-2}, \quad [F] = M L T^{-2}, \quad [E] = M L^2 T^{-2}
+              \]
+              <p>Règle stricte : dans \(A = B + C\), on impose \([A] = [B] = [C]\). L'argument de \(\sin, \cos, \exp, \ln\) est obligatoirement <strong>sans dimension</strong> (\([1]\)).</p>
+            </div>
+            <div class="method-box">
+              <div class="block-kicker">Méthode de calcul</div>
+              <ol>
+                <li>Remplacer chaque grandeur par sa dimension fondamentale (\(L, M, T\)) et ignorer les constantes numériques sans unité (\(2\pi, \frac{1}{2}\)).</li>
+                <li>Simplifier les exposants : par exemple pour \(T_0 = 2\pi\sqrt{\ell/g}\), calculer \(\sqrt{L / (L T^{-2})} = \sqrt{T^2} = T\).</li>
+                <li>Contrôler aussi signe, direction et cas limites (ex. \(a \to 0\)).</li>
+              </ol>
+            </div>
+          </div>
+          <div class="proof-wrap">
+            <button type="button" class="proof-toggle" onclick="toggleProof(this)">Afficher la démonstration détaillée</button>
+            <div class="proof-content">
+              <div class="proof-step"><span class="proof-step-num">Étape 1.</span> Par définition de la vitesse \(v = dx/dt\), on a \([v] = [x]/[t] = L T^{-1}\). L'accélération \(\gamma = dv/dt\) donne \([\gamma] = [v]/[t] = L T^{-2}\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 2.</span> Par la deuxième loi de Newton \(F = m\gamma\), on obtient \([F] = M \cdot L T^{-2}\). Le travail élémentaire \(\delta W = \vec{F}\cdot d\overrightarrow{OM}\) donne l'énergie \([E] = [F]\cdot L = M L^2 T^{-2}\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 3.</span> Vérification sur l'énergie cinétique : \([\frac{1}{2}mV^2] = M (L T^{-1})^2 = M L^2 T^{-2} = [E]\). Sur la formule fausse \(T_0 = 2\pi\sqrt{g/\ell}\), on trouverait \(\sqrt{L T^{-2}/L} = T^{-1} \neq T\), ce qui l'invalide immédiatement.</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- R1.2 -->
+        <article class="formula-card" id="card-r1-2">
+          <div class="formula-head">
+            <div class="formula-title-wrap">
+              <span class="index-num">R1.2</span>
+              <div>
+                <h3 class="formula-title">Norme, cosinus directeurs et produit scalaire</h3>
+                <span class="formula-tag">Projections &amp; Travail · Cours Ch.1</span>
+              </div>
+            </div>
+            <button type="button" class="btn-mastered" data-rel="r1-2" onclick="toggleMastered('r1-2', this)">À réviser</button>
+          </div>
+          <div class="formula-body">
+            <div class="relation-box">
+              <div class="block-kicker">Relation à mémoriser</div>
+              \[
+                \vec{u} = u\,\vec{e}_u, \quad \|\vec{u}\| = \sqrt{u_x^2 + u_y^2 + u_z^2}, \quad \cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1
+              \]
+              \[
+                \vec{a}\cdot\vec{b} = a\,b\cos(\vec{a},\vec{b}) = a_x b_x + a_y b_y + a_z b_z \in \mathbb{R}
+              \]
+            </div>
+            <div class="method-box">
+              <div class="block-kicker">Méthode de calcul</div>
+              <ul>
+                <li><strong>Tester l'orthogonalité</strong> : vérifier \(\vec{a}\cdot\vec{b} = 0\).</li>
+                <li><strong>Projeter un vecteur</strong> sur une direction unitaire \(\vec{e}_u\) : la composante algébrique vaut \(u_{\text{proj}} = \vec{a}\cdot\vec{e}_u\).</li>
+                <li><strong>Calculer un angle</strong> dans un triangle : \(\cos\hat{A} = \frac{\overrightarrow{AB}\cdot\overrightarrow{AC}}{\|\overrightarrow{AB}\|\,\|\overrightarrow{AC}\|}\).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="proof-wrap">
+            <button type="button" class="proof-toggle" onclick="toggleProof(this)">Afficher la démonstration détaillée</button>
+            <div class="proof-content">
+              <div class="proof-step"><span class="proof-step-num">Étape 1.</span> En base orthonormée \((\vec{i},\vec{j},\vec{k})\), on a \(\vec{i}\cdot\vec{i} = \vec{j}\cdot\vec{j} = \vec{k}\cdot\vec{k} = 1\) et \(\vec{i}\cdot\vec{j} = \vec{j}\cdot\vec{k} = \vec{k}\cdot\vec{i} = 0\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 2.</span> Par bilinéarité : \(\vec{a}\cdot\vec{b} = (a_x\vec{i}+a_y\vec{j}+a_z\vec{k})\cdot(b_x\vec{i}+b_y\vec{j}+b_z\vec{k}) = a_x b_x + a_y b_y + a_z b_z\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 3.</span> Pour le vecteur unitaire \(\vec{e}_u = \vec{u}/u\), ses composantes sont \(\cos\alpha = u_x/u = \vec{e}_u\cdot\vec{i}\), \(\cos\beta = u_y/u\), \(\cos\gamma = u_z/u\). La relation \(\|\vec{e}_u\|^2 = 1\) fournit immédiatement \(\cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1\).</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- R1.3 -->
+        <article class="formula-card" id="card-r1-3">
+          <div class="formula-head">
+            <div class="formula-title-wrap">
+              <span class="index-num">R1.3</span>
+              <div>
+                <h3 class="formula-title">Produit vectoriel, moment d'une force et formule de transport</h3>
+                <span class="formula-tag">Moments &amp; Rotation · Cours Ch.1 &amp; Ch.6</span>
+              </div>
+            </div>
+            <button type="button" class="btn-mastered" data-rel="r1-3" onclick="toggleMastered('r1-3', this)">À réviser</button>
+          </div>
+          <div class="formula-body">
+            <div class="relation-box">
+              <div class="block-kicker">Relation à mémoriser</div>
+              \[
+                \|\vec{a}\wedge\vec{b}\| = a\,b\,|\sin(\vec{a},\vec{b})|, \qquad \vec{a}\wedge\vec{b} = -\vec{b}\wedge\vec{a}
+              \]
+              \[
+                \overrightarrow{M}_O(\vec{F}) = \overrightarrow{OA}\wedge\vec{F}, \qquad \overrightarrow{M}_B(\vec{F}) = \overrightarrow{M}_O(\vec{F}) + \overrightarrow{BO}\wedge\vec{F}
+              \]
+            </div>
+            <div class="method-box">
+              <div class="block-kicker">Méthode de calcul</div>
+              <ol>
+                <li>Calculer par déterminant formel en base orthonormée directe : \(\vec{a}\wedge\vec{b} = (a_y b_z - a_z b_y)\vec{i} - (a_x b_z - a_z b_x)\vec{j} + (a_x b_y - a_y b_x)\vec{k}\).</li>
+                <li>Aire du triangle \(ABC\) : \(\mathcal{A} = \frac{1}{2}\|\overrightarrow{AB}\wedge\overrightarrow{AC}\|\).</li>
+                <li>Bras de levier \(d\) : \(\|\overrightarrow{M}_O(\vec{F})\| = F \cdot d\). Faire glisser \(\vec{F}\) sur sa ligne d'action ne change pas son moment.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="proof-wrap">
+            <button type="button" class="proof-toggle" onclick="toggleProof(this)">Afficher la démonstration détaillée</button>
+            <div class="proof-content">
+              <div class="proof-step"><span class="proof-step-num">Étape 1 (Moment et transport).</span> Par définition, le moment en \(B\) de \(\vec{F}\) appliquée en \(A\) s'écrit \(\overrightarrow{M}_B(\vec{F}) = \overrightarrow{BA}\wedge\vec{F}\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 2 (Relation de Chasles).</span> On décompose \(\overrightarrow{BA} = \overrightarrow{BO} + \overrightarrow{OA}\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 3 (Distributivité).</span> \(\overrightarrow{M}_B(\vec{F}) = (\overrightarrow{BO} + \overrightarrow{OA})\wedge\vec{F} = \overrightarrow{OA}\wedge\vec{F} + \overrightarrow{BO}\wedge\vec{F} = \overrightarrow{M}_O(\vec{F}) + \overrightarrow{BO}\wedge\vec{F}\). Attention à l'ordre : \(\overrightarrow{BO}\wedge\vec{F} = -\overrightarrow{OB}\wedge\vec{F}\).</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- R1.4 -->
+        <article class="formula-card" id="card-r1-4">
+          <div class="formula-head">
+            <div class="formula-title-wrap">
+              <span class="index-num">R1.4</span>
+              <div>
+                <h3 class="formula-title">Double produit vectoriel et produit mixte</h3>
+                <span class="formula-tag">Identités algébriques · Cours Ch.1 &amp; Ch.4</span>
+              </div>
+            </div>
+            <button type="button" class="btn-mastered" data-rel="r1-4" onclick="toggleMastered('r1-4', this)">À réviser</button>
+          </div>
+          <div class="formula-body">
+            <div class="relation-box">
+              <div class="block-kicker">Relation à mémoriser</div>
+              \[
+                \vec{a}\wedge(\vec{b}\wedge\vec{c}) = (\vec{a}\cdot\vec{c})\vec{b} - (\vec{a}\cdot\vec{b})\vec{c}
+              \]
+              \[
+                [\vec{a},\vec{b},\vec{c}] = \vec{a}\cdot(\vec{b}\wedge\vec{c}) = \det(\vec{a},\vec{b},\vec{c})
+              \]
+            </div>
+            <div class="method-box">
+              <div class="block-kicker">Méthode de calcul</div>
+              <ul>
+                <li>Moyen mnémotechnique « BAC − CAB » pour \(\vec{a}\wedge(\vec{b}\wedge\vec{c}) = \vec{b}(\vec{a}\cdot\vec{c}) - \vec{c}(\vec{a}\cdot\vec{b})\).</li>
+                <li>Utile pour simplifier l'accélération centripète \(\vec{\Omega}\wedge(\vec{\Omega}\wedge\overrightarrow{HM}) = -\Omega^2\overrightarrow{HM}\).</li>
+                <li>Le produit mixte donne le volume du parallélépipède (nul s'ils sont coplanaires) et reste invariant par permutation circulaire.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="proof-wrap">
+            <button type="button" class="proof-toggle" onclick="toggleProof(this)">Afficher la démonstration détaillée</button>
+            <div class="proof-content">
+              <div class="proof-step"><span class="proof-step-num">Étape 1.</span> Soit le repère orthonormé direct choisi tel que \(\vec{b} = b\vec{i}\) et \(\vec{c} = c_x\vec{i} + c_y\vec{j}\). Alors \(\vec{b}\wedge\vec{c} = b c_y \vec{k}\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 2.</span> Pour \(\vec{a} = a_x\vec{i}+a_y\vec{j}+a_z\vec{k}\), on calcule \(\vec{a}\wedge(\vec{b}\wedge\vec{c}) = (a_x\vec{i}+a_y\vec{j}+a_z\vec{k})\wedge(b c_y\vec{k}) = a_y b c_y \vec{i} - a_x b c_y \vec{j}\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 3.</span> Calculons d'autre part \((\vec{a}\cdot\vec{c})\vec{b} - (\vec{a}\cdot\vec{b})\vec{c} = (a_x c_x + a_y c_y)b\vec{i} - (a_x b)(c_x\vec{i}+c_y\vec{j}) = a_y b c_y \vec{i} - a_x b c_y \vec{j}\). L'identité est vérifiée indépendamment du choix de la base.</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PARTIE I : CHAPITRE 2 -->
+    <!-- ================================================================ -->
+    <section id="chap-2" class="chapter-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Partie I · Chapitre 02</span>
+            <span class="dossier-meta">Dérivation &amp; Repérage</span>
+          </div>
+          <span class="dossier-meta">4 relations + Laboratoire interactif</span>
+        </div>
+        <h2 class="section-title">Dérivation vectorielle, opérateurs différentiels et bases locales</h2>
+        <p class="section-deck">Une base locale mobile tourne avec le point M : on dérive toujours par rapport au temps en précisant le référentiel d'observation.</p>
+      </div>
+
+      <div class="formula-stack">
+        <!-- R2.1 -->
+        <article class="formula-card" id="card-r2-1">
+          <div class="formula-head">
+            <div class="formula-title-wrap">
+              <span class="index-num">R2.1</span>
+              <div>
+                <h3 class="formula-title">Dérivée d'un vecteur unitaire et formule de dérivation composée</h3>
+                <span class="formula-tag">Vecteur rotation · Cours Ch.2 &amp; TD Série 1–2</span>
+              </div>
+            </div>
+            <button type="button" class="btn-mastered" data-rel="r2-1" onclick="toggleMastered('r2-1', this)">À réviser</button>
+          </div>
+          <div class="formula-body">
+            <div class="relation-box">
+              <div class="block-kicker">Relation à mémoriser</div>
+              \[
+                \|\vec{e}(t)\| = 1 \implies \vec{e}\cdot\left.\frac{d\vec{e}}{dt}\right|_{\mathcal{R}} = 0
+              \]
+              \[
+                \left.\frac{d\vec{a}}{dt}\right|_{\mathcal{R}} = \left.\frac{d\vec{a}}{dt}\right|_{\mathcal{R}'} + \vec{\Omega}(\mathcal{R}'/\mathcal{R})\wedge\vec{a}
+              \]
+            </div>
+            <div class="method-box">
+              <div class="block-kicker">Méthode de calcul</div>
+              <ul>
+                <li><strong>Piège classique (TD Série 1)</strong> : \(\|\vec{e}\|=1\) n'implique <strong>pas</strong> \(\frac{d\vec{e}}{dt}=\vec{0}\) ! Un vecteur unitaire qui tourne a une dérivée orthogonale à lui-même.</li>
+                <li>Pour calculer \(\left.\frac{d\vec{a}}{dt}\right|_{\mathcal{R}'}\), on dérive uniquement les composantes de \(\vec{a}\) dans \(\mathcal{R}'\) (ses vecteurs de base sont figés pour l'observateur de \(\mathcal{R}'\)).</li>
+                <li>Puis on ajoute \(\vec{\Omega}(\mathcal{R}'/\mathcal{R})\wedge\vec{a}\).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="proof-wrap">
+            <button type="button" class="proof-toggle" onclick="toggleProof(this)">Afficher la démonstration détaillée</button>
+            <div class="proof-content">
+              <div class="proof-step"><span class="proof-step-num">Étape 1 (Orthogonalité).</span> Comme \(\|\vec{e}\|^2 = \vec{e}\cdot\vec{e} = 1 = \text{cte}\), on dérive : \(\frac{d}{dt}(\vec{e}\cdot\vec{e}) = 2\vec{e}\cdot\left.\frac{d\vec{e}}{dt}\right|_{\mathcal{R}} = 0\), donc la dérivée est orthogonale à \(\vec{e}\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 2 (Dérivation d'un vecteur exprimé dans \(\mathcal{R}'\)).</span> Écrivons \(\vec{a} = a'_x \vec{i}' + a'_y \vec{j}' + a'_z \vec{k}'\). En dérivant dans \(\mathcal{R}\) par la règle du produit :
+              \[
+                \left.\frac{d\vec{a}}{dt}\right|_{\mathcal{R}} = \underbrace{\left(\dot{a}'_x \vec{i}' + \dot{a}'_y \vec{j}' + \dot{a}'_z \vec{k}'\right)}_{\left.\frac{d\vec{a}}{dt}\right|_{\mathcal{R}'}} + a'_x \left.\frac{d\vec{i}'}{dt}\right|_{\mathcal{R}} + a'_y \left.\frac{d\vec{j}'}{dt}\right|_{\mathcal{R}} + a'_z \left.\frac{d\vec{k}'}{dt}\right|_{\mathcal{R}}.
+              \]</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 3 (Vecteur rotation \(\vec{\Omega}\)).</span> Les vecteurs de base de \(\mathcal{R}'\) gardant des normes et angles constants, il existe un unique vecteur rotation instantanée \(\vec{\Omega}(\mathcal{R}'/\mathcal{R})\) tel que \(\left.\frac{d\vec{u}'}{dt}\right|_{\mathcal{R}} = \vec{\Omega}\wedge\vec{u}'\) pour \(\vec{u}' \in \{\vec{i}',\vec{j}',\vec{k}'\}\). Par linéarité du produit vectoriel, la somme des trois derniers termes vaut \(\vec{\Omega}(\mathcal{R}'/\mathcal{R})\wedge\vec{a}\).</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- R2.2 -->
+        <article class="formula-card" id="card-r2-2">
+          <div class="formula-head">
+            <div class="formula-title-wrap">
+              <span class="index-num">R2.2</span>
+              <div>
+                <h3 class="formula-title">Opérateurs différentiels : différentielle, gradient, divergence, rotationnel</h3>
+                <span class="formula-tag">Champs scalaires &amp; Potentiel · Cours Ch.2 &amp; TD</span>
+              </div>
+            </div>
+            <button type="button" class="btn-mastered" data-rel="r2-2" onclick="toggleMastered('r2-2', this)">À réviser</button>
+          </div>
+          <div class="formula-body">
+            <div class="relation-box">
+              <div class="block-kicker">Relation à mémoriser</div>
+              \[
+                df = \frac{\partial f}{\partial x}dx + \frac{\partial f}{\partial y}dy + \frac{\partial f}{\partial z}dz = \overrightarrow{\text{grad}}(f)\cdot d\overrightarrow{OM}
+              \]
+              \[
+                \text{div}\,\vec{A} = \vec{\nabla}\cdot\vec{A}, \qquad \overrightarrow{\text{rot}}\,\vec{A} = \vec{\nabla}\wedge\vec{A}, \qquad \Delta f = \text{div}(\overrightarrow{\text{grad}}\,f)
+              \]
+              \[
+                \vec{F} = -\overrightarrow{\text{grad}}(E_p) \implies \overrightarrow{\text{rot}}\,\vec{F} = \vec{0}
+              \]
+            </div>
+            <div class="method-box">
+              <div class="block-kicker">Méthode de calcul</div>
+              <ol>
+                <li><strong>Dérivée directionnelle</strong> selon \(\vec{u}\) unitaire : \(D_{\vec{u}}\Phi(P) = \left.\overrightarrow{\text{grad}}(\Phi)\right|_P\cdot\vec{u}\). Maximale dans le sens de \(\overrightarrow{\text{grad}}(\Phi)\).</li>
+                <li><strong>Normale à une surface de niveau</strong> \(\Phi(x,y,z)=C\) : \(\vec{n} = \frac{\overrightarrow{\text{grad}}(\Phi)}{\|\overrightarrow{\text{grad}}(\Phi)\|}\).</li>
+                <li><strong>Trouver un potentiel \(f\)</strong> tel que \(\vec{A} = \overrightarrow{\text{grad}}\,f\) : vérifier \(\frac{\partial A_y}{\partial x} - \frac{\partial A_x}{\partial y} = 0\), puis intégrer \(\frac{\partial f}{\partial x} = A_x\) avec une fonction \(g(y)\), et identifier \(g'(y)\).</li>
+              </ol>
+            </div>
+          </div>
+          <div class="proof-wrap">
+            <button type="button" class="proof-toggle" onclick="toggleProof(this)">Afficher la démonstration détaillée</button>
+            <div class="proof-content">
+              <div class="proof-step"><span class="proof-step-num">Étape 1 (Normalité aux surfaces de niveau).</span> Pour tout déplacement élémentaire \(d\overrightarrow{OM}\) tangent à la surface de niveau \(f(x,y,z) = C\), la fonction reste constante, donc \(df = 0\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 2.</span> Or \(df = \overrightarrow{\text{grad}}(f)\cdot d\overrightarrow{OM} = 0\). Ainsi \(\overrightarrow{\text{grad}}(f)\) est orthogonal à tout vecteur tangent à la surface : il lui est normal et pointe vers les \(f\) croissants (car \(df \gt 0\) quand \(d\overrightarrow{OM}\) est colinéaire et de même sens que \(\overrightarrow{\text{grad}}(f)\)).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 3 (Condition de Schwarz pour le rotationnel).</span> Si \(\vec{F} = -\overrightarrow{\text{grad}}(E_p)\), la composante \(z\) de \(\overrightarrow{\text{rot}}\,\vec{F}\) vaut \(\frac{\partial F_y}{\partial x} - \frac{\partial F_x}{\partial y} = -\frac{\partial^2 E_p}{\partial x\partial y} + \frac{\partial^2 E_p}{\partial y\partial x} = 0\) par le théorème de Schwarz. Idem sur \(x\) et \(y\), donc \(\overrightarrow{\text{rot}}\,\vec{F} = \vec{0}\).</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- R2.3 -->
+        <article class="formula-card" id="card-r2-3">
+          <div class="formula-head">
+            <div class="formula-title-wrap">
+              <span class="index-num">R2.3</span>
+              <div>
+                <h3 class="formula-title">Base locale polaire / cylindrique et ses dérivées</h3>
+                <span class="formula-tag">Coordonnées \((\rho, \varphi, z)\) · Cours Ch.2</span>
+              </div>
+            </div>
+            <button type="button" class="btn-mastered" data-rel="r2-3" onclick="toggleMastered('r2-3', this)">À réviser</button>
+          </div>
+          <div class="formula-body">
+            <div class="relation-box">
+              <div class="block-kicker">Relation à mémoriser</div>
+              \[
+                \vec{e}_\rho = \cos\varphi\,\vec{i} + \sin\varphi\,\vec{j}, \qquad \vec{e}_\varphi = -\sin\varphi\,\vec{i} + \cos\varphi\,\vec{j}
+              \]
+              \[
+                \overrightarrow{OM} = \rho\,\vec{e}_\rho + z\,\vec{k}, \qquad \left.\frac{d\vec{e}_\rho}{dt}\right|_{\mathcal{R}} = \dot{\varphi}\,\vec{e}_\varphi, \qquad \left.\frac{d\vec{e}_\varphi}{dt}\right|_{\mathcal{R}} = -\dot{\varphi}\,\vec{e}_\rho
+              \]
+            </div>
+            <div class="method-box">
+              <div class="block-kicker">Méthode de calcul</div>
+              <ul>
+                <li><strong>Attention</strong> : \(\overrightarrow{OM}\) n'a <strong>pas</strong> de composante selon \(\vec{e}_\varphi\) ! L'angle \(\varphi\) est contenu dans la direction de \(\vec{e}_\rho\).</li>
+                <li>Passages : \(x = \rho\cos\varphi\), \(y = \rho\sin\varphi\), \(\rho = \sqrt{x^2+y^2}\).</li>
+                <li>Rotation instantanée de la base cylindrique : \(\vec{\Omega}(\mathcal{B}_c/\mathcal{R}) = \dot{\varphi}\vec{k}\).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="proof-wrap">
+            <button type="button" class="proof-toggle" onclick="toggleProof(this)">Afficher la démonstration détaillée</button>
+            <div class="proof-content">
+              <div class="proof-step"><span class="proof-step-num">Étape 1.</span> La base cartésienne \((\vec{i},\vec{j},\vec{k})\) étant fixe dans \(\mathcal{R}\), on dérive uniquement les fonctions trigonométriques de \(\varphi(t)\) par dérivation composée.</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 2.</span> \(\frac{\partial \vec{e}_\rho}{\partial \varphi} = -\sin\varphi\,\vec{i} + \cos\varphi\,\vec{j} = \vec{e}_\varphi\), et \(\frac{\partial \vec{e}_\varphi}{\partial \varphi} = -\cos\varphi\,\vec{i} - \sin\varphi\,\vec{j} = -\vec{e}_\rho\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 3.</span> Par règle de la chaîne : \(\left.\frac{d\vec{e}_\rho}{dt}\right|_{\mathcal{R}} = \frac{\partial \vec{e}_\rho}{\partial \varphi}\dot{\varphi} = \dot{\varphi}\vec{e}_\varphi\) et \(\left.\frac{d\vec{e}_\varphi}{dt}\right|_{\mathcal{R}} = \frac{\partial \vec{e}_\varphi}{\partial \varphi}\dot{\varphi} = -\dot{\varphi}\vec{e}_\rho\). Ce qui correspond exactement à \(\vec{\Omega}\wedge\vec{e}_\rho = (\dot{\varphi}\vec{k})\wedge\vec{e}_\rho = \dot{\varphi}\vec{e}_\varphi\).</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- R2.4 -->
+        <article class="formula-card" id="card-r2-4">
+          <div class="formula-head">
+            <div class="formula-title-wrap">
+              <span class="index-num">R2.4</span>
+              <div>
+                <h3 class="formula-title">Base locale sphérique et ses dérivées temporelles</h3>
+                <span class="formula-tag">Coordonnées \((r, \theta, \varphi)\) · Cours Ch.2</span>
+              </div>
+            </div>
+            <button type="button" class="btn-mastered" data-rel="r2-4" onclick="toggleMastered('r2-4', this)">À réviser</button>
+          </div>
+          <div class="formula-body">
+            <div class="relation-box">
+              <div class="block-kicker">Relation à mémoriser</div>
+              \[
+                \overrightarrow{OM} = r\,\vec{e}_r, \qquad \vec{e}_\rho = \sin\theta\,\vec{e}_r + \cos\theta\,\vec{e}_\theta, \qquad \vec{\Omega}(\mathcal{B}_s/\mathcal{R}) = \dot{\varphi}\,\vec{k} + \dot{\theta}\,\vec{e}_\varphi
+              \]
+              \[
+                \left.\frac{d\vec{e}_r}{dt}\right|_{\mathcal{R}} = \dot{\theta}\,\vec{e}_\theta + \dot{\varphi}\sin\theta\,\vec{e}_\varphi, \quad
+                \left.\frac{d\vec{e}_\theta}{dt}\right|_{\mathcal{R}} = -\dot{\theta}\,\vec{e}_r + \dot{\varphi}\cos\theta\,\vec{e}_\varphi, \quad
+                \left.\frac{d\vec{e}_\varphi}{dt}\right|_{\mathcal{R}} = -\dot{\varphi}(\sin\theta\,\vec{e}_r + \cos\theta\,\vec{e}_\theta)
+              \]
+            </div>
+            <div class="method-box">
+              <div class="block-kicker">Méthode de calcul</div>
+              <ol>
+                <li>Toujours passer par la base intermédiaire \((\vec{e}_\rho, \vec{e}_\varphi, \vec{k})\) : \(\vec{e}_r = \sin\theta\,\vec{e}_\rho + \cos\theta\,\vec{k}\) et \(\vec{e}_\theta = \cos\theta\,\vec{e}_\rho - \sin\theta\,\vec{k}\).</li>
+                <li>Dériver séparément par rapport à \(\theta\) (plan méridien fixe) puis par rapport à \(\varphi\) (seul \(\vec{e}_\rho\) dépend de \(\varphi\)).</li>
+                <li>Combiner via \(\frac{d\vec{e}}{dt} = \frac{\partial\vec{e}}{\partial\theta}\dot{\theta} + \frac{\partial\vec{e}}{\partial\varphi}\dot{\varphi}\).</li>
+              </ol>
+            </div>
+          </div>
+          <div class="proof-wrap">
+            <button type="button" class="proof-toggle" onclick="toggleProof(this)">Afficher la démonstration détaillée</button>
+            <div class="proof-content">
+              <div class="proof-step"><span class="proof-step-num">Étape 1 (Dérivées partielles en \(\theta\)).</span> Dans le plan méridien \((\vec{e}_\rho, \vec{k})\), \(\frac{\partial \vec{e}_r}{\partial \theta} = \cos\theta\,\vec{e}_\rho - \sin\theta\,\vec{k} = \vec{e}_\theta\), \(\frac{\partial \vec{e}_\theta}{\partial \theta} = -\sin\theta\,\vec{e}_\rho - \cos\theta\,\vec{k} = -\vec{e}_r\), et \(\frac{\partial \vec{e}_\varphi}{\partial \theta} = \vec{0}\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 2 (Dérivées partielles en \(\varphi\)).</span> Seul \(\vec{e}_\rho\) dépend de \(\varphi\) avec \(\frac{\partial \vec{e}_\rho}{\partial \varphi} = \vec{e}_\varphi\). Donc :
+                \(\frac{\partial \vec{e}_r}{\partial \varphi} = \sin\theta\,\vec{e}_\varphi\),
+                \(\frac{\partial \vec{e}_\theta}{\partial \varphi} = \cos\theta\,\vec{e}_\varphi\),
+                \(\frac{\partial \vec{e}_\varphi}{\partial \varphi} = -\vec{e}_\rho = -(\sin\theta\,\vec{e}_r + \cos\theta\,\vec{e}_\theta)\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 3 (Dérivée totale dans \(\mathcal{R}\)).</span> En appliquant \(\frac{d\vec{e}}{dt} = \frac{\partial \vec{e}}{\partial \theta}\dot{\theta} + \frac{\partial \vec{e}}{\partial \varphi}\dot{\varphi}\), on retrouve immédiatement les trois expressions encadrées. On vérifie que \(\vec{\Omega}(\mathcal{B}_s/\mathcal{R}) = \dot{\varphi}\vec{k} + \dot{\theta}\vec{e}_\varphi\) produit bien les mêmes dérivées par \(\vec{\Omega}\wedge\vec{e}\).</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- LABO 1 : BASES LOCALES -->
+      <div class="lab-card" id="lab-bases">
+        <div class="lab-header">
+          <div>
+            <div class="aside-title">Laboratoire interactif 01 · Chapitre 2</div>
+            <h3 class="formula-title">Visualisation des bases locales mobiles et dérivées angulaires</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-secondary is-active" id="btn-base-polar" onclick="setBaseMode('polar')">Base Polaire / Cylindrique</button>
+            <button type="button" class="btn-secondary" id="btn-base-sph" onclick="setBaseMode('spherical')">Plan Méridien Sphérique</button>
+          </div>
+        </div>
+        <div class="lab-grid">
+          <div class="viz-frame" style="min-height: 340px;">
+            <svg id="svg-bases" viewBox="0 0 380 300" aria-label="Diagramme interactif des vecteurs de base locale"></svg>
+          </div>
+          <div class="controls-panel">
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="slider-base-r" id="lbl-base-r">Rayon ρ (m)</label>
+                <span class="mono-readout" id="val-base-r">1.60</span>
+              </div>
+              <input type="range" id="slider-base-r" min="0.5" max="2.4" step="0.05" value="1.6" oninput="updateBaseViz()">
+            </div>
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="slider-base-ang" id="lbl-base-ang">Azimut φ (degrés)</label>
+                <span class="mono-readout" id="val-base-ang">40°</span>
+              </div>
+              <input type="range" id="slider-base-ang" min="0" max="360" step="2" value="40" oninput="updateBaseViz()">
+            </div>
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="slider-base-omega" id="lbl-base-omega">Vitesse angulaire φ̇ (rad/s)</label>
+                <span class="mono-readout" id="val-base-omega">1.5</span>
+              </div>
+              <input type="range" id="slider-base-omega" min="-3" max="3" step="0.1" value="1.5" oninput="updateBaseViz()">
+            </div>
+            <div class="readout-grid" id="base-readouts"></div>
+            <div class="aside-box" style="margin-top: 0;">
+              <div class="aside-title">Observation clé</div>
+              <p id="base-insight" style="margin: 0; font-size: 0.9rem;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PARTIE II : CHAPITRE 3 -->
+    <!-- ================================================================ -->
+    <section id="chap-3" class="chapter-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Partie II · Chapitre 03</span>
+            <span class="dossier-meta">Cinématique du point</span>
+          </div>
+          <span class="dossier-meta">4 relations + Simulateur Frenet</span>
+        </div>
+        <h2 class="section-title">Cinématique dans un référentiel : bases locales et repère de Frenet</h2>
+        <p class="section-deck">Le choix de la base est une question de commodité (le vecteur reste le même), tandis que le choix du référentiel change le vecteur lui-même.</p>
+      </div>
+
+      <div class="formula-stack">
+        <!-- R3.1 -->
+        <article class="formula-card" id="card-r3-1">
+          <div class="formula-head">
+            <div class="formula-title-wrap">
+              <span class="index-num">R3.1</span>
+              <div>
+                <h3 class="formula-title">Vitesse, accélération et critère d'allure du mouvement</h3>
+                <span class="formula-tag">Définitions cinématiques · Cours Ch.3</span>
+              </div>
+            </div>
+            <button type="button" class="btn-mastered" data-rel="r3-1" onclick="toggleMastered('r3-1', this)">À réviser</button>
+          </div>
+          <div class="formula-body">
+            <div class="relation-box">
+              <div class="block-kicker">Relation à mémoriser</div>
+              \[
+                \vec{V}(M/\mathcal{R}) = \left.\frac{d\overrightarrow{OM}}{dt}\right|_{\mathcal{R}}, \qquad
+                \vec{\gamma}(M/\mathcal{R}) = \left.\frac{d\vec{V}(M/\mathcal{R})}{dt}\right|_{\mathcal{R}}, \qquad
+                \frac{d(V^2)}{dt} = 2\,\vec{V}\cdot\vec{\gamma}
+              \]
+              <p>Allure : <strong>accéléré</strong> si \(\vec{V}\cdot\vec{\gamma} \gt 0\), <strong>retardé</strong> si \(\vec{V}\cdot\vec{\gamma} \lt 0\), <strong>uniforme</strong> si \(\vec{V}\cdot\vec{\gamma} = 0\).</p>
+            </div>
+            <div class="method-box">
+              <div class="block-kicker">Méthode de calcul</div>
+              <ol>
+                <li>Un référentiel = solide de référence + repère d'espace + horloge. Toujours noter \((M/\mathcal{R})\).</li>
+                <li>Équation de la trajectoire : éliminer \(t\) entre les équations horaires \(x(t), y(t), z(t)\).</li>
+                <li>Pour l'allure sans calculer la dérivée de \(\sqrt{V_x^2+V_y^2+V_z^2}\), évaluer directement le signe de \(\vec{V}\cdot\vec{\gamma}\).</li>
+              </ol>
+            </div>
+          </div>
+          <div class="proof-wrap">
+            <button type="button" class="proof-toggle" onclick="toggleProof(this)">Afficher la démonstration détaillée</button>
+            <div class="proof-content">
+              <div class="proof-step"><span class="proof-step-num">Étape 1.</span> La norme au carré de la vitesse s'écrit \(V^2 = \|\vec{V}\|^2 = \vec{V}\cdot\vec{V}\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 2.</span> En dérivant ce produit scalaire par rapport au temps dans \(\mathcal{R}\) :
+              \[
+                \frac{d(V^2)}{dt} = \left.\frac{d\vec{V}}{dt}\right|_{\mathcal{R}}\cdot\vec{V} + \vec{V}\cdot\left.\frac{d\vec{V}}{dt}\right|_{\mathcal{R}} = 2\,\vec{V}\cdot\vec{\gamma}.
+              \]</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 3.</span> Comme \(\frac{d(V^2)}{dt} = 2V\frac{dV}{dt}\) (avec \(V \gt 0\)), le signe de \(\frac{dV}{dt}\) est identique à celui de \(\vec{V}\cdot\vec{\gamma}\). Si \(\vec{V}\cdot\vec{\gamma} = 0\), alors \(V = \text{cte}\) (mouvement uniforme), même si \(\vec{\gamma}\neq \vec{0}\) (cas du mouvement circulaire uniforme).</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- R3.2 -->
+        <article class="formula-card" id="card-r3-2">
+          <div class="formula-head">
+            <div class="formula-title-wrap">
+              <span class="index-num">R3.2</span>
+              <div>
+                <h3 class="formula-title">Vitesse et accélération en coordonnées cylindriques (et polaires)</h3>
+                <span class="formula-tag">Mouvements plans, hélices, cercles · Cours Ch.3 &amp; TD</span>
+              </div>
+            </div>
+            <button type="button" class="btn-mastered" data-rel="r3-2" onclick="toggleMastered('r3-2', this)">À réviser</button>
+          </div>
+          <div class="formula-body">
+            <div class="relation-box">
+              <div class="block-kicker">Relation à mémoriser</div>
+              \[
+                \vec{V} = \dot{\rho}\,\vec{e}_\rho + \rho\dot{\varphi}\,\vec{e}_\varphi + \dot{z}\,\vec{k}
+              \]
+              \[
+                \vec{\gamma} = (\ddot{\rho} - \rho\dot{\varphi}^2)\,\vec{e}_\rho + (2\dot{\rho}\dot{\varphi} + \rho\ddot{\varphi})\,\vec{e}_\varphi + \ddot{z}\,\vec{k}
+              \]
+            </div>
+            <div class="method-box">
+              <div class="block-kicker">Méthode de calcul</div>
+              <ul>
+                <li><strong>Cas polaire</strong> : poser \(z = 0 \implies \dot{z} = \ddot{z} = 0\).</li>
+                <li><strong>Cas circulaire</strong> (\(\rho = R = \text{cte}\)) : \(\vec{V} = R\dot{\varphi}\vec{e}_\varphi\), \(\vec{\gamma} = -R\dot{\varphi}^2\vec{e}_\rho + R\ddot{\varphi}\vec{e}_\varphi\).</li>
+                <li><strong>Astuce TD</strong> : \(2\dot{\rho}\dot{\varphi} + \rho\ddot{\varphi} = \frac{1}{\rho}\frac{d}{dt}(\rho^2\dot{\varphi})\). Nul pour un mouvement à accélération centrale (loi des aires).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="proof-wrap">
+            <button type="button" class="proof-toggle" onclick="toggleProof(this)">Afficher la démonstration détaillée</button>
+            <div class="proof-content">
+              <div class="proof-step"><span class="proof-step-num">Étape 1 (Vitesse).</span> On part de \(\overrightarrow{OM} = \rho\vec{e}_\rho + z\vec{k}\). En dérivant dans \(\mathcal{R}\) :
+              \[
+                \vec{V} = \dot{\rho}\vec{e}_\rho + \rho\left.\frac{d\vec{e}_\rho}{dt}\right|_{\mathcal{R}} + \dot{z}\vec{k} = \dot{\rho}\vec{e}_\rho + \rho\dot{\varphi}\vec{e}_\varphi + \dot{z}\vec{k}.
+              \]</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 2 (Accélération).</span> On dérive \(\vec{V}\) terme à terme dans \(\mathcal{R}\) en n'oubliant pas que \(\vec{e}_\rho\) et \(\vec{e}_\varphi\) dépendent du temps :
+              \[
+                \vec{\gamma} = \ddot{\rho}\vec{e}_\rho + \dot{\rho}(\dot{\varphi}\vec{e}_\varphi) + \dot{\rho}\dot{\varphi}\vec{e}_\varphi + \rho\ddot{\varphi}\vec{e}_\varphi + \rho\dot{\varphi}(-\dot{\varphi}\vec{e}_\rho) + \ddot{z}\vec{k}.
+              \]</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 3 (Regroupement).</span> En factorisant par \(\vec{e}_\rho, \vec{e}_\varphi, \vec{k}\), on obtient directement \(\vec{\gamma} = (\ddot{\rho}-\rho\dot{\varphi}^2)\vec{e}_\rho + (2\dot{\rho}\dot{\varphi}+\rho\ddot{\varphi})\vec{e}_\varphi + \ddot{z}\vec{k}\).</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- R3.3 -->
+        <article class="formula-card" id="card-r3-3">
+          <div class="formula-head">
+            <div class="formula-title-wrap">
+              <span class="index-num">R3.3</span>
+              <div>
+                <h3 class="formula-title">Vitesse et accélération en coordonnées sphériques</h3>
+                <span class="formula-tag">Mouvements 3D autour d'un point · Cours Ch.3 &amp; TD Série 2</span>
+              </div>
+            </div>
+            <button type="button" class="btn-mastered" data-rel="r3-3" onclick="toggleMastered('r3-3', this)">À réviser</button>
+          </div>
+          <div class="formula-body">
+            <div class="relation-box">
+              <div class="block-kicker">Relation à mémoriser</div>
+              \[
+                \vec{V} = \dot{r}\,\vec{e}_r + r\dot{\theta}\,\vec{e}_\theta + r\sin\theta\,\dot{\varphi}\,\vec{e}_\varphi
+              \]
+              \[
+                \begin{cases}
+                  \gamma_r = \ddot{r} - r\dot{\theta}^2 - r\sin^2\theta\,\dot{\varphi}^2 \\
+                  \gamma_\theta = r\ddot{\theta} + 2\dot{r}\dot{\theta} - r\sin\theta\cos\theta\,\dot{\varphi}^2 \\
+                  \gamma_\varphi = r\sin\theta\,\ddot{\varphi} + 2\dot{r}\sin\theta\,\dot{\varphi} + 2r\cos\theta\,\dot{\theta}\dot{\varphi}
+                \end{cases}
+              \]
+            </div>
+            <div class="method-box">
+              <div class="block-kicker">Méthode de calcul</div>
+              <ul>
+                <li>Pour un parallèle terrestre (\(r=R_T, \theta=\theta_0\) constants) : \(\rho = R_T\sin\theta_0\), donc \(\vec{V} = R_T\sin\theta_0\dot{\varphi}\vec{e}_\varphi\) et \(\vec{\gamma} = -\rho\dot{\varphi}^2\vec{e}_\rho\) (centripète vers l'axe).</li>
+                <li>Si \(\varphi = \varphi_0\) (plan vertical fixe) : on retrouve le cas polaire dans \((\vec{e}_r, \vec{e}_\theta)\).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="proof-wrap">
+            <button type="button" class="proof-toggle" onclick="toggleProof(this)">Afficher la démonstration détaillée</button>
+            <div class="proof-content">
+              <div class="proof-step"><span class="proof-step-num">Étape 1 (Vitesse).</span> À partir de \(\overrightarrow{OM} = r\vec{e}_r\), on dérive : \(\vec{V} = \dot{r}\vec{e}_r + r\left.\frac{d\vec{e}_r}{dt}\right|_{\mathcal{R}}\). En remplaçant \(\frac{d\vec{e}_r}{dt} = \dot{\theta}\vec{e}_\theta + \dot{\varphi}\sin\theta\,\vec{e}_\varphi\) (R2.4), on trouve \(\vec{V} = \dot{r}\vec{e}_r + r\dot{\theta}\vec{e}_\theta + r\sin\theta\dot{\varphi}\vec{e}_\varphi\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 2 (Accélération).</span> On dérive \(\vec{V}\) en appliquant les trois dérivées de la base sphérique (R2.4) :
+                \(\dot{r}\vec{e}_r \mapsto \ddot{r}\vec{e}_r + \dot{r}(\dot{\theta}\vec{e}_\theta + \dot{\varphi}\sin\theta\,\vec{e}_\varphi)\),
+                \(r\dot{\theta}\vec{e}_\theta \mapsto (\dot{r}\dot{\theta}+r\ddot{\theta})\vec{e}_\theta + r\dot{\theta}(-\dot{\theta}\vec{e}_r + \dot{\varphi}\cos\theta\,\vec{e}_\varphi)\),
+                \(r\sin\theta\dot{\varphi}\vec{e}_\varphi \mapsto \frac{d}{dt}(r\sin\theta\dot{\varphi})\vec{e}_\varphi + r\sin\theta\dot{\varphi}[-\dot{\varphi}(\sin\theta\vec{e}_r + \cos\theta\vec{e}_\theta)]\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 3 (Projection).</span> En regroupant les coefficients selon \(\vec{e}_r, \vec{e}_\theta, \vec{e}_\varphi\), on retrouve exactement les trois composantes \(\gamma_r, \gamma_\theta, \gamma_\varphi\).</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- R3.4 -->
+        <article class="formula-card" id="card-r3-4">
+          <div class="formula-head">
+            <div class="formula-title-wrap">
+              <span class="index-num">R3.4</span>
+              <div>
+                <h3 class="formula-title">Base intrinsèque de Frenet et rayon de courbure</h3>
+                <span class="formula-tag">Accélérations tangentielle &amp; normale · Cours Ch.3</span>
+              </div>
+            </div>
+            <button type="button" class="btn-mastered" data-rel="r3-4" onclick="toggleMastered('r3-4', this)">À réviser</button>
+          </div>
+          <div class="formula-body">
+            <div class="relation-box">
+              <div class="block-kicker">Relation à mémoriser</div>
+              \[
+                \vec{V} = v\,\vec{\tau}, \qquad \vec{\gamma} = \gamma_T\,\vec{\tau} + \gamma_N\,\vec{n} = \frac{dv}{dt}\,\vec{\tau} + \frac{v^2}{R_c}\,\vec{n}
+              \]
+              \[
+                R_c = \frac{\|\vec{V}\|^3}{\|\vec{V}\wedge\vec{\gamma}\|}, \qquad \gamma^2 = \gamma_T^2 + \gamma_N^2
+              \]
+            </div>
+            <div class="method-box">
+              <div class="block-kicker">Méthode de calcul</div>
+              <ol>
+                <li>Calculer \(v = \|\vec{V}\|\) et dériver \(\gamma_T = \frac{dv}{dt}\) (ou \(\gamma_T = \frac{\vec{V}\cdot\vec{\gamma}}{v}\)).</li>
+                <li>En déduire \(\gamma_N = \sqrt{\|\vec{\gamma}\|^2 - \gamma_T^2}\) (toujours \(\ge 0\)).</li>
+                <li>Calculer le rayon de courbure par \(R_c = \frac{v^2}{\gamma_N}\) ou directement \(R_c = \frac{\|\vec{V}\|^3}{\|\vec{V}\wedge\vec{\gamma}\|}\).</li>
+              </ol>
+            </div>
+          </div>
+          <div class="proof-wrap">
+            <button type="button" class="proof-toggle" onclick="toggleProof(this)">Afficher la démonstration détaillée</button>
+            <div class="proof-content">
+              <div class="proof-step"><span class="proof-step-num">Étape 1 (Abscisse curviligne).</span> On note \(s(t)\) l'abscisse curviligne, avec \(\vec{\tau} = \frac{d\overrightarrow{OM}}{ds}\) unitaire tangent orienté dans le sens du mouvement, d'où \(\vec{V} = \frac{ds}{dt}\vec{\tau} = v\vec{\tau}\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 2 (Dérivation de \(\vec{\tau}\)).</span> Comme \(\|\vec{\tau}\|=1\), \(\frac{d\vec{\tau}}{ds}\) lui est orthogonal et dirigé vers la concavité : par définition de la normale principale \(\vec{n}\) et du rayon de courbure \(R_c\), \(\frac{d\vec{\tau}}{ds} = \frac{1}{R_c}\vec{n}\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 3 (Accélération et \(R_c\)).</span> \(\vec{\gamma} = \frac{dv}{dt}\vec{\tau} + v\frac{d\vec{\tau}}{ds}\frac{ds}{dt} = \frac{dv}{dt}\vec{\tau} + \frac{v^2}{R_c}\vec{n}\). Ensuite, \(\vec{V}\wedge\vec{\gamma} = (v\vec{\tau})\wedge\left(\frac{dv}{dt}\vec{\tau} + \frac{v^2}{R_c}\vec{n}\right) = \frac{v^3}{R_c}(\vec{\tau}\wedge\vec{n})\). Comme \(\|\vec{\tau}\wedge\vec{n}\|=1\), on isole \(R_c = \frac{v^3}{\|\vec{V}\wedge\vec{\gamma}\|}\).</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- LABO 2 : SIMULATEUR CINEMATIQUE & FRENET -->
+      <div class="lab-card" id="lab-frenet">
+        <div class="lab-header">
+          <div>
+            <div class="aside-title">Laboratoire interactif 02 · Chapitre 3 &amp; TD Série 2</div>
+            <h3 class="formula-title">Simulateur Cinématique : Vitesse, Accélération et Base de Frenet</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="btn-frenet-play" onclick="toggleFrenetPlay()">
+              <i data-lucide="play" aria-hidden="true"></i> Animer
+            </button>
+          </div>
+        </div>
+        <div class="lab-grid">
+          <div class="viz-frame" style="min-height: 360px;">
+            <canvas id="canvas-frenet" width="540" height="360" aria-label="Animation trajectoire et vecteurs vitesse et accélération"></canvas>
+          </div>
+          <div class="controls-panel">
+            <div class="field-group">
+              <label for="select-traj">Trajectoire du cours / TD</label>
+              <select id="select-traj" onchange="changeFrenetTraj()">
+                <option value="cycloid">Valve de roue — Cycloïde (Cours Ch.3)</option>
+                <option value="polar">Cercle polaire ρ = d cos(ωt), φ = ωt (TD Série 2)</option>
+                <option value="circle">Mouvement circulaire non uniforme (θ = ωt + αt²/2)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="slider-frenet-t">Paramètre temporel ωt (rad)</label>
+                <span class="mono-readout" id="val-frenet-t">1.20 rad</span>
+              </div>
+              <input type="range" id="slider-frenet-t" min="0.1" max="6.28" step="0.02" value="1.20" oninput="onFrenetSlider(this.value)">
+            </div>
+            <div class="readout-grid">
+              <div class="readout-tile">
+                <div class="r-label">Vitesse ||V||</div>
+                <div class="r-val" id="ro-frenet-v">—</div>
+              </div>
+              <div class="readout-tile">
+                <div class="r-label">Accél. γT / γN</div>
+                <div class="r-val" id="ro-frenet-atn">—</div>
+              </div>
+              <div class="readout-tile">
+                <div class="r-label">Rayon Rc</div>
+                <div class="r-val" id="ro-frenet-rc">—</div>
+              </div>
+              <div class="readout-tile">
+                <div class="r-label">Allure (V·γ)</div>
+                <div class="r-val" id="ro-frenet-allure">—</div>
+              </div>
+            </div>
+            <div class="aside-box" style="margin-top: 0;">
+              <div class="aside-title">Légende &amp; Lecture physique</div>
+              <p id="frenet-note" style="margin: 0; font-size: 0.88rem;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PARTIE II : CHAPITRE 4 -->
+    <!-- ================================================================ -->
+    <section id="chap-4" class="chapter-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Partie II · Chapitre 04</span>
+            <span class="dossier-meta">Cinématique relative</span>
+          </div>
+          <span class="dossier-meta">2 relations fondamentales</span>
+        </div>
+        <h2 class="section-title">Changement de référentiel : vitesses et accélérations composées</h2>
+        <p class="section-deck">Relier le mouvement absolu dans \(\mathcal{R}\) au mouvement relatif dans \(\mathcal{R}'\) grâce aux grandeurs d'entraînement (point coïncident) et à l'accélération de Coriolis.</p>
+      </div>
+
+      <div class="formula-stack">
+        <!-- R4.1 -->
+        <article class="formula-card" id="card-r4-1">
+          <div class="formula-head">
+            <div class="formula-title-wrap">
+              <span class="index-num">R4.1</span>
+              <div>
+                <h3 class="formula-title">Loi de composition des vitesses</h3>
+                <span class="formula-tag">Vitesse absolue, relative &amp; d'entraînement · Cours Ch.4</span>
+              </div>
+            </div>
+            <button type="button" class="btn-mastered" data-rel="r4-1" onclick="toggleMastered('r4-1', this)">À réviser</button>
+          </div>
+          <div class="formula-body">
+            <div class="relation-box">
+              <div class="block-kicker">Relation à mémoriser</div>
+              \[
+                \vec{V}_a(M/\mathcal{R}) = \vec{V}_r(M/\mathcal{R}') + \vec{V}_e(M; \mathcal{R}'/\mathcal{R})
+              \]
+              \[
+                \vec{V}_e(M; \mathcal{R}'/\mathcal{R}) = \vec{V}(O'/\mathcal{R}) + \vec{\Omega}(\mathcal{R}'/\mathcal{R})\wedge\overrightarrow{O'M}
+              \]
+            </div>
+            <div class="method-box">
+              <div class="block-kicker">Méthode de calcul</div>
+              <ol>
+                <li>Identifier \(\mathcal{R}\) (absolu), \(\mathcal{R}'\) (relatif) et le vecteur rotation \(\vec{\Omega}(\mathcal{R}'/\mathcal{R})\). Attention : \(\vec{\Omega}\) décrit la rotation des <strong>axes</strong> de \(\mathcal{R}'\), pas la trajectoire de \(O'\).</li>
+                <li>Calculer \(\vec{V}_r = \left.\frac{d\overrightarrow{O'M}}{dt}\right|_{\mathcal{R}'}\) (en dérivant seulement les coordonnées dans \(\mathcal{R}'\)).</li>
+                <li>Calculer \(\vec{V}_e\) = vitesse dans \(\mathcal{R}\) du point fixe de \(\mathcal{R}'\) coïncidant avec \(M\) à l'instant \(t\).</li>
+              </ol>
+            </div>
+          </div>
+          <div class="proof-wrap">
+            <button type="button" class="proof-toggle" onclick="toggleProof(this)">Afficher la démonstration détaillée</button>
+            <div class="proof-content">
+              <div class="proof-step"><span class="proof-step-num">Étape 1.</span> Par la relation de Chasles, \(\overrightarrow{OM} = \overrightarrow{OO'} + \overrightarrow{O'M}\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 2.</span> Dérivons dans le référentiel absolu \(\mathcal{R}\) :
+              \[
+                \vec{V}_a(M/\mathcal{R}) = \left.\frac{d\overrightarrow{OO'}}{dt}\right|_{\mathcal{R}} + \left.\frac{d\overrightarrow{O'M}}{dt}\right|_{\mathcal{R}}.
+              \]</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 3.</span> Appliquons la formule de dérivation composée (R2.1) à \(\overrightarrow{O'M}\) :
+              \[
+                \left.\frac{d\overrightarrow{O'M}}{dt}\right|_{\mathcal{R}} = \left.\frac{d\overrightarrow{O'M}}{dt}\right|_{\mathcal{R}'} + \vec{\Omega}(\mathcal{R}'/\mathcal{R})\wedge\overrightarrow{O'M}.
+              \]
+              En identifiant \(\vec{V}_r = \left.\frac{d\overrightarrow{O'M}}{dt}\right|_{\mathcal{R}'}\) et \(\vec{V}_e = \vec{V}(O'/\mathcal{R}) + \vec{\Omega}(\mathcal{R}'/\mathcal{R})\wedge\overrightarrow{O'M}\), on obtient \(\vec{V}_a = \vec{V}_r + \vec{V}_e\).</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- R4.2 -->
+        <article class="formula-card" id="card-r4-2">
+          <div class="formula-head">
+            <div class="formula-title-wrap">
+              <span class="index-num">R4.2</span>
+              <div>
+                <h3 class="formula-title">Loi de composition des accélérations et accélération de Coriolis</h3>
+                <span class="formula-tag">Entraînement &amp; Coriolis · Cours Ch.4 &amp; TD</span>
+              </div>
+            </div>
+            <button type="button" class="btn-mastered" data-rel="r4-2" onclick="toggleMastered('r4-2', this)">À réviser</button>
+          </div>
+          <div class="formula-body">
+            <div class="relation-box">
+              <div class="block-kicker">Relation à mémoriser</div>
+              \[
+                \vec{\gamma}_a(M/\mathcal{R}) = \vec{\gamma}_r(M/\mathcal{R}') + \vec{\gamma}_e(M; \mathcal{R}'/\mathcal{R}) + \vec{\gamma}_c(M; \mathcal{R}'/\mathcal{R})
+              \]
+              \[
+                \vec{\gamma}_e = \vec{\gamma}(O'/\mathcal{R}) + \left.\frac{d\vec{\Omega}}{dt}\right|_{\mathcal{R}}\wedge\overrightarrow{O'M} + \vec{\Omega}\wedge(\vec{\Omega}\wedge\overrightarrow{O'M}), \qquad
+                \vec{\gamma}_c = 2\,\vec{\Omega}(\mathcal{R}'/\mathcal{R})\wedge\vec{V}_r
+              \]
+            </div>
+            <div class="method-box">
+              <div class="block-kicker">Méthode de calcul</div>
+              <ul>
+                <li><strong>Si \(\mathcal{R}'\) est en translation</strong> (\(\vec{\Omega}=\vec{0}\)) : \(\vec{\gamma}_e = \vec{\gamma}(O'/\mathcal{R})\) et \(\vec{\gamma}_c = \vec{0}\).</li>
+                <li><strong>Si translation rectiligne uniforme</strong> : \(\vec{\gamma}_e = \vec{0} \implies \vec{\gamma}_a = \vec{\gamma}_r\) (invariance galiléenne).</li>
+                <li><strong>Si rotation uniforme autour d'un axe fixe</strong> (\(\vec{\Omega}=\omega\vec{k}\) cte, \(O=O'\)) : \(\vec{\gamma}_e = -\omega^2\overrightarrow{HM}\) (centripète, où \(H\) est le projeté de \(M\) sur l'axe).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="proof-wrap">
+            <button type="button" class="proof-toggle" onclick="toggleProof(this)">Afficher la démonstration détaillée</button>
+            <div class="proof-content">
+              <div class="proof-step"><span class="proof-step-num">Étape 1.</span> On dérive \(\vec{V}_a = \vec{V}_r + \vec{V}(O'/\mathcal{R}) + \vec{\Omega}\wedge\overrightarrow{O'M}\) dans \(\mathcal{R}\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 2.</span> Dérivée de \(\vec{V}_r\) dans \(\mathcal{R}\) par (R2.1) : \(\left.\frac{d\vec{V}_r}{dt}\right|_{\mathcal{R}} = \vec{\gamma}_r + \vec{\Omega}\wedge\vec{V}_r\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 3.</span> Dérivée de \(\vec{\Omega}\wedge\overrightarrow{O'M}\) dans \(\mathcal{R}\) :
+              \[
+                \left.\frac{d\vec{\Omega}}{dt}\right|_{\mathcal{R}}\wedge\overrightarrow{O'M} + \vec{\Omega}\wedge\left(\left.\frac{d\overrightarrow{O'M}}{dt}\right|_{\mathcal{R}}\right) = \left.\frac{d\vec{\Omega}}{dt}\right|_{\mathcal{R}}\wedge\overrightarrow{O'M} + \vec{\Omega}\wedge\left(\vec{V}_r + \vec{\Omega}\wedge\overrightarrow{O'M}\right).
+              \]</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 4.</span> En additionnant \(\vec{\gamma}(O'/\mathcal{R})\), les deux termes \(\vec{\Omega}\wedge\vec{V}_r\) s'additionnent pour donner \(\vec{\gamma}_c = 2\vec{\Omega}\wedge\vec{V}_r\), et le reste forme \(\vec{\gamma}_e\).</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PARTIE III : CHAPITRE 5 -->
+    <!-- ================================================================ -->
+    <section id="chap-5" class="chapter-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Partie III · Chapitre 05</span>
+            <span class="dossier-meta">Dynamique newtonienne</span>
+          </div>
+          <span class="dossier-meta">2 relations + Laboratoire interactif</span>
+        </div>
+        <h2 class="section-title">Lois de Newton et dynamique en référentiel non galiléen</h2>
+        <p class="section-deck">« Dynamique = cinématique + forces ». Un équilibre dans un référentiel accéléré \(\mathcal{R}'\) n'est pas un repos dans le référentiel galiléen \(\mathcal{R}\).</p>
+      </div>
+
+      <div class="formula-stack">
+        <!-- R5.1 -->
+        <article class="formula-card" id="card-r5-1">
+          <div class="formula-head">
+            <div class="formula-title-wrap">
+              <span class="index-num">R5.1</span>
+              <div>
+                <h3 class="formula-title">Les trois lois de Newton et le PFD en référentiel galiléen</h3>
+                <span class="formula-tag">Quantité de mouvement · Cours Ch.5</span>
+              </div>
+            </div>
+            <button type="button" class="btn-mastered" data-rel="r5-1" onclick="toggleMastered('r5-1', this)">À réviser</button>
+          </div>
+          <div class="formula-body">
+            <div class="relation-box">
+              <div class="block-kicker">Relation à mémoriser</div>
+              \[
+                \vec{p}(M/\mathcal{R}) = m\vec{V}(M/\mathcal{R}), \qquad
+                \left.\frac{d\vec{p}(M/\mathcal{R}_G)}{dt}\right|_{\mathcal{R}_G} = \sum \vec{F}_{\text{ext}} \stackrel{m=\text{cte}}{=} m\,\vec{\gamma}(M/\mathcal{R}_G)
+              \]
+              \[
+                \text{Actions réciproques : } \vec{F}_{A\to B} = -\vec{F}_{B\to A}
+              \]
+            </div>
+            <div class="method-box">
+              <div class="block-kicker">Méthode de calcul</div>
+              <ol>
+                <li>Définir le <strong>système</strong> \(\{M\}\) et le <strong>référentiel d'étude</strong> (vérifier s'il est galiléen).</li>
+                <li>Faire le <strong>bilan des forces extérieures</strong> (à distance + contact/liaison) sans inventer de force fictive si \(\mathcal{R}\) est galiléen.</li>
+                <li>Écrire le PFD vectoriel, puis <strong>projeter sur la base choisie</strong> pour obtenir les équations différentielles et les réactions de liaison.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="proof-wrap">
+            <button type="button" class="proof-toggle" onclick="toggleProof(this)">Afficher l'interprétation physique détaillée</button>
+            <div class="proof-content">
+              <div class="proof-step"><span class="proof-step-num">Loi 1 (Principe d'inertie).</span> Il existe des référentiels dits galiléens dans lesquels tout point matériel isolé (\(\sum\vec{F}_{\text{ext}}=\vec{0}\)) possède un vecteur vitesse constant (repos ou mouvement rectiligne uniforme). Tout référentiel en translation rectiligne uniforme par rapport à un galiléen est aussi galiléen (car \(\vec{\gamma}_a=\vec{\gamma}_r\)).</div>
+              <div class="proof-step"><span class="proof-step-num">Loi 2 (PFD).</span> Le PFD est une loi physique fondamentale postulée par Newton (on ne la démontre pas depuis la cinématique ; tous les théorèmes généraux en découlent). À masse constante, \(\frac{d(m\vec{V})}{dt} = m\vec{\gamma}\). Une vitesse non nulle ne nécessite donc pas de force résultante : la force modifie la <em>variation</em> du vecteur vitesse (norme et/ou direction).</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- R5.2 -->
+        <article class="formula-card" id="card-r5-2">
+          <div class="formula-head">
+            <div class="formula-title-wrap">
+              <span class="index-num">R5.2</span>
+              <div>
+                <h3 class="formula-title">PFD en référentiel non galiléen et forces d'inertie</h3>
+                <span class="formula-tag">Entraînement, Coriolis &amp; Pesanteur effective · Cours Ch.5</span>
+              </div>
+            </div>
+            <button type="button" class="btn-mastered" data-rel="r5-2" onclick="toggleMastered('r5-2', this)">À réviser</button>
+          </div>
+          <div class="formula-body">
+            <div class="relation-box">
+              <div class="block-kicker">Relation à mémoriser</div>
+              \[
+                m\,\vec{\gamma}_r(M/\mathcal{R}') = \sum \vec{F}_{\text{ext}} + \vec{F}_{ie} + \vec{F}_{ic}
+              \]
+              \[
+                \vec{F}_{ie} = -m\,\vec{\gamma}_e(M;\mathcal{R}'/\mathcal{R}_G), \qquad \vec{F}_{ic} = -m\,\vec{\gamma}_c = -2m\,\vec{\Omega}(\mathcal{R}'/\mathcal{R}_G)\wedge\vec{V}_r
+              \]
+              \[
+                \text{Support accéléré } (\vec{\gamma}_e = a\vec{j}) : \quad \vec{g}_{\text{eff}} = \vec{g} - a\vec{j}, \quad \theta_e = -\arctan\!\left(\frac{a}{g}\right)
+              \]
+            </div>
+            <div class="method-box">
+              <div class="block-kicker">Méthode de calcul</div>
+              <ol>
+                <li>Toujours partir du PFD valable dans le référentiel galiléen \(\mathcal{R}_G\).</li>
+                <li>Substituer \(\vec{\gamma}_a = \vec{\gamma}_r + \vec{\gamma}_e + \vec{\gamma}_c\).</li>
+                <li>À l'équilibre relatif dans \(\mathcal{R}'\) (\(\vec{V}_r=\vec{0}, \vec{\gamma}_r=\vec{0}\)), \(\vec{F}_{ic} = \vec{0}\) : résoudre \(\sum \vec{F}_{\text{ext}} + \vec{F}_{ie} = \vec{0}\).</li>
+              </ol>
+            </div>
+          </div>
+          <div class="proof-wrap">
+            <button type="button" class="proof-toggle" onclick="toggleProof(this)">Afficher la démonstration détaillée</button>
+            <div class="proof-content">
+              <div class="proof-step"><span class="proof-step-num">Étape 1 (Passage de \(\mathcal{R}_G\) à \(\mathcal{R}'\)).</span> Dans \(\mathcal{R}_G\) galiléen, \(m\vec{\gamma}_a = \sum\vec{F}_{\text{ext}}\). En utilisant la loi de composition des accélérations (R4.2), \(m(\vec{\gamma}_r + \vec{\gamma}_e + \vec{\gamma}_c) = \sum\vec{F}_{\text{ext}}\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 2 (Forces fictives).</span> En isolant \(m\vec{\gamma}_r\), il vient \(m\vec{\gamma}_r = \sum\vec{F}_{\text{ext}} - m\vec{\gamma}_e - m\vec{\gamma}_c = \sum\vec{F}_{\text{ext}} + \vec{F}_{ie} + \vec{F}_{ic}\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 3 (Application au pendule sur support accéléré, Fig. 5.4).</span> Avec l'axe vertical descendant \(\vec{i}\) et l'axe horizontal \(\vec{j}\) (\(\vec{\gamma}_e = a\vec{j}\)), l'équilibre relatif donne \(\vec{T}_e + m\vec{g}_{\text{eff}} = \vec{0}\) où \(\vec{g}_{\text{eff}} = g\vec{i} - a\vec{j}\). En projetant sur \(\vec{e}_\theta = -\sin\theta\,\vec{i} + \cos\theta\,\vec{j}\), on obtient \(g\sin\theta_e + a\cos\theta_e = 0 \implies \theta_e = -\arctan(a/g)\) et \(T_e = m\sqrt{g^2+a^2}\).</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- LABO 3 : PENDULE ACCELERE & TRAIN -->
+      <div class="lab-card" id="lab-non-gal">
+        <div class="lab-header">
+          <div>
+            <div class="aside-title">Laboratoire interactif 03 · Chapitres 4 &amp; 5</div>
+            <h3 class="formula-title">Référentiel non galiléen : Pendule accéléré &amp; Bille lâchée dans un train</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-secondary is-active" id="btn-ng-pend" onclick="setNgMode('pendulum')">Pendule sur support accéléré (Fig. 5.4)</button>
+            <button type="button" class="btn-secondary" id="btn-ng-train" onclick="setNgMode('train')">Bille lâchée dans un train (Fig. 4.8)</button>
+          </div>
+        </div>
+        <div class="lab-grid">
+          <div class="viz-frame" style="min-height: 340px;">
+            <svg id="svg-nongal" viewBox="0 0 460 310" aria-label="Comparaison référentiel galiléen vs non galiléen"></svg>
+          </div>
+          <div class="controls-panel">
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="slider-ng-a">Accélération horizontale a du support (m/s²)</label>
+                <span class="mono-readout" id="val-ng-a">4.0 m/s²</span>
+              </div>
+              <input type="range" id="slider-ng-a" min="-10" max="10" step="0.2" value="4.0" oninput="updateNgViz()">
+            </div>
+            <div class="field-group" id="ng-train-time-group" style="display: none;">
+              <div class="field-label-row">
+                <label for="slider-ng-t">Temps de chute t (s)</label>
+                <span class="mono-readout" id="val-ng-t">0.60 s</span>
+              </div>
+              <input type="range" id="slider-ng-t" min="0" max="0.9" step="0.02" value="0.60" oninput="updateNgViz()">
+            </div>
+            <div class="readout-grid" id="ng-readouts"></div>
+            <div class="aside-box" style="margin-top: 0;">
+              <div class="aside-title">Comparaison des deux référentiels</div>
+              <p id="ng-insight" style="margin: 0; font-size: 0.88rem;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PARTIE III : CHAPITRE 6 -->
+    <!-- ================================================================ -->
+    <section id="chap-6" class="chapter-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Partie III · Chapitre 06</span>
+            <span class="dossier-meta">Théorèmes généraux</span>
+          </div>
+          <span class="dossier-meta">3 relations + Laboratoire potentiel</span>
+        </div>
+        <h2 class="section-title">Moment cinétique, énergie cinétique, énergie mécanique et stabilité</h2>
+        <p class="section-deck">Déduire les équations du mouvement sans introduire les forces de liaison inconnues (tension, réaction normale) et étudier la stabilité des équilibres.</p>
+      </div>
+
+      <div class="formula-stack">
+        <!-- R6.1 -->
+        <article class="formula-card" id="card-r6-1">
+          <div class="formula-head">
+            <div class="formula-title-wrap">
+              <span class="index-num">R6.1</span>
+              <div>
+                <h3 class="formula-title">Théorème du Moment Cinétique (TMC) en un point fixe</h3>
+                <span class="formula-tag">Éliminer une liaison · Cours Ch.6 &amp; TD</span>
+              </div>
+            </div>
+            <button type="button" class="btn-mastered" data-rel="r6-1" onclick="toggleMastered('r6-1', this)">À réviser</button>
+          </div>
+          <div class="formula-body">
+            <div class="relation-box">
+              <div class="block-kicker">Relation à mémoriser</div>
+              \[
+                \vec{\sigma}_O(M/\mathcal{R}) = \overrightarrow{OM}\wedge m\vec{V}(M/\mathcal{R})
+              \]
+              \[
+                O\text{ fixe dans }\mathcal{R}_G : \quad \left.\frac{d\vec{\sigma}_O(M/\mathcal{R}_G)}{dt}\right|_{\mathcal{R}_G} = \sum \overrightarrow{M}_O(\vec{F}_{\text{ext}}/\mathcal{R}_G)
+              \]
+              \[
+                \text{Force centrale en }O \implies \overrightarrow{M}_O(\vec{F}) = \vec{0} \implies \vec{\sigma}_O = \overrightarrow{\text{cte}}
+              \]
+            </div>
+            <div class="method-box">
+              <div class="block-kicker">Méthode de calcul</div>
+              <ol>
+                <li>Choisir le point \(O\) <strong>fixe dans le référentiel d'étude</strong> là où passe la force inconnue (ex. pivot du pendule pour annuler \(\overrightarrow{M}_O(\vec{T})\)).</li>
+                <li>Si \(\mathcal{R}'\) est non galiléen (ex. support accéléré en \(O'\)), ajouter le moment des forces d'inertie \(\overrightarrow{M}_{O'}(\vec{F}_{ie}) + \overrightarrow{M}_{O'}(\vec{F}_{ic})\).</li>
+                <li>Pour le pendule simple : \(\vec{\sigma}_O = m\ell^2\dot{\theta}\vec{k}\) et \(\overrightarrow{M}_O(\vec{P}) = -mg\ell\sin\theta\,\vec{k} \implies \ell\ddot{\theta}+g\sin\theta = 0\).</li>
+              </ol>
+            </div>
+          </div>
+          <div class="proof-wrap">
+            <button type="button" class="proof-toggle" onclick="toggleProof(this)">Afficher la démonstration détaillée</button>
+            <div class="proof-content">
+              <div class="proof-step"><span class="proof-step-num">Étape 1.</span> Dérivons \(\vec{\sigma}_O = \overrightarrow{OM}\wedge m\vec{V}(M/\mathcal{R}_G)\) par rapport au temps dans \(\mathcal{R}_G\) lorsque \(O\) est fixe dans \(\mathcal{R}_G\) (\(\left.\frac{d\overrightarrow{OM}}{dt}\right|_{\mathcal{R}_G} = \vec{V}\)) :
+              \[
+                \left.\frac{d\vec{\sigma}_O}{dt}\right|_{\mathcal{R}_G} = \underbrace{\vec{V}\wedge m\vec{V}}_{\vec{0}} + \overrightarrow{OM}\wedge m\vec{\gamma}(M/\mathcal{R}_G).
+              \]</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 2.</span> D'après le PFD dans \(\mathcal{R}_G\), \(m\vec{\gamma}(M/\mathcal{R}_G) = \sum \vec{F}_{\text{ext}}\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 3.</span> Par linéarité du produit vectoriel :
+              \[
+                \left.\frac{d\vec{\sigma}_O}{dt}\right|_{\mathcal{R}_G} = \overrightarrow{OM}\wedge \sum \vec{F}_{\text{ext}} = \sum \overrightarrow{M}_O(\vec{F}_{\text{ext}}).
+              \]
+              Dans le cas du pendule à support accéléré (\(\vec{F}_{ie} = -m\ddot{X}\vec{j}\)), on ajoute \(\overrightarrow{M}_{O'}(\vec{F}_{ie}) = -m\ell\ddot{X}\cos\theta\,\vec{k}\), d'où \(\ell\ddot{\theta}+g\sin\theta+\ddot{X}\cos\theta = 0\).</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- R6.2 -->
+        <article class="formula-card" id="card-r6-2">
+          <div class="formula-head">
+            <div class="formula-title-wrap">
+              <span class="index-num">R6.2</span>
+              <div>
+                <h3 class="formula-title">Travail, puissance et Théorème de l'Énergie Cinétique (TEC)</h3>
+                <span class="formula-tag">Lien vitesse-travail · Cours Ch.6 &amp; TD</span>
+              </div>
+            </div>
+            <button type="button" class="btn-mastered" data-rel="r6-2" onclick="toggleMastered('r6-2', this)">À réviser</button>
+          </div>
+          <div class="formula-body">
+            <div class="relation-box">
+              <div class="block-kicker">Relation à mémoriser</div>
+              \[
+                E_c(M/\mathcal{R}) = \frac{1}{2}m\|\vec{V}(M/\mathcal{R})\|^2, \qquad
+                \mathcal{P}(\vec{F}/\mathcal{R}) = \vec{F}\cdot\vec{V}(M/\mathcal{R}), \qquad
+                \delta W = \vec{F}\cdot d\overrightarrow{OM}
+              \]
+              \[
+                \frac{dE_c(M/\mathcal{R})}{dt} = \sum \mathcal{P}(\vec{F}/\mathcal{R}) \iff \Delta E_c = E_{c,2} - E_{c,1} = \sum W_{1\to 2}(\vec{F}/\mathcal{R})
+              \]
+            </div>
+            <div class="method-box">
+              <div class="block-kicker">Méthode de calcul</div>
+              <ul>
+                <li><strong>Contrôle crucial du référentiel</strong> : calculer \(E_c\) et les puissances dans le <strong>même référentiel</strong> !</li>
+                <li>Une liaison sans frottement (\(\vec{T}, \vec{R}\)) a une puissance nulle dans le référentiel où le support est fixe (\(\mathcal{P}(\vec{R}/\mathcal{R}')=0\)), mais <strong>non nulle</strong> dans \(\mathcal{R}\) si le support bouge (\(\mathcal{P}(\vec{T}/\mathcal{R}) = -T\dot{X}\sin\theta\)).</li>
+                <li>En référentiel non galiléen \(\mathcal{R}'\), inclure \(\mathcal{P}(\vec{F}_{ie}/\mathcal{R}')\) ; la force de Coriolis travaille toujours à puissance nulle : \(\mathcal{P}(\vec{F}_{ic}/\mathcal{R}') = (-2m\vec{\Omega}\wedge\vec{V}_r)\cdot\vec{V}_r = 0\).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="proof-wrap">
+            <button type="button" class="proof-toggle" onclick="toggleProof(this)">Afficher la démonstration détaillée</button>
+            <div class="proof-content">
+              <div class="proof-step"><span class="proof-step-num">Étape 1.</span> Dérivons \(E_c(M/\mathcal{R}) = \frac{1}{2}m\,\vec{V}(M/\mathcal{R})\cdot\vec{V}(M/\mathcal{R})\) par rapport au temps dans \(\mathcal{R}\) :
+              \[
+                \frac{dE_c}{dt} = \frac{1}{2}m\left(2\,\vec{V}\cdot\vec{\gamma}\right) = m\vec{\gamma}(M/\mathcal{R})\cdot\vec{V}(M/\mathcal{R}).
+              \]</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 2.</span> Par le PFD (dans \(\mathcal{R}_G\), ou avec \(\vec{F}_{ie}+\vec{F}_{ic}\) dans \(\mathcal{R}'\)), \(m\vec{\gamma} = \sum\vec{F}_{\text{tot}}\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 3.</span> Donc \(\frac{dE_c}{dt} = \left(\sum\vec{F}_{\text{tot}}\right)\cdot\vec{V} = \sum\mathcal{P}(\vec{F}/\mathcal{R})\). En multipliant par \(dt\) et en intégrant entre deux instants \(t_1\) et \(t_2\), on obtient \(\Delta E_c = \sum W_{1\to 2}\).</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- R6.3 -->
+        <article class="formula-card" id="card-r6-3">
+          <div class="formula-head">
+            <div class="formula-title-wrap">
+              <span class="index-num">R6.3</span>
+              <div>
+                <h3 class="formula-title">Énergie potentielle, TEM et stabilité des équilibres</h3>
+                <span class="formula-tag">Conservation, potentiel effectif &amp; petites oscillations · Cours Ch.6</span>
+              </div>
+            </div>
+            <button type="button" class="btn-mastered" data-rel="r6-3" onclick="toggleMastered('r6-3', this)">À réviser</button>
+          </div>
+          <div class="formula-body">
+            <div class="relation-box">
+              <div class="block-kicker">Relation à mémoriser</div>
+              \[
+                \vec{F}_c = -\overrightarrow{\text{grad}}(E_p) \iff \delta W_c = -dE_p, \qquad E_m = E_c + E_p, \qquad \frac{dE_m}{dt} = \sum \mathcal{P}_{\text{non-cons.}}
+              \]
+              \[
+                \text{Équilibre : } U'(\theta_e) = 0, \qquad \text{Stable si } U''(\theta_e) \gt 0, \qquad \omega_e = \sqrt{\frac{g_{\text{eff}}}{\ell}}
+              \]
+              \[
+                \text{Cerceau tournant dans }\mathcal{R}' : \quad U(\theta) = mga(1-\cos\theta) - \frac{1}{2}ma^2\omega^2\sin^2\theta
+              \]
+            </div>
+            <div class="method-box">
+              <div class="block-kicker">Méthode de calcul</div>
+              <ol>
+                <li>Calculer \(E_p\) par intégration de \(dE_p = -\vec{F}\cdot d\overrightarrow{OM}\) (ex. pesanteur \(mgz\), ressort \(\frac{1}{2}k(x-x_0)^2\)).</li>
+                <li>Si toutes les forces non conservatives ont une puissance nulle (ex. réaction sans frottement dans \(\mathcal{R}'\)), \(E_m\) (ou l'intégrale première \(J = E_c + U\) dans \(\mathcal{R}'\)) est conservée.</li>
+                <li><strong>Lien avec \(\sigma_z\) sur le cerceau tournant</strong> : \(E_m(M/\mathcal{R}) - \omega\sigma_z = J = \text{cte}\), bien que \(E_m(M/\mathcal{R})\) ne se conserve pas (\(\frac{dE_m}{dt} = \mathcal{P}(\vec{R}/\mathcal{R}) = 2ma^2\omega^2\sin\theta\cos\theta\dot{\theta}\)).</li>
+              </ol>
+            </div>
+          </div>
+          <div class="proof-wrap">
+            <button type="button" class="proof-toggle" onclick="toggleProof(this)">Afficher la démonstration détaillée</button>
+            <div class="proof-content">
+              <div class="proof-step"><span class="proof-step-num">Étape 1 (TEM).</span> Séparons les forces en conservatives (\(\vec{F}_c = -\overrightarrow{\text{grad}}\,E_p\)) et non conservatives (\(\vec{F}_{nc}\)). Par le TEC, \(\frac{dE_c}{dt} = \sum \vec{F}_c\cdot\vec{V} + \sum\mathcal{P}_{nc}\). Or \(\vec{F}_c\cdot\vec{V} = -\overrightarrow{\text{grad}}(E_p)\cdot\frac{d\overrightarrow{OM}}{dt} = -\frac{dE_p}{dt}\) (lorsque \(E_p\) ne dépend pas explicitement de \(t\)). D'où \(\frac{d(E_c+E_p)}{dt} = \sum\mathcal{P}_{nc}\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 2 (Intégrale première du cerceau dans \(\mathcal{R}'\)).</span> Dans \(\mathcal{R}'\), \(E_c(M/\mathcal{R}') = \frac{1}{2}ma^2\dot{\theta}^2\), \(\mathcal{P}(\vec{P}/\mathcal{R}') = -mga\sin\theta\,\dot{\theta}\) et \(\mathcal{P}(\vec{F}_{ie}/\mathcal{R}') = ma^2\omega^2\sin\theta\cos\theta\,\dot{\theta}\), tandis que \(\mathcal{P}(\vec{R}/\mathcal{R}') = 0\) et \(\mathcal{P}(\vec{F}_{ic}/\mathcal{R}') = 0\).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 3 (Stabilité).</span> Comme \(\frac{d}{dt}(1-\cos\theta) = \sin\theta\dot{\theta}\) et \(\frac{d}{dt}(\sin^2\theta) = 2\sin\theta\cos\theta\dot{\theta}\), on intègre \(\frac{d}{dt}[\frac{1}{2}ma^2\dot{\theta}^2 + U(\theta)] = 0\). Au voisinage d'un équilibre \(\theta_e\) (\(U'(\theta_e)=0\)), un développement limité donne \(U(\theta) \simeq U(\theta_e) + \frac{1}{2}U''(\theta_e)\eta^2\) (\(\eta=\theta-\theta_e\)), d'où \(ma^2\ddot{\eta} + U''(\theta_e)\eta = 0\) : l'équilibre est oscillant stable ssi \(U''(\theta_e) \gt 0\).</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- LABO 4 : PUITS DE POTENTIEL DU CERCEAU TOURNANT -->
+      <div class="lab-card" id="lab-potential">
+        <div class="lab-header">
+          <div>
+            <div class="aside-title">Laboratoire interactif 04 · Chapitre 6</div>
+            <h3 class="formula-title">Puits de potentiel effectif \(U(\theta)\) : Bille sur un cerceau en rotation</h3>
+          </div>
+        </div>
+        <div class="lab-grid">
+          <div class="viz-frame" style="min-height: 340px;">
+            <svg id="svg-potential" viewBox="0 0 460 300" aria-label="Courbe d'énergie potentielle effective en fonction de thêta"></svg>
+          </div>
+          <div class="controls-panel">
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="slider-pot-omega">Vitesse de rotation ω (rad/s)</label>
+                <span class="mono-readout" id="val-pot-omega">4.5 rad/s</span>
+              </div>
+              <input type="range" id="slider-pot-omega" min="0" max="10" step="0.1" value="4.5" oninput="updatePotentialViz()">
+            </div>
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="slider-pot-a">Rayon du cerceau a (m)</label>
+                <span class="mono-readout" id="val-pot-a">0.40 m</span>
+              </div>
+              <input type="range" id="slider-pot-a" min="0.15" max="0.80" step="0.05" value="0.40" oninput="updatePotentialViz()">
+            </div>
+            <div class="readout-grid" id="pot-readouts"></div>
+            <div class="aside-box" style="margin-top: 0;">
+              <div class="aside-title">Analyse de bifurcation (\(\omega_c = \sqrt{g/a}\))</div>
+              <p id="pot-insight" style="margin: 0; font-size: 0.88rem;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TRAVAUX PRATIQUES : TP1 PENDULE SIMPLE -->
+    <!-- ================================================================ -->
+    <section id="tp-1" class="chapter-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Travaux Pratiques · TP1</span>
+            <span class="dossier-meta">Pendule simple &amp; Incertitudes</span>
+          </div>
+          <span class="dossier-meta">2 relations + Exploiteur expérimental</span>
+        </div>
+        <h2 class="section-title">TP1 : Le pendule simple, formule de Borda et propagation des incertitudes</h2>
+        <p class="section-deck">Déterminer l'intensité de la pesanteur \(g\) par deux méthodes complémentaires (faible amplitude vs extrapolation graphique des grandes amplitudes) et identifier la mesure à soigner en priorité.</p>
+      </div>
+
+      <div class="formula-stack">
+        <!-- R7.1 -->
+        <article class="formula-card" id="card-r7-1">
+          <div class="formula-head">
+            <div class="formula-title-wrap">
+              <span class="index-num">R7.1</span>
+              <div>
+                <h3 class="formula-title">Période des petites oscillations et formule approchée de Borda</h3>
+                <span class="formula-tag">Modèle du pendule · Fascicule TP1 (Parties III &amp; IV)</span>
+              </div>
+            </div>
+            <button type="button" class="btn-mastered" data-rel="r7-1" onclick="toggleMastered('r7-1', this)">À réviser</button>
+          </div>
+          <div class="formula-body">
+            <div class="relation-box">
+              <div class="block-kicker">Relation à mémoriser</div>
+              \[
+                \ell = L + \frac{D}{2}, \qquad T_0 = 2\pi\sqrt{\frac{\ell}{g}}, \qquad \omega_0 = \sqrt{\frac{g}{\ell}}
+              \]
+              \[
+                \text{Grandes amplitudes : } T \simeq T_0\left(1 + \frac{1}{4}\sin^2\frac{\theta_0}{2}\right) = a\,X + b \quad \text{avec } X = \sin^2\!\left(\frac{\theta_0}{2}\right)
+              \]
+            </div>
+            <div class="method-box">
+              <div class="block-kicker">Protocole expérimental (TP1)</div>
+              <ol>
+                <li>Mesurer \(\ell\) du point de suspension \(O\) au <strong>centre</strong> de la bille (\(\ell = L + r\), \(r = D/2\) au pied à coulisse).</li>
+                <li>Chronométrer \(t = 10T\) (divise l'incertitude de lecture par \(10\)) en déclenchant au <strong>passage par la position d'équilibre</strong> (vitesse maximale, instant mieux défini).</li>
+                <li>Manipulation 1 : \(\ell = 30{,}0\,\text{cm}, \theta_0 = 10^\circ \implies g_1 = \frac{4\pi^2\ell}{T_{\text{moy}}^2}\).</li>
+                <li>Manipulation 2 : \(\ell = 50{,}0\,\text{cm}, \theta_0 = 20^\circ, 30^\circ, 40^\circ \implies\) tracer \(T = f(X)\), lire l'ordonnée à l'origine \(b = T_0 \implies g_2 = \frac{4\pi^2\ell}{b^2}\).</li>
+              </ol>
+            </div>
+          </div>
+          <div class="proof-wrap">
+            <button type="button" class="proof-toggle" onclick="toggleProof(this)">Afficher la démonstration détaillée</button>
+            <div class="proof-content">
+              <div class="proof-step"><span class="proof-step-num">Étape 1 (Équation par l'énergie).</span> Dans \(\mathcal{R}\), \(E_m = \frac{1}{2}m\ell^2\dot{\theta}^2 + mg\ell(1-\cos\theta) = \text{cte}\). En dérivant par rapport au temps : \(m\ell^2\dot{\theta}\ddot{\theta} + mg\ell\sin\theta\,\dot{\theta} = 0\), d'où \(\ddot{\theta} + \frac{g}{\ell}\sin\theta = 0\) (indépendant de la masse \(m\)).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 2 (Petites oscillations).</span> Pour \(\theta \ll 1\,\text{rad}\), \(\sin\theta \simeq \theta\), donc \(\ddot{\theta} + \omega_0^2\theta = 0\) avec \(\omega_0 = \sqrt{g/\ell}\). La solution est sinusoïdale de période \(T_0 = \frac{2\pi}{\omega_0} = 2\pi\sqrt{\frac{\ell}{g}}\). À \(20^\circ\), l'approximation \(\sin\theta\simeq\theta\) fait \(2\%\) d'erreur sur la force, mais seulement \(0{,}8\%\) sur \(T\) (\(T/T_0 = 1{,}0077\)).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 3 (Grandes amplitudes).</span> Par conservation de \(E_m\) entre \(\theta_0\) et \(\theta\) : \(\dot{\theta}^2 = \frac{2g}{\ell}(\cos\theta - \cos\theta_0) = \frac{4g}{\ell}\left(\sin^2\frac{\theta_0}{2} - \sin^2\frac{\theta}{2}\right)\). L'intégration sur un quart de période avec \(\sin\frac{\theta}{2} = k\sin\psi\) (\(k=\sin\frac{\theta_0}{2}\)) donne l'intégrale elliptique \(T = T_0\left(1 + \frac{1}{4}k^2 + \frac{9}{64}k^4 + \dots\right)\), soit au premier ordre \(T \simeq T_0\left(1 + \frac{1}{4}\sin^2\frac{\theta_0}{2}\right)\).</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- R7.2 -->
+        <article class="formula-card" id="card-r7-2">
+          <div class="formula-head">
+            <div class="formula-title-wrap">
+              <span class="index-num">R7.2</span>
+              <div>
+                <h3 class="formula-title">Calcul d'incertitude en 4 étapes et méthode des droites extrêmes</h3>
+                <span class="formula-tag">Différentielle logarithmique &amp; \(T^2 = f(\ell)\) · Fascicule TP1 (Partie II)</span>
+              </div>
+            </div>
+            <button type="button" class="btn-mastered" data-rel="r7-2" onclick="toggleMastered('r7-2', this)">À réviser</button>
+          </div>
+          <div class="formula-body">
+            <div class="relation-box">
+              <div class="block-kicker">Relation à mémoriser</div>
+              \[
+                g = \frac{4\pi^2\ell}{T^2} \implies \frac{\Delta g}{g} = \frac{\Delta\ell}{\ell} + 2\frac{\Delta T}{T}, \qquad \Delta(T^2) = 2T\,\Delta T
+              \]
+              \[
+                \text{Droites extrêmes : } a = \frac{p_{\max} + p_{\min}}{2}, \qquad \Delta a = \frac{p_{\max} - p_{\min}}{2}
+              \]
+            </div>
+            <div class="method-box">
+              <div class="block-kicker">Méthode en 4 étapes</div>
+              <ol>
+                <li><strong>Logarithme</strong> : \(\ln g = \ln(4\pi^2) + \ln\ell - 2\ln T\).</li>
+                <li><strong>Différentielle</strong> : \(\frac{dg}{g} = \frac{d\ell}{\ell} - 2\frac{dT}{T}\).</li>
+                <li><strong>Majoration</strong> (inégalité triangulaire) : \(\frac{|dg|}{g} \le \frac{|d\ell|}{\ell} + 2\frac{|dT|}{T}\).</li>
+                <li><strong>Incertitude</strong> : \(\frac{\Delta g}{g} = \frac{\Delta\ell}{\ell} + 2\frac{\Delta T}{T}\). L'exposant \(2\) sur \(T\) rend l'incertitude sur la période prépondérante (souvent \(4\times\) celle sur \(\ell\)).</li>
+              </ol>
+            </div>
+          </div>
+          <div class="proof-wrap">
+            <button type="button" class="proof-toggle" onclick="toggleProof(this)">Afficher l'exemple chiffré &amp; justification (Table 8 du TP1)</button>
+            <div class="proof-content">
+              <div class="proof-step"><span class="proof-step-num">Étape 1 (Pourquoi 10 oscillations ?).</span> Si \(t = 10T = (12{,}68 \pm 0{,}06)\,\text{s}\), alors \(T = t/10 = 1{,}268\,\text{s}\) et \(\Delta T = \Delta t / 10 = 0{,}006\,\text{s}\). L'incertitude absolue est divisée par 10 tandis que l'incertitude relative \(\Delta T/T = \Delta t/t \simeq 0{,}5\%\) reste identique à celle sur \(10T\) (beaucoup plus faible que sur une seule période !).</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 2 (Droites extrêmes sur \(T^2 = f(\ell)\)).</span> Pour les 6 mesures de la Table 8 (\(\ell = 0{,}200\) à \(0{,}700\,\text{m}\)), la droite la plus pentue passant par l'origine est bloquée par le haut de la barre d'erreur en \(\ell=0{,}500\,\text{m}\) (\(p_{\max}\simeq 4{,}07\,\text{s}^2\text{m}^{-1}\)) et la moins pentue par le bas du point \(\ell=0{,}600\,\text{m}\) (\(p_{\min}\simeq 3{,}99\,\text{s}^2\text{m}^{-1}\)) : ce ne sont pas le premier et le dernier point qui les fixent !</div>
+              <div class="proof-step"><span class="proof-step-num">Étape 3 (Résultat).</span> \(a = 4{,}03 \pm 0{,}04\,\text{s}^2\text{m}^{-1}\), et comme \(a = 4\pi^2/g\), on obtient \(g = 39{,}48/4{,}03 = 9{,}80\,\text{m}\cdot\text{s}^{-2}\) avec \(\Delta g/g = \Delta a/a = 1{,}0\%\), soit \(g = (9{,}80 \pm 0{,}10)\,\text{m}\cdot\text{s}^{-2}\). Une droite qui ne passerait pas par l'origine révélerait l'oubli du rayon \(r\) de la bille.</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- LABO 5 : EXPLOITATION TP1 -->
+      <div class="lab-card" id="lab-tp1">
+        <div class="lab-header">
+          <div>
+            <div class="aside-title">Laboratoire interactif 05 · Fascicule TP1</div>
+            <h3 class="formula-title">Calculateur d'incertitudes (Manipulation 1) &amp; Graphe expérimental \(T^2 = f(\ell)\)</h3>
+          </div>
+        </div>
+        <div class="lab-grid">
+          <div>
+            <div class="viz-frame" style="min-height: 310px;">
+              <svg id="svg-tp1" viewBox="0 0 460 285" aria-label="Graphe T carré en fonction de la longueur avec droites extrêmes"></svg>
+            </div>
+            <p style="font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant); margin: var(--space-xs) 0 0 0;">
+              Données indicatives de la Table 8 (Fascicule TP1) : \(p_{\max} = 4{,}07\,\text{s}^2\text{m}^{-1}\), \(p_{\min} = 3{,}99\,\text{s}^2\text{m}^{-1} \implies g = (9{,}80 \pm 0{,}10)\,\text{m}\cdot\text{s}^{-2}\).
+            </p>
+          </div>
+          <div class="controls-panel">
+            <div class="aside-title" style="margin-bottom: 0;">Simulateur de Manipulation 1 (\(g_1 \pm \Delta g_1\))</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); align-items: end;">
+              <div class="field-group">
+                <label for="inp-tp-l">Longueur ℓ (cm)</label>
+                <input type="number" id="inp-tp-l" value="40.0" min="10" max="150" step="0.5" oninput="updateTpCalc()">
+              </div>
+              <div class="field-group">
+                <label for="inp-tp-dl">Incertitude Δℓ (cm)</label>
+                <input type="number" id="inp-tp-dl" value="0.1" min="0.01" max="2" step="0.05" oninput="updateTpCalc()">
+              </div>
+              <div class="field-group">
+                <label for="inp-tp-t10">Durée t = 10T (s)</label>
+                <input type="number" id="inp-tp-t10" value="12.68" min="3" max="30" step="0.01" oninput="updateTpCalc()">
+              </div>
+              <div class="field-group">
+                <label for="inp-tp-dt10">Incertitude Δt (s)</label>
+                <input type="number" id="inp-tp-dt10" value="0.06" min="0.01" max="1" step="0.01" oninput="updateTpCalc()">
+              </div>
+            </div>
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="slider-tp-theta">Amplitude initiale θ₀ (degrés — effet Borda)</label>
+                <span class="mono-readout" id="val-tp-theta">10°</span>
+              </div>
+              <input type="range" id="slider-tp-theta" min="5" max="45" step="5" value="10" oninput="updateTpCalc()">
+            </div>
+            <div class="readout-grid" id="tp-readouts"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SYNTHESE TD & QUIZ -->
+    <!-- ================================================================ -->
+    <section id="synthese-td" class="chapter-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Synthèse TD &amp; Auto-évaluation</span>
+            <span class="dossier-meta">Méthodologie &amp; Entraînement</span>
+          </div>
+          <span class="dossier-meta">Tableau décisionnel + 6 questions</span>
+        </div>
+        <h2 class="section-title">Choisir la loi qui répond à la question</h2>
+        <p class="section-deck">En exercice de TD comme en examen, le choix de l'outil évite des pages de calcul inutiles. Contrôlez toujours la condition d'application.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Outil / Théorème</th>
+              <th>Ce qu'il détermine directement</th>
+              <th>Condition à contrôler avant d'écrire</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>PFD projeté</strong></td>
+              <td>Équation du mouvement <em>et</em> forces de liaison inconnues (\(\vec{T}, \vec{R}\)).</td>
+              <td>Référentiel galiléen, ou ajout explicite des forces d'inertie \(\vec{F}_{ie} + \vec{F}_{ic}\).</td>
+            </tr>
+            <tr>
+              <td><strong>Moment cinétique (TMC)</strong></td>
+              <td>Évolution d'un moment ; élimine toute force passant par le point de calcul.</td>
+              <td>Point fixe dans le référentiel d'étude (sinon terme de transport supplémentaire).</td>
+            </tr>
+            <tr>
+              <td><strong>Énergie cinétique (TEC)</strong></td>
+              <td>Lien direct entre norme de la vitesse et travaux (sans passer par le temps \(t\)).</td>
+              <td>Évaluer \(E_c\) et toutes les puissances / travaux dans le <strong>même</strong> référentiel.</td>
+            </tr>
+            <tr>
+              <td><strong>Énergie mécanique (TEM)</strong></td>
+              <td>Intégrale première entre position et vitesse ; étude de stabilité d'équilibre.</td>
+              <td>Vérifier le potentiel choisi et que la puissance des forces non conservatives est nulle (ou connue).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- AUTO-EVALUATION -->
+      <div>
+        <h3 class="formula-title" style="margin-bottom: var(--space-sm);">Auto-évaluation transversale (Cours, TD &amp; TP)</h3>
+        <div class="quiz-grid" id="quiz-container"></div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      Synthèse élaborée d'après les documents du module Mécanique du Point 1 : Cours polycopié (Chapitres Cinématique &amp; Dynamique), Cours &amp; exercices corrigés PC-P1 (Pr A. Moumen — 3 parties, 6 chapitres), Travaux Dirigés corrigés (Séries 1 à 3) et Fascicule de TP1 « Pendule Simple ».
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // STATE MANAGEMENT (with Gemini Notebook Shim API)
+    // =========================================================================
+    const ALL_RELATIONS = [
+      `r1-1`, `r1-2`, `r1-3`, `r1-4`,
+      `r2-1`, `r2-2`, `r2-3`, `r2-4`,
+      `r3-1`, `r3-2`, `r3-3`, `r3-4`,
+      `r4-1`, `r4-2`,
+      `r5-1`, `r5-2`,
+      `r6-1`, `r6-2`, `r6-3`,
+      `r7-1`, `r7-2`
+    ];
+
+    const appState = {
+      mastered: [],
+      quizAnswers: {}
+    };
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function loadAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.mastered)) appState.mastered = saved.mastered;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (err) {
+        // Safe fallback if running outside shim
+      }
+      applyStateToUI();
+    }
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            mastered: appState.mastered,
+            quizAnswers: appState.quizAnswers
+          });
+        }
+      } catch (err) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    function applyStateToUI() {
+      const count = appState.mastered.length;
+      const total = ALL_RELATIONS.length;
+      const pct = Math.round((count / total) * 100);
+
+      const headerProg = document.getElementById(`header-progress-text`);
+      if (headerProg) headerProg.textContent = `${count} / ${total} relations révisées`;
+
+      const kpiMast = document.getElementById(`kpi-mastered`);
+      if (kpiMast) kpiMast.textContent = `${count} / ${total}`;
+
+      const kpiBar = document.getElementById(`kpi-mastered-bar`);
+      if (kpiBar) kpiBar.style.width = `${pct}%`;
+
+      ALL_RELATIONS.forEach(function (id) {
+        const card = document.getElementById(`card-${id}`);
+        const btn = document.querySelector(`button[data-rel="${id}"]`);
+        const isDone = appState.mastered.indexOf(id) !== -1;
+        if (card) card.classList.toggle(`is-mastered`, isDone);
+        if (btn) {
+          btn.classList.toggle(`is-done`, isDone);
+          btn.textContent = isDone ? `Maîtrisée ✓` : `À réviser`;
+        }
+      });
+
+      renderQuiz();
+    }
+
+    function toggleMastered(relId, btn) {
+      const idx = appState.mastered.indexOf(relId);
+      if (idx === -1) {
+        appState.mastered.push(relId);
+      } else {
+        appState.mastered.splice(idx, 1);
+      }
+      applyStateToUI();
+      saveAppState();
+    }
+
+    function toggleProof(btn) {
+      const wrap = btn.closest(`.proof-wrap`);
+      if (!wrap) return;
+      const content = wrap.querySelector(`.proof-content`);
+      if (!content) return;
+      const isOpen = content.classList.toggle(`is-open`);
+      btn.textContent = isOpen ? `Masquer la démonstration` : `Afficher la démonstration détaillée`;
+    }
+
+    function toggleAllProofs(open) {
+      const contents = document.querySelectorAll(`.proof-content`);
+      const btns = document.querySelectorAll(`.proof-toggle`);
+      contents.forEach(function (c) {
+        c.classList.toggle(`is-open`, open);
+      });
+      btns.forEach(function (b) {
+        b.textContent = open ? `Masquer la démonstration` : `Afficher la démonstration détaillée`;
+      });
+    }
+
+    function resetProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmer la réinitialisation ?`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Réinitialiser le suivi`;
+      appState.mastered = [];
+      appState.quizAnswers = {};
+      applyStateToUI();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // LAB 1 : BASES LOCALES (POLAIRE / CYLINDRIQUE & SPHERIQUE)
+    // =========================================================================
+    let baseMode = `polar`;
+
+    function setBaseMode(mode) {
+      baseMode = mode;
+      const bPol = document.getElementById(`btn-base-polar`);
+      const bSph = document.getElementById(`btn-base-sph`);
+      if (bPol) bPol.classList.toggle(`is-active`, mode === `polar`);
+      if (bSph) bSph.classList.toggle(`is-active`, mode === `spherical`);
+
+      const lblR = document.getElementById(`lbl-base-r`);
+      const lblAng = document.getElementById(`lbl-base-ang`);
+      const lblOm = document.getElementById(`lbl-base-omega`);
+      const slAng = document.getElementById(`slider-base-ang`);
+      if (mode === `polar`) {
+        if (lblR) lblR.textContent = `Rayon ρ (m)`;
+        if (lblAng) lblAng.textContent = `Azimut φ (degrés)`;
+        if (lblOm) lblOm.textContent = `Vitesse angulaire φ̇ (rad/s)`;
+        if (slAng) { slAng.max = 360; slAng.value = 40; }
+      } else {
+        if (lblR) lblR.textContent = `Rayon r (m)`;
+        if (lblAng) lblAng.textContent = `Colatitude θ (degrés)`;
+        if (lblOm) lblOm.textContent = `Vitesse angulaire θ̇ (rad/s)`;
+        if (slAng) { slAng.max = 180; slAng.value = 50; }
+      }
+      updateBaseViz();
+    }
+
+    function svgArrow(x1, y1, x2, y2, cls, label, lblCls, dx, dy) {
+      const angle = Math.atan2(y2 - y1, x2 - x1);
+      const len = Math.hypot(x2 - x1, y2 - y1);
+      if (len < 3) return ``;
+      const head = 8;
+      const ax1 = x2 - head * Math.cos(angle - Math.PI / 6);
+      const ay1 = y2 - head * Math.sin(angle - Math.PI / 6);
+      const ax2 = x2 - head * Math.cos(angle + Math.PI / 6);
+      const ay2 = y2 - head * Math.sin(angle + Math.PI / 6);
+      const lx = x2 + (dx || 8);
+      const ly = y2 + (dy || 4);
+      return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="${cls}" />` +
+             `<polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${ax1.toFixed(1)},${ay1.toFixed(1)} ${ax2.toFixed(1)},${ay2.toFixed(1)}" class="${cls.replace('svg-vec-', 'svg-fill-')}" />` +
+             (label ? `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" class="${lblCls}">${label}</text>` : ``);
+    }
+
+    function updateBaseViz() {
+      const svg = document.getElementById(`svg-bases`);
+      const slR = document.getElementById(`slider-base-r`);
+      const slA = document.getElementById(`slider-base-ang`);
+      const slO = document.getElementById(`slider-base-omega`);
+      if (!svg || !slR || !slA || !slO) return;
+
+      const r = parseFloat(slR.value);
+      const deg = parseFloat(slA.value);
+      const omega = parseFloat(slO.value);
+      const rad = deg * Math.PI / 180;
+
+      const valR = document.getElementById(`val-base-r`);
+      const valA = document.getElementById(`val-base-ang`);
+      const valO = document.getElementById(`val-base-omega`);
+      if (valR) valR.textContent = `${r.toFixed(2)} m`;
+      if (valA) valA.textContent = `${deg.toFixed(0)}°`;
+      if (valO) valO.textContent = `${omega.toFixed(1)} rad/s`;
+
+      const ox = 180, oy = 155;
+      const scale = 46;
+      let mx, my, ux, uy, vx, vy;
+      let markup = ``;
+
+      if (baseMode === `polar`) {
+        // Horizontal x right, y up
+        mx = ox + r * scale * Math.cos(rad);
+        my = oy - r * scale * Math.sin(rad);
+        ux = Math.cos(rad); uy = -Math.sin(rad);
+        vx = -Math.sin(rad); vy = -Math.cos(rad);
+
+        markup += `<line x1="30" y1="${oy}" x2="345" y2="${oy}" class="svg-axis" />`;
+        markup += `<line x1="${ox}" y1="275" x2="${ox}" y2="25" class="svg-axis" />`;
+        markup += `<circle cx="${ox}" cy="${oy}" r="${(r * scale).toFixed(1)}" class="svg-circle-ref" />`;
+        markup += `<text x="335" y="${oy + 15}" class="svg-label">x (i⃗)</text>`;
+        markup += `<text x="${ox + 8}" y="35" class="svg-label">y (j⃗)</text>`;
+        markup += `<text x="${ox - 16}" y="${oy + 16}" class="svg-label">O</text>`;
+
+        // Position vector OM
+        markup += `<line x1="${ox}" y1="${oy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" class="svg-traj" />`;
+        markup += `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="5" class="svg-fill-ink" />`;
+        markup += `<text x="${(mx + 8).toFixed(1)}" y="${(my - 8).toFixed(1)}" class="svg-label">M</text>`;
+
+        // Local unit vectors e_rho and e_phi
+        const uLen = 56;
+        markup += svgArrow(mx, my, mx + ux * uLen, my + uy * uLen, `svg-vec-1`, `eρ`, `svg-label-1`, 6, -4);
+        markup += svgArrow(mx, my, mx + vx * uLen, my + vy * uLen, `svg-vec-2`, `eφ`, `svg-label-2`, 6, 4);
+
+        // Time derivative de_rho/dt = phi_dot * e_phi
+        if (Math.abs(omega) > 0.05) {
+          const dLen = omega * 22;
+          markup += svgArrow(mx, my, mx + vx * dLen, my + vy * dLen, `svg-vec-3`, `deρ/dt`, `svg-label-3`, -42, 12);
+        }
+
+        const ro = document.getElementById(`base-readouts`);
+        if (ro) {
+          ro.innerHTML = `
+            <div class="readout-tile"><div class="r-label">eρ (dans i, j)</div><div class="r-val">(${Math.cos(rad).toFixed(2)}, ${Math.sin(rad).toFixed(2)})</div></div>
+            <div class="readout-tile"><div class="r-label">eφ (dans i, j)</div><div class="r-val">(${(-Math.sin(rad)).toFixed(2)}, ${Math.cos(rad).toFixed(2)})</div></div>
+            <div class="readout-tile"><div class="r-label">Vitesse ρφ̇ eφ</div><div class="r-val">${(r * omega).toFixed(2)} m/s</div></div>
+            <div class="readout-tile"><div class="r-label">Accél. centripète</div><div class="r-val">${(-r * omega * omega).toFixed(2)} eρ</div></div>
+          `;
+        }
+        const ins = document.getElementById(`base-insight`);
+        if (ins) {
+          ins.textContent = `À φ = ${deg}°, OM = ${r.toFixed(2)} eρ (composante nulle selon eφ). Quand φ croît à vitesse φ̇ = ${omega.toFixed(1)} rad/s, deρ/dt = ${omega.toFixed(1)} eφ est strictement orthogonal à eρ.`;
+        }
+      } else {
+        // Spherical meridian plane: horizontal axis e_rho, vertical axis k
+        mx = ox + r * scale * Math.sin(rad);
+        my = oy - r * scale * Math.cos(rad);
+        // e_r = sin(theta) e_rho + cos(theta) k (in svg y is down, so dy = -cos(theta))
+        ux = Math.sin(rad); uy = -Math.cos(rad);
+        // e_theta = cos(theta) e_rho - sin(theta) k (dy = +sin(theta))
+        vx = Math.cos(rad); vy = Math.sin(rad);
+
+        markup += `<line x1="40" y1="${oy}" x2="345" y2="${oy}" class="svg-axis" />`;
+        markup += `<line x1="${ox}" y1="275" x2="${ox}" y2="25" class="svg-axis" />`;
+        markup += `<circle cx="${ox}" cy="${oy}" r="${(r * scale).toFixed(1)}" class="svg-circle-ref" />`;
+        markup += `<text x="315" y="${oy + 15}" class="svg-label">eρ</text>`;
+        markup += `<text x="${ox + 8}" y="35" class="svg-label">z (k⃗)</text>`;
+        markup += `<text x="${ox - 16}" y="${oy + 16}" class="svg-label">O</text>`;
+
+        markup += `<line x1="${ox}" y1="${oy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" class="svg-traj" />`;
+        markup += `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="5" class="svg-fill-ink" />`;
+        markup += `<text x="${(mx + 8).toFixed(1)}" y="${(my - 8).toFixed(1)}" class="svg-label">M</text>`;
+
+        const uLen = 56;
+        markup += svgArrow(mx, my, mx + ux * uLen, my + uy * uLen, `svg-vec-1`, `er`, `svg-label-1`, 6, -4);
+        markup += svgArrow(mx, my, mx + vx * uLen, my + vy * uLen, `svg-vec-2`, `eθ`, `svg-label-2`, 6, 8);
+        if (Math.abs(omega) > 0.05) {
+          const dLen = omega * 22;
+          markup += svgArrow(mx, my, mx + vx * dLen, my + vy * dLen, `svg-vec-3`, `θ̇ eθ`, `svg-label-3`, -38, 12);
+        }
+
+        const ro = document.getElementById(`base-readouts`);
+        if (ro) {
+          ro.innerHTML = `
+            <div class="readout-tile"><div class="r-label">er (dans eρ, k)</div><div class="r-val">(${Math.sin(rad).toFixed(2)}, ${Math.cos(rad).toFixed(2)})</div></div>
+            <div class="readout-tile"><div class="r-label">eθ (dans eρ, k)</div><div class="r-val">(${Math.cos(rad).toFixed(2)}, ${(-Math.sin(rad)).toFixed(2)})</div></div>
+            <div class="readout-tile"><div class="r-label">ρ = r sinθ</div><div class="r-val">${(r * Math.sin(rad)).toFixed(2)} m</div></div>
+            <div class="readout-tile"><div class="r-label">z = r cosθ</div><div class="r-val">${(r * Math.cos(rad)).toFixed(2)} m</div></div>
+          `;
+        }
+        const ins = document.getElementById(`base-insight`);
+        if (ins) {
+          ins.textContent = `Dans le plan méridien (eρ, k), θ est mesuré depuis l'axe vertical Oz. Pour θ = ${deg}°, (er, eθ) joue exactement le rôle d'une base polaire ; eφ = k ∧ eρ pointe perpendiculairement vers l'arrière.`;
+        }
+      }
+
+      svg.innerHTML = markup;
+    }
+
+    // =========================================================================
+    // LAB 2 : SIMULATEUR FRENET & TRAJECTOIRES
+    // =========================================================================
+    let frenetAnimId = null;
+    let frenetPlaying = false;
+
+    function getTrajPoint(mode, wt) {
+      if (mode === `cycloid`) {
+        // R = 1, omega = 1 => x = wt - sin(wt), y = 1 - cos(wt)
+        const R = 1, om = 1;
+        const x = R * (wt - Math.sin(wt));
+        const y = R * (1 - Math.cos(wt));
+        const vx = R * om * (1 - Math.cos(wt));
+        const vy = R * om * Math.sin(wt);
+        const ax = R * om * om * Math.sin(wt);
+        const ay = R * om * om * Math.cos(wt);
+        return { x: x, y: y, vx: vx, vy: vy, ax: ax, ay: ay };
+      } else if (mode === `polar`) {
+        // TD Série 2: rho = d cos(wt), phi = wt => x = d cos^2(wt), y = d cos(wt)sin(wt)
+        // Circle centered at (d/2, 0) radius d/2, traversed at angular speed 2w!
+        const d = 2.0;
+        const x = d * Math.cos(wt) * Math.cos(wt);
+        const y = d * Math.cos(wt) * Math.sin(wt);
+        const vx = -d * Math.sin(2 * wt);
+        const vy = d * Math.cos(2 * wt);
+        const ax = -2 * d * Math.cos(2 * wt);
+        const ay = -2 * d * Math.sin(2 * wt);
+        return { x: x, y: y, vx: vx, vy: vy, ax: ax, ay: ay };
+      } else {
+        // Non-uniform circle: theta = 0.6*t + 0.12*t^2
+        const t = wt;
+        const R = 1.4;
+        const th = 0.55 * t + 0.12 * t * t;
+        const om = 0.55 + 0.24 * t;
+        const alp = 0.24;
+        const x = R * Math.cos(th);
+        const y = R * Math.sin(th);
+        const vx = -R * om * Math.sin(th);
+        const vy = R * om * Math.cos(th);
+        const ax = -R * alp * Math.sin(th) - R * om * om * Math.cos(th);
+        const ay = R * alp * Math.cos(th) - R * om * om * Math.sin(th);
+        return { x: x, y: y, vx: vx, vy: vy, ax: ax, ay: ay };
+      }
+    }
+
+    function drawCanvasArrow(ctx, x1, y1, x2, y2, color, label) {
+      const dx = x2 - x1, dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 3) return;
+      const ang = Math.atan2(dy, dx);
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      const head = 8;
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(ang - Math.PI / 6), y2 - head * Math.sin(ang - Math.PI / 6));
+      ctx.lineTo(x2 - head * Math.cos(ang + Math.PI / 6), y2 - head * Math.sin(ang + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+
+      if (label) {
+        ctx.font = `600 12px "Geist Mono", monospace`;
+        ctx.fillText(label, x2 + 6, y2 - 4);
+      }
+      ctx.restore();
+    }
+
+    function renderFrenet() {
+      const canvas = document.getElementById(`canvas-frenet`);
+      const sel = document.getElementById(`select-traj`);
+      const sl = document.getElementById(`slider-frenet-t`);
+      if (!canvas || !sel || !sl) return;
+
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      const mode = sel.value;
+      const wt = parseFloat(sl.value);
+      const valEl = document.getElementById(`val-frenet-t`);
+      if (valEl) valEl.textContent = `${wt.toFixed(2)} rad`;
+
+      const cBg = getCssToken(`--background`);
+      const cGrid = getCssToken(`--outline-variant`);
+      const cInk = getCssToken(`--on-surface`);
+      const cTraj = getCssToken(`--data-context`);
+      const cV = getCssToken(`--data-1`);
+      const cA = getCssToken(`--data-2`);
+      const cN = getCssToken(`--data-3`);
+
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = cBg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Coordinate mapping per trajectory
+      function toPx(pt) {
+        if (mode === `cycloid`) {
+          return { px: 50 + pt.x * 70, py: 270 - pt.y * 70 };
+        } else if (mode === `polar`) {
+          return { px: 130 + pt.x * 130, py: 180 - pt.y * 130 };
+        } else {
+          return { px: 270 + pt.x * 90, py: 180 - pt.y * 90 };
+        }
+      }
+
+      // Draw baseline/axes
+      ctx.strokeStyle = cGrid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      const baseZero = toPx({ x: 0, y: 0 });
+      ctx.moveTo(20, baseZero.py);
+      ctx.lineTo(W - 20, baseZero.py);
+      ctx.moveTo(baseZero.px, 20);
+      ctx.lineTo(baseZero.px, H - 20);
+      ctx.stroke();
+
+      // Draw full trajectory
+      ctx.strokeStyle = cTraj;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      const tMax = mode === `polar` ? Math.PI : 6.28;
+      for (let i = 0; i <= 160; i++) {
+        const s = (i / 160) * tMax;
+        const p = toPx(getTrajPoint(mode, s));
+        if (i === 0) ctx.moveTo(p.px, p.py);
+        else ctx.lineTo(p.px, p.py);
+      }
+      ctx.stroke();
+
+      // Current point
+      const pt = getTrajPoint(mode, wt);
+      const pos = toPx(pt);
+
+      const vNorm = Math.hypot(pt.vx, pt.vy);
+      const aNorm = Math.hypot(pt.ax, pt.ay);
+      const vDotA = pt.vx * pt.ax + pt.vy * pt.ay;
+      const vCrossA = Math.abs(pt.vx * pt.ay - pt.vy * pt.ax);
+      const aT = vNorm > 1e-4 ? vDotA / vNorm : 0;
+      const aN = vNorm > 1e-4 ? vCrossA / vNorm : aNorm;
+      const rc = vCrossA > 1e-4 ? (vNorm * vNorm * vNorm) / vCrossA : Infinity;
+
+      // Vector scales for display
+      const vScale = mode === `polar` ? 26 : 36;
+      const aScale = mode === `polar` ? 16 : 34;
+
+      // Draw velocity vector V (petrol)
+      drawCanvasArrow(ctx, pos.px, pos.py, pos.px + pt.vx * vScale, pos.py - pt.vy * vScale, cV, `V⃗`);
+
+      // Draw acceleration vector gamma (gold)
+      drawCanvasArrow(ctx, pos.px, pos.py, pos.px + pt.ax * aScale, pos.py - pt.ay * aScale, cA, `γ⃗`);
+
+      // Draw normal component gamma_N (green)
+      if (vNorm > 1e-3 && aN > 1e-3) {
+        const tx = pt.vx / vNorm, ty = pt.vy / vNorm;
+        const anx = pt.ax - aT * tx;
+        const any = pt.ay - aT * ty;
+        drawCanvasArrow(ctx, pos.px, pos.py, pos.px + anx * aScale, pos.py - any * aScale, cN, `γ⃗N`);
+      }
+
+      // Point M
+      ctx.fillStyle = cInk;
+      ctx.beginPath();
+      ctx.arc(pos.px, pos.py, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = `600 12px "Geist Mono", monospace`;
+      ctx.fillText(`M`, pos.px - 14, pos.py - 8);
+
+      // Update readouts
+      const roV = document.getElementById(`ro-frenet-v`);
+      const roAtn = document.getElementById(`ro-frenet-atn`);
+      const roRc = document.getElementById(`ro-frenet-rc`);
+      const roAllure = document.getElementById(`ro-frenet-allure`);
+      const note = document.getElementById(`frenet-note`);
+
+      if (roV) roV.textContent = `${vNorm.toFixed(2)} u`;
+      if (roAtn) roAtn.textContent = `${aT.toFixed(2)} / ${aN.toFixed(2)}`;
+      if (roRc) roRc.textContent = isFinite(rc) ? `${rc.toFixed(2)} u` : `∞`;
+      if (roAllure) {
+        if (Math.abs(vDotA) < 0.05) roAllure.textContent = `Uniforme (= 0)`;
+        else if (vDotA > 0) roAllure.textContent = `Accéléré (> 0)`;
+        else roAllure.textContent = `Retardé (< 0)`;
+      }
+
+      if (note) {
+        if (mode === `cycloid`) {
+          note.textContent = `Cycloïde (Cours Ch.3) : γ⃗ reste de norme constante (= Rω²) et pointe toujours vers le centre instantané de la roue. Au contact (ωt = 0 ou 2π), V⃗ = 0⃗ mais γ⃗ ≠ 0⃗ !`;
+        } else if (mode === `polar`) {
+          note.textContent = `TD Série 2 (ρ = d cos ωt, φ = ωt) : bien que ρ varie, le mobile décrit un cercle de diamètre d à vitesse de norme constante ‖V‖ = dω (γT = 0, γ⃗ centripète).`;
+        } else {
+          note.textContent = `Mouvement circulaire accéléré : γT > 0 car ω̇ > 0, tandis que γN = v²/Rc croît quadratiquement avec la vitesse et pointe toujours vers le centre.`;
+        }
+      }
+    }
+
+    function onFrenetSlider(val) {
+      renderFrenet();
+    }
+
+    function changeFrenetTraj() {
+      const sl = document.getElementById(`slider-frenet-t`);
+      if (sl) sl.value = `1.20`;
+      renderFrenet();
+    }
+
+    function toggleFrenetPlay() {
+      const btn = document.getElementById(`btn-frenet-play`);
+      frenetPlaying = !frenetPlaying;
+      if (btn) btn.textContent = frenetPlaying ? `Pause` : `Animer`;
+      if (frenetPlaying) {
+        stepFrenetAnim();
+      } else if (frenetAnimId) {
+        cancelAnimationFrame(frenetAnimId);
+      }
+    }
+
+    function stepFrenetAnim() {
+      if (!frenetPlaying) return;
+      const sl = document.getElementById(`slider-frenet-t`);
+      if (sl) {
+        let v = parseFloat(sl.value) + 0.025;
+        if (v > parseFloat(sl.max)) v = parseFloat(sl.min);
+        sl.value = v.toFixed(2);
+        renderFrenet();
+      }
+      frenetAnimId = requestAnimationFrame(stepFrenetAnim);
+    }
+
+    // =========================================================================
+    // LAB 3 : REFERENTIEL NON GALILEEN (PENDULE & TRAIN)
+    // =========================================================================
+    let ngMode = `pendulum`;
+
+    function setNgMode(mode) {
+      ngMode = mode;
+      const bPend = document.getElementById(`btn-ng-pend`);
+      const bTrain = document.getElementById(`btn-ng-train`);
+      const tGroup = document.getElementById(`ng-train-time-group`);
+      if (bPend) bPend.classList.toggle(`is-active`, mode === `pendulum`);
+      if (bTrain) bTrain.classList.toggle(`is-active`, mode === `train`);
+      if (tGroup) tGroup.style.display = mode === `train` ? `flex` : `none`;
+      updateNgViz();
+    }
+
+    function updateNgViz() {
+      const svg = document.getElementById(`svg-nongal`);
+      const slA = document.getElementById(`slider-ng-a`);
+      const slT = document.getElementById(`slider-ng-t`);
+      if (!svg || !slA) return;
+
+      const a = parseFloat(slA.value);
+      const valA = document.getElementById(`val-ng-a`);
+      if (valA) valA.textContent = `${a.toFixed(1)} m/s²`;
+
+      const g = 9.81;
+      let markup = ``;
+
+      if (ngMode === `pendulum`) {
+        const thetaE = -Math.atan2(a, g); // in radians: negative when a > 0 (tilted left)
+        const geff = Math.sqrt(g * g + a * a);
+        const degE = (thetaE * 180 / Math.PI);
+
+        // Cart frame
+        markup += `<rect x="40" y="35" width="380" height="235" rx="6" fill="none" class="svg-axis" />`;
+        markup += `<text x="52" y="54" class="svg-label">Référentiel R' (chariot d'accélération a = ${a.toFixed(1)} m/s²)</text>`;
+
+        // Cart acceleration arrow at top right
+        if (Math.abs(a) > 0.1) {
+          markup += svgArrow(230, 22, 230 + a * 9, 22, `svg-vec-2`, `a⃗`, `svg-label-2`, a > 0 ? 6 : -18, 4);
+        }
+
+        // Pivot O'
+        const ox = 230, oy = 75, L = 125;
+        const mx = ox + L * Math.sin(thetaE);
+        const my = oy + L * Math.cos(thetaE);
+
+        // Vertical reference line
+        markup += `<line x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy + L + 20}" class="svg-grid" />`;
+        // String
+        markup += `<line x1="${ox}" y1="${oy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" class="svg-axis" />`;
+        markup += `<circle cx="${ox}" cy="${oy}" r="4" class="svg-fill-ink" />`;
+        markup += `<text x="${ox + 8}" y="${oy + 4}" class="svg-label">O'</text>`;
+
+        // Bob M
+        markup += `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="8" class="svg-fill-ink" />`;
+        markup += `<text x="${(mx + 12).toFixed(1)}" y="${(my + 4).toFixed(1)}" class="svg-label">M (θe = ${degE.toFixed(1)}°)</text>`;
+
+        // Forces on M: P = mg down, Fie = -ma horizontal, Tension T opposite to g_eff
+        const fScale = 5.5;
+        markup += svgArrow(mx, my, mx, my + g * fScale, `svg-vec-1`, `P⃗ = mg`, `svg-label-1`, 6, 4);
+        if (Math.abs(a) > 0.1) {
+          markup += svgArrow(mx, my, mx - a * fScale, my, `svg-vec-4`, `Fie = -ma`, `svg-label-4`, a > 0 ? -62 : 6, -6);
+        }
+        // Tension T
+        const tx = (a * fScale);
+        const ty = (-g * fScale);
+        markup += svgArrow(mx, my, mx + tx, my + ty, `svg-vec-3`, `T⃗e`, `svg-label-3`, 8, -4);
+
+        const ro = document.getElementById(`ng-readouts`);
+        if (ro) {
+          ro.innerHTML = `
+            <div class="readout-tile"><div class="r-label">Angle d'équilibre θe</div><div class="r-val">${degE.toFixed(1)}°</div></div>
+            <div class="readout-tile"><div class="r-label">Pesanteur eff. geff</div><div class="r-val">${geff.toFixed(2)} m/s²</div></div>
+            <div class="readout-tile"><div class="r-label">Tension Te / m</div><div class="r-val">${geff.toFixed(2)} N/kg</div></div>
+            <div class="readout-tile"><div class="r-label">ωe / ω₀</div><div class="r-val">×${Math.sqrt(geff / g).toFixed(3)}</div></div>
+          `;
+        }
+        const ins = document.getElementById(`ng-insight`);
+        if (ins) {
+          ins.textContent = `Dans R', le fil s'aligne sur la pesanteur effective g_eff = g⃗ − a⃗ (inclinée à l'opposé de a⃗). La fréquence des petites oscillations autour de θe augmente en √(geff/ℓ).`;
+        }
+      } else {
+        // Train ball drop (Fig. 4.8)
+        const t = slT ? parseFloat(slT.value) : 0.6;
+        const valT = document.getElementById(`val-ng-t`);
+        if (valT) valT.textContent = `${t.toFixed(2)} s`;
+
+        // Left panel: R' (train) ; Right panel: R (ground)
+        markup += `<rect x="18" y="32" width="204" height="252" rx="4" fill="none" class="svg-axis" />`;
+        markup += `<rect x="238" y="32" width="204" height="252" rx="4" fill="none" class="svg-axis" />`;
+        markup += `<text x="26" y="50" class="svg-label">Dans R' (train) : droite</text>`;
+        markup += `<text x="246" y="50" class="svg-label">Dans R (sol) : parabole</text>`;
+
+        const sc = 40;
+        const dropY = 0.5 * g * t * t;
+        const driftX = -0.5 * a * t * t;
+
+        // R' straight trajectory: x'(tau) = -0.5 a tau^2, z'(tau) = 0.5 g tau^2
+        const ox1 = 120, oy1 = 75;
+        const endX1 = ox1 + (-0.5 * a * 0.9 * 0.9) * sc * 0.5;
+        const endY1 = oy1 + (0.5 * g * 0.9 * 0.9) * sc * 0.5;
+        markup += `<line x1="${ox1}" y1="${oy1}" x2="${endX1.toFixed(1)}" y2="${endY1.toFixed(1)}" class="svg-traj" />`;
+        const curX1 = ox1 + driftX * sc * 0.5;
+        const curY1 = oy1 + dropY * sc * 0.5;
+        markup += `<circle cx="${curX1.toFixed(1)}" cy="${curY1.toFixed(1)}" r="6" class="svg-fill-1" />`;
+
+        // R parabola: assuming train had initial velocity v0 = 3 m/s to the right
+        const ox2 = 265, oy2 = 75, v0 = 2.6;
+        let pathD = `M ${ox2} ${oy2}`;
+        for (let i = 1; i <= 30; i++) {
+          const tau = (i / 30) * 0.9;
+          const px = ox2 + v0 * tau * sc * 0.65;
+          const py = oy2 + 0.5 * g * tau * tau * sc * 0.5;
+          pathD += ` L ${px.toFixed(1)} ${py.toFixed(1)}`;
+        }
+        markup += `<path d="${pathD}" class="svg-vec-2" />`;
+
+        // Ball position in R at t, vs train drop point O'(t)
+        const bx2 = ox2 + v0 * t * sc * 0.65;
+        const by2 = oy2 + dropY * sc * 0.5;
+        const trainOx2 = ox2 + (v0 * t + 0.5 * a * t * t) * sc * 0.65 * 0.45;
+        markup += `<line x1="${trainOx2.toFixed(1)}" y1="${oy2}" x2="${trainOx2.toFixed(1)}" y2="${by2.toFixed(1)}" class="svg-grid" />`;
+        markup += `<circle cx="${trainOx2.toFixed(1)}" cy="${oy2}" r="4" class="svg-fill-4" />`;
+        markup += `<text x="${(trainOx2 - 8).toFixed(1)}" y="${oy2 - 8}" class="svg-label-4">O'(t)</text>`;
+        markup += `<circle cx="${bx2.toFixed(1)}" cy="${by2.toFixed(1)}" r="6" class="svg-fill-1" />`;
+
+        const ro = document.getElementById(`ng-readouts`);
+        if (ro) {
+          ro.innerHTML = `
+            <div class="readout-tile"><div class="r-label">Chute verticale z(t)</div><div class="r-val">${dropY.toFixed(2)} m</div></div>
+            <div class="readout-tile"><div class="r-label">Décalage rel. x'(t)</div><div class="r-val">${driftX.toFixed(2)} m</div></div>
+            <div class="readout-tile"><div class="r-label">Trajectoire dans R'</div><div class="r-val">Droite</div></div>
+            <div class="readout-tile"><div class="r-label">Trajectoire dans R</div><div class="r-val">Parabole</div></div>
+          `;
+        }
+        const ins = document.getElementById(`ng-insight`);
+        if (ins) {
+          ins.textContent = `Dans le train R' (V_r(0)=0, γ_r = −a i⃗ − g k⃗ cte), la bille suit une droite inclinée. Pour l'observateur au sol R, elle décrit une parabole tandis que le train accélère davantage que la bille (décalage d = |½at²|).`;
+        }
+      }
+
+      svg.innerHTML = markup;
+    }
+
+    // =========================================================================
+    // LAB 4 : PUITS DE POTENTIEL U(theta) DU CERCEAU TOURNANT
+    // =========================================================================
+    function updatePotentialViz() {
+      const svg = document.getElementById(`svg-potential`);
+      const slOm = document.getElementById(`slider-pot-omega`);
+      const slA = document.getElementById(`slider-pot-a`);
+      if (!svg || !slOm || !slA) return;
+
+      const om = parseFloat(slOm.value);
+      const a = parseFloat(slA.value);
+      const g = 9.81;
+      const m = 1.0;
+
+      const valOm = document.getElementById(`val-pot-omega`);
+      const valA = document.getElementById(`val-pot-a`);
+      if (valOm) valOm.textContent = `${om.toFixed(1)} rad/s`;
+      if (valA) valA.textContent = `${a.toFixed(2)} m`;
+
+      const omC = Math.sqrt(g / a);
+      const hasTilt = om > omC;
+      const thetaE = hasTilt ? Math.acos(g / (a * om * om)) : 0;
+
+      function calcU(th) {
+        return m * g * a * (1 - Math.cos(th)) - 0.5 * m * a * a * om * om * Math.sin(th) * Math.sin(th);
+      }
+
+      // Compute U over [-pi, pi]
+      const pts = [];
+      let uMin = Infinity, uMax = -Infinity;
+      for (let i = -90; i <= 90; i++) {
+        const th = (i / 90) * Math.PI;
+        const u = calcU(th);
+        if (u < uMin) uMin = u;
+        if (u > uMax) uMax = u;
+        pts.push({ th: th, u: u });
+      }
+      const pad = Math.max(0.5, (uMax - uMin) * 0.15);
+      const yLo = uMin - pad, yHi = uMax + pad;
+
+      const left = 52, right = 435, top = 28, bot = 250;
+      function mapX(th) { return left + ((th + Math.PI) / (2 * Math.PI)) * (right - left); }
+      function mapY(u) { return bot - ((u - yLo) / (yHi - yLo)) * (bot - top); }
+
+      let markup = ``;
+      // Horizontal baseline at U = 0
+      const y0 = mapY(0);
+      if (y0 >= top && y0 <= bot) {
+        markup += `<line x1="${left}" y1="${y0.toFixed(1)}" x2="${right}" y2="${y0.toFixed(1)}" class="svg-grid" />`;
+        markup += `<text x="20" y="${(y0 + 4).toFixed(1)}" class="svg-label">0 J</text>`;
+      }
+      // Axes
+      markup += `<line x1="${left}" y1="${bot}" x2="${right}" y2="${bot}" class="svg-axis" />`;
+      markup += `<line x1="${mapX(0).toFixed(1)}" y1="${top}" x2="${mapX(0).toFixed(1)}" y2="${bot}" class="svg-axis" />`;
+
+      // X ticks
+      [-Math.PI, -Math.PI / 2, 0, Math.PI / 2, Math.PI].forEach(function (tick, idx) {
+        const tx = mapX(tick);
+        const lbls = [`-π`, `-π/2`, `0`, `π/2`, `π`];
+        markup += `<text x="${(tx - 8).toFixed(1)}" y="${bot + 16}" class="svg-label">${lbls[idx]}</text>`;
+      });
+
+      // Plot U(theta)
+      let d = ``;
+      pts.forEach(function (p, idx) {
+        const px = mapX(p.th), py = mapY(p.u);
+        d += (idx === 0 ? `M ` : ` L `) + `${px.toFixed(1)} ${py.toFixed(1)}`;
+      });
+      markup += `<path d="${d}" class="svg-vec-1" />`;
+
+      // Mark equilibria
+      const eq0X = mapX(0), eq0Y = mapY(0);
+      markup += `<circle cx="${eq0X.toFixed(1)}" cy="${eq0Y.toFixed(1)}" r="5" class="${hasTilt ? 'svg-fill-4' : 'svg-fill-3'}" />`;
+      markup += `<text x="${(eq0X + 6).toFixed(1)}" y="${(eq0Y - 8).toFixed(1)}" class="${hasTilt ? 'svg-label-4' : 'svg-label-3'}">${hasTilt ? 'θ=0 (instable)' : 'θ=0 (stable)'}</text>`;
+
+      if (hasTilt) {
+        const uEq = calcU(thetaE);
+        [thetaE, -thetaE].forEach(function (te) {
+          const ex = mapX(te), ey = mapY(uEq);
+          markup += `<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="5.5" class="svg-fill-3" />`;
+        });
+        markup += `<text x="${(mapX(thetaE) - 18).toFixed(1)}" y="${(mapY(uEq) + 18).toFixed(1)}" class="svg-label-3">+θe stable</text>`;
+        markup += `<text x="${(mapX(-thetaE) - 24).toFixed(1)}" y="${(mapY(uEq) + 18).toFixed(1)}" class="svg-label-3">−θe stable</text>`;
+      }
+
+      svg.innerHTML = markup;
+
+      const ro = document.getElementById(`pot-readouts`);
+      if (ro) {
+        ro.innerHTML = `
+          <div class="readout-tile"><div class="r-label">Seuil critique ωc</div><div class="r-val">${omC.toFixed(2)} rad/s</div></div>
+          <div class="readout-tile"><div class="r-label">Position θ = 0</div><div class="r-val">${hasTilt ? `Instable` : `Stable`}</div></div>
+          <div class="readout-tile"><div class="r-label">Équilibre incliné ±θe</div><div class="r-val">${hasTilt ? `${(thetaE * 180 / Math.PI).toFixed(1)}°` : `Aucun`}</div></div>
+          <div class="readout-tile"><div class="r-label">U(θe) (m = 1 kg)</div><div class="r-val">${hasTilt ? calcU(thetaE).toFixed(2) : `0.00`} J</div></div>
+        `;
+      }
+      const ins = document.getElementById(`pot-insight`);
+      if (ins) {
+        ins.textContent = hasTilt
+          ? `Comme ω (${om.toFixed(1)}) > ωc = √(g/a) = ${omC.toFixed(2)} rad/s, θ = 0 devient un maximum local instable. Deux minima symétriques stables apparaissent en cos(θe) = g/(aω²), soit ±${(thetaE * 180 / Math.PI).toFixed(1)}°.`
+          : `Comme ω (${om.toFixed(1)}) ≤ ωc = √(g/a) = ${omC.toFixed(2)} rad/s, le puits de potentiel admet un unique minimum global stable en θ = 0 (en bas du cerceau).`;
+      }
+    }
+
+    // =========================================================================
+    // LAB 5 : TP1 PENDULE SIMPLE (TABLE 8 + CALCULATEUR INCERTITUDES)
+    // =========================================================================
+    function renderTpGraph() {
+      const svg = document.getElementById(`svg-tp1`);
+      if (!svg) return;
+
+      // Exact Table 8 values from TP1 Fascicule
+      const data = [
+        { l: 0.200, t2: 0.814, dt2: 0.018 },
+        { l: 0.300, t2: 1.203, dt2: 0.022 },
+        { l: 0.400, t2: 1.618, dt2: 0.025 },
+        { l: 0.500, t2: 2.005, dt2: 0.028 },
+        { l: 0.600, t2: 2.427, dt2: 0.031 },
+        { l: 0.700, t2: 2.816, dt2: 0.034 }
+      ];
+
+      const left = 56, right = 435, top = 22, bot = 245;
+      function mapX(l) { return left + (l / 0.75) * (right - left); }
+      function mapY(y) { return bot - (y / 3.1) * (bot - top); }
+
+      let markup = ``;
+      // Gridlines
+      [0.5, 1.0, 1.5, 2.0, 2.5, 3.0].forEach(function (yv) {
+        const py = mapY(yv);
+        markup += `<line x1="${left}" y1="${py.toFixed(1)}" x2="${right}" y2="${py.toFixed(1)}" class="svg-grid" />`;
+        markup += `<text x="16" y="${(py + 4).toFixed(1)}" class="svg-label">${yv.toFixed(1)}</text>`;
+      });
+      [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7].forEach(function (lv) {
+        const px = mapX(lv);
+        markup += `<text x="${(px - 10).toFixed(1)}" y="${bot + 16}" class="svg-label">${lv.toFixed(1)}</text>`;
+      });
+
+      // Axes
+      markup += `<line x1="${left}" y1="${bot}" x2="${right}" y2="${bot}" class="svg-axis" />`;
+      markup += `<line x1="${left}" y1="${top}" x2="${left}" y2="${bot}" class="svg-axis" />`;
+      markup += `<text x="${right - 45}" y="${bot + 30}" class="svg-label">ℓ (m)</text>`;
+      markup += `<text x="14" y="16" class="svg-label">T² (s²)</text>`;
+
+      // Extreme slopes p_max = 4.07, p_min = 3.99, mean = 4.03 (passing through origin)
+      markup += `<line x1="${mapX(0).toFixed(1)}" y1="${mapY(0).toFixed(1)}" x2="${mapX(0.72).toFixed(1)}" y2="${mapY(4.07 * 0.72).toFixed(1)}" class="svg-vec-2" />`;
+      markup += `<line x1="${mapX(0).toFixed(1)}" y1="${mapY(0).toFixed(1)}" x2="${mapX(0.72).toFixed(1)}" y2="${mapY(3.99 * 0.72).toFixed(1)}" class="svg-vec-4" />`;
+      markup += `<line x1="${mapX(0).toFixed(1)}" y1="${mapY(0).toFixed(1)}" x2="${mapX(0.72).toFixed(1)}" y2="${mapY(4.03 * 0.72).toFixed(1)}" class="svg-vec-1" />`;
+
+      // Error bars & points (amplify visual dt2 slightly or keep exact? Keep exact + visible cross)
+      data.forEach(function (d) {
+        const px = mapX(d.l);
+        const py = mapY(d.t2);
+        const pyTop = mapY(d.t2 + d.dt2);
+        const pyBot = mapY(d.t2 - d.dt2);
+        markup += `<line x1="${px.toFixed(1)}" y1="${pyTop.toFixed(1)}" x2="${px.toFixed(1)}" y2="${pyBot.toFixed(1)}" class="svg-axis" />`;
+        markup += `<line x1="${(px - 4).toFixed(1)}" y1="${pyTop.toFixed(1)}" x2="${(px + 4).toFixed(1)}" y2="${pyTop.toFixed(1)}" class="svg-axis" />`;
+        markup += `<line x1="${(px - 4).toFixed(1)}" y1="${pyBot.toFixed(1)}" x2="${(px + 4).toFixed(1)}" y2="${pyBot.toFixed(1)}" class="svg-axis" />`;
+        markup += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.5" class="svg-fill-1" />`;
+      });
+
+      markup += `<text x="${mapX(0.45).toFixed(1)}" y="${mapY(2.65).toFixed(1)}" class="svg-label-1">a_moy = 4,03 s²/m</text>`;
+      markup += `<text x="${mapX(0.45).toFixed(1)}" y="${mapY(2.43).toFixed(1)}" class="svg-label-2">p_max / p_min</text>`;
+
+      svg.innerHTML = markup;
+    }
+
+    function updateTpCalc() {
+      const inpL = document.getElementById(`inp-tp-l`);
+      const inpDl = document.getElementById(`inp-tp-dl`);
+      const inpT10 = document.getElementById(`inp-tp-t10`);
+      const inpDt10 = document.getElementById(`inp-tp-dt10`);
+      const slTh = document.getElementById(`slider-tp-theta`);
+      if (!inpL || !inpDl || !inpT10 || !inpDt10 || !slTh) return;
+
+      const lCm = Math.max(1, parseFloat(inpL.value) || 40);
+      const dlCm = Math.max(0.01, parseFloat(inpDl.value) || 0.1);
+      const t10 = Math.max(1, parseFloat(inpT10.value) || 12.68);
+      const dt10 = Math.max(0.005, parseFloat(inpDt10.value) || 0.06);
+      const thDeg = parseFloat(slTh.value);
+
+      const valTh = document.getElementById(`val-tp-theta`);
+      if (valTh) valTh.textContent = `${thDeg}°`;
+
+      const l = lCm / 100;
+      const T = t10 / 10;
+      const dT = dt10 / 10;
+
+      const g1 = (4 * Math.PI * Math.PI * l) / (T * T);
+      const relL = dlCm / lCm;
+      const rel2T = 2 * (dT / T);
+      const relG = relL + rel2T;
+      const dg = g1 * relG;
+
+      // Borda correction
+      const thRad = (thDeg * Math.PI) / 180;
+      const X = Math.pow(Math.sin(thRad / 2), 2);
+      const bordaFactor = 1 + 0.25 * X;
+      const gCorr = g1 * bordaFactor * bordaFactor;
+
+      const ro = document.getElementById(`tp-readouts`);
+      if (ro) {
+        ro.innerHTML = `
+          <div class="readout-tile"><div class="r-label">Période T ± ΔT</div><div class="r-val">${T.toFixed(3)} ± ${dT.toFixed(3)} s</div></div>
+          <div class="readout-tile"><div class="r-label">g₁ ± Δg₁</div><div class="r-val">${g1.toFixed(2)} ± ${dg.toFixed(2)} m/s²</div></div>
+          <div class="readout-tile"><div class="r-label">Part Δℓ/ℓ vs 2ΔT/T</div><div class="r-val">${(relL * 100).toFixed(2)}% vs ${(rel2T * 100).toFixed(2)}%</div></div>
+          <div class="readout-tile"><div class="r-label">Correction Borda (θ₀)</div><div class="r-val">X=${X.toFixed(4)} → ${gCorr.toFixed(2)}</div></div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // DIAGNOSTIC QUIZ (COURS, TD & TP)
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        chapter: `Ch. 1 & 2 · Vecteurs & Dérivation`,
+        prompt: `Si un vecteur unitaire e⃗(t) dépend du temps dans un référentiel R, que vaut e⃗ · (de⃗/dt)|_R ?`,
+        options: [
+          `Toujours 1`,
+          `Toujours 0 (la dérivée est orthogonale à e⃗)`,
+          `Cela dépend de la vitesse angulaire`,
+          `de⃗/dt est nécessairement le vecteur nul 0⃗`
+        ],
+        correct: 1,
+        explanation: `Comme ‖e⃗‖² = e⃗ · e⃗ = 1 (constante), la dérivée donne 2 e⃗ · (de⃗/dt) = 0. Un vecteur unitaire tournant n'a pas une dérivée nulle, mais orthogonale à lui-même.`
+      },
+      {
+        id: `q2`,
+        chapter: `Ch. 3 · Cinématique & Frenet`,
+        prompt: `Pour la valve de roue décrivant une cycloïde, au point de contact avec le sol (ωt = 0) où la vitesse s'annule (V⃗ = 0⃗), que vaut l'accélération γ⃗ ?`,
+        options: [
+          `γ⃗ = 0⃗ car la bille est immobile`,
+          `γ⃗ = −ω² CM⃗ de norme Rω² dirigée vers le centre C`,
+          `γ⃗ est tangente au sol`,
+          `Le rayon de courbure est infini`
+        ],
+        correct: 1,
+        explanation: `Au contact, V⃗ = 0⃗ (immobilité instantanée), mais γ⃗ = Rω² k⃗ = −ω² CM⃗ reste non nulle et dirigée vers le centre C de la roue.`
+      },
+      {
+        id: `q3`,
+        chapter: `Ch. 4 · Changement de référentiel`,
+        prompt: `Un point A décrit un cercle autour de O, mais les axes (i⃗', j⃗') de R' liés à A gardent des directions fixes dans R. Que vaut Ω⃗(R'/R) ?`,
+        options: [
+          `Ω⃗ = ω k⃗`,
+          `Ω⃗ = 0⃗ (translation circulaire)`,
+          `Ω⃗ = 2ω k⃗`,
+          `Indéterminé sans la masse`
+        ],
+        correct: 1,
+        explanation: `Attention (TD Série 2) : le vecteur rotation Ω⃗(R'/R) décrit uniquement la rotation des axes de R', pas la trajectoire de son origine. Ici R' est en translation circulaire, donc Ω⃗ = 0⃗.`
+      },
+      {
+        id: `q4`,
+        chapter: `Ch. 5 · Référentiel non galiléen`,
+        prompt: `Un pendule est suspendu dans un chariot accéléré horizontalement par a⃗ = a j⃗ (a > 0). Quelle est sa position d'équilibre dans R' ?`,
+        options: [
+          `Verticale (θe = 0)`,
+          `Incliné vers l'avant (θe = +arctan(a/g))`,
+          `Incliné vers l'arrière (θe = −arctan(a/g)), aligné sur g_eff = g i⃗ − a j⃗`,
+          `En rotation continue`
+        ],
+        correct: 2,
+        explanation: `La force d'inertie d'entraînement Fie = −m a j⃗ pousse la bille à l'opposé de l'accélération du support. Le fil s'aligne sur g_eff = g i⃗ − a j⃗, de tension Te = m√(g² + a²).`
+      },
+      {
+        id: `q5`,
+        chapter: `Ch. 6 · Énergie & Référentiel`,
+        prompt: `Dans le problème du pendule à support mobile ou de la bille sur un cerceau en rotation, la puissance de la réaction sans frottement R⃗ est-elle nulle dans R (sol) ?`,
+        options: [
+          `Oui, toute liaison sans frottement a toujours une puissance nulle`,
+          `Non : P(R⃗/R') = 0 dans R', mais P(R⃗/R) ≠ 0 dans R car le support est mobile`,
+          `Oui, car R⃗ est perpendiculaire à la vitesse dans R`,
+          `Uniquement si la vitesse du support est constante`
+        ],
+        correct: 1,
+        explanation: `Dans R' (où le cerceau ou le pivot est fixe), R⃗ ⊥ V_r donc P(R⃗/R') = 0. Dans R, le point matériel possède aussi la vitesse d'entraînement V_e, donc P(R⃗/R) = R⃗ · V_e ≠ 0 : le dispositif moteur échange du travail avec la bille.`
+      },
+      {
+        id: `q6`,
+        chapter: `TP1 · Pendule simple & Incertitudes`,
+        prompt: `Dans la mesure de g = 4π²ℓ / T², pourquoi soigne-t-on la mesure de T (en chronométrant 10 oscillations) avant celle de ℓ ?`,
+        options: [
+          `Car l'incertitude sur ℓ est nulle`,
+          `Car Δg/g = Δℓ/ℓ + 2(ΔT/T) : l'erreur relative sur T est pondérée par un facteur 2`,
+          `Car T dépend de la masse de la bille`,
+          `Car 10 oscillations annulent l'erreur de Borda`
+        ],
+        correct: 1,
+        explanation: `Par différentielle logarithmique, Δg/g = Δℓ/ℓ + 2(ΔT/T). Le terme 2ΔT/T pèse typiquement quatre fois plus que Δℓ/ℓ. Chronométrer 10 oscillations divise ΔT par 10.`
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      let score = 0;
+      let answeredCount = 0;
+
+      let html = ``;
+      QUIZ_DATA.forEach(function (q, qIdx) {
+        const chosen = appState.quizAnswers[q.id];
+        const hasChosen = typeof chosen === `number`;
+        if (hasChosen) {
+          answeredCount++;
+          if (chosen === q.correct) score++;
+        }
+
+        html += `<div class="quiz-card">`;
+        html += `<div class="dossier-meta">${q.chapter}</div>`;
+        html += `<div style="font-weight: 600;">${qIdx + 1}. ${q.prompt}</div>`;
+        html += `<div class="quiz-options">`;
+        q.options.forEach(function (opt, oIdx) {
+          let cls = `quiz-opt`;
+          if (hasChosen) {
+            if (oIdx === q.correct) cls += ` is-correct`;
+            else if (oIdx === chosen) cls += ` is-wrong`;
+          }
+          html += `<button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${oIdx})">${opt}</button>`;
+        });
+        html += `</div>`;
+        if (hasChosen) {
+          const ok = chosen === q.correct;
+          html += `<div class="quiz-feedback is-visible ${ok ? 'ok' : 'ko'}"><strong>${ok ? 'Exact — ' : 'À revoir — '}</strong>${q.explanation}</div>`;
+        }
+        html += `</div>`;
+      });
+
+      container.innerHTML = html;
+
+      const kpiQ = document.getElementById(`kpi-quiz`);
+      const kpiSub = document.getElementById(`kpi-quiz-sub`);
+      if (kpiQ) kpiQ.textContent = `${score} / ${QUIZ_DATA.length}`;
+      if (kpiSub) {
+        kpiSub.textContent = answeredCount === 0
+          ? `Auto-évaluation en fin de dossier`
+          : `${answeredCount} sur ${QUIZ_DATA.length} questions répondues`;
+      }
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    document.addEventListener(`DOMContentLoaded`, async function () {
+      if (typeof renderMathInElement === `function`) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: `\\[`, right: `\\]`, display: true },
+            { left: `\\(`, right: `\\)`, display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      updateBaseViz();
+      renderFrenet();
+      updateNgViz();
+      updatePotentialViz();
+      renderTpGraph();
+      updateTpCalc();
+
+      await loadAppState();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>

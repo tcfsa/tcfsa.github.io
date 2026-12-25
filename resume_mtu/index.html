@@ -1,0 +1,3027 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=G-8BZT5VSZS3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Dossier MTU &amp; Enseignement Hybride — Synthèse Axe 1, Axe 2, Examen &amp; 100 QCM Progressifs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --button-border-secondary: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e8f0f3;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --error: #b42318;
+      --error-bg: #fdeceb;
+      --on-error: #ffffff;
+
+      /* Semantic tokens */
+      --positive: #2b6e52;
+      --positive-bg: #eaf4ef;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.375rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier bars & headers */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    h1.title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    h3.sub-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: var(--space-lg) 0 var(--space-sm);
+    }
+    h4.card-title {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 68ch;
+    }
+    .prose {
+      max-width: 68ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .muted {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Navigation anchors */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--button-border-secondary);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .toc-link .index-num {
+      margin-right: var(--space-xs);
+    }
+
+    /* Index numerals */
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* KPI / Figure Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 2rem;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      display: block;
+    }
+    .figure-card .kpi-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      line-height: 1.45;
+    }
+
+    /* Card Grids */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .card-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+
+    .tag-chip {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+    }
+    .tag-chip--petrol {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-chip--pine {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    /* Warm stone aside / methodology box */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-box p:last-child, .aside-box ul:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Asymmetric split layout for text + diagram */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin: var(--space-md) 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin: var(--space-md) 0;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.data-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: bottom;
+    }
+    table.data-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    table.data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    table.data-table tbody tr:hover {
+      background: var(--background);
+    }
+
+    /* Lists inside cards */
+    ul.clean-list {
+      margin: var(--space-xs) 0 0;
+      padding-left: 1.15rem;
+    }
+    ul.clean-list li {
+      margin-bottom: var(--space-xs);
+    }
+    ul.clean-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Collapsible details */
+    details.dossier-details {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    details.dossier-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--secondary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      list-style: none;
+    }
+    details.dossier-details summary::-webkit-details-marker {
+      display: none;
+    }
+    details.dossier-details summary::after {
+      content: "+";
+      font-family: var(--font-label);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    details.dossier-details[open] summary::after {
+      content: "−";
+    }
+    .details-body {
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* SVG Diagram Frames */
+    .diagram-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .diagram-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .diagram-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--button-border-secondary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-secondary[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-danger-outline {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+    .btn-danger-outline:hover {
+      background: var(--error-bg);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* QCM Trainer Section */
+    .qcm-dashboard {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .qcm-stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .stat-box {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .stat-box .stat-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .stat-box .stat-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.625rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .stat-box .stat-val--positive {
+      color: var(--positive);
+    }
+    .stat-box .stat-val--secondary {
+      color: var(--secondary);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+      border: 1px solid var(--outline-variant);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Filters Toolbar */
+    .filter-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .filter-group-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .search-and-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 260px;
+      max-width: 420px;
+    }
+    .field-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--button-border-secondary);
+      border-radius: var(--rounded);
+    }
+    .field-input:focus {
+      border-color: var(--secondary);
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Tier Banner */
+    .tier-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-lg) 0 var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .tier-banner h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .tier-banner span {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Individual QCM Card */
+    .qcm-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .qcm-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .qcm-card.is-correct {
+      border-color: var(--positive);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+    .qcm-card.is-wrong {
+      border-color: var(--error);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+    .qcm-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .qcm-meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--secondary);
+      background: var(--secondary-soft);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+    .qcm-status {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .qcm-status--ok { color: var(--positive); }
+    .qcm-status--ko { color: var(--error); }
+    .qcm-question {
+      font-weight: 600;
+      font-size: 1.03125rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+    .qcm-choices {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .choice-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      min-width: 1.5rem;
+      height: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .choice-btn.choice-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .choice-btn.choice-correct .choice-letter {
+      background: var(--positive);
+      color: var(--on-error);
+    }
+    .choice-btn.choice-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .choice-btn.choice-wrong .choice-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .choice-btn.choice-selected-neutral {
+      border-color: var(--secondary);
+      background: var(--secondary-soft);
+    }
+
+    .qcm-justification {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary-container);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    .qcm-justification strong {
+      color: var(--secondary);
+    }
+
+    .empty-state {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+    }
+
+    .inline-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      min-height: 1.25rem;
+    }
+
+    /* Footer */
+    footer.dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .split-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .figure-card, .qcm-card, .qcm-dashboard, .aside-box, .diagram-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- EN-TÊTE DOSSIER -->
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Dossier MTU · PCP1</span>
+          <span class="dossier-meta">Méthodologie de Travail Universitaire &amp; Enseignement Hybride</span>
+        </div>
+        <span class="dossier-meta">Synthèse &amp; 100 QCM Progressifs</span>
+      </div>
+
+      <h1 class="title">Méthodologie de Travail Universitaire &amp; Enseignement Hybride</h1>
+      <p class="standfirst">
+        Synthèse structurée des cours (Axe 1 et Axe 2), mise au point sur l’examen PCP1 et l’Annexe 7, suivie d’une banque interactive de 100 QCM à 3 choix de réponses avec corrigés et justifications — du plus simple au plus complexe.
+      </p>
+
+      <nav class="toc-strip" aria-label="Sommaire du dossier">
+        <a class="toc-link" href="#axe-1"><span class="index-num">01</span> Axe 1 : Compétences &amp; Modes d’enseignement</a>
+        <a class="toc-link" href="#axe-2"><span class="index-num">02</span> Axe 2 : VARK, Stress, Temps &amp; IE</a>
+        <a class="toc-link" href="#examen-annexe"><span class="index-num">03</span> Examen PCP1 &amp; Annexe 7</a>
+        <a class="toc-link" href="#qcm-banque"><span class="index-num">04</span> Banque de 100 QCM progressifs</a>
+      </nav>
+
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <span class="kpi-label">Programme couvert</span>
+          <span class="value">2 Axes + Annexe 7</span>
+          <p class="kpi-desc">Vie universitaire, compétences, VARK, stress, gestion du temps et pédagogie hybride.</p>
+        </div>
+        <div class="figure-card">
+          <span class="kpi-label">Disciplines scientifiques</span>
+          <span class="value">05</span>
+          <p class="kpi-desc">Informatique, Chimie, Physique, Biologie et Géologie en Savoir / Savoir-faire / Savoir-être.</p>
+        </div>
+        <div class="figure-card">
+          <span class="kpi-label">Modalités pédagogiques</span>
+          <span class="value">04 Modes</span>
+          <p class="kpi-desc">Hybride, synchrone, asynchrone et comodal, appuyés par 5 familles d’outils numériques.</p>
+        </div>
+        <div class="figure-card">
+          <span class="kpi-label">Entraînement progressif</span>
+          <span class="value">100 QCM</span>
+          <p class="kpi-desc">4 paliers de difficulté croissante, 3 choix chacun, correction immédiate et justification.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         PARTIE I — AXE 1
+         ========================================================= -->
+    <section id="axe-1" aria-labelledby="title-axe-1">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Axe 01</span>
+          <span class="dossier-meta">Compétences transversales · Disciplines scientifiques · Vie universitaire</span>
+        </div>
+        <span class="dossier-meta">MTU — AXE 1</span>
+      </div>
+
+      <h2 id="title-axe-1" class="section-title">Fondamentaux de la MTU, trilogie des compétences et modes d’enseignement</h2>
+      <p class="prose">
+        La formation en <strong>Méthodologie de Travail Universitaire (MTU)</strong> vise deux objectifs majeurs : accompagner la transition des nouveaux étudiants vers l’université et systématiser l’activation des <strong>compétences transversales</strong> dans leur vie active. Elle inscrit l’offre de formation dans une démarche qualité qui relie la valeur du profil apprenant à son épanouissement personnel académique et à son insertion professionnelle.
+      </p>
+
+      <div class="card-grid-3">
+        <article class="figure-card">
+          <span class="index-num">01 · COMPÉTENCES DE BASE</span>
+          <h4 class="card-title">Outillage académique</h4>
+          <p class="muted">Acquisition des techniques de recherche documentaire, rédaction académique, prise de notes, gestion du temps et résolution de problèmes pour réussir à l’université.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">02 · PENSÉE CRITIQUE</span>
+          <h4 class="card-title">Analyse et argumentation</h4>
+          <p class="muted">Capacité à remettre en question l’information, évaluer la fiabilité des sources et formuler des arguments structurés et solides.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">03 · PRÉPARATION CARRIÈRE</span>
+          <h4 class="card-title">Employabilité durable</h4>
+          <p class="muted">Transfert des acquis (communication écrite et orale, recherche, résolution de problèmes) vers la future carrière professionnelle.</p>
+        </article>
+      </div>
+
+      <div class="aside-box">
+        <h4 class="card-title">Les quatre piliers des compétences fondamentales au 21<sup>e</sup> siècle &amp; architecture du cours</h4>
+        <p>
+          Le référentiel du 21<sup>e</sup> siècle regroupe : <strong>(1) Communication et collaboration</strong>, <strong>(2) Connaissance de soi et apprendre à apprendre</strong>, <strong>(3) Pensée critique, créativité/innovation et résolution de problèmes</strong>, et <strong>(4) Littératie numérique (ou métalittératie)</strong>. La formation MTU s’articule autour de trois volets : la vie à l’université, les styles d’apprentissage et l’organisation du travail (présentiel/distance), puis les techniques de recherche et de traitement de l’information.
+        </p>
+      </div>
+
+      <h3 class="sub-title">La trilogie des compétences transversales (Soft Skills)</h3>
+      <p class="prose">
+        Aussi appelées <strong>compétences psychosociales</strong> ou <em>soft skills</em>, les compétences transversales dépassent les savoirs scolaires traditionnels (langues, mathématiques, histoire). Elles mobilisent trois dimensions complémentaires face à toute situation d’apprentissage ou professionnelle :
+      </p>
+
+      <div class="card-grid-3">
+        <article class="figure-card">
+          <span class="tag-chip tag-chip--petrol">Savoir</span>
+          <h4 class="card-title" style="margin-top: var(--space-sm);">Connaissances théoriques</h4>
+          <p class="muted">Ensemble des connaissances acquises par l’apprentissage (études, lectures, cours) ou l’expérience. Ce sont des savoirs utilisables et communicables (concepts, lois, modèles).</p>
+        </article>
+        <article class="figure-card">
+          <span class="tag-chip">Savoir-faire</span>
+          <h4 class="card-title" style="margin-top: var(--space-sm);">Compétences pratiques</h4>
+          <p class="muted">Capacité, éprouvée par la pratique, à mettre en œuvre ses connaissances pour réaliser concrètement une tâche. Exemple du cours : concevoir un diaporama PowerPoint et le présenter devant un public.</p>
+        </article>
+        <article class="figure-card">
+          <span class="tag-chip tag-chip--pine">Savoir-être</span>
+          <h4 class="card-title" style="margin-top: var(--space-sm);">Attitudes &amp; valeurs</h4>
+          <p class="muted">Qualités personnelles et comportementales : courtoisie, maîtrise des émotions, bon relationnel, travail en équipe, sens de l’initiative, rigueur et éthique.</p>
+        </article>
+      </div>
+
+      <h3 class="sub-title">Déclinaison des trois dimensions dans les cinq disciplines scientifiques</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Discipline</th>
+              <th>Savoirs (Connaissances)</th>
+              <th>Savoir-faire (Actions)</th>
+              <th>Savoir-être (Attitudes)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Informatique</strong></td>
+              <td>Algorithmes, langages (Python, C, Java), bases de données, intelligence artificielle, architecture des systèmes.</td>
+              <td>Programmer, tester et corriger un code ; concevoir une application ou un modèle de données ; simuler un processus numérique.</td>
+              <td>Rigueur logique, autonomie, collaboration en équipe (ex. via GitHub), respect de l’éthique numérique et de la vie privée.</td>
+            </tr>
+            <tr>
+              <td><strong>Chimie</strong></td>
+              <td>Structure de la matière, réactions et équilibres chimiques, thermodynamique, cinétique, chimie organique et inorganique.</td>
+              <td>Réaliser des titrages, distillations, chromatographies ; manipuler les instruments avec sécurité ; analyser les résultats expérimentaux.</td>
+              <td>Précision, patience, sens de la sécurité, responsabilité écologique et éthique scientifique.</td>
+            </tr>
+            <tr>
+              <td><strong>Physique</strong></td>
+              <td>Lois de Newton, énergie, électromagnétisme, optique, thermodynamique, mécanique quantique.</td>
+              <td>Concevoir et réaliser une expérience ; utiliser des appareils de mesure ; modéliser un phénomène physique.</td>
+              <td>Curiosité et rigueur, esprit critique, travail collaboratif et interdisciplinaire.</td>
+            </tr>
+            <tr>
+              <td><strong>Biologie</strong></td>
+              <td>Cellule, ADN, génétique, écologie, évolution, physiologie et classification du vivant.</td>
+              <td>Observer et identifier des structures biologiques ; réaliser des expériences en laboratoire ; analyser des données écologiques.</td>
+              <td>Respect du vivant et de l’environnement, patience, sens de l’observation, travail collectif et communication scientifique.</td>
+            </tr>
+            <tr>
+              <td><strong>Géologie</strong></td>
+              <td>Roches, minéraux, sols, tectonique des plaques, érosion, sédimentation, stratigraphie, cycle des roches, géodynamique interne/externe.</td>
+              <td>Identifier minéraux et fossiles ; analyser coupes géologiques et diagrammes ; utiliser les outils de terrain (boussole, marteau, GPS) ; interpréter des données granulométriques ou pétrographiques.</td>
+              <td>Observation, précision, endurance sur le terrain, respect de la nature et des sites géologiques, esprit d’équipe et rigueur scientifique.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="dossier-details">
+        <summary>Corrigés types des 5 exercices d’application de l’Axe 1 (Trilogie des savoirs)</summary>
+        <div class="details-body">
+          <ul class="clean-list">
+            <li><strong>Exercice 1 (Exposé sur le changement climatique) :</strong> <em>Lire des articles scientifiques</em> relève du <strong>Savoir</strong> (acquisition et mobilisation de connaissances) ; <em>Créer un diaporama clair</em> relève du <strong>Savoir-faire</strong> (réalisation technique) ; <em>Rester calme et respectueux face aux questions</em> relève du <strong>Savoir-être</strong> (maîtrise émotionnelle et posture).</li>
+            <li><strong>Exercice 2 (Activité intégrée) :</strong> Toute activité universitaire (exposé, TP, débat) combine un socle conceptuel (Savoir), une exécution méthodique (Savoir-faire) et une posture relationnelle ou déontologique (Savoir-être).</li>
+            <li><strong>Exercice 3 (Association) :</strong> <em>Connaître la loi d’Ohm</em> → <strong>Savoir</strong> ; <em>Calculer la concentration d’une solution</em> &amp; <em>Expliquer un phénomène physique avec des mots simples</em> → <strong>Savoir-faire</strong> ; <em>Travailler en équipe lors d’un TP</em>, <em>Respecter les consignes de sécurité</em> &amp; <em>Faire preuve de patience</em> → <strong>Savoir-être</strong>.</li>
+            <li><strong>Exercice 4 (Étude de cas — Erreur de mesure en laboratoire) :</strong> Le <strong>Savoir</strong> porte sur les grandeurs, réactions attendues et marges d’erreur théoriques ; le <strong>Savoir-faire</strong> consiste à recalibrer l’instrument et reprendre la mesure ; le <strong>Savoir-être</strong> implique le dialogue constructif sans blâme, la rigueur et l’honnêteté scientifique pour obtenir un résultat fiable.</li>
+            <li><strong>Exercice 5 (Capteur de température numérique) :</strong> <strong>Savoir</strong> = principes thermiques, électronique du capteur et syntaxe de programmation ; <strong>Savoir-faire</strong> = câbler, coder, étalonner et tester le capteur ; <strong>Savoir-être</strong> = persévérance face aux bugs, rigueur et esprit collaboratif.</li>
+          </ul>
+        </div>
+      </details>
+
+      <h3 class="sub-title">La vie à l’université et l’écosystème des plateformes numériques</h3>
+      <p class="prose">
+        L’intégration universitaire repose sur la découverte du fonctionnement institutionnel (via le site web de l’établissement : départements, services administratifs, clubs étudiants). On distingue deux grandes catégories d’établissements : les <strong>établissements à accès ouvert</strong> et les <strong>établissements à accès régulé</strong>. Dans ses enseignements, l’université mobilise cinq familles d’outils numériques :
+      </p>
+
+      <div class="card-grid-2">
+        <article class="figure-card">
+          <span class="index-num">01 · GESTION DE COURS (LMS)</span>
+          <h4 class="card-title">Plateformes d’apprentissage en ligne</h4>
+          <p class="muted"><strong>Moodle, Canvas, Blackboard, Google Classroom.</strong> Centralisent les ressources (vidéos, lectures), organisent les activités, gèrent les quiz/évaluations et la communication (forums, messagerie).</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">02 · TEMPS RÉEL (SYNCHRONE)</span>
+          <h4 class="card-title">Outils de vidéoconférence</h4>
+          <p class="muted"><strong>Zoom, Microsoft Teams, Google Meet, BigBlueButton</strong> (intégré à Moodle). Permettent le direct avec partage d’écran, chat et salles de sous-groupe (<em>breakout rooms</em>) pour les travaux en petits groupes.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">03 · ASYNCHRONE</span>
+          <h4 class="card-title">Supports multimédias variés</h4>
+          <p class="muted">Vidéos préenregistrées (<strong>Panopto, Camtasia, Zoom</strong> avec sous-titres ou transcriptions), diaporamas interactifs (<strong>Google Slides, PowerPoint, Prezi</strong>) et documents PDF téléchargeables.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">04 &amp; 05 · COLLABORATION &amp; LABOS</span>
+          <h4 class="card-title">Co-création &amp; laboratoires virtuels</h4>
+          <p class="muted">Collaboration via <strong>Google Docs, Microsoft 365, Padlet, Slack, Discord</strong>. Expérimentation scientifique simulée via <strong>PhET Interactive Simulations</strong> (physique, chimie, maths), <strong>Labster</strong> (biologie, chimie) et <strong>Code.org / Replit</strong> (informatique).</p>
+        </article>
+      </div>
+
+      <h3 class="sub-title">Comparatif des quatre modes d’enseignement universitaire</h3>
+      <div class="split-layout">
+        <div>
+          <p class="prose">
+            L’offre universitaire articule la présence physique et le numérique selon quatre configurations principales, illustrées par des disciplines scientifiques précises dans le cours :
+          </p>
+          <ul class="clean-list">
+            <li><strong>Enseignement hybride (Biologie) :</strong> conférences en ligne asynchrones visionnées à son rythme, complétées une fois par semaine par une séance en présentiel pour discussions et laboratoire.</li>
+            <li><strong>Enseignement synchrone (Physique) :</strong> cours diffusé en direct (ex. Zoom) à heure fixe ; interaction, questions et débats en temps réel.</li>
+            <li><strong>Enseignement asynchrone (MOOC / Coursera « Learning How to Learn ») :</strong> modules 100 % en ligne suivis à son rythme (vidéos, lectures, devoirs, forums et QCM).</li>
+            <li><strong>Cours comodal (Chimie générale) :</strong> chaque séance offre simultanément <strong>trois options</strong> au choix de l’étudiant : présentiel en amphithéâtre, synchrone à distance (démonstrations filmées en direct + chat/micro) ou asynchrone (enregistrement vidéo + simulations).</li>
+          </ul>
+        </div>
+        <figure class="diagram-card">
+          <figcaption class="diagram-title">Cartographie des modes d’enseignement</figcaption>
+          <p class="diagram-subtitle">Positionnement selon la temporalité et le lieu d’apprentissage</p>
+          <svg class="diagram-svg" viewBox="0 0 540 310" role="img" aria-labelledby="svg-modes-title">
+            <title id="svg-modes-title">Matrice des modes d’enseignement selon le lieu et le temps</title>
+            <!-- Grid background -->
+            <rect x="75" y="25" width="440" height="230" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="295" y1="25" x2="295" y2="255" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+            <line x1="75" y1="140" x2="515" y2="140" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+
+            <!-- Axis labels -->
+            <text x="185" y="16" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)">TEMPS SYNCHRONE (DIRECT)</text>
+            <text x="405" y="16" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)">TEMPS ASYNCHRONE (DIFFÉRÉ)</text>
+            <text x="36" y="85" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)" transform="rotate(-90 36 85)">PRÉSENTIEL</text>
+            <text x="36" y="200" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)" transform="rotate(-90 36 200)">À DISTANCE</text>
+
+            <!-- Présentiel box -->
+            <rect x="95" y="45" width="175" height="72" rx="4" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2"/>
+            <text x="182" y="75" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">Présentiel classique</text>
+            <text x="182" y="96" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">Amphithéâtre · TP · Socialisation</text>
+
+            <!-- Synchrone à distance -->
+            <rect x="95" y="162" width="175" height="72" rx="4" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="2"/>
+            <text x="182" y="192" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">Synchrone à distance</text>
+            <text x="182" y="213" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">Zoom · Teams · BigBlueButton</text>
+
+            <!-- Asynchrone -->
+            <rect x="320" y="162" width="175" height="72" rx="4" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="2"/>
+            <text x="407" y="192" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">Asynchrone</text>
+            <text x="407" y="213" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">LMS · Vidéos · QCM · Forums</text>
+
+            <!-- Hybride spanning Presentiel + Asynchrone -->
+            <rect x="315" y="42" width="185" height="76" rx="4" fill="var(--tag-bg)" stroke="var(--data-2)" stroke-width="2"/>
+            <text x="407" y="68" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">Hybride (Blended)</text>
+            <text x="407" y="88" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--tertiary)">Alternance planifiée</text>
+            <text x="407" y="104" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--tertiary)">Présentiel + Distanciel</text>
+
+            <!-- Comodal banner -->
+            <rect x="75" y="266" width="440" height="34" rx="4" fill="var(--primary)"/>
+            <text x="295" y="287" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="12" fill="var(--on-primary)">COMODAL : 3 choix simultanés par séance (Présentiel + Synchrone + Asynchrone)</text>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PARTIE II — AXE 2
+         ========================================================= -->
+    <section id="axe-2" aria-labelledby="title-axe-2">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Axe 02</span>
+          <span class="dossier-meta">Modèle VARK · Stress &amp; neurobiologie · Pomodoro &amp; Eisenhower · IE</span>
+        </div>
+        <span class="dossier-meta">MTU — AXE 2</span>
+      </div>
+
+      <h2 id="title-axe-2" class="section-title">Styles d’apprentissage, neurobiologie du stress, gestion du temps et intelligence émotionnelle</h2>
+      <p class="prose">
+        L’Axe 2 relie la connaissance de son fonctionnement cognitif et sensoriel à la régulation du temps et du stress. Une planification efficace augmente la productivité, hiérarchise les priorités et préserve la santé mentale en présentiel comme à distance.
+      </p>
+
+      <h3 class="sub-title">Le modèle VARK (Neil Fleming, 1992)</h3>
+      <p class="prose">
+        Selon la théorie des canaux sensoriels d’apprentissage de <strong>Neil Fleming (1992)</strong>, chaque apprenant privilégie certains canaux pour recevoir, traiter et mémoriser l’information, bien que la majorité développe un <strong>profil multimodal</strong>. Par exemple, face au mot <em>chocolat</em>, un profil visuel visualise une tablette, un profil auditif entend le mot ou le bruit de l’emballage déchiré, tandis qu’un profil kinesthésique associe une sensation physique ou olfactive (du grec <em>kinesthésie</em> : perception du mouvement des parties du corps).
+      </p>
+
+      <div class="card-grid-4">
+        <article class="figure-card">
+          <span class="tag-chip tag-chip--petrol">V · Visuel</span>
+          <h4 class="card-title" style="margin-top: var(--space-sm);">Image &amp; structuration</h4>
+          <p class="muted">Retient mieux par schémas, couleurs, diagrammes, graphiques et cartes visuelles. Efficace pour synthétiser des relations complexes.</p>
+        </article>
+        <article class="figure-card">
+          <span class="tag-chip">A · Auditif</span>
+          <h4 class="card-title" style="margin-top: var(--space-sm);">Écoute &amp; reformulation</h4>
+          <p class="muted">Comprend via cours magistraux, discussions, podcasts et lecture à voix haute. Difficulté face aux textes denses sans explication orale.</p>
+        </article>
+        <article class="figure-card">
+          <span class="tag-chip tag-chip--pine">R · Reading / Writing</span>
+          <h4 class="card-title" style="margin-top: var(--space-sm);">Lecture &amp; écriture</h4>
+          <p class="muted">Privilégie manuels, fiches de synthèse, listes, résumés et journaux d’apprentissage. Peine lors de cours très oraux sans support écrit.</p>
+        </article>
+        <article class="figure-card">
+          <span class="tag-chip tag-chip--petrol">K · Kinesthésique</span>
+          <h4 class="card-title" style="margin-top: var(--space-sm);">Action &amp; manipulation</h4>
+          <p class="muted">Apprend en touchant et expérimentant : TP, simulations, jeux de rôle, prototypes. Décroche dans les cours purement abstraits.</p>
+        </article>
+      </div>
+
+      <h3 class="sub-title">Processus cognitif et physiologique du stress</h3>
+      <div class="split-layout">
+        <div>
+          <p class="prose">
+            Le stress débute dans le cerveau par une évaluation mentale souvent inconsciente d’un déséquilibre entre <strong>exigences perçues</strong> et <strong>ressources perçues</strong> :
+          </p>
+          <ul class="clean-list">
+            <li><strong>Cortex préfrontal &amp; Évaluation cognitive (Lazarus &amp; Folkman, 1984) :</strong> l’<em>évaluation primaire</em> juge s’il s’agit d’une menace, d’un défi ou d’une opportunité ; l’<em>évaluation secondaire</em> vérifie si l’étudiant dispose des ressources nécessaires.</li>
+            <li><strong>Amygdale &amp; Réponse comportementale :</strong> si les ressources semblent insuffisantes, l’amygdale (centre de la peur) déclenche l’alerte, entraînant fuite (<em>flight</em> : éviter l’oral), inhibition (<em>freeze</em> : trou de mémoire) ou action (<em>fight</em> : mobilisation).</li>
+            <li><strong>Système nerveux sympathique (Étape 1) :</strong> l’hypothalamus stimule les glandes surrénales qui libèrent <strong>adrénaline et noradrénaline</strong> (accélération cardiaque et respiratoire, pupilles dilatées, tension musculaire).</li>
+            <li><strong>Axe HHS (Étape 2) :</strong> l’hypothalamus sécrète la <strong>CRH</strong> → l’hypophyse libère l’<strong>ACTH</strong> → les glandes surrénales produisent du <strong>cortisol</strong> (augmentation du glucose sanguin). Bénéfique à court terme, un cortisol chroniquement élevé devient <strong>toxique</strong> (fatigue, insomnie, baisse d’immunité et de mémoire).</li>
+          </ul>
+        </div>
+        <figure class="diagram-card">
+          <figcaption class="diagram-title">Mécanisme neurobiologique du stress</figcaption>
+          <p class="diagram-subtitle">De l’évaluation cognitive (1984) aux deux voies hormonales</p>
+          <svg class="diagram-svg" viewBox="0 0 540 330" role="img" aria-labelledby="svg-stress-title">
+            <title id="svg-stress-title">Schéma du processus cognitif et physiologique du stress</title>
+            <!-- Step 1: Stimulus -->
+            <rect x="20" y="16" width="500" height="44" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+            <text x="270" y="36" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12.5" fill="var(--on-surface)">1. STIMULUS STRESSANT (Examen oral, jury, retard de révision)</text>
+            <text x="270" y="52" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" fill="var(--on-surface-variant)">Analyse par le cortex préfrontal</text>
+
+            <line x1="270" y1="60" x2="270" y2="80" stroke="var(--outline)" stroke-width="1.5"/>
+
+            <!-- Step 2: Lazarus & Folkman -->
+            <rect x="20" y="80" width="500" height="58" rx="4" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="1.8"/>
+            <text x="270" y="101" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12.5" fill="var(--data-1)">2. ÉVALUATION COGNITIVE (Lazarus &amp; Folkman, 1984)</text>
+            <text x="270" y="118" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface)">Primaire : Menace, défi ou opportunité ? · Secondaire : Ai-je les ressources ?</text>
+            <text x="270" y="132" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--data-4)">Déséquilibre ressources &lt; exigences → Amygdale activée</text>
+
+            <!-- Split arrows -->
+            <line x1="150" y1="138" x2="150" y2="162" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="390" y1="138" x2="390" y2="162" stroke="var(--outline)" stroke-width="1.5"/>
+
+            <!-- Left branch: Sympathique -->
+            <rect x="20" y="162" width="240" height="106" rx="4" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="1.8"/>
+            <text x="140" y="184" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12" fill="var(--tertiary)">VOIE 1 : SYSTÈME SYMPATHIQUE</text>
+            <text x="140" y="203" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface)">Hypothalamus → Surrénales</text>
+            <text x="140" y="221" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5" fill="var(--on-surface)">Adrénaline &amp; Noradrénaline</text>
+            <text x="140" y="241" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="var(--on-surface-variant)">Cœur rapide · Pupilles dilatées</text>
+            <text x="140" y="256" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="var(--on-surface-variant)">Réaction immédiate de survie</text>
+
+            <!-- Right branch: Axe HHS -->
+            <rect x="280" y="162" width="240" height="106" rx="4" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="1.8"/>
+            <text x="400" y="184" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12" fill="var(--data-4)">VOIE 2 : AXE HHS</text>
+            <text x="400" y="203" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)">CRH → ACTH (Hypophyse)</text>
+            <text x="400" y="221" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5" fill="var(--on-surface)">Sécrétion de Cortisol</text>
+            <text x="400" y="241" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="var(--on-surface-variant)">Court terme : soutient l’énergie</text>
+            <text x="400" y="256" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="var(--error)">Long terme : toxique (mémoire/sommeil)</text>
+
+            <!-- Bottom: Oral impact -->
+            <rect x="20" y="282" width="500" height="36" rx="4" fill="var(--primary)"/>
+            <text x="270" y="304" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="11.5" fill="var(--on-primary)">Impact oral : blocage de l’hippocampe (trou de mémoire), souffle court, autocritique</text>
+          </svg>
+        </figure>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Système / Domaine</th>
+              <th>Réaction physiologique ou orale</th>
+              <th>Conséquence &amp; stratégie de régulation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cardiovasculaire &amp; Respiratoire</strong></td>
+              <td>Rythme cardiaque et tension en hausse ; respiration rapide et courte.</td>
+              <td>Palpitations, essoufflement, voix aiguë ou instable → <strong>respiration diaphragmatique</strong> lente.</td>
+            </tr>
+            <tr>
+              <td><strong>Musculaire, Digestif &amp; Immunitaire</strong></td>
+              <td>Crispation musculaire, baisse d’appétit/nausées, chute des défenses immunitaires.</td>
+              <td>Raideurs, tremblements, fatigabilité accrue → activité physique modérée (endorphines) et sommeil régulier.</td>
+            </tr>
+            <tr>
+              <td><strong>Mémoire &amp; Hippocampe (Oral)</strong></td>
+              <td>Le stress bloque l’accès à l’<strong>hippocampe</strong> (mémoire à long terme) et sature la mémoire de travail.</td>
+              <td>Trous de mémoire ou confusion d’idées → <strong>plan structuré et mots-clés visuels</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Non-verbal &amp; Confiance (Oral)</strong></td>
+              <td>Contact visuel réduit, débit altéré, pensées automatiques (« Je vais échouer »).</td>
+              <td>Cercle vicieux physiologique → entraînement devant un <strong>miroir ou en binôme</strong> + <strong>reprogrammation cognitive</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-title">Gestion du temps, méthodes de priorisation et problèmes académiques</h3>
+      <p class="prose">
+        Une mauvaise organisation du temps engendre une accumulation des tâches et une <strong>surcharge cognitive</strong> qui active adrénaline et cortisol. Gérer son temps mobilise trois registres : des compétences <strong>organisationnelles</strong> (planification, méthode), <strong>cognitives</strong> (analyse, anticipation) et <strong>émotionnelles</strong> (maîtrise du stress, motivation), afin d’éviter la <strong>procrastination</strong> (reporter une tâche que l’on sait devoir accomplir).
+      </p>
+
+      <div class="split-layout">
+        <div>
+          <article class="figure-card" style="margin-bottom: var(--space-md);">
+            <span class="index-num">MÉTHODE 01 · POMODORO</span>
+            <h4 class="card-title">Rythme par intervalles de concentration</h4>
+            <p class="muted">
+              Issue du mot italien <em>tomate</em>, la technique consiste à travailler <strong>25 minutes</strong> sans interruption (« 1 Pomodoro »), suivies de <strong>5 minutes</strong> de pause. Après <strong>4 Pomodoros</strong>, on prend une pause longue de <strong>15 à 30 minutes</strong>. Chaque tranche terminée est cochée d’un <strong>X</strong> sur la liste pour visualiser l’avancement et briser la procrastination.
+            </p>
+          </article>
+          <article class="figure-card">
+            <span class="index-num">LES 10 PROBLÈMES ACADÉMIQUES</span>
+            <h4 class="card-title">Cartographie des difficultés étudiantes</h4>
+            <p class="muted">
+              (1) Stress académique, (2) <strong>Syndrome de l’imposteur</strong> (douter de ses compétences malgré des succès avérés), (3) <strong>Burn-out</strong> (épuisement physique/émotionnel par surcharge), (4) Procrastination, (5) Manque de motivation, (6) Difficultés d’apprentissage, (7) Gestion du temps inefficace, (8) Problèmes de concentration, (9) Stress lié aux examens, (10) Manque de planification à long terme.
+            </p>
+          </article>
+        </div>
+
+        <figure class="diagram-card">
+          <figcaption class="diagram-title">Matrice d’Eisenhower (Urgence × Importance)</figcaption>
+          <p class="diagram-subtitle">Classement décisionnel des tâches et élimination des chronophages</p>
+          <svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-labelledby="svg-eisenhower-title">
+            <title id="svg-eisenhower-title">Grille de priorisation d’Eisenhower selon l’urgence et l’importance</title>
+            <text x="175" y="20" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">URGENT</text>
+            <text x="395" y="20" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">NON URGENT</text>
+            <text x="28" y="95" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)" transform="rotate(-90 28 95)">IMPORTANT</text>
+            <text x="28" y="220" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)" transform="rotate(-90 28 220)">NON IMPORTANT</text>
+
+            <!-- Q1 -->
+            <rect x="65" y="34" width="215" height="118" rx="4" fill="var(--error-bg)" stroke="var(--data-4)" stroke-width="1.8"/>
+            <text x="80" y="58" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--data-4)">Q1 · FAIRE IMMÉDIATEMENT</text>
+            <text x="80" y="80" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">Urgent &amp; Important</text>
+            <text x="80" y="102" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">Crises, examens imminents,</text>
+            <text x="80" y="119" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">rendus à échéance proche.</text>
+
+            <!-- Q2 -->
+            <rect x="290" y="34" width="215" height="118" rx="4" fill="var(--positive-bg)" stroke="var(--data-3)" stroke-width="1.8"/>
+            <text x="305" y="58" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--data-3)">Q2 · PLANIFIER</text>
+            <text x="305" y="80" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">Important &amp; Non urgent</text>
+            <text x="305" y="102" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">Révisions anticipées, projets,</text>
+            <text x="305" y="119" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">prévention du stress et repos.</text>
+
+            <!-- Q3 -->
+            <rect x="65" y="162" width="215" height="118" rx="4" fill="var(--tag-bg)" stroke="var(--data-2)" stroke-width="1.8"/>
+            <text x="80" y="186" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--tertiary)">Q3 · DÉLÉGUER / RÉDUIRE</text>
+            <text x="80" y="208" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">Urgent &amp; Non important</text>
+            <text x="80" y="230" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">Interruptions, certains e-mails,</text>
+            <text x="80" y="247" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">sollicitations non prioritaires.</text>
+
+            <!-- Q4 -->
+            <rect x="290" y="162" width="215" height="118" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <text x="305" y="186" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface-variant)">Q4 · ÉLIMINER</text>
+            <text x="305" y="208" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">Ni urgent ni important</text>
+            <text x="305" y="230" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">Chronophages : réseaux sociaux,</text>
+            <text x="305" y="247" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">distractions, travail inefficace.</text>
+          </svg>
+        </figure>
+      </div>
+
+      <h3 class="sub-title">Intelligence émotionnelle (IE) et les 10 stratégies de maîtrise du stress</h3>
+      <p class="prose">
+        L’<strong>intelligence émotionnelle</strong> est la capacité à <strong>reconnaître, comprendre et gérer ses propres émotions ainsi que celles des autres</strong>. Elle optimise les relations interpersonnelles, la résolution des conflits et la prise de décision. Le cours détaille dix leviers concrets :
+      </p>
+      <div class="card-grid-2">
+        <div class="figure-card">
+          <ol class="clean-list" style="padding-left: 1.25rem; margin: 0;">
+            <li><strong>Gestion du temps :</strong> prévenir retards et accumulations.</li>
+            <li><strong>Restructuration cognitive :</strong> requalifier la menace en défi et corriger les pensées automatiques négatives.</li>
+            <li><strong>Pauses régulières :</strong> éviter l’épuisement mental.</li>
+            <li><strong>Relaxation &amp; exercice physique :</strong> respiration profonde (baisse du rythme cardiaque) et libération d’endorphines.</li>
+            <li><strong>Régulation du sommeil :</strong> horaires réguliers, coupure des écrans avant le coucher.</li>
+          </ol>
+        </div>
+        <div class="figure-card">
+          <ol class="clean-list" start="6" style="padding-left: 1.25rem; margin: 0;">
+            <li><strong>Organisation &amp; priorités :</strong> planifier et déléguer lorsque possible.</li>
+            <li><strong>Interactions sociales :</strong> s’appuyer sur le soutien des pairs et proches.</li>
+            <li><strong>Mode de vie sain :</strong> alimentation équilibrée, hydratation suffisante et modération de la caféine / boissons énergisantes.</li>
+            <li><strong>Prise de recul :</strong> relativiser à moyen et long terme.</li>
+            <li><strong>Apprendre à dire non :</strong> fixer des limites face à la surcharge.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PARTIE III — EXAMEN & ANNEXE 7
+         ========================================================= -->
+    <section id="examen-annexe" aria-labelledby="title-examen">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Examen &amp; Annexe 7</span>
+          <span class="dossier-meta">Enseignement Hybride · CVM · GENIE · Corrigés officiels du corpus</span>
+        </div>
+        <span class="dossier-meta">PCP1 &amp; TEXTE BENNANI</span>
+      </div>
+
+      <h2 id="title-examen" class="section-title">Synthèse de l’Annexe 7 (Enseignement Hybride) et cadrage de l’examen PCP1</h2>
+
+      <div class="aside-box">
+        <h4 class="card-title">Transparence documentaire concernant « Exam MTU 31_12_2024 PCP1 (1).pdf »</h4>
+        <p>
+          Dans les sources fournies, le document <em>Exam MTU 31_12_2024 PCP1 (1).pdf</em> se présente sous la forme de <strong>trois planches numérisées</strong> (résolutions 450×600, 423×600 et 423×600 px) sans couche textuelle OCR extraite. Conformément à la rigueur académique, aucun énoncé inédit issu de ces trois images non transcrites n’est inventé ici. En revanche, l’ensemble des <strong>évaluations et quiz textuels officiels intégrés aux supports de cours</strong> (les 5 questions et le corrigé du Quiz de l’Annexe 7 sur l’enseignement hybride, le QCM d’Intelligence Émotionnelle et les 5 exercices de l’Axe 1) est intégralement analysé ci-dessous, et les 100 QCM de la section suivante couvrent systématiquement chaque concept susceptible d’être évalué à l’examen PCP1.
+        </p>
+      </div>
+
+      <h3 class="sub-title">Synthèse du texte de référence — Interview d’Abdelfadil Bennani (Annexe 7, 13 sept. 2020)</h3>
+      <p class="prose">
+        Réalisé par Malika Alami avec <strong>Abdelfadil Bennani</strong> (ancien président de l’Université Ibn Zohr d’Agadir 2003–2011, premier directeur fondateur de l’ENSIAS et co-fondateur d’e-Omed en 2010), ce texte retrace l’essor du numérique éducatif au Maroc et analyse les conditions d’un modèle hybride face aux crises.
+      </p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Programme / Mode</th>
+              <th>Repères &amp; objectifs clés</th>
+              <th>Atouts, limites et défis identifiés</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Campus Virtuel Marocain (CVM)</strong></td>
+              <td>Créé en <strong>2004</strong> (enseignement supérieur). Structure de coordination et d’animation de l’intégration des <strong>TICE</strong>.</td>
+              <td>Formation d’enseignants spécialisés, Centres de ressources universitaires, projets pilotes. Prolongement méditerranéen via <strong>e-Omed (2010)</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Programme GENIE</strong></td>
+              <td>Adopté en <strong>mars 2005</strong> (lancé début 2006, révisé en 2009) pour le primaire et le secondaire public. Accès TIC pour <strong>&gt; 22 % de la population</strong> (ANRT).</td>
+              <td><strong>4 axes :</strong> (1) équipements multimédias connectés, (2) formation inspecteurs/directeurs/enseignants, (3) acquisition de ressources numériques, (4) laboratoire national &amp; portail TICE.</td>
+            </tr>
+            <tr>
+              <td><strong>e-Learning vs Présentiel</strong></td>
+              <td>Le e-Learning centre la formation sur l’apprenant ; le présentiel repose sur la co-présence en classe.</td>
+              <td><strong>e-Learning :</strong> flexibilité (quand/où je veux), accessibilité, autonomie, motivation, matériel standard. <strong>Présentiel :</strong> socialisation et interaction, mais freiné par la <em>massification</em>, le manque de locaux/formateurs, l’<em>enclavement</em> et les coûts de déplacement.</td>
+            </tr>
+            <tr>
+              <td><strong>Enseignement hybride (Blended learning)</strong></td>
+              <td>Combinaison ouverte et planifiée d’activités en présence, en temps réel et à distance, en mode synchrone ou asynchrone.</td>
+              <td><strong>Défis :</strong> <strong>ingénierie pédagogique</strong> et développement de contenus numériques, banques de ressources libres, manuels numériques, infrastructures de connexion, mutualisation GENIE + CVM et mobilisation de la <strong>FSE</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="dossier-details" open>
+        <summary>Corrigé officiel des questions d’évaluation incluses dans les supports de cours</summary>
+        <div class="details-body">
+          <ul class="clean-list">
+            <li><strong>Annexe 7 · Q1 (CVM 2004) :</strong> Réponse <strong>3</strong> — <em>Une initiative pour l’intégration des TICE dans l’enseignement supérieur.</em></li>
+            <li><strong>Annexe 7 · Q2 (Stratégie mars 2005 primaire/secondaire) :</strong> Réponse <strong>1</strong> — <em>Programme GENIE pour l’équipement des établissements scolaires.</em></li>
+            <li><strong>Annexe 7 · Q3 (Avantages du e-Learning) :</strong> Réponse <strong>2</strong> — <em>Flexibilité, accessibilité et autonomie dans l’apprentissage.</em> (La socialisation relève du présentiel ; la massification est une limite du présentiel.)</li>
+            <li><strong>Annexe 7 · Q4 (Définition du blended learning) :</strong> Réponse <strong>2</strong> — <em>Une combinaison d’activités d’apprentissage en présentiel et à distance.</em></li>
+            <li><strong>Annexe 7 · Q5 (Défi majeur de migration vers l’hybride) :</strong> Réponse <strong>3</strong> — <em>L’ingénierie pédagogique et le développement de contenus numériques.</em></li>
+            <li><strong>Axe 2 · QCM Intelligence Émotionnelle :</strong> Réponse <strong>2</strong> — <em>La capacité de reconnaître, comprendre et gérer ses propres émotions ainsi que celles des autres.</em></li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- =========================================================
+         PARTIE IV — BANQUE DE 100 QCM PROGRESSIFS
+         ========================================================= -->
+    <section id="qcm-banque" aria-labelledby="title-qcm">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Banque QCM · 100 Questions</span>
+          <span class="dossier-meta">3 choix par question · Correction &amp; justification immédiates</span>
+        </div>
+        <span class="dossier-meta">Progression du simple au complexe</span>
+      </div>
+
+      <h2 id="title-qcm" class="section-title">Entraînement complet : 100 questions QCM classées en 4 paliers pédagogiques</h2>
+      <p class="prose">
+        Chaque question propose <strong>3 choix de réponses (A, B, C)</strong>. Sélectionnez une option pour afficher immédiatement la validation et la justification issue du cours. Votre progression est sauvegardée automatiquement.
+      </p>
+
+      <!-- Tableau de bord & filtres -->
+      <div class="qcm-dashboard" role="region" aria-label="Tableau de bord et filtres QCM">
+        <div class="qcm-stats-row">
+          <div class="stat-box">
+            <span class="stat-label">Questions traitées</span>
+            <span class="stat-val" id="stat-answered">0 / 100</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Bonnes réponses</span>
+            <span class="stat-val stat-val--positive" id="stat-correct">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Taux de réussite</span>
+            <span class="stat-val stat-val--secondary" id="stat-rate">—</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Questions affichées</span>
+            <span class="stat-val" id="stat-visible">100</span>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-label="Progression globale">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="filter-controls">
+          <div>
+            <span class="filter-group-label">Filtrer par palier de difficulté (progression pédagogique)</span>
+            <div class="chip-row" id="tier-filters">
+              <button type="button" class="btn btn-secondary" data-tier="all" aria-pressed="true" onclick="setTierFilter('all')">Tous les paliers (100)</button>
+              <button type="button" class="btn btn-secondary" data-tier="1" aria-pressed="false" onclick="setTierFilter('1')">Palier 1 · Fondamentaux (Q1–Q25)</button>
+              <button type="button" class="btn btn-secondary" data-tier="2" aria-pressed="false" onclick="setTierFilter('2')">Palier 2 · Compréhension (Q26–Q50)</button>
+              <button type="button" class="btn btn-secondary" data-tier="3" aria-pressed="false" onclick="setTierFilter('3')">Palier 3 · Application (Q51–Q75)</button>
+              <button type="button" class="btn btn-secondary" data-tier="4" aria-pressed="false" onclick="setTierFilter('4')">Palier 4 · Analyse &amp; Examen (Q76–Q100)</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="filter-group-label">Filtrer par thématique ou statut</span>
+            <div class="chip-row" id="theme-filters">
+              <button type="button" class="btn btn-secondary" data-theme="all" aria-pressed="true" onclick="setThemeFilter('all')">Tous les thèmes</button>
+              <button type="button" class="btn btn-secondary" data-theme="Axe 1" aria-pressed="false" onclick="setThemeFilter('Axe 1')">Axe 1 · Compétences &amp; Outils</button>
+              <button type="button" class="btn btn-secondary" data-theme="Axe 2" aria-pressed="false" onclick="setThemeFilter('Axe 2')">Axe 2 · VARK, Stress &amp; Temps</button>
+              <button type="button" class="btn btn-secondary" data-theme="Annexe 7" aria-pressed="false" onclick="setThemeFilter('Annexe 7')">Annexe 7 · Hybride &amp; Examen</button>
+              <button type="button" class="btn btn-secondary" id="btn-only-missed" aria-pressed="false" onclick="toggleMissedOnly()">À revoir uniquement</button>
+            </div>
+          </div>
+
+          <div class="search-and-actions">
+            <div class="field-group">
+              <label for="qcm-search" class="filter-group-label">Rechercher un concept ou mot-clé</label>
+              <input id="qcm-search" class="field-input" type="search" placeholder="Ex. Pomodoro, cortisol, CVM, VARK, comodal…" oninput="handleSearchInput(this.value)">
+            </div>
+
+            <div class="action-row">
+              <button type="button" class="btn btn-secondary" id="btn-reveal-all" aria-pressed="false" onclick="toggleRevealAll()">Mode révision : tout corriger</button>
+              <button type="button" class="btn btn-primary" onclick="exportProgress()">Exporter mon bilan (.txt)</button>
+              <button type="button" class="btn btn-danger-outline" id="btn-reset" onclick="handleResetClick(this)">Réinitialiser</button>
+            </div>
+          </div>
+          <div class="inline-feedback" id="toolbar-feedback" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Conteneur des 100 QCM -->
+      <div id="qcm-container" aria-live="polite"></div>
+    </section>
+
+    <footer class="dossier-footer">
+      <p>
+        <strong>Sources du dossier :</strong> Supports de cours <em>MTU - AXE 1.pdf</em> (Compétences transversales, disciplines scientifiques, vie universitaire, outils numériques, modes d’enseignement et Annexe 7 — interview d’Abdelfadil Bennani publiée le 13 septembre 2020 par Malika Alami), <em>MTU - AXE 2.pdf</em> (Modèle VARK de Neil Fleming 1992, évaluation cognitive de Lazarus &amp; Folkman 1984, neurobiologie du stress, gestion du temps, méthode Pomodoro, matrice d’Eisenhower et intelligence émotionnelle) et notice documentaire sur les trois planches numérisées de <em>Exam MTU 31_12_2024 PCP1 (1).pdf</em>.
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const QUESTIONS = [
+      // ============================================================
+      // PALIER 1 (Q1 - Q25) : FONDAMENTAUX & DÉFINITIONS
+      // ============================================================
+      {
+        id: 1, tier: 1, theme: `Axe 1`,
+        q: `Que signifie le sigle MTU dans le cadre de la formation universitaire ?`,
+        choices: [
+          `Méthode Technique des Universités`,
+          `Méthodologie de Travail Universitaire`,
+          `Maîtrise des Technologies Unifiées`
+        ],
+        correct: 1,
+        explanation: `MTU désigne la « Méthodologie de Travail Universitaire », une formation destinée à accompagner l’entrée à l’université et à activer les compétences transversales.`
+      },
+      {
+        id: 2, tier: 1, theme: `Axe 1`,
+        q: `Quel est l’un des deux objectifs généraux explicites de la formation MTU ?`,
+        choices: [
+          `Remplacer tous les cours scientifiques par des conférences en ligne`,
+          `Accompagner le passage des étudiants à l’université`,
+          `Sélectionner les étudiants pour les filières médicales`
+        ],
+        correct: 1,
+        explanation: `La formation MTU poursuit deux objectifs : (1) accompagner le passage des étudiants à l’université et (2) systématiser l’activation des compétences transversales dans leur vie active.`
+      },
+      {
+        id: 3, tier: 1, theme: `Axe 1`,
+        q: `Comment appelle-t-on également les « compétences transversales » dans le cadre professionnel ?`,
+        choices: [
+          `Des « hard skills » disciplinaires`,
+          `Des « soft skills » ou compétences psychosociales`,
+          `Des savoirs académiques stricts`
+        ],
+        correct: 1,
+        explanation: `Les compétences transversales sont également appelées compétences psychosociales ou « soft skills » dans le monde professionnel.`
+      },
+      {
+        id: 4, tier: 1, theme: `Axe 1`,
+        q: `Dans la trilogie des compétences, à quoi correspond le « Savoir » ?`,
+        choices: [
+          `Aux connaissances acquises par l’apprentissage ou l’expérience`,
+          `Uniquement aux qualités morales d’un étudiant`,
+          `À la vitesse de frappe sur un ordinateur`
+        ],
+        correct: 0,
+        explanation: `Le Savoir désigne les connaissances théoriques et factuelles acquises par les études, les lectures ou l’expérience, qui sont utilisables et communicables.`
+      },
+      {
+        id: 5, tier: 1, theme: `Axe 1`,
+        q: `À quelle dimension correspond l’exemple du cours : « Je sais faire une présentation sur PowerPoint et la présenter devant un public » ?`,
+        choices: [
+          `Au savoir`,
+          `Au savoir-être`,
+          `Au savoir-faire`
+        ],
+        correct: 2,
+        explanation: `Réaliser concrètement un diaporama et le présenter traduit une capacité éprouvée par la pratique : il s’agit donc d’un savoir-faire.`
+      },
+      {
+        id: 6, tier: 1, theme: `Axe 1`,
+        q: `À quoi renvoie la dimension du « Savoir-être » ?`,
+        choices: [
+          `Aux attitudes, valeurs et qualités comportementales (courtoisie, esprit d’équipe, initiative)`,
+          `À la mémorisation des formules de physique`,
+          `À la capacité d’utiliser un microscope`
+        ],
+        correct: 0,
+        explanation: `Le savoir-être recouvre les compétences comportementales : attitudes, valeurs, maîtrise des émotions, courtoisie, travail en équipe et sens de l’initiative.`
+      },
+      {
+        id: 7, tier: 1, theme: `Axe 1`,
+        q: `Quelles sont les deux grandes catégories d’établissements universitaires mentionnées dans l’Axe 1 ?`,
+        choices: [
+          `Établissements privés et établissements associatifs`,
+          `Établissements à accès ouvert et établissements à accès régulé`,
+          `Établissements scientifiques et établissements sportifs`
+        ],
+        correct: 1,
+        explanation: `Le cours classe les établissements universitaires en deux catégories : les établissements à accès ouvert et les établissements à accès régulé.`
+      },
+      {
+        id: 8, tier: 1, theme: `Axe 1`,
+        q: `Que signifie l’acronyme LMS dans l’enseignement numérique ?`,
+        choices: [
+          `Local Media Storage`,
+          `Learning Management System`,
+          `Live Monitoring Software`
+        ],
+        correct: 1,
+        explanation: `LMS signifie « Learning Management System » (système de gestion de l’apprentissage en ligne), comme Moodle, Canvas, Blackboard ou Google Classroom.`
+      },
+      {
+        id: 9, tier: 1, theme: `Axe 1`,
+        q: `Lequel de ces outils est une plateforme LMS et non un simple logiciel de traitement de texte ?`,
+        choices: [
+          `Moodle`,
+          `Camtasia`,
+          `Padlet`
+        ],
+        correct: 0,
+        explanation: `Moodle (avec Canvas, Blackboard et Google Classroom) est un LMS ; Camtasia sert à enregistrer des vidéos et Padlet est un espace collaboratif.`
+      },
+      {
+        id: 10, tier: 1, theme: `Axe 1`,
+        q: `Quel outil de vidéoconférence cité dans le cours est directement intégré à Moodle ?`,
+        choices: [
+          `Prezi`,
+          `BigBlueButton`,
+          `Labster`
+        ],
+        correct: 1,
+        explanation: `Le cours mentionne Zoom, Microsoft Teams, Google Meet et BigBlueButton, en précisant que BigBlueButton est intégré à Moodle.`
+      },
+      {
+        id: 11, tier: 1, theme: `Annexe 7`,
+        q: `En quelle année le Campus Virtuel Marocain (CVM) a-t-il été mis en place ?`,
+        choices: [
+          `En 2004`,
+          `En 2010`,
+          `En 2020`
+        ],
+        correct: 0,
+        explanation: `Le Campus Virtuel Marocain (CVM) a été créé en 2004 par le ministère en charge de l’enseignement supérieur pour intégrer les TICE à l’université.`
+      },
+      {
+        id: 12, tier: 1, theme: `Annexe 7`,
+        q: `Que signifie le sigle TICE ?`,
+        choices: [
+          `Techniques d’Inspection des Cours Écrits`,
+          `Technologies de l’Information et des Communications appliquées à l’Enseignement`,
+          `Travaux Informatiques en Classe d’Examen`
+        ],
+        correct: 1,
+        explanation: `TICE désigne les Technologies de l’Information et des Communications appliquées à l’Enseignement.`
+      },
+      {
+        id: 13, tier: 1, theme: `Annexe 7`,
+        q: `En quelle année a été créée l’association internationale e-Omed pour la mutualisation des ressources éducatives méditerranéennes ?`,
+        choices: [
+          `2005`,
+          `2010`,
+          `2015`
+        ],
+        correct: 1,
+        explanation: `Abdelfadil Bennani est co-fondateur et premier président de l’association Espace Numérique Ouvert pour la Méditerranée (e-Omed), créée en 2010.`
+      },
+      {
+        id: 14, tier: 1, theme: `Annexe 7`,
+        q: `À quel ordre d’enseignement s’adresse prioritairement le programme GENIE adopté en mars 2005 ?`,
+        choices: [
+          `À l’enseignement primaire et secondaire public`,
+          `Uniquement aux écoles d’ingénieurs`,
+          `Exclusivement à la formation continue des entreprises`
+        ],
+        correct: 0,
+        explanation: `Le programme GENIE concerne la généralisation des TIC dans l’enseignement primaire et secondaire public au Maroc.`
+      },
+      {
+        id: 15, tier: 1, theme: `Axe 2`,
+        q: `Qui a développé le modèle des styles d’apprentissage VARK en 1992 ?`,
+        choices: [
+          `Dwight D. Eisenhower`,
+          `Neil Fleming`,
+          `Francesco Cirillo`
+        ],
+        correct: 1,
+        explanation: `Le modèle VARK (Visuel – Auditif – Reading/Writing – Kinesthésique) a été développé par Neil Fleming en 1992.`
+      },
+      {
+        id: 16, tier: 1, theme: `Axe 2`,
+        q: `Que représente la lettre « R » dans le modèle VARK ?`,
+        choices: [
+          `Réflexif (Reflexive)`,
+          `Reading/Writing (Lecture et écriture)`,
+          `Rythmique (Rhythmic)`
+        ],
+        correct: 1,
+        explanation: `Dans VARK, « R » signifie Reading/Writing : l’apprentissage par la lecture, la prise de notes, les résumés et la reformulation écrite.`
+      },
+      {
+        id: 17, tier: 1, theme: `Axe 2`,
+        q: `Quelle est l’étymologie du mot « kinesthésique » précisée dans l’Axe 2 ?`,
+        choices: [
+          `Dérivé de « kinesthésie », perception des déplacements des parties du corps`,
+          `Dérivé du latin « lumen », signifiant lumière visuelle`,
+          `Dérivé de « chronos », signifiant gestion du temps`
+        ],
+        correct: 0,
+        explanation: `Kinesthésique dérive de « kinesthésie » (sensation de mouvement des différentes parties du corps) avec le suffixe « -ique ».`
+      },
+      {
+        id: 18, tier: 1, theme: `Axe 2`,
+        q: `Quelle structure cérébrale, décrite comme le « centre de la peur », envoie le signal d’alerte émotionnelle lors d’un stress ?`,
+        choices: [
+          `L’amygdale`,
+          `Le cervelet`,
+          `La glande thyroïde`
+        ],
+        correct: 0,
+        explanation: `Après l’évaluation cognitive, l’amygdale (centre de la peur) envoie un signal d’alerte interprétant la situation comme urgente ou dangereuse.`
+      },
+      {
+        id: 19, tier: 1, theme: `Axe 2`,
+        q: `Quelles hormones sont sécrétées en premier par les glandes surrénales lors de l’activation du système nerveux sympathique ?`,
+        choices: [
+          `L’insuline et la mélatonine`,
+          `L’adrénaline et la noradrénaline`,
+          `La sérotonine et la dopamine`
+        ],
+        correct: 1,
+        explanation: `L’activation du système sympathique (Étape 1) déclenche la sécrétion d’adrénaline et de noradrénaline pour la réaction immédiate de survie.`
+      },
+      {
+        id: 20, tier: 1, theme: `Axe 2`,
+        q: `Que signifie le mot italien « Pomodoro » qui donne son nom à la technique de gestion du temps ?`,
+        choices: [
+          `Horloge`,
+          `Tomate`,
+          `Cahier`
+        ],
+        correct: 1,
+        explanation: `« Pomodoro » signifie « tomate » en italien, en référence au minuteur de cuisine en forme de tomate utilisé pour rythmer les séances.`
+      },
+      {
+        id: 21, tier: 1, theme: `Axe 2`,
+        q: `Quelle est la durée standard d’un intervalle de travail « Pomodoro » et de la courte pause qui le suit ?`,
+        choices: [
+          `45 minutes de travail et 15 minutes de pause`,
+          `25 minutes de travail et 5 minutes de pause`,
+          `10 minutes de travail et 10 minutes de pause`
+        ],
+        correct: 1,
+        explanation: `Un Pomodoro correspond à un bloc de 25 minutes de travail concentré suivi d’une courte pause de 5 minutes.`
+      },
+      {
+        id: 22, tier: 1, theme: `Axe 2`,
+        q: `Sur quels deux critères repose la matrice (grille) d’Eisenhower ?`,
+        choices: [
+          `La difficulté et la durée`,
+          `L’urgence et l’importance`,
+          `Le coût et la motivation`
+        ],
+        correct: 1,
+        explanation: `La matrice d’Eisenhower est un outil de priorisation fondé sur deux axes : l’urgence et l’importance.`
+      },
+      {
+        id: 23, tier: 1, theme: `Axe 2`,
+        q: `Comment définit-on la procrastination dans le cours ?`,
+        choices: [
+          `Le fait de déléguer un travail en équipe`,
+          `Le fait de remettre à plus tard des tâches que l’on devrait accomplir immédiatement`,
+          `Le fait de réviser plusieurs matières la même journée`
+        ],
+        correct: 1,
+        explanation: `La procrastination consiste à reporter à plus tard des tâches importantes que l’on sait devoir accomplir immédiatement.`
+      },
+      {
+        id: 24, tier: 1, theme: `Axe 2`,
+        q: `Qu’est-ce que l’intelligence émotionnelle (IE) selon le QCM de l’Axe 2 ?`,
+        choices: [
+          `La capacité de résoudre des problèmes mathématiques complexes`,
+          `La capacité de reconnaître, comprendre et gérer ses propres émotions ainsi que celles des autres`,
+          `La capacité de mémoriser un grand nombre de faits sans dormir`
+        ],
+        correct: 1,
+        explanation: `L’intelligence émotionnelle désigne la capacité à reconnaître, comprendre et gérer ses propres émotions ainsi que celles d’autrui.`
+      },
+      {
+        id: 25, tier: 1, theme: `Axe 2`,
+        q: `Comment appelle-t-on une activité qui consomme beaucoup de temps sans productivité réelle (réseaux sociaux, réunions inutiles…) ?`,
+        choices: [
+          `Un chronophage`,
+          `Un catalyseur`,
+          `Un socle cognitif`
+        ],
+        correct: 0,
+        explanation: `Le cours appelle « chronophages » les activités qui absorbent beaucoup de temps inutilement : distractions, travail inefficace et procrastination.`
+      },
+
+      // ============================================================
+      // PALIER 2 (Q26 - Q50) : COMPRÉHENSION & DISTINCTIONS
+      // ============================================================
+      {
+        id: 26, tier: 2, theme: `Axe 1`,
+        q: `Parmi les quatre blocs des compétences fondamentales au 21e siècle, lequel associe « connaissance de soi » et « apprendre à apprendre » ?`,
+        choices: [
+          `Le bloc métacognitif et réflexif`,
+          `Le bloc uniquement bureautique`,
+          `Le bloc d’accès régulé`
+        ],
+        correct: 0,
+        explanation: `Le cours cite quatre ensembles : communication/collaboration ; connaissance de soi et apprendre à apprendre ; pensée critique/créativité/résolution de problèmes ; littératie numérique ou métalittératie.`
+      },
+      {
+        id: 27, tier: 2, theme: `Axe 1`,
+        q: `Dans l’enseignement de l’Informatique, à quelle dimension appartient « la collaboration en équipe via GitHub et le respect de la vie privée » ?`,
+        choices: [
+          `Aux savoirs théoriques`,
+          `Aux savoir-faire techniques`,
+          `Au savoir-être`
+        ],
+        correct: 2,
+        explanation: `En informatique, les algorithmes sont des savoirs, le codage/test un savoir-faire, tandis que l’autonomie, la rigueur logique, la collaboration sur GitHub et l’éthique numérique relèvent du savoir-être.`
+      },
+      {
+        id: 28, tier: 2, theme: `Axe 1`,
+        q: `En Chimie, réaliser des titrages, des distillations et des chromatographies relève principalement :`,
+        choices: [
+          `Du savoir`,
+          `Du savoir-faire`,
+          `Du savoir-être`
+        ],
+        correct: 1,
+        explanation: `Ce sont des gestes techniques et protocoles expérimentaux éprouvés par la pratique : ils appartiennent aux savoir-faire de la chimie.`
+      },
+      {
+        id: 29, tier: 2, theme: `Axe 1`,
+        q: `En Géologie, à quelle catégorie rattache-t-on l’« endurance sur le terrain » et le « respect des sites géologiques » ?`,
+        choices: [
+          `Au savoir-être`,
+          `Au savoir-faire`,
+          `À la stratigraphie (savoir)`
+        ],
+        correct: 0,
+        explanation: `En géologie, l’observation, la précision, l’endurance sur le terrain, le respect des sites et l’esprit d’équipe constituent le savoir-être.`
+      },
+      {
+        id: 30, tier: 2, theme: `Axe 1`,
+        q: `Quelle est la différence fondamentale entre un cours « synchrone » et un cours « asynchrone » ?`,
+        choices: [
+          `Le cours synchrone utilise des livres papier, l’asynchrone des vidéos`,
+          `Le cours synchrone réunit enseignant et étudiants en temps réel à heure fixe ; l’asynchrone permet d’apprendre en différé à son propre rythme`,
+          `Le cours synchrone est réservé à la biologie et l’asynchrone à la physique`
+        ],
+        correct: 1,
+        explanation: `En mode synchrone (ex. direct Zoom), tous se connectent à une heure précise pour interagir en temps réel ; en mode asynchrone, chacun consulte vidéos, lectures et quiz à son rythme.`
+      },
+      {
+        id: 31, tier: 2, theme: `Axe 1`,
+        q: `Comment fonctionne précisément un « cours comodal » tel que l’exemple de chimie générale présenté dans l’Axe 1 ?`,
+        choices: [
+          `Il impose d’abord un mois à distance puis un mois en laboratoire`,
+          `Il propose pour chaque session trois options simultanées au choix : présentiel, synchrone à distance et asynchrone`,
+          `Il interdit la présence physique en amphithéâtre`
+        ],
+        correct: 1,
+        explanation: `Le cours comodal offre pour chaque séance trois modalités équivalentes : présence physique en amphi, suivi en direct à distance (visio) ou visionnage en différé (enregistrement + simulations).`
+      },
+      {
+        id: 32, tier: 2, theme: `Axe 1`,
+        q: `À quoi servent les laboratoires virtuels comme PhET Interactive Simulations ou Labster ?`,
+        choices: [
+          `À remplacer ou compléter les expériences scientifiques en présentiel dans des disciplines comme la physique, la chimie ou la biologie`,
+          `À remplacer les plateformes de visioconférence pour les réunions administratives`,
+          `À évaluer uniquement l’orthographe des étudiants`
+        ],
+        correct: 0,
+        explanation: `PhET (physique, chimie, maths), Labster (biologie, chimie) et Code.org/Replit (informatique) permettent de simuler des expériences scientifiques à distance.`
+      },
+      {
+        id: 33, tier: 2, theme: `Annexe 7`,
+        q: `Selon l’interview d’Abdelfadil Bennani, quel pourcentage de la population marocaine l’opération GENIE devait-elle permettre de toucher en accès TIC (données ANRT) ?`,
+        choices: [
+          `Environ 5 % de la population`,
+          `Plus de 22 % de la population`,
+          `Exactement 90 % de la population`
+        ],
+        correct: 1,
+        explanation: `Selon les informations de l’ANRT citées dans l’Annexe 7, le programme GENIE devait garantir l’accès aux moyens et services TIC à plus de 22 % de la population marocaine.`
+      },
+      {
+        id: 34, tier: 2, theme: `Annexe 7`,
+        q: `Parmi ces éléments, lequel représente une limite du présentiel classique soulignée dans l’Annexe 7 ?`,
+        choices: [
+          `L’absence totale d’interaction sociale`,
+          `La massification des apprenants, la disponibilité des locaux/formateurs et les coûts de déplacement en zones enclavées`,
+          `L’impossibilité d’organiser des travaux dirigés`
+        ],
+        correct: 1,
+        explanation: `Si le présentiel favorise la socialisation et l’interaction directe, ses limites incluent la massification, le manque de locaux et de formateurs, l’enclavement de certaines régions et les coûts de déplacement.`
+      },
+      {
+        id: 35, tier: 2, theme: `Annexe 7`,
+        q: `Sur le plan pédagogique, quel avantage spécifique l’e-Learning apporte-t-il selon l’Annexe 7 ?`,
+        choices: [
+          `Il impose exactement le même rythme à toute la promotion`,
+          `Il favorise l’individualisation de l’apprentissage, l’autonomie, la motivation et la persévérance`,
+          `Il supprime tout besoin d’ingénierie pédagogique`
+        ],
+        correct: 1,
+        explanation: `Centré sur l’apprenant plutôt que sur le contenu, le e-Learning favorise l’individualisation, l’autonomie, la motivation, la persévérance et s’adapte à diverses réalités socio-culturelles.`
+      },
+      {
+        id: 36, tier: 2, theme: `Axe 2`,
+        q: `Que signifie avoir un « profil multimodal » dans le modèle VARK ?`,
+        choices: [
+          `Ne réussir à apprendre qu’en écoutant des podcasts`,
+          `Combiner plusieurs préférences sensorielles (visuelle, auditive, lecture/écriture, kinesthésique) selon les situations`,
+          `Être incapable de lire des graphiques`
+        ],
+        correct: 1,
+        explanation: `Neil Fleming souligne que si un individu peut avoir une préférence dominante, la plupart des apprenants combinent plusieurs styles : c’est le profil multimodal.`
+      },
+      {
+        id: 37, tier: 2, theme: `Axe 2`,
+        q: `Dans l’exemple du mot « chocolat » cité en Axe 2, que perçoit spontanément un apprenant auditif ?`,
+        choices: [
+          `L’image d’une tablette de chocolat dans sa tête`,
+          `Le mot « chocolat » qui résonne ou le bruit de son emballage lorsqu’il est déchiré`,
+          `Uniquement la formule chimique du cacao`
+        ],
+        correct: 1,
+        explanation: `Le visuel voit la tablette, l’auditif entend le mot ou le bruit du papier déchiré, et le kinesthésique évoque plutôt l’odeur ou la sensation.`
+      },
+      {
+        id: 38, tier: 2, theme: `Axe 2`,
+        q: `Dans le modèle de Lazarus et Folkman (1984), que distingue l’évaluation primaire de l’évaluation secondaire ?`,
+        choices: [
+          `L’évaluation primaire mesure le rythme cardiaque ; la secondaire mesure le taux de glucose`,
+          `L’évaluation primaire juge si la situation est une menace, un défi ou une opportunité ; la secondaire vérifie si l’on possède les ressources pour y faire face`,
+          `L’évaluation primaire se fait après l’examen ; la secondaire avant l’inscription`
+        ],
+        correct: 1,
+        explanation: `Selon Lazarus & Folkman (1984), on évalue d’abord la nature de la situation (menace/défi/opportunité), puis nos ressources disponibles ; si les ressources semblent insuffisantes, le stress est perçu.`
+      },
+      {
+        id: 39, tier: 2, theme: `Axe 2`,
+        q: `Quelle est la cascade hormonale exacte de l’axe hypothalamo-hypophyso-surrénalien (HHS) ?`,
+        choices: [
+          `Cortisol → Insuline → Adrénaline`,
+          `CRH (hypothalamus) → ACTH (hypophyse) → Cortisol (glandes surrénales)`,
+          `ACTH → Mélatonine → Noradrénaline`
+        ],
+        correct: 1,
+        explanation: `Lors de l’Étape 2, l’hypothalamus stimule la sécrétion de CRH, qui active l’hypophyse (ACTH), laquelle déclenche la production de cortisol par les glandes surrénales.`
+      },
+      {
+        id: 40, tier: 2, theme: `Axe 2`,
+        q: `Pourquoi le cortisol est-il ambivalent selon la durée du stress ?`,
+        choices: [
+          `Court terme, il soutient l’énergie et la performance ; long terme, il devient toxique (fatigue, troubles du sommeil, baisse de mémoire et d’immunité)`,
+          `Court terme, il endort l’étudiant ; long terme, il augmente la mémoire`,
+          `Il n’a aucun effet sur le métabolisme ni sur le glucose sanguin`
+        ],
+        correct: 0,
+        explanation: `Un stress ponctuel mobilise le glucose et aide à performer, mais un cortisol élevé de façon prolongée devient toxique pour le sommeil, l’immunité et la mémoire.`
+      },
+      {
+        id: 41, tier: 2, theme: `Axe 2`,
+        q: `Comment se traduisent les trois réponses comportementales « fight, flight or freeze » chez un étudiant face à un oral ?`,
+        choices: [
+          `Fuite = éviter de présenter ; inhibition = trou de mémoire ; action = se concentrer et performer`,
+          `Fuite = parler trop fort ; inhibition = courir ; action = dormir`,
+          `Elles signifient toutes abandonner ses études`
+        ],
+        correct: 0,
+        explanation: `Le cours associe directement : flight (fuite = éviter l’exposé), freeze (inhibition = trou de mémoire) et fight/action (mobilisation = se concentrer et performer).`
+      },
+      {
+        id: 42, tier: 2, theme: `Axe 2`,
+        q: `Dans la méthode Pomodoro, que doit-on faire après avoir complété 4 blocs de 25 minutes ?`,
+        choices: [
+          `Prendre une pause plus longue de 15 à 30 minutes avant de recommencer un cycle`,
+          `Arrêter définitivement d’étudier pour la semaine`,
+          `Enchaîner 4 heures sans aucune pause`
+        ],
+        correct: 0,
+        explanation: `Après 4 Pomodoros (et 3 courtes pauses de 5 minutes), la méthode prévoit une pause longue de 15 à 30 minutes pour consolider l’attention.`
+      },
+      {
+        id: 43, tier: 2, theme: `Axe 2`,
+        q: `Dans la matrice d’Eisenhower, comment faut-il traiter une tâche « Importante mais Non urgente » (Quadrant 2) ?`,
+        choices: [
+          `L’éliminer immédiatement`,
+          `La planifier dans son emploi du temps`,
+          `La reporter indéfiniment jusqu’à ce qu’elle devienne une crise`
+        ],
+        correct: 1,
+        explanation: `Les tâches importantes mais non urgentes (révisions anticipées, projets de fond) doivent être planifiées pour éviter qu’elles ne se transforment en urgences stressantes.`
+      },
+      {
+        id: 44, tier: 2, theme: `Axe 2`,
+        q: `Quelle est la différence entre le « syndrome de l’imposteur » et le « burn-out » dans la liste des problèmes académiques ?`,
+        choices: [
+          `Le syndrome de l’imposteur est un doute persistant et une sous-estimation de soi malgré des succès ; le burn-out est un épuisement physique et émotionnel lié à la surcharge`,
+          `Le burn-out ne concerne que les enseignants, l’imposteur que les sportifs`,
+          `Ce sont deux synonymes exacts de la procrastination`
+        ],
+        correct: 0,
+        explanation: `L’Axe 2 définit clairement le syndrome de l’imposteur comme un sentiment de doute malgré des réussites avérées, et le burn-out comme un épuisement physique et émotionnel dû à une surcharge de travail.`
+      },
+      {
+        id: 45, tier: 2, theme: `Axe 2`,
+        q: `Quelles sont les trois familles de compétences mobilisées par une bonne gestion du temps ?`,
+        choices: [
+          `Artistiques, sportives et financières`,
+          `Organisationnelles (planification), cognitives (analyse/anticipation) et émotionnelles (maîtrise du stress/motivation)`,
+          `Uniquement informatiques`
+        ],
+        correct: 1,
+        explanation: `Le cours distingue trois catégories : organisationnelles (planification, méthode), cognitives (analyse, anticipation) et émotionnelles (maîtrise du stress, motivation).`
+      },
+      {
+        id: 46, tier: 2, theme: `Axe 1`,
+        q: `Pourquoi l’enseignement de la MTU est-il décrit comme améliorant la « pensée critique » ?`,
+        choices: [
+          `Parce qu’il apprend à mémoriser des cours sans les vérifier`,
+          `Parce qu’il aide à remettre en question les informations, analyser les sources et formuler des arguments solides`,
+          `Parce qu’il remplace les travaux pratiques de laboratoire`
+        ],
+        correct: 1,
+        explanation: `Parmi les trois avantages de la MTU, l’amélioration de la pensée critique apprend à interroger l’information, analyser la qualité des sources et argumenter rigoureusement.`
+      },
+      {
+        id: 47, tier: 2, theme: `Axe 1`,
+        q: `Quel outil est le mieux adapté pour rendre une vidéo de cours asynchrone plus accessible aux étudiants ?`,
+        choices: [
+          `Supprimer la bande son sans texte`,
+          `Compléter la vidéo préenregistrée (Panopto, Camtasia ou Zoom) par des sous-titres ou des transcriptions`,
+          `Limiter le visionnage à une seule minute`
+        ],
+        correct: 1,
+        explanation: `L’Axe 1 recommande explicitement d’ajouter des sous-titres ou des transcriptions aux vidéos préenregistrées (Panopto, Camtasia, Zoom) pour améliorer l’accessibilité.`
+      },
+      {
+        id: 48, tier: 2, theme: `Axe 2`,
+        q: `Quelle structure cérébrale associée à la mémoire à long terme est bloquée par le stress lors d’un examen oral ?`,
+        choices: [
+          `L’hippocampe`,
+          `La rétine`,
+          `Le nerf sciatique`
+        ],
+        correct: 0,
+        explanation: `Le stress bloque l’accès à l’hippocampe (mémoire à long terme), provoquant des trous de mémoire ou une confusion des idées lors des oraux.`
+      },
+      {
+        id: 49, tier: 2, theme: `Axe 2`,
+        q: `En quoi consiste la « restructuration cognitive » comme technique d’intelligence émotionnelle ?`,
+        choices: [
+          `Boire plus de café pour rester éveillé la nuit`,
+          `Transformer sa perception d’une menace en défi et remettre en question ses pensées automatiques négatives`,
+          `Éviter tout contact avec ses camarades de promotion`
+        ],
+        correct: 1,
+        explanation: `La restructuration cognitive modifie la manière d’interpréter une situation (voir un défi plutôt qu’une menace) et reformule les pensées négatives de façon rationnelle.`
+      },
+      {
+        id: 50, tier: 2, theme: `Axe 2`,
+        q: `Pourquoi le cours recommande-t-il de modérer la caféine et les boissons énergisantes en période de stress ?`,
+        choices: [
+          `Parce que ces substances stimulantes peuvent augmenter l’anxiété et le niveau de stress`,
+          `Parce qu’elles bloquent uniquement la vision des couleurs`,
+          `Parce qu’elles remplacent l’hydratation par l’eau`
+        ],
+        correct: 0,
+        explanation: `Dans le point 8 (« Adopter un mode de vie sain »), le cours rappelle que la caféine et les boissons énergisantes amplifient l’anxiété et le stress, contrairement à l’eau qui améliore la concentration.`
+      },
+
+      // ============================================================
+      // PALIER 3 (Q51 - Q75) : APPLICATION & ÉTUDES DE CAS
+      // ============================================================
+      {
+        id: 51, tier: 3, theme: `Axe 1`,
+        q: `Un étudiant prépare un exposé sur le changement climatique : il lit des articles scientifiques, crée un diaporama clair et reste calme face aux questions. Comment classer ces trois actions ?`,
+        choices: [
+          `Savoir / Savoir-faire / Savoir-être`,
+          `Savoir-être / Savoir / Savoir-faire`,
+          `Savoir-faire / Savoir-être / Savoir`
+        ],
+        correct: 0,
+        explanation: `Lire des articles scientifiques mobilise le Savoir (connaissances) ; concevoir un diaporama clair relève du Savoir-faire (action technique) ; rester calme et respectueux relève du Savoir-être (attitude).`
+      },
+      {
+        id: 52, tier: 3, theme: `Axe 1`,
+        q: `Dans l’exercice d’association de l’Axe 1, à quelle catégorie correspond « Expliquer un phénomène physique avec des mots simples » ?`,
+        choices: [
+          `Savoir`,
+          `Savoir-faire`,
+          `Savoir-être`
+        ],
+        correct: 1,
+        explanation: `Vulgariser et expliquer concrètement un phénomène à un auditoire met en pratique ses connaissances : c’est une compétence opérationnelle de communication, donc un Savoir-faire.`
+      },
+      {
+        id: 53, tier: 3, theme: `Axe 1`,
+        q: `Lors d’un TP de chimie complexe en groupe, un coéquipier commet une erreur de mesure. Quelle réaction relève du « Savoir-être » ?`,
+        choices: [
+          `Connaître la formule de molarité de la solution`,
+          `Rester bienveillant, collaborer calmement et faire preuve de rigueur et d’honnêteté scientifique sans blâmer`,
+          `Lire la graduation de la burette à hauteur des yeux`
+        ],
+        correct: 1,
+        explanation: `Dans l’étude de cas du laboratoire (Exercice 4), l’attitude de calme, d’écoute, de solidarité d’équipe et d’honnêteté face à l’erreur relève du Savoir-être ; lire la burette relève du Savoir-faire et les formules du Savoir.`
+      },
+      {
+        id: 54, tier: 3, theme: `Axe 1`,
+        q: `Un étudiant doit programmer un capteur pour mesurer la température d’un liquide (Exercice 5). Quel élément relève spécifiquement du « Savoir-faire » ?`,
+        choices: [
+          `Connaître les principes de la thermodynamique et la syntaxe du langage Python/C`,
+          `Câbler le capteur, écrire le code d’acquisition, l’étalonner et corriger les bugs`,
+          `Faire preuve de persévérance lors des essais infructueux`
+        ],
+        correct: 1,
+        explanation: `Programmer, tester, câbler et corriger le code sont des actions pratiques (Savoir-faire), tandis que la théorie est le Savoir et la persévérance le Savoir-être.`
+      },
+      {
+        id: 55, tier: 3, theme: `Axe 1`,
+        q: `Un enseignant de physique souhaite animer un cours en direct à distance avec des travaux en petits groupes. Quelle combinaison d’outils de l’Axe 1 est la plus pertinente ?`,
+        choices: [
+          `Une plateforme de vidéoconférence (Zoom, Teams ou BigBlueButton) utilisant les salles de sous-groupe (breakout rooms)`,
+          `Un simple document PDF envoyé en fin de semestre`,
+          `Uniquement un simulateur géologique de terrain`
+        ],
+        correct: 0,
+        explanation: `Les outils de vidéoconférence permettent les séances synchrones en temps réel avec partage d’écran, chat et breakout rooms pour les petits groupes.`
+      },
+      {
+        id: 56, tier: 3, theme: `Axe 1`,
+        q: `Un étudiant en biologie souhaite s’entraîner à distance sur des manipulations de laboratoire avant son TP en présentiel. Quel outil cité dans le cours convient le mieux ?`,
+        choices: [
+          `Labster`,
+          `Slack`,
+          `Prezi`
+        ],
+        correct: 0,
+        explanation: `Le cours identifie explicitement Labster comme laboratoire virtuel pour la biologie et la chimie (aux côtés de PhET pour physique/chimie/maths et Replit pour l’informatique).`
+      },
+      {
+        id: 57, tier: 3, theme: `Axe 1`,
+        q: `Un étudiant travaille en groupe à distance sur un rapport écrit et souhaite co-éditer le texte en temps réel avec ses camarades. Quel outil utiliser ?`,
+        choices: [
+          `Google Docs ou Microsoft 365 (et Padlet pour le mur d’idées)`,
+          `Uniquement une boussole et un marteau de géologue`,
+          `Camtasia sans connexion réseau`
+        ],
+        correct: 0,
+        explanation: `Google Docs, Microsoft 365 et Padlet sont cités comme espaces de collaboration en ligne favorisant la co-création de contenus en temps réel.`
+      },
+      {
+        id: 58, tier: 3, theme: `Axe 1`,
+        q: `Un nouveau bachelier veut identifier les clubs étudiants, les départements et les services administratifs de sa faculté. Quelle démarche l’Axe 1 propose-t-il ?`,
+        choices: [
+          `Effectuer une recherche ciblée sur le site web officiel de son établissement universitaire`,
+          `Attendre le dernier examen de l’année`,
+          `Consulter exclusivement les réseaux sociaux non officiels`
+        ],
+        correct: 0,
+        explanation: `L’activité proposée dans « La vie à l’université » consiste précisément à explorer le site web de l’établissement pour repérer départements, services et clubs.`
+      },
+      {
+        id: 59, tier: 3, theme: `Axe 2`,
+        q: `Une étudiante peine à retenir les cours très oraux lorsqu’il n’y a aucun support écrit, mais mémorise très bien en rédigeant des fiches de synthèse et des listes. Quel est son profil VARK dominant ?`,
+        choices: [
+          `Auditif (A)`,
+          `Reading/Writing (R)`,
+          `Kinesthésique (K)`
+        ],
+        correct: 1,
+        explanation: `La difficulté avec les cours purement oraux sans texte et l’efficacité des manuels, résumés, listes et fiches de synthèse caractérisent exactement le profil R (Reading/Writing).`
+      },
+      {
+        id: 60, tier: 3, theme: `Axe 2`,
+        q: `Un étudiant décroche rapidement dans un cours magistral très théorique, mais comprend immédiatement lorsqu’il manipule des maquettes ou participe à une simulation. Quelle stratégie doit-il privilégier ?`,
+        choices: [
+          `Exploiter le canal Kinesthésique (K) : ateliers pratiques, expériences, prototypes et simulations`,
+          `Lire deux fois plus de pages sans jamais faire de pause`,
+          `Éviter tout travail pratique`
+        ],
+        correct: 0,
+        explanation: `La difficulté à rester concentré dans un cours abstrait et le besoin de toucher/expérimenter définissent le style Kinesthésique (K).`
+      },
+      {
+        id: 61, tier: 3, theme: `Axe 2`,
+        q: `Juste avant sa soutenance orale, un étudiant sent sa respiration devenir courte et sa voix devenir aiguë et instable. Quelle solution précise le cours préconise-t-il ?`,
+        choices: [
+          `Boire deux boissons énergisantes avant d’entrer`,
+          `Pratiquer des exercices de respiration diaphragmatique lente avant de parler`,
+          `Lire son texte le plus vite possible sans respirer`
+        ],
+        correct: 1,
+        explanation: `Face à l’effet du stress sur la voix et le souffle, l’Axe 2 recommande explicitement des exercices de respiration diaphragmatique avant la prise de parole.`
+      },
+      {
+        id: 62, tier: 3, theme: `Axe 2`,
+        q: `Pour éviter un trou de mémoire dû au blocage de l’hippocampe pendant un exposé oral, quelle parade opérationnelle propose l’Axe 2 ?`,
+        choices: [
+          `Apprendre 30 pages par cœur sans aucun support`,
+          `Préparer un plan clair et s’appuyer sur des mots-clés visuels`,
+          `Improviser totalement sans notes`
+        ],
+        correct: 1,
+        explanation: `Dans la section « Effets du stress sur la mémoire », la solution indiquée est de préparer un plan structuré et d’utiliser des mots-clés visuels.`
+      },
+      {
+        id: 63, tier: 3, theme: `Axe 2`,
+        q: `Un étudiant constate qu’il parle trop vite, baisse les yeux et adopte une posture fermée lors des présentations. Quel entraînement spécifique recommande l’Axe 2 ?`,
+        choices: [
+          `S’entraîner à parler devant un miroir ou en binôme`,
+          `Supprimer les diaporamas visuels`,
+          `S’isoler totalement jusqu’au jour du jury`
+        ],
+        correct: 0,
+        explanation: `Pour corriger le langage et le non-verbal (contact visuel, gestes, posture, débit), le cours recommande de s’entraîner devant un miroir ou en binôme.`
+      },
+      {
+        id: 64, tier: 3, theme: `Axe 2`,
+        q: `Un étudiant se dit intérieurement : « Je ne suis pas prêt, je vais échouer à cet examen ». Quel effet ce dialogue interne produit-il et comment l’interrompre ?`,
+        choices: [
+          `Il renforce les symptômes physiologiques en cercle vicieux ; il faut reprogrammer ses pensées (« J’ai préparé, je peux gérer »)`,
+          `Il améliore automatiquement la mémoire de travail`,
+          `Il réduit la sécrétion d’adrénaline`
+        ],
+        correct: 0,
+        explanation: `L’autocritique négative amplifie les symptômes physiques du stress en cercle vicieux ; la solution est la reprogrammation cognitive positive et réaliste.`
+      },
+      {
+        id: 65, tier: 3, theme: `Axe 2`,
+        q: `Un étudiant prévoit 2 heures de révision en méthode Pomodoro pure (sans compter une pause longue finale). Combien de blocs de 25 minutes et de pauses de 5 minutes réalisera-t-il exactement ?`,
+        choices: [
+          `4 blocs de 25 min + 4 pauses de 5 min (total 120 minutes)`,
+          `2 blocs de 50 min + 2 pauses de 10 min`,
+          `6 blocs de 25 min sans pause`
+        ],
+        correct: 0,
+        explanation: `Chaque cycle complet de 30 minutes (25 min travail + 5 min pause) se répète 4 fois en 120 minutes (2 heures), avant la pause longue de 15–30 minutes.`
+      },
+      {
+        id: 66, tier: 3, theme: `Axe 2`,
+        q: `Dans la matrice d’Eisenhower, où classer « commencer un projet de fin de module à rendre dans trois semaines » ?`,
+        choices: [
+          `Quadrant 1 : Urgent et Important (Faire tout de suite)`,
+          `Quadrant 2 : Important et Non urgent (Planifier)`,
+          `Quadrant 4 : Ni urgent ni important (Éliminer)`
+        ],
+        correct: 1,
+        explanation: `Un projet académique à échéance de trois semaines a une forte valeur (Important) sans crise immédiate (Non urgent) : il se planifie dans le Quadrant 2.`
+      },
+      {
+        id: 67, tier: 3, theme: `Axe 2`,
+        q: `Où faut-il classer « consulter compulsivement les notifications des réseaux sociaux pendant ses révisions » dans la matrice d’Eisenhower ?`,
+        choices: [
+          `Quadrant 2 (Important et Non urgent)`,
+          `Quadrant 4 (Ni urgent ni important — À éliminer)`,
+          `Quadrant 1 (Urgent et Important)`
+        ],
+        correct: 1,
+        explanation: `Les distractions sur les réseaux sociaux sont identifiées comme des chronophages relevant du Quadrant 4 (ni urgent ni important) à éliminer.`
+      },
+      {
+        id: 68, tier: 3, theme: `Axe 2`,
+        q: `Une étudiante obtient d’excellentes notes depuis le premier semestre, mais reste convaincue qu’elle a eu « de la chance » et qu’elle n’est pas au niveau. Quel problème académique illustre ce cas ?`,
+        choices: [
+          `Le syndrome de l’imposteur`,
+          `La procrastination chronique`,
+          `L’effet Pomodoro`
+        ],
+        correct: 0,
+        explanation: `Le doute persistant et la sous-estimation de ses compétences malgré des réussites académiques avérées définissent le syndrome de l’imposteur.`
+      },
+      {
+        id: 69, tier: 3, theme: `Axe 2`,
+        q: `Un étudiant accepte toutes les tâches associatives, tous les exposés supplémentaires et dort 4 heures par nuit jusqu’à l’épuisement total. Quelle stratégie de l’Axe 2 lui fait défaut ?`,
+        choices: [
+          `Apprendre à dire non (fixer des limites) et réguler son sommeil`,
+          `Augmenter sa consommation de caféine`,
+          `Éviter toute interaction amicale`
+        ],
+        correct: 0,
+        explanation: `Les stratégies 5 (régulation du sommeil) et 10 (apprendre à dire non pour éviter la surcharge) répondent directement au risque de burn-out.`
+      },
+      {
+        id: 70, tier: 3, theme: `Axe 2`,
+        q: `Avant de dormir pendant la période des examens, quelle habitude favorise directement la gestion du stress selon le point 5 (Régulation du sommeil) ?`,
+        choices: [
+          `Éviter les écrans avant le coucher et instaurer un moment de détente à heure régulière`,
+          `Réviser sur smartphone dans le lit jusqu’à 2 h du matin`,
+          `Boire un soda caféiné pour mémoriser plus vite`
+        ],
+        correct: 0,
+        explanation: `Le cours recommande des horaires réguliers et une bonne hygiène du sommeil : éviter les écrans avant de dormir et se détendre.`
+      },
+      {
+        id: 71, tier: 3, theme: `Annexe 7`,
+        q: `Un étudiant habite une région rurale enclavée et ne peut pas assister tous les jours aux cours en amphithéâtre, mais dispose d’un ordinateur standard et d’une connexion basique. Quel avantage du e-Learning lui profite directement ?`,
+        choices: [
+          `L’accessibilité géographique et temporelle avec des compétences techniques basiques et un matériel standard`,
+          `La massification des amphithéâtres`,
+          `L’augmentation des frais de transport quotidien`
+        ],
+        correct: 0,
+        explanation: `L’Annexe 7 souligne que le e-Learning réduit les contraintes de déplacement et d’enclavement tout en restant accessible avec un matériel standard et des compétences basiques.`
+      },
+      {
+        id: 72, tier: 3, theme: `Annexe 7`,
+        q: `Une université souhaite préserver la socialisation en laboratoire tout en réduisant la saturation des amphithéâtres. Quel modèle préconisé dans l’Annexe 7 répond à ce double besoin ?`,
+        choices: [
+          `L’apprentissage hybride (blended learning) planifié et outillé`,
+          `La suppression totale des enseignements pratiques`,
+          `Le retour exclusif aux polycopiés papier`
+        ],
+        correct: 0,
+        explanation: `L’Annexe 7 recommande de bâtir des modèles d’enseignement hybrides combinant les avantages du présentiel (socialisation, pratique) et du distanciel (flexibilité, désengorgement).`
+      },
+      {
+        id: 73, tier: 3, theme: `Axe 2`,
+        q: `Lors d’un désaccord tendu dans un projet de groupe, un étudiant identifie sa propre colère, écoute le point de vue de son camarade et propose une médiation calme. Quelle compétence mobilise-t-il ?`,
+        choices: [
+          `L’intelligence émotionnelle`,
+          `La réaction comportementale de fuite (flight)`,
+          `La procrastination`
+        ],
+        correct: 0,
+        explanation: `Reconnaître et gérer ses émotions ainsi que celles des autres pour résoudre un conflit illustre directement l’intelligence émotionnelle.`
+      },
+      {
+        id: 74, tier: 3, theme: `Axe 1`,
+        q: `Un étudiant en géologie utilise une boussole et un GPS pour lever une coupe sur le terrain, puis partage ses relevés avec rigueur à son équipe. Comment se répartissent ces deux éléments ?`,
+        choices: [
+          `Manier boussole/GPS = Savoir-faire ; rigueur et esprit d’équipe = Savoir-être`,
+          `Manier boussole/GPS = Savoir-être ; rigueur = Savoir`,
+          `Les deux relèvent exclusivement du Savoir théorique`
+        ],
+        correct: 0,
+        explanation: `L’utilisation des outils de terrain (boussole, marteau, GPS) est un savoir-faire disciplinaire de la géologie, tandis que la rigueur et l’esprit d’équipe relèvent du savoir-être.`
+      },
+      {
+        id: 75, tier: 3, theme: `Axe 2`,
+        q: `Pour aider un ami paniqué par une mauvaise note qui pense que « sa carrière entière est finie », quelle technique (n° 9) de l’Axe 2 utiliser ?`,
+        choices: [
+          `Prendre du recul et relativiser en adoptant une perspective à long terme`,
+          `Lui conseiller de ne plus jamais dormir avant les partiels`,
+          `Lui demander d’arrêter toute activité physique`
+        ],
+        correct: 0,
+        explanation: `Le point 9 recommande de se demander si un problème aura encore la même importance dans quelques mois ou années afin d’en réduire l’impact émotionnel immédiat.`
+      },
+
+      // ============================================================
+      // PALIER 4 (Q76 - Q100) : ANALYSE CRITIQUE, SYNTHÈSE & EXAMEN
+      // ============================================================
+      {
+        id: 76, tier: 4, theme: `Axe 1`,
+        q: `Comment la démarche qualité de la formation MTU relie-t-elle deux horizons souvent séparés ?`,
+        choices: [
+          `Elle rattache la valeur du profil apprenant à la fois à son épanouissement personnel académique et à son insertion professionnelle`,
+          `Elle oppose systématiquement la réussite universitaire à l’insertion en entreprise`,
+          `Elle ne s’intéresse qu’aux notes obtenues en première année`
+        ],
+        correct: 0,
+        explanation: `L’Axe 1 précise en introduction que la MTU inscrit la formation dans une démarche qualité unissant l’épanouissement personnel académique et l’insertion professionnelle.`
+      },
+      {
+        id: 77, tier: 4, theme: `Axe 1`,
+        q: `Pourquoi la maîtrise d’un « savoir » seul ne suffit-elle pas dans l’étude de cas du laboratoire de chimie (Exercice 4) ?`,
+        choices: [
+          `Parce que sans savoir-faire pour corriger la manipulation ni savoir-être pour communiquer honnêtement sur l’erreur d’un coéquipier, le résultat reste peu fiable`,
+          `Parce que le savoir théorique est inutile en chimie expérimentale`,
+          `Parce que seul le matériel virtuel garantit l’exactitude en TP réel`
+        ],
+        correct: 0,
+        explanation: `L’Exercice 4 vise précisément à montrer que seule la combinaison cohérente des trois dimensions (savoir théorique + savoir-faire de mesure + savoir-être collaboratif et rigoureux) assure la fiabilité scientifique.`
+      },
+      {
+        id: 78, tier: 4, theme: `Axe 1`,
+        q: `En quoi la « littératie numérique » (ou métalittératie) du 21e siècle dépasse-t-elle la simple utilisation technique d’un logiciel ?`,
+        choices: [
+          `Elle implique de rechercher, évaluer de manière critique, produire et collaborer éthiquement dans des environnements numériques complexes`,
+          `Elle se limite à savoir allumer un vidéoprojecteur`,
+          `Elle consiste uniquement à taper rapidement sur un clavier`
+        ],
+        correct: 0,
+        explanation: `Articulée aux compétences MTU (pensée critique, éthique numérique, collaboration et recherche d’information), la métalittératie combine maîtrise technique, esprit critique et responsabilité.`
+      },
+      {
+        id: 79, tier: 4, theme: `Axe 1`,
+        q: `Quelle différence structurelle distingue un enseignement « hybride » (ex. cours de biologie) d’un cours « comodal » (ex. cours de chimie générale) ?`,
+        choices: [
+          `L’hybride impose la même séquence alternée à tous (asynchrone puis présentiel hebdomadaire), tandis que le comodal laisse l’étudiant choisir à chaque séance entre présentiel, synchrone à distance ou asynchrone`,
+          `Le comodal exclut totalement les démonstrations de laboratoire`,
+          `L’hybride est toujours 100 % asynchrone sans aucune séance sur campus`
+        ],
+        correct: 0,
+        explanation: `Dans l’hybride, le scénario alterne des temps en ligne et en présence pour tout le groupe ; dans le comodal, la même séance est offerte simultanément selon trois modalités au libre choix de l’étudiant.`
+      },
+      {
+        id: 80, tier: 4, theme: `Annexe 7`,
+        q: `D’après le Quiz officiel de l’Annexe 7, qu’est-ce que le Campus Virtuel Marocain (CVM) mis en place en 2004 ?`,
+        choices: [
+          `Une structure de coordination pour les enseignants du primaire`,
+          `Un programme gouvernemental d’équipement des collèges`,
+          `Une initiative pour l’intégration des TICE dans l’enseignement supérieur`
+        ],
+        correct: 2,
+        explanation: `Question 1 du corrigé officiel de l’Annexe 7 : le CVM est une initiative pour l’intégration des TICE au sein des différentes strates de l’enseignement supérieur.`
+      },
+      {
+        id: 81, tier: 4, theme: `Annexe 7`,
+        q: `D’après le Quiz officiel de l’Annexe 7, quelle stratégie a été adoptée par le gouvernement marocain en mars 2005 pour l’enseignement primaire et secondaire ?`,
+        choices: [
+          `Le programme GENIE pour l’équipement des établissements scolaires`,
+          `La création exclusive de projets pilotes universitaires`,
+          `L’ouverture de l’ENSIAS`
+        ],
+        correct: 0,
+        explanation: `Question 2 du corrigé officiel de l’Annexe 7 : il s’agit du programme GENIE (généralisation des TIC dans le primaire et le secondaire public).`
+      },
+      {
+        id: 82, tier: 4, theme: `Annexe 7`,
+        q: `D’après le Quiz officiel de l’Annexe 7, quels avantages du e-Learning sont spécifiquement retenus ?`,
+        choices: [
+          `La socialisation des apprenants et l’interaction en face-à-face`,
+          `La flexibilité, l’accessibilité et l’autonomie dans l’apprentissage`,
+          `La massification des apprenants en amphithéâtre`
+        ],
+        correct: 1,
+        explanation: `Question 3 du corrigé officiel de l’Annexe 7 : le e-Learning se distingue par sa flexibilité (« quand je veux, où je veux »), son accessibilité et l’autonomie de l’apprenant.`
+      },
+      {
+        id: 83, tier: 4, theme: `Annexe 7`,
+        q: `D’après le Quiz officiel de l’Annexe 7, que signifie l’enseignement hybride ou « blended learning » ?`,
+        choices: [
+          `Un mode d’apprentissage uniquement en distanciel asynchrone`,
+          `Une combinaison d’activités d’apprentissage en présentiel et à distance`,
+          `Un mode d’apprentissage exclusivement en présentiel`
+        ],
+        correct: 1,
+        explanation: `Question 4 du corrigé officiel de l’Annexe 7 : c’est une combinaison ouverte d’activités en présentiel et à distance (synchrone ou asynchrone).`
+      },
+      {
+        id: 84, tier: 4, theme: `Annexe 7`,
+        q: `D’après le Quiz officiel de l’Annexe 7, quel est l’un des défis majeurs à anticiper pour migrer vers un apprentissage en mode hybride ?`,
+        choices: [
+          `L’ingénierie pédagogique et le développement de contenus numériques`,
+          `L’arrêt de toute formation des enseignants`,
+          `La suppression des facultés des sciences de l’éducation`
+        ],
+        correct: 0,
+        explanation: `Question 5 du corrigé officiel de l’Annexe 7 : la migration vers l’hybride repose avant tout sur l’ingénierie pédagogique et le développement de contenus numériques adaptés.`
+      },
+      {
+        id: 85, tier: 4, theme: `Annexe 7`,
+        q: `Quelle recommandation stratégique Abdelfadil Bennani formule-t-il au sujet des expériences GENIE, CVM et de la Faculté des sciences de l’éducation (FSE) ?`,
+        choices: [
+          `Regrouper et mutualiser les acquis de GENIE et du CVM dans une structure de planification forte, et réactiver la mission de formation et de recherche de la FSE`,
+          `Fermer le CVM sans transférer ses acquis`,
+          `Confier l’ingénierie pédagogique uniquement à des prestataires sans lien avec l’université`
+        ],
+        correct: 0,
+        explanation: `En fin d’interview, A. Bennani appelle à mutualiser GENIE et CVM sous une structure opérationnelle dédiée et à mobiliser la FSE pour la formation et la recherche.`
+      },
+      {
+        id: 86, tier: 4, theme: `Annexe 7`,
+        q: `Quels sont les quatre axes opérationnels du programme GENIE (2006 / révisé 2009) cités dans l’Annexe 7 ?`,
+        choices: [
+          `Équipement multimédia connecté, formation des cadres/enseignants, acquisition de ressources numériques, et création d’un laboratoire national + portail TICE`,
+          `Uniquement l’achat de tableaux noirs et de manuels imprimés`,
+          `Construction de stades, transport scolaire, cantines et bourses`
+        ],
+        correct: 0,
+        explanation: `L’Annexe 7 énumère ces 4 axes exacts du programme GENIE pour moderniser le système scolaire public.`
+      },
+      {
+        id: 87, tier: 4, theme: `Axe 2`,
+        q: `Expliquez le mécanisme complet par lequel une mauvaise gestion du temps dégrade la prestation orale d’un étudiant :`,
+        choices: [
+          `Manque de planification → accumulation des tâches → surcharge cognitive → activation adrénaline/cortisol → perturbation de la mémoire de travail et blocage de l’hippocampe`,
+          `Manque de planification → baisse immédiate du cortisol → sommeil profond pendant l’oral`,
+          `Une mauvaise gestion du temps améliore toujours la spontanéité à l’oral`
+        ],
+        correct: 0,
+        explanation: `L’Axe 2 relie explicitement ces maillons : la mauvaise planification crée une surcharge cognitive qui déclenche la cascade hormonale du stress, altérant concentration, mémoire de travail, hippocampe et fluidité orale.`
+      },
+      {
+        id: 88, tier: 4, theme: `Axe 2`,
+        q: `Dans le tableau synthétique des trois phases du stress (Axe 2), quelle stratégie répond spécifiquement à la phase « comportementale » ?`,
+        choices: [
+          `L’entraînement progressif, la visualisation et la répétition pour contrer l’évitement ou l’agitation`,
+          `L’analyse sanguine du taux d’ACTH`,
+          `Le report de l’épreuve à la session suivante`
+        ],
+        correct: 0,
+        explanation: `Le tableau associe : Cognitive → réévaluer et centrer sur les ressources ; Physiologique → respiration/relaxation ; Comportementale (évitement/agitation) → entraînement progressif, visualisation et répétition.`
+      },
+      {
+        id: 89, tier: 4, theme: `Axe 2`,
+        q: `Pourquoi une bonne gestion du temps réduit-elle directement la réponse physiologique de stress selon le modèle de Lazarus & Folkman ?`,
+        choices: [
+          `Parce qu’elle augmente le sentiment de disposer des ressources suffisantes (« je suis prêt, je maîtrise »), réduisant ainsi la perception de menace lors de l’évaluation secondaire`,
+          `Parce qu’elle supprime l’amygdale du cerveau`,
+          `Parce qu’elle empêche l’hypothalamus de produire des hormones en toutes circonstances`
+        ],
+        correct: 0,
+        explanation: `Puisque le stress naît d’un déséquilibre entre exigences et ressources perçues, être préparé à temps rétablit l’équilibre lors de l’évaluation secondaire et désamorce l’alarme.`
+      },
+      {
+        id: 90, tier: 4, theme: `Axe 2`,
+        q: `Pourquoi un cours conçu pour des profils variés gagne-t-il à combiner vidéos sous-titrées, schémas, fiches de synthèse et simulateurs (PhET/Labster) ?`,
+        choices: [
+          `Parce que cette multimodalité répond simultanément aux quatre canaux VARK (Visuel, Auditif, Reading/Writing, Kinesthésique)`,
+          `Parce que les étudiants ne savent plus lire les textes courts`,
+          `Parce que cela évite d’utiliser un LMS`
+        ],
+        correct: 0,
+        explanation: `L’Axe 1 (supports multimédias variés) et l’Axe 2 (modèle VARK multimodal) convergent : la diversité des supports active tous les registres sensoriels des apprenants.`
+      },
+      {
+        id: 91, tier: 4, theme: `Axe 2`,
+        q: `Quel cercle vicieux s’installe lorsque la procrastination chronique rencontre un stress prolongé ?`,
+        choices: [
+          `Le report accroît l’urgence et la pression → cortisol prolongé (fatigue, perte de concentration et de sommeil) → baisse d’efficacité qui renforce l’évitement`,
+          `La procrastination guérit la fatigue mentale en réduisant le travail`,
+          `Le cortisol prolongé augmente l’immunité et la motivation`
+        ],
+        correct: 0,
+        explanation: `L’Axe 2 montre que la procrastination provoque retards et surcharge, lesquels alimentent un stress chronique toxique (fatigue, baisse de concentration) aggravant encore la difficulté à s’y mettre.`
+      },
+      {
+        id: 92, tier: 4, theme: `Axe 2`,
+        q: `Comment la méthode Pomodoro agit-elle simultanément sur le plan cognitif et émotionnel ?`,
+        choices: [
+          `Elle fractionne une tâche intimidante en blocs courts de 25 min (réduit l’angoisse de démarrage), maintient l’attention et procure une satisfaction visuelle en cochant chaque « X »`,
+          `Elle oblige à travailler 5 heures d’affilée pour tester son endurance`,
+          `Elle supprime le besoin de hiérarchiser ses tâches`
+        ],
+        correct: 0,
+        explanation: `En segmentant l’effort et en matérialisant l’avancement (marquer un X après chaque tomate), Pomodoro brise la procrastination et maintient cadence et motivation.`
+      },
+      {
+        id: 93, tier: 4, theme: `Axe 2`,
+        q: `Quelle erreur classique commet un étudiant qui confond « urgent » et « important » dans la matrice d’Eisenhower ?`,
+        choices: [
+          `Il passe ses journées à répondre aux sollicitations urgentes mais peu importantes (Quadrant 3) en négligeant la planification de fond (Quadrant 2), générant des crises (Quadrant 1)`,
+          `Il consacre tout son temps aux révisions anticipées du Quadrant 2`,
+          `Il délègue ses examens finaux`
+        ],
+        correct: 0,
+        explanation: `Négliger le Quadrant 2 (Important/Non urgent) au profit des urgences secondaires du Quadrant 3 transforme progressivement les projets académiques en crises urgentes du Quadrant 1.`
+      },
+      {
+        id: 94, tier: 4, theme: `Axe 2`,
+        q: `Comment l’activité physique régulière et la respiration profonde agissent-elles en synergie contre le stress ?`,
+        choices: [
+          `La respiration calme le système nerveux et ralentit le rythme cardiaque, tandis que l’exercice libère des endorphines (hormones du bien-être)`,
+          `Elles augmentent toutes deux le taux d’adrénaline toxique au repos`,
+          `Elles remplacent la préparation méthodologique d’un examen`
+        ],
+        correct: 0,
+        explanation: `Le point 4 des techniques de l’Axe 2 associe directement la respiration profonde (régulation du rythme cardiaque et du SNA) et l’activité physique (libération d’endorphines).`
+      },
+      {
+        id: 95, tier: 4, theme: `Axe 1`,
+        q: `Dans l’Axe 1, quelle analogie relie les savoir-être des cinq disciplines scientifiques (Informatique, Chimie, Physique, Biologie, Géologie) ?`,
+        choices: [
+          `Toutes placent la rigueur scientifique, l’éthique/respect (du vivant, des sites ou de la vie privée) et la collaboration au cœur de la posture professionnelle`,
+          `Seule l’informatique exige une éthique`,
+          `La rigueur et l’observation ne concernent que la biologie`
+        ],
+        correct: 0,
+        explanation: `La comparaison transversale des 5 tableaux disciplinaires montre la permanence de trois piliers comportementaux : rigueur/précision, responsabilité éthique/environnementale et travail collaboratif.`
+      },
+      {
+        id: 96, tier: 4, theme: `Annexe 7`,
+        q: `Pourquoi Abdelfadil Bennani affirme-t-il que le choix ne se résume pas à « présentiel OU distanciel » ?`,
+        choices: [
+          `Parce que l’enjeu est de bâtir des modèles hybrides planifiés et outillés qui cumulent les atouts de la socialisation en classe et de la flexibilité numérique`,
+          `Parce que le présentiel doit disparaître définitivement de toutes les universités`,
+          `Parce que les compétences techniques basiques ne permettent pas le e-Learning`
+        ],
+        correct: 0,
+        explanation: `L’Annexe 7 insiste sur le fait qu’il ne s’agit pas d’opposer les deux modes, mais de concevoir une hybridation outillée tirant parti des forces pédagogiques de chacun.`
+      },
+      {
+        id: 97, tier: 4, theme: `Annexe 7`,
+        q: `Quelles conditions matérielles et humaines sont indispensables pour assurer la « continuité pédagogique » en mode hybride selon l’Annexe 7 ?`,
+        choices: [
+          `Formation des ressources humaines, banques de ressources éducatives libres, livres scolaires numériques et infrastructures informatiques/logistiques/de connexion`,
+          `Uniquement l’installation d’un tableau blanc dans chaque amphithéâtre`,
+          `Le raccourcissement des semestres à deux semaines`
+        ],
+        correct: 0,
+        explanation: `A. Bennani énumère ces quatre piliers indispensables : formation des RH, ressources libres et manuels numériques, et infrastructures techniques, logistiques et de connexion.`
+      },
+      {
+        id: 98, tier: 4, theme: `Axe 2`,
+        q: `Face au syndrome de l’imposteur combiné à une peur de l’oral, quelle combinaison de deux leviers issus de l’Axe 2 est la plus cohérente ?`,
+        choices: [
+          `Restructuration cognitive (remettre en question les pensées négatives et s’appuyer sur ses succès réels) + entraînement progressif devant un miroir ou un binôme`,
+          `Isoler l’étudiant pour lui éviter tout retour + multiplier les boissons énergisantes`,
+          `Éviter systématiquement toutes les présentations orales`
+        ],
+        correct: 0,
+        explanation: `La restructuration cognitive traite le doute irrationnel (phase cognitive) et l’entraînement progressif en binôme réduit l’évitement (phase comportementale).`
+      },
+      {
+        id: 99, tier: 4, theme: `Axe 1`,
+        q: `Quels sont les trois grands axes qui structurent l’ensemble du programme MTU annoncé à la fin de l’Axe 1 ?`,
+        choices: [
+          `(1) La vie à l’université, (2) Les styles d’apprentissage et l’organisation du travail en présentiel et à distance, (3) Les techniques de recherche et de traitement de l’information`,
+          `(1) Physique quantique, (2) Chimie organique, (3) Géodynamique`,
+          `(1) Comptabilité, (2) Droit public, (3) Sport universitaire`
+        ],
+        correct: 0,
+        explanation: `Le programme MTU est explicitement articulé autour de ces trois axes complémentaires, dont les deux premiers constituent le cœur de ce dossier.`
+      },
+      {
+        id: 100, tier: 4, theme: `Annexe 7`,
+        q: `En synthèse générale (Axe 1 + Axe 2 + Annexe 7), quel profil d’étudiant tire le meilleur parti de l’enseignement hybride universitaire ?`,
+        choices: [
+          `Un apprenant autonome qui maîtrise les outils numériques (LMS, visio, labos virtuels), adapte ses supports à son profil VARK, planifie son temps (Eisenhower/Pomodoro) et régule son stress par l’intelligence émotionnelle`,
+          `Un étudiant qui attend passivement le dernier jour en comptant uniquement sur la présence physique`,
+          `Un étudiant qui privilégie les savoirs théoriques en ignorant le savoir-faire et le savoir-être`
+        ],
+        correct: 0,
+        explanation: `L’autonomie exigée par l’enseignement hybride (Annexe 7) s’appuie directement sur l’activation des trois dimensions des compétences (Axe 1) et sur l’autorégulation cognitive, temporelle et émotionnelle (Axe 2).`
+      }
+    ];
+
+    const TIER_INFO = {
+      1: {
+        title: `Palier 1 — Fondamentaux & Définitions (Q1 à Q25)`,
+        subtitle: `Niveau 1 · Mémorisation et repères de base`
+      },
+      2: {
+        title: `Palier 2 — Compréhension & Distinctions Conceptuelles (Q26 à Q50)`,
+        subtitle: `Niveau 2 · Comparaisons, mécanismes et classifications`
+      },
+      3: {
+        title: `Palier 3 — Application Pratique & Études de Cas (Q51 à Q75)`,
+        subtitle: `Niveau 3 · Mises en situation, exercices et outils`
+      },
+      4: {
+        title: `Palier 4 — Analyse Critique, Synthèse & Préparation Examen PCP1 (Q76 à Q100)`,
+        subtitle: `Niveau 4 · Raisonnement transversal et quiz officiels`
+      }
+    };
+
+    const LETTERS = [`A`, `B`, `C`];
+
+    let appState = {
+      answers: {},
+      revealAll: false,
+      activeTier: `all`,
+      activeTheme: `all`,
+      missedOnly: false,
+      searchQuery: ``
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function computeStats() {
+      let answeredCount = 0;
+      let correctCount = 0;
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const q = QUESTIONS[i];
+        const chosen = appState.answers[q.id];
+        if (chosen !== undefined && chosen !== null) {
+          answeredCount++;
+          if (chosen === q.correct) {
+            correctCount++;
+          }
+        }
+      }
+      return { answeredCount, correctCount };
+    }
+
+    function updateDashboardStats(visibleCount) {
+      const { answeredCount, correctCount } = computeStats();
+      const elAns = document.getElementById(`stat-answered`);
+      const elCor = document.getElementById(`stat-correct`);
+      const elRate = document.getElementById(`stat-rate`);
+      const elVis = document.getElementById(`stat-visible`);
+      const elFill = document.getElementById(`progress-fill`);
+
+      if (elAns) elAns.textContent = `${answeredCount} / ${QUESTIONS.length}`;
+      if (elCor) elCor.textContent = `${correctCount}`;
+      if (elRate) {
+        elRate.textContent = answeredCount > 0
+          ? `${Math.round((correctCount / answeredCount) * 100)} %`
+          : `—`;
+      }
+      if (elVis) elVis.textContent = `${visibleCount}`;
+      if (elFill) elFill.style.width = `${Math.round((answeredCount / QUESTIONS.length) * 100)}%`;
+    }
+
+    function getFilteredQuestions() {
+      const query = appState.searchQuery.trim().toLowerCase();
+      return QUESTIONS.filter(function(q) {
+        if (appState.activeTier !== `all` && String(q.tier) !== appState.activeTier) return false;
+        if (appState.activeTheme !== `all` && q.theme !== appState.activeTheme) return false;
+        if (appState.missedOnly) {
+          const chosen = appState.answers[q.id];
+          if (chosen === undefined || chosen === null || chosen === q.correct) return false;
+        }
+        if (query) {
+          const haystack = `${q.q} ${q.choices.join(` `)} ${q.explanation} ${q.theme}`.toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`qcm-container`);
+      if (!container) return;
+
+      const filtered = getFilteredQuestions();
+      updateDashboardStats(filtered.length);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h4 class="card-title">Aucune question ne correspond aux filtres sélectionnés</h4>
+            <p class="muted">Modifiez le palier, la thématique ou effacez le terme de recherche pour réafficher les questions.</p>
+            <button type="button" class="btn btn-secondary" onclick="clearFilters()">Afficher les 100 questions</button>
+          </div>
+        `;
+        return;
+      }
+
+      const grouped = { 1: [], 2: [], 3: [], 4: [] };
+      for (let i = 0; i < filtered.length; i++) {
+        grouped[filtered[i].tier].push(filtered[i]);
+      }
+
+      let html = ``;
+      for (let t = 1; t <= 4; t++) {
+        const list = grouped[t];
+        if (list.length === 0) continue;
+
+        const info = TIER_INFO[t];
+        html += `
+          <div class="tier-banner">
+            <h3>${escapeHtml(info.title)}</h3>
+            <span>${escapeHtml(info.subtitle)} · ${list.length} question${list.length > 1 ? `s` : ``}</span>
+          </div>
+          <div class="qcm-list">
+        `;
+
+        for (let j = 0; j < list.length; j++) {
+          const item = list[j];
+          const chosen = appState.answers[item.id];
+          const hasAnswered = chosen !== undefined && chosen !== null;
+          const isCorrect = hasAnswered && chosen === item.correct;
+          const showCorrection = hasAnswered || appState.revealAll;
+
+          let cardClass = `qcm-card`;
+          if (hasAnswered) {
+            cardClass += isCorrect ? ` is-correct` : ` is-wrong`;
+          }
+
+          let statusHtml = ``;
+          if (hasAnswered) {
+            statusHtml = isCorrect
+              ? `<span class="qcm-status qcm-status--ok">Bonne réponse (${LETTERS[item.correct]})</span>`
+              : `<span class="qcm-status qcm-status--ko">À revoir · Réponse ${LETTERS[item.correct]}</span>`;
+          } else if (appState.revealAll) {
+            statusHtml = `<span class="qcm-status qcm-status--ok">Corrigé : ${LETTERS[item.correct]}</span>`;
+          }
+
+          let choicesHtml = ``;
+          for (let c = 0; c < item.choices.length; c++) {
+            let btnClass = `choice-btn`;
+            if (showCorrection) {
+              if (c === item.correct) {
+                btnClass += ` choice-correct`;
+              } else if (hasAnswered && c === chosen && chosen !== item.correct) {
+                btnClass += ` choice-wrong`;
+              }
+            } else if (hasAnswered && c === chosen) {
+              btnClass += ` choice-selected-neutral`;
+            }
+
+            choicesHtml += `
+              <button type="button" class="${btnClass}" onclick="selectChoice(${item.id}, ${c})" aria-pressed="${hasAnswered && c === chosen ? `true` : `false`}">
+                <span class="choice-letter">${LETTERS[c]}</span>
+                <span>${escapeHtml(item.choices[c])}</span>
+              </button>
+            `;
+          }
+
+          const justificationHtml = showCorrection
+            ? `<div class="qcm-justification"><strong>Correction (${LETTERS[item.correct]}) :</strong> ${escapeHtml(item.explanation)}</div>`
+            : ``;
+
+          html += `
+            <article class="${cardClass}" id="q-card-${item.id}">
+              <div class="qcm-head">
+                <div class="qcm-meta-left">
+                  <span class="q-num">Q${item.id < 10 ? `0` + item.id : item.id}</span>
+                  <span class="tag-chip">${escapeHtml(item.theme)}</span>
+                  <span class="tag-chip tag-chip--petrol">Niveau ${item.tier}</span>
+                </div>
+                ${statusHtml}
+              </div>
+              <p class="qcm-question">${escapeHtml(item.q)}</p>
+              <div class="qcm-choices" role="group" aria-label="Choix pour la question ${item.id}">
+                ${choicesHtml}
+              </div>
+              ${justificationHtml}
+            </article>
+          `;
+        }
+
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function syncFilterButtonsUI() {
+      const tierButtons = document.querySelectorAll(`#tier-filters button`);
+      tierButtons.forEach(function(btn) {
+        const active = btn.getAttribute(`data-tier`) === appState.activeTier;
+        btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+
+      const themeButtons = document.querySelectorAll(`#theme-filters button[data-theme]`);
+      themeButtons.forEach(function(btn) {
+        const active = btn.getAttribute(`data-theme`) === appState.activeTheme;
+        btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+
+      const missedBtn = document.getElementById(`btn-only-missed`);
+      if (missedBtn) missedBtn.setAttribute(`aria-pressed`, appState.missedOnly ? `true` : `false`);
+
+      const revealBtn = document.getElementById(`btn-reveal-all`);
+      if (revealBtn) {
+        revealBtn.setAttribute(`aria-pressed`, appState.revealAll ? `true` : `false`);
+        revealBtn.textContent = appState.revealAll ? `Masquer les corrigés non répondus` : `Mode révision : tout corriger`;
+      }
+
+      const searchEl = document.getElementById(`qcm-search`);
+      if (searchEl && searchEl.value !== appState.searchQuery) {
+        searchEl.value = appState.searchQuery;
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore transient host persistence errors gracefully
+        }
+      }
+    }
+
+    function selectChoice(questionId, choiceIndex) {
+      appState.answers[questionId] = choiceIndex;
+      renderQuestions();
+      persistState();
+    }
+
+    function setTierFilter(tier) {
+      appState.activeTier = tier;
+      syncFilterButtonsUI();
+      renderQuestions();
+      persistState();
+    }
+
+    function setThemeFilter(theme) {
+      appState.activeTheme = theme;
+      syncFilterButtonsUI();
+      renderQuestions();
+      persistState();
+    }
+
+    function toggleMissedOnly() {
+      appState.missedOnly = !appState.missedOnly;
+      syncFilterButtonsUI();
+      renderQuestions();
+      persistState();
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val || ``;
+      renderQuestions();
+    }
+
+    function toggleRevealAll() {
+      appState.revealAll = !appState.revealAll;
+      syncFilterButtonsUI();
+      renderQuestions();
+      persistState();
+    }
+
+    function clearFilters() {
+      appState.activeTier = `all`;
+      appState.activeTheme = `all`;
+      appState.missedOnly = false;
+      appState.searchQuery = ``;
+      syncFilterButtonsUI();
+      renderQuestions();
+      persistState();
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      const fb = document.getElementById(`toolbar-feedback`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmer la réinitialisation`;
+        if (fb) fb.textContent = `Cliquez une seconde fois sur « Confirmer la réinitialisation » pour effacer vos réponses.`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Réinitialiser`;
+      appState.answers = {};
+      appState.missedOnly = false;
+      appState.revealAll = false;
+      syncFilterButtonsUI();
+      renderQuestions();
+      persistState();
+      if (fb) fb.textContent = `Progression réinitialisée.`;
+    }
+
+    function exportProgress() {
+      const { answeredCount, correctCount } = computeStats();
+      const rate = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      const lines = [
+        `BILAN D'ENTRAÎNEMENT — MTU & ENSEIGNEMENT HYBRIDE (100 QCM)`,
+        `Questions traitées : ${answeredCount} / ${QUESTIONS.length}`,
+        `Bonnes réponses : ${correctCount}`,
+        `Taux de réussite : ${answeredCount > 0 ? rate + '%' : 'N/A'}`,
+        ``,
+        `DÉTAIL DES QUESTIONS À REVOIR OU NON RÉPONDUES :`
+      ];
+
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const q = QUESTIONS[i];
+        const chosen = appState.answers[q.id];
+        if (chosen === undefined || chosen === null || chosen !== q.correct) {
+          const status = chosen === undefined || chosen === null
+            ? `Non répondue`
+            : `Répondu ${LETTERS[chosen]} (attendu : ${LETTERS[q.correct]})`;
+          lines.push(`- Q${q.id} [Niveau ${q.tier} · ${q.theme}] (${status}) : ${q.q}`);
+          lines.push(`  Réponse correcte (${LETTERS[q.correct]}) : ${q.choices[q.correct]}`);
+          lines.push(`  Justification : ${q.explanation}`);
+        }
+      }
+
+      const content = lines.join(`\n`);
+      const fb = document.getElementById(`toolbar-feedback`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `bilan_mtu_100_qcm.txt`
+        });
+        if (fb) fb.textContent = `Bilan exporté dans le fichier bilan_mtu_100_qcm.txt.`;
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `bilan_mtu_100_qcm.txt`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        if (fb) fb.textContent = `Bilan téléchargé (bilan_mtu_100_qcm.txt).`;
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              answers: saved.answers && typeof saved.answers === `object` ? saved.answers : {},
+              revealAll: Boolean(saved.revealAll),
+              activeTier: saved.activeTier || `all`,
+              activeTheme: saved.activeTheme || `all`,
+              missedOnly: Boolean(saved.missedOnly),
+              searchQuery: typeof saved.searchQuery === `string` ? saved.searchQuery : ``
+            };
+          }
+        } catch (err) {
+          // Start with clean default state
+        }
+      }
+
+      syncFilterButtonsUI();
+      renderQuestions();
+
+      if (window.notebookAppApi) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

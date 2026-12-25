@@ -1,0 +1,2752 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=G-8BZT5VSZS3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Thermochimie &amp; Équilibres Chimiques — Résumé Interactif (Cours, TD &amp; TP)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --input-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --tag-amber-bg: #f5e6c4;
+      --positive-bg: #e4f0ea;
+      --error-bg: #fbeae8;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --input-rule: 1px solid var(--input-border);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared tokens */
+      --positive: #2b6e52;
+      --warning: #d99000;
+      --focus: var(--secondary);
+
+      /* Type scale (Narrative) */
+      --display-size:  clamp(2.35rem, 1.4rem + 3.4vw, 4rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size:  clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size:     clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size:    clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;  --space-sm: 0.5rem;
+      --space-md: 1rem;     --space-lg: 1.5rem;
+      --space-xl: 2.5rem;   --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;  --dur-short: 220ms;  --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier Header & Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.42;
+      color: var(--secondary);
+      margin: var(--space-md) 0 var(--space-lg);
+      max-width: 68ch;
+    }
+
+    /* Overview KPI & TOC Grid */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-card .caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Navigation Index */
+    .toc-nav {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-sm) var(--space-lg);
+    }
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      border-bottom: 1px solid var(--outline-variant);
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      color: var(--secondary);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .toc-label {
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+
+    /* Section Headings */
+    .chapter-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-xl);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-lead {
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+      max-width: 68ch;
+    }
+
+    /* Narrative prose */
+    .prose-col {
+      max-width: 68ch;
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-md);
+    }
+
+    /* Concept Cards Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .concept-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .concept-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .concept-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .tag-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      background: var(--tag-amber-bg);
+      color: var(--tertiary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tag-chip--slate {
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+
+    /* Formula Display Box */
+    .formula-box {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      overflow-x: auto;
+      font-size: 1.05rem;
+    }
+    .formula-note {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Domain of Validity & Methodology */
+    .meta-block-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .validity-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .meta-heading {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      font-weight: 600;
+      margin: 0 0 var(--space-xs);
+    }
+    .meta-heading--amber {
+      color: var(--tertiary);
+    }
+    .meta-text {
+      font-size: 0.9375rem;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Collapsible Derivation (Démonstration théorique) */
+    .derivation-details {
+      border-top: var(--card-border);
+      padding-top: var(--space-sm);
+    }
+    .derivation-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--secondary);
+      min-height: 44px;
+      padding: var(--space-xs) 0;
+      user-select: none;
+    }
+    .derivation-summary::-webkit-details-marker { display: none; }
+    .derivation-summary:hover {
+      color: var(--on-surface);
+    }
+    .derivation-chevron {
+      transition: transform var(--dur-short) var(--ease-out);
+      flex-shrink: 0;
+    }
+    .derivation-details[open] .derivation-chevron {
+      transform: rotate(180deg);
+    }
+    .derivation-body {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      margin-top: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+    .derivation-body p {
+      margin: 0 0 var(--space-sm);
+    }
+    .derivation-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Aside / Methodology Callout */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    /* Mastery Checkbox Control */
+    .mastery-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      min-height: 44px;
+      margin-top: auto;
+      padding-top: var(--space-xs);
+    }
+    .mastery-toggle input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Interactive Modules */
+    .interactive-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .interactive-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-md);
+    }
+    .interactive-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+    .interactive-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+    }
+
+    .card-wrapper { container-type: inline-size; }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    @container (max-width: 720px) {
+      .sim-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .control-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 105px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    label.field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    input[type="number"], select {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--input-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      width: 100%;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: var(--input-rule);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+    }
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn--primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn--preset.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Output Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .metric-tile {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border-top: 2px solid var(--secondary);
+    }
+    .metric-tile--gold {
+      border-top-color: var(--warning);
+    }
+    .metric-tile--green {
+      border-top-color: var(--positive);
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .metric-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1.125rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    .chart-container {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      height: 340px;
+    }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.dossier-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+    }
+    table.dossier-table td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    table.dossier-table tr:last-child td {
+      border-bottom: none;
+    }
+    .num-col {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Active Recall / Formula Masking */
+    .masked-formula {
+      background: var(--surface-container-high);
+      color: transparent;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      display: inline-block;
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .masked-formula * {
+      opacity: 0;
+    }
+    .masked-formula::after {
+      content: 'Cliquer pour révéler la relation';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    /* Quiz Module */
+    .quiz-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-option-btn {
+      text-align: left;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+      line-height: 1.4;
+    }
+    .quiz-option-btn.selected-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option-btn.selected-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--secondary);
+      background: var(--surface-container);
+      font-size: 0.9375rem;
+    }
+    .quiz-feedback--ok {
+      border-left-color: var(--positive);
+      background: var(--positive-bg);
+    }
+    .quiz-feedback--err {
+      border-left-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .status-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Footer Sources */
+    .sources-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .control-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- EN-TÊTE ÉDITORIAL -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Dossier Pédagogique</span>
+          <span class="dossier-meta">Module Thermochimie · SMC1 / SMP1 / PC · Cours, TD &amp; TP</span>
+        </div>
+        <span class="dossier-meta" id="mastery-counter">Progression : 0 / 12 notions validées</span>
+      </div>
+
+      <h1 class="hero-title">Thermochimie &amp; Équilibres Chimiques</h1>
+      <p class="standfirst">
+        Synthèse rigoureuse des quatre chapitres du cours, des travaux dirigés et des travaux pratiques :
+        chaque relation fondamentale est accompagnée de sa démonstration, de son domaine de validité et de sa méthode de résolution.
+      </p>
+
+      <div class="summary-strip">
+        <div class="figure-card">
+          <div class="kicker">Premier Principe</div>
+          <div class="value">$\Delta U = W + Q$</div>
+          <div class="caption">Conservation de l’énergie ; $Q_V = \Delta U$ et $Q_P = \Delta H$.</div>
+        </div>
+        <div class="figure-card">
+          <div class="kicker">Critère d’Évolution</div>
+          <div class="value">$\Delta_r G^\circ = \Delta_r H^\circ - T\Delta_r S^\circ$</div>
+          <div class="caption">À $T, P$ constantes : spontanéité si $\Delta_r G &lt; 0$.</div>
+        </div>
+        <div class="figure-card">
+          <div class="kicker">Équilibre Chimique</div>
+          <div class="value">$\Delta_r G^\circ = -RT \ln K^\circ$</div>
+          <div class="caption">Loi de Van’t Hoff et déplacement (Le Chatelier).</div>
+        </div>
+        <div class="figure-card">
+          <div class="kicker">Règle des Phases</div>
+          <div class="value">$v = (n - R) + 2 - \varphi$</div>
+          <div class="caption">Nombre de degrés de liberté intensifs à l’équilibre.</div>
+        </div>
+      </div>
+
+      <nav class="toc-nav" aria-label="Plan du dossier">
+        <a class="toc-link" href="#chap-1"><span class="index-num">01</span><span class="toc-label">Généralités &amp; État gazeux</span></a>
+        <a class="toc-link" href="#chap-2"><span class="index-num">02</span><span class="toc-label">Premier principe &amp; Calorimétrie</span></a>
+        <a class="toc-link" href="#chap-3"><span class="index-num">03</span><span class="toc-label">Deuxième principe &amp; Enthalpie libre</span></a>
+        <a class="toc-link" href="#chap-4"><span class="index-num">04</span><span class="toc-label">Équilibres chimiques &amp; Variance</span></a>
+        <a class="toc-link" href="#formulaire"><span class="index-num">05</span><span class="toc-label">Formulaire interactif (Révision)</span></a>
+        <a class="toc-link" href="#quiz"><span class="index-num">06</span><span class="toc-label">Auto-évaluation TD &amp; Examens</span></a>
+      </nav>
+    </header>
+
+    <!-- ================================================================ -->
+    <!-- CHAPITRE I : GÉNÉRALITÉS & ÉTAT GAZEUX                           -->
+    <!-- ================================================================ -->
+    <section id="chap-1" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Chapitre I</span>
+          <span class="dossier-meta">Systèmes · Fonctions d’état · Gaz parfaits &amp; Travail mécanique</span>
+        </div>
+        <span class="dossier-meta">Cours &amp; TD Sect. I</span>
+      </div>
+
+      <div>
+        <h2 class="section-title">01. Cadre thermodynamique, état gazeux et travail des forces de pression</h2>
+        <p class="section-lead">
+          La thermochimie applique les lois de la thermodynamique aux réactions chimiques pour prévoir les échanges thermiques et le sens d’évolution spontanée.
+        </p>
+      </div>
+
+      <div class="aside-box">
+        <h3 class="aside-title">Typologie des systèmes et des grandeurs (Cours I.1)</h3>
+        <div class="table-scroll">
+          <table class="dossier-table">
+            <thead>
+              <tr>
+                <th>Type de système</th>
+                <th>Échange de matière</th>
+                <th>Échange de travail $W$</th>
+                <th>Échange de chaleur $Q$</th>
+                <th>Exemple type (Cours / TP)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Système isolé</strong></td>
+                <td>Non</td>
+                <td>Non</td>
+                <td>Non</td>
+                <td>Calorimètre adiabatique parfait ($\sum Q = 0$)</td>
+              </tr>
+              <tr>
+                <td><strong>Système fermé</strong></td>
+                <td>Non</td>
+                <td>Oui</td>
+                <td>Oui</td>
+                <td>Réacteur fermé ou cylindre à piston mobile</td>
+              </tr>
+              <tr>
+                <td><strong>Système ouvert</strong></td>
+                <td>Oui</td>
+                <td>Oui</td>
+                <td>Oui</td>
+                <td>Bécher ouvert à l’atmosphère, organisme vivant</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="formula-note">
+          <strong>Variables intensives vs extensives :</strong> $P, T, \rho$ sont indépendantes de la masse (intensives) ; $V, m, n, U, H, S, G$ sont proportionnelles à la quantité de matière (extensives).
+          <strong>Convention de signe :</strong> tout ce que reçoit le système est positif ($W &gt; 0$, $Q &gt; 0$) ; tout ce qu’il cède au milieu extérieur est négatif.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <!-- Carte 1.1 -->
+        <article class="concept-card">
+          <div class="concept-header">
+            <h3 class="concept-title">Équation d’état des gaz parfaits &amp; Loi de Dalton</h3>
+            <span class="tag-chip">État Gazeux</span>
+          </div>
+          <div class="formula-box">
+            $$P V = n R T \qquad ; \qquad P_i = x_i P_{\text{tot}} = \frac{n_i}{n_{\text{tot}}} P_{\text{tot}}$$
+            <div class="formula-note">$R = 8{,}314\text{ J}\cdot\text{K}^{-1}\cdot\text{mol}^{-1} = 0{,}082\text{ L}\cdot\text{atm}\cdot\text{K}^{-1}\cdot\text{mol}^{-1}$ ; $1\text{ bar} = 10^5\text{ Pa} \approx 1\text{ atm}$.</div>
+          </div>
+          <div class="meta-block-grid">
+            <div class="validity-box">
+              <p class="meta-heading">Domaine de validité</p>
+              <p class="meta-text">Gaz hypothétique sans volume propre des molécules ni interactions intermoléculaires. Valable aux <strong>basses pressions</strong> ($P \lesssim 1\text{–}5\text{ bar}$) et températures modérées à élevées. Au-delà, on corrige par Van der Waals : $\left(P + \frac{an^2}{V^2}\right)(V - nb) = nRT$.</p>
+            </div>
+            <div class="validity-box">
+              <p class="meta-heading meta-heading--amber">Méthodologie TD</p>
+              <p class="meta-text">1) Vérifier la cohérence d’unités ($P$ en Pa, $V$ en $\text{m}^3$, $T$ en K avec $R = 8{,}314$ ; ou $P$ en atm, $V$ en L avec $R = 0{,}082$). 2) Pour un mélange ($\text{H}_2/\text{O}_2$ en TD), calculer $n_{\text{tot}} = \sum n_i$, puis $x_i = n_i / n_{\text{tot}}$ et $P_i = x_i P_t$.</p>
+            </div>
+          </div>
+          <details class="derivation-details">
+            <summary class="derivation-summary">
+              <span>Démonstration théorique (Lois empiriques &amp; additivité)</span>
+              <i data-lucide="chevron-down" width="18" height="18" class="derivation-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="derivation-body">
+              <p>L’équation combine la loi de Boyle-Mariotte ($PV = \text{cte}$ à $T, n$ fixés), la loi de Charles-Gay-Lussac ($V/T = \text{cte}$ à $P, n$ fixés) et le principe d’Avogadro ($V \propto n$ à $P, T$ fixés), donnant $PV = nRT$.</p>
+              <p>Dans un mélange de gaz parfaits occupant un volume commun $V$ à la température $T$, chaque constituant $i$ se comporte comme s’il était seul : $P_i V = n_i R T$. En sommant sur tous les constituants, $P_{\text{tot}} V = (\sum n_i) R T = n_{\text{tot}} R T$. Le rapport terme à terme donne immédiatement $P_i / P_{\text{tot}} = n_i / n_{\text{tot}} = x_i$.</p>
+            </div>
+          </details>
+          <label class="mastery-toggle">
+            <input type="checkbox" data-notion="c1-gp" onchange="toggleNotion(this)">
+            <span>Notion maîtrisée (Cours &amp; TD)</span>
+          </label>
+        </article>
+
+        <!-- Carte 1.2 -->
+        <article class="concept-card">
+          <div class="concept-header">
+            <h3 class="concept-title">Travail des forces de pression : réversible vs irréversible</h3>
+            <span class="tag-chip">Chemin suivi</span>
+          </div>
+          <div class="formula-box">
+            $$W_{\text{rev}} = -n R T \ln\!\left(\frac{V_2}{V_1}\right) = -n R T \ln\!\left(\frac{P_1}{P_2}\right)$$
+            $$W_{\text{irr}} = -P_{\text{ext}}(V_2 - V_1)$$
+          </div>
+          <div class="meta-block-grid">
+            <div class="validity-box">
+              <p class="meta-heading">Domaine de validité</p>
+              <p class="meta-text">$W_{\text{rev}}$ suppose une transformation <strong>isotherme quasi-statique</strong> d’un gaz parfait ($P_{\text{ext}} = P_{\text{gaz}}$ à tout instant). $W_{\text{irr}}$ s’applique lorsque la pression extérieure $P_{\text{ext}}$ est <strong>constante</strong> (détente/compression brutale). Attention : $W$ n’est pas une fonction d’état !</p>
+            </div>
+            <div class="validity-box">
+              <p class="meta-heading meta-heading--amber">Méthodologie TD</p>
+              <p class="meta-text">En compression ($V_2 &lt; V_1$), $W &gt; 0$ ; en détente ($V_2 &gt; V_1$), $W &lt; 0$. Toujours vérifier que $|W_{\text{rev}}| &gt; |W_{\text{irr}}|$ lors d’une détente (le gaz fournit plus de travail réversiblement : ex. TD $W_{\text{rev}} = -1\,630{,}4\text{ J}$ contre $W_{\text{irr}} = -810\text{ J}$).</p>
+            </div>
+          </div>
+          <details class="derivation-details">
+            <summary class="derivation-summary">
+              <span>Démonstration théorique (Intégration différentielle)</span>
+              <i data-lucide="chevron-down" width="18" height="18" class="derivation-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="derivation-body">
+              <p>Le travail élémentaire reçu par le système vaut $\delta W = -P_{\text{ext}}\, dV$ (le signe moins garantit $\delta W &gt; 0$ quand $dV &lt; 0$).</p>
+              <p><strong>Cas réversible isotherme :</strong> à chaque instant $P_{\text{ext}} = P = \frac{nRT}{V}$, d’où $W_{\text{rev}} = -\int_{V_1}^{V_2} \frac{nRT}{V}\, dV = -nRT \ln\left(\frac{V_2}{V_1}\right)$. Comme $P_1 V_1 = P_2 V_2$, $\frac{V_2}{V_1} = \frac{P_1}{P_2}$.</p>
+              <p><strong>Cas irréversible monobare :</strong> $P_{\text{ext}}$ est constante et égale à la pression finale $P_2$, donc $W_{\text{irr}} = -P_{\text{ext}} \int_{V_1}^{V_2} dV = -P_{\text{ext}}(V_2 - V_1)$.</p>
+            </div>
+          </details>
+          <label class="mastery-toggle">
+            <input type="checkbox" data-notion="c1-travail" onchange="toggleNotion(this)">
+            <span>Notion maîtrisée (Cours &amp; TD)</span>
+          </label>
+        </article>
+      </div>
+
+      <!-- ANCRE INTERACTIVE 1 : SIMULATEUR ISOTHERME -->
+      <div class="interactive-panel card-wrapper">
+        <div class="interactive-header">
+          <div>
+            <h3 class="interactive-title">Simulateur d’isotherme : travail réversible vs irréversible</h3>
+            <p class="interactive-sub">Visualiser l’aire sous la courbe $P(V)$ et vérifier que $W_{\text{rev}} \le W_{\text{irr}}$ algébriquement.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--preset active" onclick="applyPvPreset('td_detente', this)">TD Détente ($V_2 = 2 V_1$)</button>
+            <button type="button" class="btn btn--preset" onclick="applyPvPreset('compression', this)">Compression ($V_2 = 0{,}5 V_1$)</button>
+          </div>
+        </div>
+
+        <div class="sim-grid">
+          <div class="controls-stack">
+            <div class="control-row">
+              <div class="field-group">
+                <label class="field-label" for="pv-n-slider">Quantité de matière $n$ (mol)</label>
+                <input type="range" id="pv-n-slider" min="0.5" max="5" step="0.1" value="1" oninput="syncPvInput('n', 'slider', this.value)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="pv-n-num">Valeur $n$</label>
+                <input type="number" id="pv-n-num" min="0.5" max="5" step="0.1" value="1" oninput="syncPvInput('n', 'num', this.value)">
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="field-group">
+                <label class="field-label" for="pv-t-slider">Température $T$ (K)</label>
+                <input type="range" id="pv-t-slider" min="200" max="600" step="1" value="283" oninput="syncPvInput('t', 'slider', this.value)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="pv-t-num">Valeur $T$</label>
+                <input type="number" id="pv-t-num" min="200" max="600" step="1" value="283" oninput="syncPvInput('t', 'num', this.value)">
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="field-group">
+                <label class="field-label" for="pv-v1-slider">Volume initial $V_1$ (L)</label>
+                <input type="range" id="pv-v1-slider" min="5" max="40" step="0.5" value="12" oninput="syncPvInput('v1', 'slider', this.value)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="pv-v1-num">Valeur $V_1$</label>
+                <input type="number" id="pv-v1-num" min="5" max="40" step="0.5" value="12" oninput="syncPvInput('v1', 'num', this.value)">
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="field-group">
+                <label class="field-label" for="pv-v2-slider">Volume final $V_2$ (L)</label>
+                <input type="range" id="pv-v2-slider" min="5" max="60" step="0.5" value="24" oninput="syncPvInput('v2', 'slider', this.value)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="pv-v2-num">Valeur $V_2$</label>
+                <input type="number" id="pv-v2-num" min="5" max="60" step="0.5" value="24" oninput="syncPvInput('v2', 'num', this.value)">
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-tile">
+                <div class="metric-label">$W_{\text{rev}}$ (isotherme)</div>
+                <div class="metric-val" id="pv-wrev">-1 631 J</div>
+              </div>
+              <div class="metric-tile metric-tile--gold">
+                <div class="metric-label">$W_{\text{irr}}$ (contre $P_2$)</div>
+                <div class="metric-val" id="pv-wirr">-1 176 J</div>
+              </div>
+              <div class="metric-tile metric-tile--green">
+                <div class="metric-label">Pressions $P_1 \to P_2$</div>
+                <div class="metric-val" id="pv-pressures">1,96 → 0,98 bar</div>
+              </div>
+            </div>
+            <p class="formula-note" id="pv-interpretation">
+              Comme $T = \text{cte}$ pour un gaz parfait, $\Delta U = 0$, donc $Q_{\text{rev}} = -W_{\text{rev}} = +1\,631\text{ J}$.
+            </p>
+          </div>
+
+          <div>
+            <div class="chart-container">
+              <canvas id="pv-chart"></canvas>
+            </div>
+            <p class="formula-note">Courbe pleine : isotherme réversible $P(V) = nRT/V$. Palier doré : pression extérieure constante $P_2$ de la transformation irréversible.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- CHAPITRE II : PREMIER PRINCIPE & THERMOCHIMIE                    -->
+    <!-- ================================================================ -->
+    <section id="chap-2" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Chapitre II</span>
+          <span class="dossier-meta">Énergie interne · Enthalpie · Calorimétrie · Hess &amp; Kirchhoff</span>
+        </div>
+        <span class="dossier-meta">Cours, TD Sect. II &amp; TP Parties 1-2</span>
+      </div>
+
+      <div>
+        <h2 class="section-title">02. Premier principe, calorimétrie expérimentale et bilans enthalpiques</h2>
+        <p class="section-lead">
+          L’énergie de l’univers est constante. Parce que $U$ et $H$ sont des fonctions d’état, la chaleur de réaction ne dépend que des états initial et final, qu’on la mesure au calorimètre ou qu’on la calcule par cycle de Hess.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <!-- Carte 2.1 -->
+        <article class="concept-card">
+          <div class="concept-header">
+            <h3 class="concept-title">Premier principe, Enthalpie $H$ et relation $\Delta_r H - \Delta_r U$</h3>
+            <span class="tag-chip">Fondamental</span>
+          </div>
+          <div class="formula-box">
+            $$\Delta U = W + Q \quad ; \quad Q_V = \Delta U \quad ; \quad Q_P = \Delta H$$
+            $$\Delta_r H = \Delta_r U + \Delta n_{\text{gaz}} R T$$
+            <div class="formula-note">Pour un gaz parfait : relation de Mayer $C_p - C_v = R$ ($C_v = \frac{3}{2}R$, $C_p = \frac{5}{2}R$ monoatomique).</div>
+          </div>
+          <div class="meta-block-grid">
+            <div class="validity-box">
+              <p class="meta-heading">Domaine de validité</p>
+              <p class="meta-text">$Q_V = \Delta U$ si $V = \text{cte}$ et absence de travail utile ($W_{\text{autre}} = 0$). $Q_P = \Delta H$ si $P = P_{\text{ext}} = \text{cte}$. La relation $\Delta_r H = \Delta_r U + \Delta n_{\text{gaz}}RT$ suppose les <strong>gaz parfaits</strong> et néglige le volume des phases condensées (solides/liquides).</p>
+            </div>
+            <div class="validity-box">
+              <p class="meta-heading meta-heading--amber">Méthodologie TD</p>
+              <p class="meta-text">Calculer $\Delta n_{\text{gaz}} = \sum \nu_{\text{produits gazeux}} - \sum \nu_{\text{réactifs gazeux}}$ en excluant impérativement $(s)$ et $(l)$ ! Attention aux unités : si $\Delta_r U$ est en $\text{kJ}$, convertir $R$ en $8{,}314\times 10^{-3}\text{ kJ}\cdot\text{K}^{-1}\cdot\text{mol}^{-1}$.</p>
+            </div>
+          </div>
+          <details class="derivation-details">
+            <summary class="derivation-summary">
+              <span>Démonstration théorique ($H = U + PV$ &amp; $\Delta n_{\text{gaz}}RT$)</span>
+              <i data-lucide="chevron-down" width="18" height="18" class="derivation-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="derivation-body">
+              <p>On définit l’enthalpie $H = U + PV$. Sa différentielle est $dH = dU + P\,dV + V\,dP$. Comme $dU = \delta Q - P_{\text{ext}}\,dV$, à pression constante ($P_{\text{ext}} = P$, $dP = 0$) on obtient $dH = \delta Q_P$, d’où $\Delta H = Q_P$.</p>
+              <p>Pour une réaction chimique à $T$ constante, $\Delta_r H = \Delta_r U + \Delta(PV)$. Le volume des solides et liquides étant négligeable devant celui des gaz ($\sim 1000\times$ moindre), $\Delta(PV) \approx \Delta(n_{\text{gaz}} R T) = \Delta n_{\text{gaz}} R T$.</p>
+            </div>
+          </details>
+          <label class="mastery-toggle">
+            <input type="checkbox" data-notion="c2-enthalpie" onchange="toggleNotion(this)">
+            <span>Notion maîtrisée (Cours &amp; TD)</span>
+          </label>
+        </article>
+
+        <!-- Carte 2.2 -->
+        <article class="concept-card">
+          <div class="concept-header">
+            <h3 class="concept-title">Calorimétrie, Chaleur sensible &amp; Chaleur latente</h3>
+            <span class="tag-chip tag-chip--slate">TP &amp; TD</span>
+          </div>
+          <div class="formula-box">
+            $$\sum Q_{\text{échangées}} = 0 \quad ; \quad Q_{\text{sensible}} = m c \Delta T \quad ; \quad Q_{\text{latente}} = m L$$
+            $$T_e = \frac{(m_1 c_e + C_{\text{cal}}) T_1 + m_2 c_e T_2}{(m_1 + m_2) c_e + C_{\text{cal}}}$$
+          </div>
+          <div class="meta-block-grid">
+            <div class="validity-box">
+              <p class="meta-heading">Domaine de validité</p>
+              <p class="meta-text">Enceinte adiabatique idéale (pertes thermiques nulles vers l’extérieur) et capacités thermiques $c$ constantes sur l’intervalle $\Delta T$. $Q = mL$ s’applique exclusivement au <strong>palier isotherme</strong> d’un changement d’état d’un corps pur.</p>
+            </div>
+            <div class="validity-box">
+              <p class="meta-heading meta-heading--amber">Méthodologie TP (Parties 1 &amp; 2)</p>
+              <p class="meta-text">1) Dresser l’inventaire de tous les corps recevant/cédant de la chaleur (solution, calorimètre $C_{\text{cal}}$, réaction). 2) En TP neutralisation ($\text{NaOH} + \frac{1}{2}\text{H}_2\text{SO}_4$), identifier le réactif limitant $n_{\text{lim}}$, puis $\Delta_{\text{neut}} H = -\frac{(m_{\text{tot}}c_e + C_{\text{cal}})\Delta T}{n_{\text{lim}}}$.</p>
+            </div>
+          </div>
+          <details class="derivation-details">
+            <summary class="derivation-summary">
+              <span>Démonstration théorique (Bilan d’équilibre thermique)</span>
+              <i data-lucide="chevron-down" width="18" height="18" class="derivation-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="derivation-body">
+              <p>Le calorimètre contenant initialement la masse $m_1$ d’eau et l’eau ajoutée $m_2$ forment un système globalement isolé adiabatique à pression constante : $Q_{\text{tot}} = Q_{\text{eau 1}} + Q_{\text{cal}} + Q_{\text{eau 2}} = 0$.</p>
+              <p>En explicitant : $m_1 c_e (T_e - T_1) + C_{\text{cal}}(T_e - T_1) + m_2 c_e (T_e - T_2) = 0$. En regroupant les termes en $T_e$, on isole immédiatement $T_e = \frac{(m_1 c_e + C_{\text{cal}})T_1 + m_2 c_e T_2}{(m_1 + m_2)c_e + C_{\text{cal}}}$.</p>
+            </div>
+          </details>
+          <label class="mastery-toggle">
+            <input type="checkbox" data-notion="c2-calorimetrie" onchange="toggleNotion(this)">
+            <span>Notion maîtrisée (Cours, TD &amp; TP)</span>
+          </label>
+        </article>
+
+        <!-- Carte 2.3 -->
+        <article class="concept-card">
+          <div class="concept-header">
+            <h3 class="concept-title">Loi de Hess, Formation standard &amp; Énergies de liaison</h3>
+            <span class="tag-chip">Cycles</span>
+          </div>
+          <div class="formula-box">
+            $$\Delta_r H^\circ = \sum_i \nu_i \Delta_f H^\circ(\text{produits}) - \sum_j \nu_j \Delta_f H^\circ(\text{réactifs})$$
+            $$\Delta_r H^\circ \approx \sum E_{\text{liaisons rompues}} - \sum E_{\text{liaisons formées}}$$
+            <div class="formula-note">Convention : $\Delta_f H^\circ = 0$ pour tout corps simple dans son état standard le plus stable ($\text{O}_2(g), \text{H}_2(g), \text{C}(\text{graphite})$).</div>
+          </div>
+          <div class="meta-block-grid">
+            <div class="validity-box">
+              <p class="meta-heading">Domaine de validité</p>
+              <p class="meta-text">La loi de Hess est <strong>exacte</strong> à $T$ et $P^\circ = 1\text{ bar}$ fixés (car $H$ est une fonction d’état). La méthode des énergies de liaison est une <strong>approximation en phase gazeuse uniquement</strong> (néglige l’environnement chimique ; ex. TD éthanol : $-301{,}85\text{ kJ}$ vs valeur expérimentale différente).</p>
+            </div>
+            <div class="validity-box">
+              <p class="meta-heading meta-heading--amber">Méthodologie TD &amp; Examens</p>
+              <p class="meta-text">Écrire d’abord l’équation bilan équilibrée en précisant les états physiques $(s), (l), (g), (aq)$ ! Multiplier chaque $\Delta_f H^\circ$ par son coefficient stœchiométrique. S’il y a changement d’état (ex. $\text{H}_2\text{O}(l) \to \text{H}_2\text{O}(g)$), ajouter $\Delta_{\text{vap}} H^\circ$.</p>
+            </div>
+          </div>
+          <details class="derivation-details">
+            <summary class="derivation-summary">
+              <span>Démonstration théorique (Cycle de décomposition en corps simples)</span>
+              <i data-lucide="chevron-down" width="18" height="18" class="derivation-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="derivation-body">
+              <p>On relie l’état initial (réactifs) à l’état final (produits) via un état intermédiaire constitué de leurs éléments chimiques sous forme de corps simples stables à $T$.</p>
+              <p>1) Dissociation des réactifs en corps simples : $-\sum \nu_j \Delta_f H^\circ(\text{réactifs})$. 2) Formation des produits à partir de ces mêmes corps simples : $+\sum \nu_i \Delta_f H^\circ(\text{produits})$. L’enthalpie étant une fonction d’état, la somme des deux étapes égale le chemin direct $\Delta_r H^\circ$.</p>
+            </div>
+          </details>
+          <label class="mastery-toggle">
+            <input type="checkbox" data-notion="c2-hess" onchange="toggleNotion(this)">
+            <span>Notion maîtrisée (Cours &amp; TD)</span>
+          </label>
+        </article>
+
+        <!-- Carte 2.4 -->
+        <article class="concept-card">
+          <div class="concept-header">
+            <h3 class="concept-title">Loi de Kirchhoff : variation de $\Delta_r H^\circ$ avec $T$</h3>
+            <span class="tag-chip">Température</span>
+          </div>
+          <div class="formula-box">
+            $$\Delta_r H^\circ(T_2) = \Delta_r H^\circ(T_1) + \int_{T_1}^{T_2} \Delta_r C_p^\circ(T)\, dT$$
+            <div class="formula-note">Si $\Delta_r C_p^\circ = \sum \nu_i C_{p,i}^\circ(\text{prod}) - \sum \nu_j C_{p,j}^\circ(\text{réact})$ est constant : $\Delta_r H^\circ(T_2) = \Delta_r H^\circ(T_1) + \Delta_r C_p^\circ (T_2 - T_1)$.</div>
+          </div>
+          <div class="meta-block-grid">
+            <div class="validity-box">
+              <p class="meta-heading">Domaine de validité</p>
+              <p class="meta-text">À pression standard constante, <strong>en l’absence de changement de phase</strong> de tout réactif ou produit entre $T_1$ et $T_2$. Si un constituant change d’état à $T_{\text{chgt}} \in [T_1, T_2]$, il faut scinder l’intégrale et ajouter $\pm \nu_k \Delta_{\text{chgt}} H^\circ$.</p>
+            </div>
+            <div class="validity-box">
+              <p class="meta-heading meta-heading--amber">Méthodologie TD (Ex. Méthanol)</p>
+              <p class="meta-text">Dans l’exercice d’examen $\text{CH}_3\text{Cl}(g) + \text{H}_2\text{O}(g) \rightleftharpoons \text{CH}_3\text{OH}(g) + \text{HCl}(g)$ entre $298\text{ K}$ ($31{,}7\text{ kJ/mol}$) et $633\text{ K}$ ($37{,}1\text{ kJ/mol}$), convertir $\Delta_r H^\circ$ en $\text{J/mol}$ avant de calculer $\Delta_r C_p^\circ = \frac{5\,400}{335} = 16{,}12\text{ J}\cdot\text{K}^{-1}\cdot\text{mol}^{-1}$.</p>
+            </div>
+          </div>
+          <details class="derivation-details">
+            <summary class="derivation-summary">
+              <span>Démonstration théorique (Cycle à deux températures)</span>
+              <i data-lucide="chevron-down" width="18" height="18" class="derivation-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="derivation-body">
+              <p>Par définition de la capacité calorifique molaire isobare, $\left(\frac{\partial H_i^\circ}{\partial T}\right)_P = C_{p,i}^\circ$. En dérivant $\Delta_r H^\circ = \sum \nu_i H_i^\circ$ (où $\nu_i &gt; 0$ pour produits, $&lt; 0$ pour réactifs) par rapport à $T$ :</p>
+              <p>$\frac{d(\Delta_r H^\circ)}{dT} = \sum \nu_i C_{p,i}^\circ = \Delta_r C_p^\circ$. L’intégration entre $T_1$ et $T_2$ donne directement $\Delta_r H^\circ(T_2) - \Delta_r H^\circ(T_1) = \int_{T_1}^{T_2} \Delta_r C_p^\circ\, dT$.</p>
+            </div>
+          </details>
+          <label class="mastery-toggle">
+            <input type="checkbox" data-notion="c2-kirchhoff" onchange="toggleNotion(this)">
+            <span>Notion maîtrisée (Cours &amp; TD)</span>
+          </label>
+        </article>
+      </div>
+
+      <!-- ANCRE INTERACTIVE 2 : COURBE DE CHAUFFAGE TP & CALORIMÉTRIE -->
+      <div class="interactive-panel card-wrapper">
+        <div class="interactive-header">
+          <div>
+            <h3 class="interactive-title">Atelier TP &amp; TD : Courbe de chauffage $T = f(t)$ et bilan calorimétrique</h3>
+            <p class="interactive-sub">Partie 1 du TP (chaleur sensible / latente) et Partie 2 / TD (température d’équilibre $T_e$ et chaleur de mélange).</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--preset active" onclick="applyCalPreset('td_eau', this)">TD Mélange Eau (55g / 45g)</button>
+            <button type="button" class="btn btn--preset" onclick="applyCalPreset('tp_neut', this)">TP Neutralisation NaOH</button>
+          </div>
+        </div>
+
+        <div class="sim-grid">
+          <div class="controls-stack">
+            <div class="meta-heading">Paramètres du calorimètre (TD &amp; TP)</div>
+            <div class="control-row">
+              <div class="field-group">
+                <label class="field-label" for="cal-m1">Masse froide $m_1$ (g)</label>
+                <input type="number" id="cal-m1" min="5" max="500" step="1" value="55" oninput="updateCalorimetry()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cal-t1">Temp. $T_1$ (°C)</label>
+                <input type="number" id="cal-t1" min="0" max="90" step="0.1" value="25" oninput="updateCalorimetry()">
+              </div>
+            </div>
+            <div class="control-row">
+              <div class="field-group">
+                <label class="field-label" for="cal-m2">Masse chaude $m_2$ (g)</label>
+                <input type="number" id="cal-m2" min="5" max="500" step="1" value="45" oninput="updateCalorimetry()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cal-t2">Temp. $T_2$ (°C)</label>
+                <input type="number" id="cal-t2" min="0" max="95" step="0.1" value="40" oninput="updateCalorimetry()">
+              </div>
+            </div>
+            <div class="control-row">
+              <div class="field-group">
+                <label class="field-label" for="cal-ccal">Capacité calorifique $C_{\text{cal}}$ ($\text{J}\cdot\text{K}^{-1}$)</label>
+                <input type="number" id="cal-ccal" min="0" max="1500" step="1" value="104.6" oninput="updateCalorimetry()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="tp-power">Puissance chauffe TP (W)</label>
+                <input type="number" id="tp-power" min="50" max="500" step="10" value="180" oninput="updateHeatingCurve()">
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-tile">
+                <div class="metric-label">Température d’équilibre $T_e$</div>
+                <div class="metric-val" id="cal-te">30,4 °C</div>
+              </div>
+              <div class="metric-tile metric-tile--gold">
+                <div class="metric-label">Chaleur reçue (1 + cal)</div>
+                <div class="metric-val" id="cal-q">1 807 J</div>
+              </div>
+              <div class="metric-tile metric-tile--green">
+                <div class="metric-label">Pente TP (eau liquide)</div>
+                <div class="metric-val" id="tp-slope">0,43 °C/s</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="chart-container">
+              <canvas id="tp-heating-chart"></canvas>
+            </div>
+            <p class="formula-note">
+              Simulation TP Partie 1 (100 g d’eau de $-15^\circ\text{C}$ à $115^\circ\text{C}$ sous puissance $P$) : les segments inclinés traduisent la <strong>chaleur sensible</strong> ($\Delta T = \frac{P \Delta t}{mc}$) ; les paliers horizontaux à $0^\circ\text{C}$ et $100^\circ\text{C}$ traduisent la <strong>chaleur latente</strong> ($t_{\text{palier}} = \frac{mL}{P}$).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- CHAPITRE III : DEUXIÈME PRINCIPE & ENTHALPIE LIBRE               -->
+    <!-- ================================================================ -->
+    <section id="chap-3" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Chapitre III</span>
+          <span class="dossier-meta">Entropie $S$ · Inégalité de Clausius · Enthalpie libre $G$ &amp; Ellingham</span>
+        </div>
+        <span class="dossier-meta">Cours &amp; TD Sect. III</span>
+      </div>
+
+      <div>
+        <h2 class="section-title">03. Deuxième principe, entropie et sens d’évolution spontanée</h2>
+        <p class="section-lead">
+          Le premier principe conserve l’énergie mais ne dit pas si une réaction aura lieu. Le deuxième principe introduit l’entropie $S$ (désordre et agitation thermique) puis l’enthalpie libre $G$, véritable boussole du chimiste à $T$ et $P$ constantes.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <!-- Carte 3.1 -->
+        <article class="concept-card">
+          <div class="concept-header">
+            <h3 class="concept-title">Entropie $S$, Inégalité de Clausius &amp; Troisième Principe</h3>
+            <span class="tag-chip">Évolution</span>
+          </div>
+          <div class="formula-box">
+            $$\Delta S_{\text{univ}} = \Delta S_{\text{syst}} + \Delta S_{\text{ext}} \ge 0 \qquad ; \qquad dS = \frac{\delta Q_{\text{rev}}}{T}$$
+            $$\Delta_r S^\circ(T) = \sum_i \nu_i S^\circ(\text{produits}) - \sum_j \nu_j S^\circ(\text{réactifs})$$
+          </div>
+          <div class="meta-block-grid">
+            <div class="validity-box">
+              <p class="meta-heading">Domaine de validité &amp; Formules utiles</p>
+              <p class="meta-text">
+                <strong>Corps pur (sans chgt d’état) :</strong> $\Delta S = n C_p \ln(T_2/T_1)$.<br>
+                <strong>Changement d’état isotherme :</strong> $\Delta S = \frac{\Delta H_{\text{chgt}}}{T_{\text{chgt}}}$.<br>
+                <strong>Gaz parfait :</strong> $\Delta S = n C_V \ln\frac{T_2}{T_1} + n R \ln\frac{V_2}{V_1}$.<br>
+                Piège classique : $S^\circ_{298}(\text{corps simple}) \neq 0$ ! (Ex. $S^\circ(\text{H}_2) = 130{,}46\text{ J}\cdot\text{K}^{-1}\cdot\text{mol}^{-1}$). Seul un cristal parfait à $0\text{ K}$ a $S = 0$ (Nernst).
+              </p>
+            </div>
+            <div class="validity-box">
+              <p class="meta-heading meta-heading--amber">Méthodologie TD</p>
+              <p class="meta-text">Estimer le signe qualitatif de $\Delta_r S^\circ$ avant même de calculer : si $\Delta n_{\text{gaz}} &gt; 0$ (création de gaz), le désordre augmente fortement donc $\Delta_r S^\circ &gt; 0$. Unité usuelle : $\text{J}\cdot\text{K}^{-1}\cdot\text{mol}^{-1}$ (attention au facteur $10^3$ avec $\Delta H^\circ$ en $\text{kJ}$).</p>
+            </div>
+          </div>
+          <details class="derivation-details">
+            <summary class="derivation-summary">
+              <span>Démonstration théorique (Entropie créée &amp; Clausius)</span>
+              <i data-lucide="chevron-down" width="18" height="18" class="derivation-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="derivation-body">
+              <p>Pour toute transformation élémentaire, $dS_{\text{syst}} = \delta S_{\text{éch}} + \delta S_{\text{créée}} = \frac{\delta Q}{T_{\text{ext}}} + \delta S_{\text{créée}}$, avec $\delta S_{\text{créée}} = 0$ si réversible et $\delta S_{\text{créée}} &gt; 0$ si irréversible.</p>
+              <p>Le milieu extérieur échangeant $-\delta Q$ de manière quasi-statique à $T_{\text{ext}}$, $\delta S_{\text{ext}} = -\frac{\delta Q}{T_{\text{ext}}}$. Donc $dS_{\text{univ}} = dS_{\text{syst}} + dS_{\text{ext}} = \delta S_{\text{créée}} \ge 0$.</p>
+            </div>
+          </details>
+          <label class="mastery-toggle">
+            <input type="checkbox" data-notion="c3-entropie" onchange="toggleNotion(this)">
+            <span>Notion maîtrisée (Cours &amp; TD)</span>
+          </label>
+        </article>
+
+        <!-- Carte 3.2 -->
+        <article class="concept-card">
+          <div class="concept-header">
+            <h3 class="concept-title">Enthalpie libre $G$ &amp; Approximation d’Ellingham</h3>
+            <span class="tag-chip">Critère $T,P$</span>
+          </div>
+          <div class="formula-box">
+            $$G = H - T S \qquad \Longrightarrow \qquad \Delta_r G^\circ(T) = \Delta_r H^\circ(T) - T \Delta_r S^\circ(T)$$
+            $$dG = V\,dP - S\,dT \quad ; \quad \Delta_r G(T,P) \le 0 \text{ (spontanéité)}$$
+          </div>
+          <div class="meta-block-grid">
+            <div class="validity-box">
+              <p class="meta-heading">Domaine de validité</p>
+              <p class="meta-text">$dG \le 0$ n’est le critère d’évolution spontanée qu’à <strong>température et pression constantes</strong> ($dT = 0$, $dP = 0$) et sans travail autre que mécanique. <strong>Approximation d’Ellingham :</strong> sur un domaine de température restreint sans changement de phase, on suppose $\Delta_r H^\circ(T) \approx \Delta_r H^\circ_{298}$ et $\Delta_r S^\circ(T) \approx \Delta_r S^\circ_{298}$.</p>
+            </div>
+            <div class="validity-box">
+              <p class="meta-heading meta-heading--amber">Méthodologie TD (Sens d’évolution)</p>
+              <p class="meta-text">Convertir $\Delta_r S^\circ$ en $\text{kJ}\cdot\text{K}^{-1}\cdot\text{mol}^{-1}$ ($\div 1000$) avant de soustraire $T\Delta_r S^\circ$ de $\Delta_r H^\circ$. Si $\Delta_r G^\circ &lt; 0$, la réaction est thermodynamiquement favorisée dans les conditions standard ; si $\Delta_r G^\circ = 0$, on atteint la température d’inversion $T_{\text{inv}} = \frac{\Delta_r H^\circ}{\Delta_r S^\circ}$.</p>
+            </div>
+          </div>
+          <details class="derivation-details">
+            <summary class="derivation-summary">
+              <span>Démonstration théorique ($dS_{\text{univ}} \ge 0 \Rightarrow dG_{T,P} \le 0$)</span>
+              <i data-lucide="chevron-down" width="18" height="18" class="derivation-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="derivation-body">
+              <p>À $T$ et $P$ constantes, le milieu extérieur reçoit $-\delta Q_P = -dH$, d’où $dS_{\text{ext}} = -\frac{dH}{T}$. Le second principe impose $dS_{\text{syst}} + dS_{\text{ext}} \ge 0 \iff dS - \frac{dH}{T} \ge 0$.</p>
+              <p>En multipliant par $-T &lt; 0$ (ce qui inverse le sens de l’inégalité), on obtient $dH - T\,dS \le 0$. Or à $T$ constante, $dG = d(H - TS) = dH - T\,dS$, donc $dG_{T,P} \le 0$.</p>
+            </div>
+          </details>
+          <label class="mastery-toggle">
+            <input type="checkbox" data-notion="c3-gibbs" onchange="toggleNotion(this)">
+            <span>Notion maîtrisée (Cours &amp; TD)</span>
+          </label>
+        </article>
+      </div>
+
+      <!-- Tableau des 4 signes de ΔG -->
+      <div class="aside-box">
+        <h3 class="aside-title">Tableau décisionnel de spontanéité standard selon $\Delta_r H^\circ$ et $\Delta_r S^\circ$</h3>
+        <div class="table-scroll">
+          <table class="dossier-table">
+            <thead>
+              <tr>
+                <th>Signe de $\Delta_r H^\circ$</th>
+                <th>Signe de $\Delta_r S^\circ$</th>
+                <th>Comportement de $\Delta_r G^\circ = \Delta_r H^\circ - T\Delta_r S^\circ$</th>
+                <th>Domaine de spontanéité ($\Delta_r G^\circ &lt; 0$)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$&lt; 0$ (Exothermique)</td>
+                <td>$&gt; 0$ (Désordre $\uparrow$)</td>
+                <td>Toujours négatif quelle que soit $T$</td>
+                <td><strong>Spontanée à toute température</strong></td>
+              </tr>
+              <tr>
+                <td>$&gt; 0$ (Endothermique)</td>
+                <td>$&lt; 0$ (Ordre $\uparrow$)</td>
+                <td>Toujours positif quelle que soit $T$</td>
+                <td><strong>Jamais spontanée</strong> (sens inverse favorisé)</td>
+              </tr>
+              <tr>
+                <td>$&lt; 0$ (Exothermique)</td>
+                <td>$&lt; 0$ (Ordre $\uparrow$)</td>
+                <td>Négatif aux basses températures</td>
+                <td><strong>Spontanée si $T &lt; T_{\text{inv}} = \frac{\Delta_r H^\circ}{\Delta_r S^\circ}$</strong> (ex. synthèse $\text{NH}_3$)</td>
+              </tr>
+              <tr>
+                <td>$&gt; 0$ (Endothermique)</td>
+                <td>$&gt; 0$ (Désordre $\uparrow$)</td>
+                <td>Négatif aux hautes températures</td>
+                <td><strong>Spontanée si $T &gt; T_{\text{inv}} = \frac{\Delta_r H^\circ}{\Delta_r S^\circ}$</strong> (ex. vaporeformage $\text{CH}_4$)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- CHAPITRE IV : ÉQUILIBRES CHIMIQUES & VARIANCE                    -->
+    <!-- ================================================================ -->
+    <section id="chap-4" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Chapitre IV</span>
+          <span class="dossier-meta">Constantes $K_p, K_c, K_x$ · Van’t Hoff · Le Chatelier · Variance</span>
+        </div>
+        <span class="dossier-meta">Cours &amp; TD Sect. IV</span>
+      </div>
+
+      <div>
+        <h2 class="section-title">04. Équilibres chimiques, loi de Van’t Hoff et règle des phases</h2>
+        <p class="section-lead">
+          Un système chimique évolue jusqu’à annuler son enthalpie libre de réaction ($\Delta_r G = 0$). La constante $K^\circ(T)$ fixe la composition d’équilibre et répond aux perturbations de température, pression ou composition selon Le Chatelier.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <!-- Carte 4.1 -->
+        <article class="concept-card">
+          <div class="concept-header">
+            <h3 class="concept-title">Constante d’équilibre &amp; relations $K_p, K_c, K_x, K_n$</h3>
+            <span class="tag-chip">Loi d’action de masse</span>
+          </div>
+          <div class="formula-box">
+            $$\Delta_r G^\circ(T) = -R T \ln K^\circ(T) \qquad ; \qquad \Delta_r G = R T \ln\!\left(\frac{Q_r}{K^\circ}\right)$$
+            $$K_p = K_c (R T)^{\Delta n_{\text{gaz}}} \quad ; \quad K_p = K_x P^{\Delta n_{\text{gaz}}} \quad ; \quad K_c = K_n V^{-\Delta n_{\text{gaz}}}$$
+          </div>
+          <div class="meta-block-grid">
+            <div class="validity-box">
+              <p class="meta-heading">Domaine de validité</p>
+              <p class="meta-text">Gaz parfaits (activités $a_i = P_i / P^\circ$ avec $P^\circ = 1\text{ bar}$) et solides/liquides purs ($a = 1$, absents de $K_p$). Attention : $K_p(T)$ ne dépend <strong>que de la température</strong>, alors que $K_x(T, P)$ dépend de $P$ si $\Delta n_{\text{gaz}} \neq 0$.</p>
+            </div>
+            <div class="validity-box">
+              <p class="meta-heading meta-heading--amber">Méthodologie TD</p>
+              <p class="meta-text">Dans $K_p = K_c (RT)^{\Delta n_{\text{gaz}}}$, attention à l’unité de $R$ : si les concentrations sont en $\text{mol}\cdot\text{L}^{-1}$ et les pressions en $\text{atm}$ (ou bar), utiliser $R = 0{,}082\text{ L}\cdot\text{atm}\cdot\text{K}^{-1}\cdot\text{mol}^{-1}$. Pour $K_c = K_n V^{-\Delta n_{\text{gaz}}}$, remplacer $C_i = n_i / V$.</p>
+            </div>
+          </div>
+          <details class="derivation-details">
+            <summary class="derivation-summary">
+              <span>Démonstration théorique (Potentiel chimique &amp; passage $K_p \leftrightarrow K_x$)</span>
+              <i data-lucide="chevron-down" width="18" height="18" class="derivation-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="derivation-body">
+              <p>Pour $\sum \nu_i A_i = 0$, l’enthalpie libre molaire de réaction vaut $\Delta_r G = \sum \nu_i \mu_i$. Or $\mu_i = \mu_i^\circ(T) + R T \ln a_i$, d’où $\Delta_r G = \Delta_r G^\circ(T) + R T \ln Q_r$ avec $Q_r = \prod a_i^{\nu_i}$.</p>
+              <p>À l’équilibre, $\Delta_r G = 0$ et $Q_r = K^\circ$, d’où $\Delta_r G^\circ(T) = -R T \ln K^\circ(T)$. En substituant $P_i = x_i P$ dans $K_p = \prod P_i^{\nu_i}$, on factorise $P^{\sum \nu_{i,\text{gaz}}} = P^{\Delta n_{\text{gaz}}}$, soit $K_p = K_x P^{\Delta n_{\text{gaz}}}$. Avec $P_i = \frac{n_i}{V} R T = C_i R T$, on obtient $K_p = K_c (R T)^{\Delta n_{\text{gaz}}}$.</p>
+            </div>
+          </details>
+          <label class="mastery-toggle">
+            <input type="checkbox" data-notion="c4-constantes" onchange="toggleNotion(this)">
+            <span>Notion maîtrisée (Cours &amp; TD)</span>
+          </label>
+        </article>
+
+        <!-- Carte 4.2 -->
+        <article class="concept-card">
+          <div class="concept-header">
+            <h3 class="concept-title">Loi de Van’t Hoff : influence de $T$ sur $K_p$</h3>
+            <span class="tag-chip">Van’t Hoff</span>
+          </div>
+          <div class="formula-box">
+            $$\frac{d \ln K_p}{dT} = \frac{\Delta_r H^\circ(T)}{R T^2}$$
+            $$\ln\!\left(\frac{K_2}{K_1}\right) = -\frac{\Delta_r H^\circ}{R}\left(\frac{1}{T_2} - \frac{1}{T_1}\right) \iff \Delta_r H^\circ = \frac{-R T_1 T_2}{T_1 - T_2} \ln\!\left(\frac{K_2}{K_1}\right)$$
+          </div>
+          <div class="meta-block-grid">
+            <div class="validity-box">
+              <p class="meta-heading">Domaine de validité</p>
+              <p class="meta-text">La forme différentielle est <strong>toujours exacte</strong>. La forme intégrée suppose <strong>$\Delta_r H^\circ$ constante</strong> sur $[T_1, T_2]$ (approximation d’Ellingham, sans changement de phase).</p>
+            </div>
+            <div class="validity-box">
+              <p class="meta-heading meta-heading--amber">Méthodologie TD (Piège des signes)</p>
+              <p class="meta-text">Toujours mettre $\Delta_r H^\circ$ en $\text{J}\cdot\text{mol}^{-1}$ (si $R = 8{,}314\text{ J}\cdot\text{K}^{-1}\cdot\text{mol}^{-1}$) et $T$ en Kelvin ! Vérifier la cohérence physique : si $\Delta_r H^\circ &gt; 0$ (endothermique) et $T_2 &gt; T_1$, alors obligatoirement $K_2 &gt; K_1$.</p>
+            </div>
+          </div>
+          <details class="derivation-details">
+            <summary class="derivation-summary">
+              <span>Démonstration théorique (Relation de Gibbs-Helmholtz)</span>
+              <i data-lucide="chevron-down" width="18" height="18" class="derivation-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="derivation-body">
+              <p>On part de $\ln K_p = -\frac{\Delta_r G^\circ}{RT} = -\frac{\Delta_r H^\circ}{RT} + \frac{\Delta_r S^\circ}{R}$. En dérivant par rapport à $T$ et en utilisant $\frac{d(\Delta_r H^\circ)}{dT} = T\frac{d(\Delta_r S^\circ)}{dT} = \Delta_r C_p^\circ$, les dérivées des termes $H^\circ$ et $S^\circ$ s’annulent :</p>
+              <p>$\frac{d\ln K_p}{dT} = \frac{\Delta_r H^\circ}{R T^2}$. En intégrant entre $T_1$ et $T_2$ avec $\Delta_r H^\circ$ constant : $\int_{K_1}^{K_2} d\ln K = \frac{\Delta_r H^\circ}{R} \int_{T_1}^{T_2} \frac{dT}{T^2} = -\frac{\Delta_r H^\circ}{R}\left(\frac{1}{T_2} - \frac{1}{T_1}\right)$.</p>
+            </div>
+          </details>
+          <label class="mastery-toggle">
+            <input type="checkbox" data-notion="c4-vanthoff" onchange="toggleNotion(this)">
+            <span>Notion maîtrisée (Cours &amp; TD)</span>
+          </label>
+        </article>
+
+        <!-- Carte 4.3 -->
+        <article class="concept-card">
+          <div class="concept-header">
+            <h3 class="concept-title">Lois de déplacement (Le Chatelier) &amp; Gaz inerte</h3>
+            <span class="tag-chip">Perturbations</span>
+          </div>
+          <div class="formula-box">
+            $$\left(\frac{\partial \ln K_x}{\partial P}\right)_T = -\frac{\Delta n_{\text{gaz}}}{P}$$
+            <div class="formula-note">
+              $T\uparrow \implies$ sens endothermique ($\Delta_r H^\circ &gt; 0$).<br>
+              $P\uparrow \implies$ sens qui diminue le nombre de moles gazeuses ($\Delta n_{\text{gaz}} &lt; 0$).
+            </div>
+          </div>
+          <div class="meta-block-grid">
+            <div class="validity-box">
+              <p class="meta-heading">Domaine de validité (Gaz inerte)</p>
+              <p class="meta-text">
+                <strong>À $T$ et $V$ constants :</strong> l’ajout d’un gaz inerte n’affecte aucune pression partielle $P_i = n_i RT/V$, donc <strong>aucun effet</strong> sur l’équilibre ($Q_r$ inchangé).<br>
+                <strong>À $T$ et $P_{\text{tot}}$ constants :</strong> le volume augmente, les pressions partielles $P_i = x_i P_{\text{tot}}$ diminuent ; l’équilibre se déplace vers $\Delta n_{\text{gaz}} &gt; 0$ (comme une baisse de pression).
+              </p>
+            </div>
+            <div class="validity-box">
+              <p class="meta-heading meta-heading--amber">Méthodologie TD</p>
+              <p class="meta-text">Toujours préciser s’il y a <strong>déplacement</strong> (même nombre de phases, composition modifiée) ou <strong>rupture d’équilibre</strong> (disparition d’une phase). L’ajout d’un solide ou liquide pur en excès ne modifie pas $Q_r$ car $a = 1$.</p>
+            </div>
+          </div>
+          <details class="derivation-details">
+            <summary class="derivation-summary">
+              <span>Démonstration théorique (Dérivée logarithmique de $K_x$)</span>
+              <i data-lucide="chevron-down" width="18" height="18" class="derivation-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="derivation-body">
+              <p>On a $K_x(T,P) = K_p(T) \cdot P^{-\Delta n_{\text{gaz}}}$. En passant au logarithme népérien : $\ln K_x = \ln K_p(T) - \Delta n_{\text{gaz}} \ln P$.</p>
+              <p>En dérivant par rapport à $P$ à température constante ($K_p(T)$ est constant) : $\left(\frac{\partial \ln K_x}{\partial P}\right)_T = -\frac{\Delta n_{\text{gaz}}}{P}$. Ainsi, si $dP &gt; 0$ et $\Delta n_{\text{gaz}} &gt; 0$, alors $d\ln K_x &lt; 0$ : le rendement en produits diminue (déplacement dans le sens 2).</p>
+            </div>
+          </details>
+          <label class="mastery-toggle">
+            <input type="checkbox" data-notion="c4-lechatelier" onchange="toggleNotion(this)">
+            <span>Notion maîtrisée (Cours &amp; TD)</span>
+          </label>
+        </article>
+
+        <!-- Carte 4.4 -->
+        <article class="concept-card">
+          <div class="concept-header">
+            <h3 class="concept-title">Variance de Gibbs $v$ &amp; Méthode d’avancement</h3>
+            <span class="tag-chip tag-chip--slate">Règle des phases</span>
+          </div>
+          <div class="formula-box">
+            $$v = (n - R) + 2 - \varphi$$
+            <div class="formula-note">$n$ : constituants ; $R$ : relations d’équilibre + contraintes ; $2$ : $T$ et $P$ ; $\varphi$ : phases (tous les gaz = 1 seule phase).</div>
+          </div>
+          <div class="meta-block-grid">
+            <div class="validity-box">
+              <p class="meta-heading">Domaine de validité</p>
+              <p class="meta-text">Système en équilibre thermodynamique soumis aux seules variables intensives $T$, $P$ et fractions molaires. Si $v = 0$ (invariant, ex. point triple), $T$ et $P$ sont imposées. Si $v = 1$ (monovariant, ex. $\text{PbCO}_3(s) \rightleftharpoons \text{PbO}(s) + \text{CO}_2(g)$), fixer $T$ impose $P_{\text{CO}_2}$.</p>
+            </div>
+            <div class="validity-box">
+              <p class="meta-heading meta-heading--amber">Méthodologie TD (Tableau d’avancement)</p>
+              <p class="meta-text">1) Dresser le bilan initial $n_0$ et à l’équilibre $n_{\text{eq}}(\xi)$. 2) Exprimer $n_{\text{tot, gaz}}(\xi)$, les $x_i$ et $P_i = x_i P_{\text{tot}}$. 3) Injecter dans $K_p$ pour trouver $\xi$ (ou vérifier que $0 \le \xi \le \xi_{\text{max}}$, sinon rupture d’équilibre).</p>
+            </div>
+          </div>
+          <details class="derivation-details">
+            <summary class="derivation-summary">
+              <span>Démonstration théorique (Comptage variables − équations)</span>
+              <i data-lucide="chevron-down" width="18" height="18" class="derivation-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="derivation-body">
+              <p>Dans chaque phase $\alpha$, il y a $n_\alpha - 1$ fractions molaires indépendantes (car $\sum x_i = 1$), plus $T$ et $P$ communes à tout le système : soit $\sum (n_\alpha - 1) + 2$ variables intensives.</p>
+              <p>Les conditions d’égalité des potentiels chimiques entre phases et les $R$ relations chimiques imposent des contraintes qui réduisent exactement ce nombre à $v = (n - R) + 2 - \varphi$.</p>
+            </div>
+          </details>
+          <label class="mastery-toggle">
+            <input type="checkbox" data-notion="c4-variance" onchange="toggleNotion(this)">
+            <span>Notion maîtrisée (Cours &amp; TD)</span>
+          </label>
+        </article>
+      </div>
+
+      <!-- ANCRE INTERACTIVE 3 : LABORATOIRE VAN'T HOFF & LE CHATELIER -->
+      <div class="interactive-panel card-wrapper">
+        <div class="interactive-header">
+          <div>
+            <h3 class="interactive-title">Laboratoire d’équilibres : $\Delta_r G^\circ(T)$, loi de Van’t Hoff et Le Chatelier</h3>
+            <p class="interactive-sub">Sélectionnez une réaction du cours/TD ou ajustez vos propres grandeurs standard pour tracer $\ln K_p = f(1000/T)$.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--preset active" onclick="applyEqPreset('watergas', this)">Gaz à l’eau ($\text{CO}+\text{H}_2\text{O}$)</button>
+            <button type="button" class="btn btn--preset" onclick="applyEqPreset('nh3', this)">Synthèse $\text{NH}_3$</button>
+            <button type="button" class="btn btn--preset" onclick="applyEqPreset('ch4', this)">Vaporeformage $\text{CH}_4$</button>
+            <button type="button" class="btn btn--preset" onclick="applyEqPreset('ch3cl', this)">Hydrolyse $\text{CH}_3\text{Cl}$ (TD)</button>
+          </div>
+        </div>
+
+        <div class="sim-grid">
+          <div class="controls-stack">
+            <div class="control-row">
+              <div class="field-group">
+                <label class="field-label" for="eq-dh">$\Delta_r H^\circ_{298}$ ($\text{kJ}\cdot\text{mol}^{-1}$)</label>
+                <input type="number" id="eq-dh" step="0.1" value="-41.12" oninput="updateEquilibrium()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="eq-ds">$\Delta_r S^\circ_{298}$ ($\text{J}\cdot\text{K}^{-1}\cdot\text{mol}^{-1}$)</label>
+                <input type="number" id="eq-ds" step="0.1" value="-42.37" oninput="updateEquilibrium()">
+              </div>
+            </div>
+            <div class="control-row">
+              <div class="field-group">
+                <label class="field-label" for="eq-t1">Température $T_1$ (K)</label>
+                <input type="number" id="eq-t1" min="200" max="1500" step="1" value="298" oninput="updateEquilibrium()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="eq-t2">Température $T_2$ (K)</label>
+                <input type="number" id="eq-t2" min="200" max="1500" step="1" value="500" oninput="updateEquilibrium()">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="eq-dn">Variation de moles gazeuses $\Delta n_{\text{gaz}}$</label>
+              <select id="eq-dn" onchange="updateEquilibrium()">
+                <option value="-2">$\Delta n_{\text{gaz}} = -2$ (ex. $\text{N}_2 + 3\text{H}_2 \rightleftharpoons 2\text{NH}_3$)</option>
+                <option value="-1">$\Delta n_{\text{gaz}} = -1$</option>
+                <option value="0" selected>$\Delta n_{\text{gaz}} = 0$ (ex. $\text{CO} + \text{H}_2\text{O} \rightleftharpoons \text{CO}_2 + \text{H}_2$)</option>
+                <option value="1">$\Delta n_{\text{gaz}} = +1$</option>
+                <option value="2">$\Delta n_{\text{gaz}} = +2$ (ex. $\text{CH}_4 + \text{H}_2\text{O} \rightleftharpoons \text{CO} + 3\text{H}_2$)</option>
+              </select>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-tile">
+                <div class="metric-label">$\Delta_r G^\circ(T_1)$ &amp; $K_p(T_1)$</div>
+                <div class="metric-val" id="eq-out-t1">-28,5 kJ · 9,88e4</div>
+              </div>
+              <div class="metric-tile metric-tile--gold">
+                <div class="metric-label">$\Delta_r G^\circ(T_2)$ &amp; $K_p(T_2)$</div>
+                <div class="metric-val" id="eq-out-t2">-19,9 kJ · 121</div>
+              </div>
+              <div class="metric-tile metric-tile--green">
+                <div class="metric-label">Température d’inversion $T_{\text{inv}}$</div>
+                <div class="metric-val" id="eq-tinv">971 K</div>
+              </div>
+            </div>
+
+            <div class="validity-box">
+              <p class="meta-heading">Diagnostic Le Chatelier</p>
+              <p class="meta-text" id="eq-lechatelier-msg"></p>
+            </div>
+          </div>
+
+          <div>
+            <div class="chart-container">
+              <canvas id="vanthoff-chart"></canvas>
+            </div>
+            <p class="formula-note">
+              Droite de Van’t Hoff : $\ln K_p = -\frac{\Delta_r H^\circ}{R}\left(\frac{1}{T}\right) + \frac{\Delta_r S^\circ}{R}$. Pente positive si la réaction est exothermique ($\Delta_r H^\circ &lt; 0$), négative si endothermique.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANCRE INTERACTIVE 4 : CALCULATEUR DE VARIANCE -->
+      <div class="interactive-panel card-wrapper">
+        <div class="interactive-header">
+          <div>
+            <h3 class="interactive-title">Calculateur de variance de Gibbs : $v = (n - R) + 2 - \varphi$</h3>
+            <p class="interactive-sub">Vérifiez le nombre de paramètres intensifs indépendants sur les cas types du polycopié.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--preset active" onclick="applyVarPreset('pbco3', this)">$\text{PbCO}_3(s) \rightleftharpoons \text{PbO}(s) + \text{CO}_2(g)$</button>
+            <button type="button" class="btn btn--preset" onclick="applyVarPreset('nh3_stoech', this)">$\text{NH}_3$ (mélange stœch.)</button>
+            <button type="button" class="btn btn--preset" onclick="applyVarPreset('triple', this)">Point triple $\text{H}_2\text{O}$</button>
+          </div>
+        </div>
+
+        <div class="metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); align-items: end;">
+          <div class="field-group">
+            <label class="field-label" for="var-n">Constituants $n$</label>
+            <input type="number" id="var-n" min="1" max="15" step="1" value="3" oninput="updateVariance()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="var-r">Équilibres + Contraintes $R$</label>
+            <input type="number" id="var-r" min="0" max="10" step="1" value="1" oninput="updateVariance()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="var-phi">Nombre de phases $\varphi$</label>
+            <input type="number" id="var-phi" min="1" max="10" step="1" value="3" oninput="updateVariance()">
+          </div>
+          <div class="metric-tile">
+            <div class="metric-label">Variance $v$</div>
+            <div class="metric-val" id="var-result">v = 1 (Monovariant)</div>
+          </div>
+        </div>
+        <p class="formula-note" id="var-explain">
+          $n = 3$ ($\text{PbCO}_3, \text{PbO}, \text{CO}_2$), $R = 1$ équilibre, $\varphi = 3$ (2 phases solides distinctes + 1 phase gaz) $\implies v = (3-1)+2-3 = 1$. Fixer $T$ impose $P_{\text{CO}_2}$.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 5 : FORMULAIRE INTERACTIF & RÉVISION ACTIVE              -->
+    <!-- ================================================================ -->
+    <section id="formulaire" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Formulaire</span>
+          <span class="dossier-meta">14 relations fondamentales à mémoriser · Mode révision active</span>
+        </div>
+        <span class="dossier-meta">Synthèse transversale</span>
+      </div>
+
+      <div class="interactive-header" style="border-bottom: none; padding-bottom: 0;">
+        <div>
+          <h2 class="section-title">05. Mémento des relations et mode révision active</h2>
+          <p class="section-lead">Filtrez par chapitre ou activez le masquage pour tester votre restitution avant de cliquer sur chaque ligne.</p>
+        </div>
+        <div class="btn-row">
+          <div class="field-group">
+            <label class="field-label" for="formula-filter">Filtrer par chapitre</label>
+            <select id="formula-filter" onchange="filterFormulas()">
+              <option value="all">Tous les chapitres (I à IV + TP)</option>
+              <option value="ch1">Chapitre I — État gazeux &amp; Travail</option>
+              <option value="ch2">Chapitre II — Premier principe &amp; TP</option>
+              <option value="ch3">Chapitre III — Entropie &amp; Enthalpie libre</option>
+              <option value="ch4">Chapitre IV — Équilibres &amp; Variance</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn--primary" id="recall-toggle-btn" onclick="toggleActiveRecall()">
+            <i data-lucide="eye-off" width="16" height="16" aria-hidden="true"></i>
+            <span>Activer le masquage</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="dossier-table" id="formula-table">
+          <thead>
+            <tr>
+              <th>Chapitre</th>
+              <th>Grandeur / Loi</th>
+              <th>Relation à mémoriser</th>
+              <th>Condition de validité &amp; Unité clé</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-chap="ch1">
+              <td><span class="index-num">CH. I</span></td>
+              <td><strong>Gaz parfaits &amp; Dalton</strong></td>
+              <td class="formula-cell" onclick="revealFormulaCell(this)">$PV = nRT$ et $P_i = x_i P_{\text{tot}}$</td>
+              <td>Basses pressions ; $P$ en Pa, $V$ en $\text{m}^3$, $R=8{,}314\text{ J/K/mol}$.</td>
+            </tr>
+            <tr data-chap="ch1">
+              <td><span class="index-num">CH. I</span></td>
+              <td><strong>Travail isotherme réversible</strong></td>
+              <td class="formula-cell" onclick="revealFormulaCell(this)">$W_{\text{rev}} = -nRT \ln(V_2/V_1)$</td>
+              <td>Gaz parfait, $T = \text{cte}$, équilibre quasi-statique ($P_{\text{ext}} = P$).</td>
+            </tr>
+            <tr data-chap="ch1">
+              <td><span class="index-num">CH. I</span></td>
+              <td><strong>Travail irréversible monobare</strong></td>
+              <td class="formula-cell" onclick="revealFormulaCell(this)">$W_{\text{irr}} = -P_{\text{ext}}(V_2 - V_1)$</td>
+              <td>$P_{\text{ext}}$ constante (en général égale à $P_2$).</td>
+            </tr>
+            <tr data-chap="ch2">
+              <td><span class="index-num">CH. II</span></td>
+              <td><strong>Chaleurs de réaction $Q_V, Q_P$</strong></td>
+              <td class="formula-cell" onclick="revealFormulaCell(this)">$Q_V = \Delta U$ ; $Q_P = \Delta H$</td>
+              <td>Respectivement à $V = \text{cte}$ et à $P = P_{\text{ext}} = \text{cte}$.</td>
+            </tr>
+            <tr data-chap="ch2">
+              <td><span class="index-num">CH. II</span></td>
+              <td><strong>Lien $\Delta_r H$ et $\Delta_r U$</strong></td>
+              <td class="formula-cell" onclick="revealFormulaCell(this)">$\Delta_r H = \Delta_r U + \Delta n_{\text{gaz}} R T$</td>
+              <td>Gaz parfaits, volume des $(s)/(l)$ négligé ; $\Delta n_{\text{gaz}}$ hors condensés.</td>
+            </tr>
+            <tr data-chap="ch2">
+              <td><span class="index-num">CH. II</span></td>
+              <td><strong>Calorimétrie &amp; TP Chaleur</strong></td>
+              <td class="formula-cell" onclick="revealFormulaCell(this)">$Q_{\text{sens}} = mc\Delta T$ ; $Q_{\text{lat}} = mL$ ; $\sum Q = 0$</td>
+              <td>Enceinte adiabatique ; palier isotherme pour $Q_{\text{lat}}$.</td>
+            </tr>
+            <tr data-chap="ch2">
+              <td><span class="index-num">CH. II</span></td>
+              <td><strong>Loi de Hess</strong></td>
+              <td class="formula-cell" onclick="revealFormulaCell(this)">$\Delta_r H^\circ = \sum \nu_i \Delta_f H^\circ(\text{prod}) - \sum \nu_j \Delta_f H^\circ(\text{réact})$</td>
+              <td>$\Delta_f H^\circ(\text{corps simple stable}) = 0$ ; états physiques précisés.</td>
+            </tr>
+            <tr data-chap="ch2">
+              <td><span class="index-num">CH. II</span></td>
+              <td><strong>Loi de Kirchhoff</strong></td>
+              <td class="formula-cell" onclick="revealFormulaCell(this)">$\Delta_r H^\circ(T_2) = \Delta_r H^\circ(T_1) + \int_{T_1}^{T_2} \Delta_r C_p^\circ dT$</td>
+              <td>Aucun changement de phase entre $T_1$ et $T_2$.</td>
+            </tr>
+            <tr data-chap="ch3">
+              <td><span class="index-num">CH. III</span></td>
+              <td><strong>Entropie d’échauffement</strong></td>
+              <td class="formula-cell" onclick="revealFormulaCell(this)">$\Delta S = n C_p \ln(T_2/T_1)$ ; $\Delta S_{\text{chgt}} = \frac{\Delta H_{\text{chgt}}}{T_{\text{chgt}}}$</td>
+              <td>$C_p$ constant ; changement d’état réversible à $T_{\text{chgt}}$ fixe.</td>
+            </tr>
+            <tr data-chap="ch3">
+              <td><span class="index-num">CH. III</span></td>
+              <td><strong>Enthalpie libre standard</strong></td>
+              <td class="formula-cell" onclick="revealFormulaCell(this)">$\Delta_r G^\circ(T) = \Delta_r H^\circ(T) - T \Delta_r S^\circ(T)$</td>
+              <td>Convertir $\Delta_r S^\circ$ en $\text{kJ}\cdot\text{K}^{-1}\cdot\text{mol}^{-1}$ si $\Delta_r H^\circ$ est en kJ.</td>
+            </tr>
+            <tr data-chap="ch4">
+              <td><span class="index-num">CH. IV</span></td>
+              <td><strong>Constante d’équilibre</strong></td>
+              <td class="formula-cell" onclick="revealFormulaCell(this)">$\Delta_r G^\circ(T) = -R T \ln K^\circ(T)$</td>
+              <td>$K^\circ$ sans dimension, dépend uniquement de $T$.</td>
+            </tr>
+            <tr data-chap="ch4">
+              <td><span class="index-num">CH. IV</span></td>
+              <td><strong>Passage $K_p, K_c, K_x$</strong></td>
+              <td class="formula-cell" onclick="revealFormulaCell(this)">$K_p = K_c(RT)^{\Delta n_{\text{gaz}}} = K_x P^{\Delta n_{\text{gaz}}}$</td>
+              <td>Gaz parfaits uniquement dans $\Delta n_{\text{gaz}}$.</td>
+            </tr>
+            <tr data-chap="ch4">
+              <td><span class="index-num">CH. IV</span></td>
+              <td><strong>Loi de Van’t Hoff intégrée</strong></td>
+              <td class="formula-cell" onclick="revealFormulaCell(this)">$\ln(K_2/K_1) = -\frac{\Delta_r H^\circ}{R}\left(\frac{1}{T_2} - \frac{1}{T_1}\right)$</td>
+              <td>$\Delta_r H^\circ$ supposée constante sur $[T_1, T_2]$ (en $\text{J/mol}$).</td>
+            </tr>
+            <tr data-chap="ch4">
+              <td><span class="index-num">CH. IV</span></td>
+              <td><strong>Variance de Gibbs</strong></td>
+              <td class="formula-cell" onclick="revealFormulaCell(this)">$v = (n - R) + 2 - \varphi$</td>
+              <td>Tous les gaz forment une seule phase ; $R$ inclut les contraintes.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 6 : AUTO-ÉVALUATION TD / TP / EXAMEN                     -->
+    <!-- ================================================================ -->
+    <section id="quiz" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Évaluation</span>
+          <span class="dossier-meta">6 questions issues des TD, TP et examens SMCP1</span>
+        </div>
+        <span class="dossier-meta" id="quiz-score-badge">Score : 0 / 6</span>
+      </div>
+
+      <div class="interactive-header" style="border-bottom: none; padding-bottom: 0;">
+        <div>
+          <h2 class="section-title">06. Auto-évaluation ciblée : pièges classiques d’examen</h2>
+          <p class="section-lead">Testez votre maîtrise des calculs et des justifications qualitatives. Votre progression est sauvegardée automatiquement.</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" onclick="exportProgressCsv()">
+            <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+            <span>Exporter bilan (CSV)</span>
+          </button>
+          <button type="button" class="btn" id="reset-progress-btn" onclick="resetAllProgress(this)">
+            <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+            <span>Réinitialiser</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="controls-stack"></div>
+    </section>
+
+    <footer class="sources-footer">
+      <p>
+        <strong>Sources pédagogiques :</strong> Synthèse structurée élaborée à partir des polycopiés de cours (Chapitres I à IV), des recueils de travaux dirigés et corrigés d’examens (Filières SMC1 / SMP1 — Module Thermochimie), ainsi que des énoncés et comptes rendus de travaux pratiques (Chaleur sensible/latente et Enthalpie de neutralisation — Tronc commun PC).
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ==================================================================
+       ÉTAT PERSISTANT & UTILITAIRES
+       ================================================================== */
+    const TOTAL_NOTIONS = 10;
+    let appState = {
+      mastered: {},
+      quizAnswers: {}
+    };
+
+    let pvChartInstance = null;
+    let tpChartInstance = null;
+    let vhChartInstance = null;
+    let activeRecallOn = false;
+
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        chap: `Chapitre I — État gazeux & Travail`,
+        prompt: `Lors d’une détente isotherme d’un gaz parfait de $V_1$ à $V_2 > V_1$, comment se comparent les travaux échangés $W_{\\text{rev}}$ et $W_{\\text{irr}}$ (contre $P_2$ constante) ?`,
+        options: [
+          `$W_{\\text{rev}} = W_{\\text{irr}}$ car $T$ est constante`,
+          `$|W_{\\text{rev}}| > |W_{\\text{irr}}|$ (le système fournit plus de travail réversiblement)`,
+          `$|W_{\\text{rev}}| < |W_{\\text{irr}}|$ (la détente brutale fournit plus de travail)`,
+          `$W_{\\text{rev}} > 0$ et $W_{\\text{irr}} < 0$`
+        ],
+        correct: 1,
+        explanation: `En détente ($V_2 > V_1$), $W < 0$. Comme $P(V) > P_2$ tout au long de la courbe isotherme, l’aire sous la courbe réversible est supérieure au rectangle irréversible : le système fournit davantage de travail au milieu extérieur ($W_{\\text{rev}} = -1\\,630{,}4\\text{ J}$ vs $W_{\\text{irr}} = -810\\text{ J}$ dans le TD).`
+      },
+      {
+        id: `q2`,
+        chap: `Chapitre II — Hess & Enthalpies standard`,
+        prompt: `Dans la réaction du gaz à l’eau $\\text{CO}(g) + \\text{H}_2\\text{O}(g) \\rightleftharpoons \\text{CO}_2(g) + \\text{H}_2(g)$, quelle est la valeur de $\\Delta_f H^\\circ_{298}(\\text{H}_2(g))$ ?`,
+        options: [
+          `$130{,}46\\text{ kJ}\\cdot\\text{mol}^{-1}$`,
+          `$-241{,}60\\text{ kJ}\\cdot\\text{mol}^{-1}$`,
+          `$0\\text{ kJ}\\cdot\\text{mol}^{-1}$ par convention`,
+          `Elle dépend de la pression totale`
+        ],
+        correct: 2,
+        explanation: `Par convention, l’enthalpie standard de formation de tout corps simple dans son état standard le plus stable à $298\\text{ K}$ est nulle ($\\Delta_f H^\\circ(\\text{H}_2(g)) = 0$). Attention : $130{,}46\\text{ J}\\cdot\\text{K}^{-1}\\cdot\\text{mol}^{-1}$ est son entropie molaire standard $S^\\circ_{298}$, qui n’est jamais nulle à $298\\text{ K}$.`
+      },
+      {
+        id: `q3`,
+        chap: `Chapitre II / TP — Calorimétrie`,
+        prompt: `Dans un calorimètre adiabatique, durant le palier d’ébullition ou de fusion d’un corps pur chauffé à puissance constante, la température $T$ reste constante parce que :`,
+        options: [
+          `Le calorimètre cesse de recevoir de la chaleur`,
+          `La capacité thermique $c$ devient infinie`,
+          `La chaleur fournie sert intégralement à briser les interactions (chaleur latente $Q = mL$)`,
+          `La réaction chimique s’arrête`
+        ],
+        correct: 2,
+        explanation: `En TP Partie 1, le palier isotherme sur la courbe $T = f(t)$ correspond à la coexistence de deux phases : toute l’énergie apportée est consommée sous forme de chaleur latente $Q = mL$ pour effectuer le changement d’état sans élever la température.`
+      },
+      {
+        id: `q4`,
+        chap: `Chapitre IV — Loi de Van’t Hoff`,
+        prompt: `Pour la réaction $\\text{CO}(g) + \\text{H}_2\\text{O}(g) \\rightleftharpoons \\text{CO}_2(g) + \\text{H}_2(g)$ ($\\Delta_r H^\\circ_{298} = -41{,}12\\text{ kJ}\\cdot\\text{mol}^{-1}$), si l’on élève la température de $298\\text{ K}$ à $500\\text{ K}$, comment évolue $K_p$ ?`,
+        options: [
+          `$K_p$ augmente car $T$ augmente`,
+          `$K_p$ diminue car la réaction directe est exothermique`,
+          `$K_p$ reste constante car $\\Delta n_{\\text{gaz}} = 0$`,
+          `$K_p$ s’annule à $500\\text{ K}$`
+        ],
+        correct: 1,
+        explanation: `D’après $\\frac{d\\ln K_p}{dT} = \\frac{\\Delta_r H^\\circ}{RT^2}$, comme $\\Delta_r H^\\circ < 0$ (exothermique), une hausse de $T$ diminue $K_p$ (de $9{,}88\\times 10^4$ à $298\\text{ K}$ jusqu’à $121$ à $500\\text{ K}$) et déplace l’équilibre dans le sens endothermique (sens 2).`
+      },
+      {
+        id: `q5`,
+        chap: `Chapitre IV — Effet d’un gaz inerte`,
+        prompt: `On ajoute un gaz inerte (ex. Argon) à température et volume constants sur l’équilibre gazeux $\\text{CH}_4(g) + \\text{H}_2\\text{O}(g) \\rightleftharpoons \\text{CO}(g) + 3\\text{H}_2(g)$ ($\\Delta n_{\\text{gaz}} = +2$). Quel est l’effet observé ?`,
+        options: [
+          `Déplacement vers la droite ($\\Delta n_{\\text{gaz}} > 0$)`,
+          `Déplacement vers la gauche ($\\Delta n_{\\text{gaz}} < 0$)`,
+          `Aucun effet sur l’équilibre`,
+          `Rupture immédiate de l’équilibre`
+        ],
+        correct: 2,
+        explanation: `À $T$ et $V$ constants, chaque pression partielle $P_i = n_i RT/V$ reste strictement inchangée lors de l’ajout d’un gaz inerte : le quotient réactionnel $Q_r$ demeure égal à $K_p$, il n’y a donc aucun déplacement (contrairement à un ajout à $T$ et $P$ constants).`
+      },
+      {
+        id: `q6`,
+        chap: `Chapitre IV — Variance de Gibbs`,
+        prompt: `Quelle est la variance $v$ de l’équilibre hétérogène $\\text{PbCO}_3(s) \\rightleftharpoons \\text{PbO}(s) + \\text{CO}_2(g)$ sans contrainte supplémentaire ?`,
+        options: [
+          `$v = 0$ (invariant)`,
+          `$v = 1$ (monovariant)`,
+          `$v = 2$ (bivariant)`,
+          `$v = 3$ (trivariant)`
+        ],
+        correct: 1,
+        explanation: `On compte $n = 3$ constituants, $R = 1$ relation d’équilibre, et $\\varphi = 3$ phases (2 phases solides distinctes non miscibles + 1 phase gazeuse). D’où $v = (3 - 1) + 2 - 3 = 1$ (monovariant : fixer $T$ impose $P_{\\text{CO}_2}$).`
+      }
+    ];
+
+    function getThemeColor(tokenName) {
+      return getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim();
+    }
+
+    function formatFr(num, decimals) {
+      if (!Number.isFinite(num)) return `—`;
+      return num.toLocaleString(`fr-FR`, {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+
+    function formatSci(val) {
+      if (!Number.isFinite(val)) return `—`;
+      if (val >= 0.01 && val < 10000) {
+        return formatFr(val, val >= 100 ? 0 : 2);
+      }
+      return val.toExponential(2).replace(`.`, `,`);
+    }
+
+    function renderMathSafe(rootEl) {
+      if (typeof renderMathInElement === `function` && rootEl) {
+        renderMathInElement(rootEl, {
+          delimiters: [
+            { left: `$$`, right: `$$`, display: true },
+            { left: `$`, right: `$`, display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    /* ==================================================================
+       PERSISTANCE VIA NOTEBOOKAPPAPI
+       ================================================================== */
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* ignore in non-host preview */
+        }
+      }
+    }
+
+    async function loadAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState.mastered = saved.mastered || {};
+            appState.quizAnswers = saved.quizAnswers || {};
+          }
+        } catch (e) {
+          /* ignore in non-host preview */
+        }
+      }
+    }
+
+    function toggleNotion(checkbox) {
+      if (!checkbox) return;
+      const key = checkbox.getAttribute(`data-notion`);
+      if (!key) return;
+      appState.mastered[key] = checkbox.checked;
+      updateMasteryCounter();
+      saveAppState();
+    }
+
+    function updateMasteryCounter() {
+      const checkboxes = document.querySelectorAll(`input[data-notion]`);
+      let count = 0;
+      checkboxes.forEach(cb => {
+        const key = cb.getAttribute(`data-notion`);
+        const isChecked = Boolean(appState.mastered[key]);
+        cb.checked = isChecked;
+        if (isChecked) count++;
+      });
+      const el = document.getElementById(`mastery-counter`);
+      if (el) el.textContent = `Progression : ${count} / ${checkboxes.length} notions validées`;
+    }
+
+    /* ==================================================================
+       1. SIMULATEUR ISOTHERME (CHAPITRE I)
+       ================================================================== */
+    function syncPvInput(param, source, rawVal) {
+      const val = parseFloat(rawVal);
+      if (!Number.isFinite(val)) return;
+      const slider = document.getElementById(`pv-${param}-slider`);
+      const num = document.getElementById(`pv-${param}-num`);
+      if (source === `slider` && num) num.value = val;
+      if (source === `num` && slider) slider.value = val;
+      updatePvSimulation();
+    }
+
+    function applyPvPreset(preset, btn) {
+      document.querySelectorAll(`#chap-1 .btn--preset`).forEach(b => b.classList.remove(`active`));
+      if (btn) btn.classList.add(`active`);
+      const setPair = (p, v) => {
+        const s = document.getElementById(`pv-${p}-slider`);
+        const n = document.getElementById(`pv-${p}-num`);
+        if (s) s.value = v;
+        if (n) n.value = v;
+      };
+      if (preset === `td_detente`) {
+        setPair(`n`, 1);
+        setPair(`t`, 283);
+        setPair(`v1`, 12);
+        setPair(`v2`, 24);
+      } else {
+        setPair(`n`, 1);
+        setPair(`t`, 300);
+        setPair(`v1`, 30);
+        setPair(`v2`, 15);
+      }
+      updatePvSimulation();
+    }
+
+    function updatePvSimulation() {
+      const nEl = document.getElementById(`pv-n-num`);
+      const tEl = document.getElementById(`pv-t-num`);
+      const v1El = document.getElementById(`pv-v1-num`);
+      const v2El = document.getElementById(`pv-v2-num`);
+      if (!nEl || !tEl || !v1El || !v2El) return;
+
+      const n = Math.max(0.1, parseFloat(nEl.value) || 1);
+      const T = Math.max(50, parseFloat(tEl.value) || 283);
+      const V1 = Math.max(1, parseFloat(v1El.value) || 12);
+      const V2 = Math.max(1, parseFloat(v2El.value) || 24);
+      const R = 8.314;
+
+      const P1_bar = (n * R * T) / (V1 * 0.001) / 1e5;
+      const P2_bar = (n * R * T) / (V2 * 0.001) / 1e5;
+
+      const Wrev = -n * R * T * Math.log(V2 / V1);
+      const Wirr = -n * R * T * (1 - V1 / V2);
+
+      const wrevEl = document.getElementById(`pv-wrev`);
+      const wirrEl = document.getElementById(`pv-wirr`);
+      const pressEl = document.getElementById(`pv-pressures`);
+      const interpEl = document.getElementById(`pv-interpretation`);
+
+      if (wrevEl) wrevEl.textContent = `${formatFr(Wrev, 0)} J`;
+      if (wirrEl) wirrEl.textContent = `${formatFr(Wirr, 0)} J`;
+      if (pressEl) pressEl.textContent = `${formatFr(P1_bar, 2)} → ${formatFr(P2_bar, 2)} bar`;
+      if (interpEl) {
+        const type = V2 > V1 ? `Détente` : (V2 < V1 ? `Compression` : `Transformation nulle`);
+        interpEl.textContent = `${type} isotherme (ΔU = 0) : Q_rev = ${formatFr(-Wrev, 0)} J. Algébriquement, W_rev (${formatFr(Wrev, 0)} J) ≤ W_irr (${formatFr(Wirr, 0)} J).`;
+      }
+
+      drawPvChart(n, T, V1, V2, P2_bar);
+    }
+
+    function drawPvChart(n, T, V1, V2, P2_bar) {
+      const canvas = document.getElementById(`pv-chart`);
+      if (!canvas || typeof Chart !== `function`) return;
+
+      const vMin = Math.min(V1, V2) * 0.75;
+      const vMax = Math.max(V1, V2) * 1.25;
+      const steps = 40;
+      const isoPoints = [];
+      const irrPoints = [];
+      const R = 8.314;
+
+      for (let i = 0; i <= steps; i++) {
+        const v = vMin + (vMax - vMin) * (i / steps);
+        const p = (n * R * T) / (v * 0.001) / 1e5;
+        isoPoints.push({ x: v, y: p });
+      }
+      irrPoints.push({ x: Math.min(V1, V2), y: P2_bar });
+      irrPoints.push({ x: Math.max(V1, V2), y: P2_bar });
+
+      const c1 = getThemeColor(`--data-1`);
+      const c2 = getThemeColor(`--data-2`);
+      const gridColor = getThemeColor(`--outline-variant`);
+      const textColor = getThemeColor(`--on-surface-variant`);
+
+      if (pvChartInstance) {
+        pvChartInstance.data.datasets[0].data = isoPoints;
+        pvChartInstance.data.datasets[1].data = irrPoints;
+        pvChartInstance.update();
+        return;
+      }
+
+      pvChartInstance = new Chart(canvas.getContext(`2d`), {
+        type: `line`,
+        data: {
+          datasets: [
+            {
+              label: `Isotherme réversible P(V)`,
+              data: isoPoints,
+              borderColor: c1,
+              borderWidth: 2.5,
+              pointRadius: 0,
+              fill: false,
+              tension: 0.25
+            },
+            {
+              label: `Pression extérieure P₂ (irréversible)`,
+              data: irrPoints,
+              borderColor: c2,
+              borderWidth: 2.5,
+              borderDash: [6, 4],
+              pointRadius: 4,
+              pointBackgroundColor: c2,
+              fill: `origin`
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: `nearest`, intersect: false },
+          scales: {
+            x: {
+              type: `linear`,
+              title: { display: true, text: `Volume V (L)`, color: textColor },
+              grid: { color: gridColor },
+              ticks: { color: textColor }
+            },
+            y: {
+              beginAtZero: true,
+              title: { display: true, text: `Pression P (bar)`, color: textColor },
+              grid: { color: gridColor },
+              ticks: { color: textColor }
+            }
+          },
+          plugins: {
+            legend: { position: `top`, labels: { color: textColor } }
+          }
+        }
+      });
+    }
+
+    /* ==================================================================
+       2. CALORIMÉTRIE & COURBE DE CHAUFFAGE TP (CHAPITRE II)
+       ================================================================== */
+    function applyCalPreset(preset, btn) {
+      document.querySelectorAll(`#chap-2 .btn--preset`).forEach(b => b.classList.remove(`active`));
+      if (btn) btn.classList.add(`active`);
+
+      const setV = (id, v) => {
+        const el = document.getElementById(id);
+        if (el) el.value = v;
+      };
+      if (preset === `td_eau`) {
+        setV(`cal-m1`, 55);
+        setV(`cal-t1`, 25);
+        setV(`cal-m2`, 45);
+        setV(`cal-t2`, 40);
+        setV(`cal-ccal`, 104.6);
+      } else {
+        setV(`cal-m1`, 30);
+        setV(`cal-t1`, 24.9);
+        setV(`cal-m2`, 30);
+        setV(`cal-t2`, 22.0);
+        setV(`cal-ccal`, 80);
+      }
+      updateCalorimetry();
+    }
+
+    function updateCalorimetry() {
+      const m1 = parseFloat(document.getElementById(`cal-m1`)?.value) || 0;
+      const t1 = parseFloat(document.getElementById(`cal-t1`)?.value) || 0;
+      const m2 = parseFloat(document.getElementById(`cal-m2`)?.value) || 0;
+      const t2 = parseFloat(document.getElementById(`cal-t2`)?.value) || 0;
+      const ccal = parseFloat(document.getElementById(`cal-ccal`)?.value) || 0;
+      const ce = 4.184;
+
+      const denom = (m1 + m2) * ce + ccal;
+      const te = denom > 0 ? ((m1 * ce + ccal) * t1 + m2 * ce * t2) / denom : 0;
+      const qRecue = (m1 * ce + ccal) * (te - t1);
+
+      const teEl = document.getElementById(`cal-te`);
+      const qEl = document.getElementById(`cal-q`);
+      if (teEl) teEl.textContent = `${formatFr(te, 1)} °C`;
+      if (qEl) qEl.textContent = `${formatFr(qRecue, 0)} J`;
+    }
+
+    function updateHeatingCurve() {
+      const canvas = document.getElementById(`tp-heating-chart`);
+      if (!canvas || typeof Chart !== `function`) return;
+
+      const power = Math.max(50, parseFloat(document.getElementById(`tp-power`)?.value) || 180);
+      const massKg = 0.1; /* 100 g d'eau */
+      const cIce = 2100;
+      const cLiq = 4184;
+      const cVap = 2010;
+      const Lf = 334000;
+      const Lv = 2260000;
+
+      const t1 = (massKg * cIce * 15) / power;               /* -15 -> 0 */
+      const t2 = t1 + (massKg * Lf) / power;                 /* palier fusion */
+      const t3 = t2 + (massKg * cLiq * 100) / power;         /* 0 -> 100 */
+      const t4 = t3 + (massKg * Lv) / power;                 /* palier vaporisation */
+      const t5 = t4 + (massKg * cVap * 15) / power;          /* 100 -> 115 */
+
+      const pts = [
+        { x: 0, y: -15 },
+        { x: t1 / 60, y: 0 },
+        { x: t2 / 60, y: 0 },
+        { x: t3 / 60, y: 100 },
+        { x: t4 / 60, y: 100 },
+        { x: t5 / 60, y: 115 }
+      ];
+
+      const slopeLiq = power / (massKg * cLiq);
+      const slopeEl = document.getElementById(`tp-slope`);
+      if (slopeEl) slopeEl.textContent = `${formatFr(slopeLiq, 2)} °C/s`;
+
+      const c1 = getThemeColor(`--data-1`);
+      const gridColor = getThemeColor(`--outline-variant`);
+      const textColor = getThemeColor(`--on-surface-variant`);
+
+      if (tpChartInstance) {
+        tpChartInstance.data.datasets[0].data = pts;
+        tpChartInstance.update();
+        return;
+      }
+
+      tpChartInstance = new Chart(canvas.getContext(`2d`), {
+        type: `line`,
+        data: {
+          datasets: [{
+            label: `Courbe de chauffage T = f(t) [100 g eau]`,
+            data: pts,
+            borderColor: c1,
+            borderWidth: 2.5,
+            pointRadius: 4,
+            pointBackgroundColor: c1,
+            fill: false,
+            tension: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              type: `linear`,
+              beginAtZero: true,
+              title: { display: true, text: `Temps de chauffe t (min)`, color: textColor },
+              grid: { color: gridColor },
+              ticks: { color: textColor }
+            },
+            y: {
+              title: { display: true, text: `Température T (°C)`, color: textColor },
+              grid: { color: gridColor },
+              ticks: { color: textColor }
+            }
+          },
+          plugins: {
+            legend: { position: `top`, labels: { color: textColor } }
+          }
+        }
+      });
+    }
+
+    /* ==================================================================
+       3. ÉQUILIBRES & VAN'T HOFF (CHAPITRE IV)
+       ================================================================== */
+    function applyEqPreset(key, btn) {
+      document.querySelectorAll(`#chap-4 .interactive-panel:first-of-type .btn--preset`).forEach(b => b.classList.remove(`active`));
+      if (btn) btn.classList.add(`active`);
+
+      const presets = {
+        watergas: { dh: -41.12, ds: -42.37, t1: 298, t2: 500, dn: 0 },
+        nh3:      { dh: -90.00, ds: -198.0, t1: 298, t2: 700, dn: -2 },
+        ch4:      { dh: 206.00, ds: 214.00, t1: 298, t2: 1000, dn: 2 },
+        ch3cl:    { dh: 31.70,  ds: 6.69,   t1: 298, t2: 633, dn: 0 }
+      };
+      const p = presets[key];
+      if (!p) return;
+
+      const setEl = (id, v) => {
+        const el = document.getElementById(id);
+        if (el) el.value = v;
+      };
+      setEl(`eq-dh`, p.dh);
+      setEl(`eq-ds`, p.ds);
+      setEl(`eq-t1`, p.t1);
+      setEl(`eq-t2`, p.t2);
+      setEl(`eq-dn`, p.dn);
+      updateEquilibrium();
+    }
+
+    function updateEquilibrium() {
+      const dhKj = parseFloat(document.getElementById(`eq-dh`)?.value);
+      const dsJ = parseFloat(document.getElementById(`eq-ds`)?.value);
+      const t1 = Math.max(100, parseFloat(document.getElementById(`eq-t1`)?.value) || 298);
+      const t2 = Math.max(100, parseFloat(document.getElementById(`eq-t2`)?.value) || 500);
+      const dn = parseInt(document.getElementById(`eq-dn`)?.value, 10) || 0;
+      if (!Number.isFinite(dhKj) || !Number.isFinite(dsJ)) return;
+
+      const R = 8.314;
+      const dhJ = dhKj * 1000;
+
+      const dg1 = dhKj - t1 * (dsJ / 1000);
+      const dg2 = dhKj - t2 * (dsJ / 1000);
+      const k1 = Math.exp((-dg1 * 1000) / (R * t1));
+      const k2 = Math.exp((-dg2 * 1000) / (R * t2));
+
+      const el1 = document.getElementById(`eq-out-t1`);
+      const el2 = document.getElementById(`eq-out-t2`);
+      const tinvEl = document.getElementById(`eq-tinv`);
+      const msgEl = document.getElementById(`eq-lechatelier-msg`);
+
+      if (el1) el1.textContent = `${formatFr(dg1, 1)} kJ · ${formatSci(k1)}`;
+      if (el2) el2.textContent = `${formatFr(dg2, 1)} kJ · ${formatSci(k2)}`;
+
+      if (tinvEl) {
+        if ((dhKj > 0 && dsJ > 0) || (dhKj < 0 && dsJ < 0)) {
+          const tinv = dhJ / dsJ;
+          tinvEl.textContent = `${formatFr(tinv, 0)} K`;
+        } else {
+          tinvEl.textContent = `Aucune (signe constant)`;
+        }
+      }
+
+      if (msgEl) {
+        const tempDir = dhKj < 0
+          ? `Exothermique (ΔH° < 0) : une hausse de T déplace vers les réactifs (K_p diminue).`
+          : (dhKj > 0
+            ? `Endothermique (ΔH° > 0) : une hausse de T déplace vers les produits (K_p augmente).`
+            : `Athermique : T n’affecte pas K_p.`);
+        const pressDir = dn < 0
+          ? `Δn_gaz = ${dn} < 0 : augmenter P favorise les produits.`
+          : (dn > 0
+            ? `Δn_gaz = +${dn} > 0 : augmenter P favorise les réactifs.`
+            : `Δn_gaz = 0 : la pression totale n’a aucun effet.`);
+        const inertDir = dn === 0
+          ? `Gaz inerte : aucun effet ni à (T,V) ni à (T,P) constants.`
+          : `Gaz inerte : aucun effet à (T,V) constants ; à (T,P) constants, déplace vers ${dn > 0 ? `les produits` : `les réactifs`}.`;
+        msgEl.textContent = `${tempDir} ${pressDir} ${inertDir}`;
+      }
+
+      drawVantHoffChart(dhJ, dsJ, t1, t2);
+    }
+
+    function drawVantHoffChart(dhJ, dsJ, t1, t2) {
+      const canvas = document.getElementById(`vanthoff-chart`);
+      if (!canvas || typeof Chart !== `function`) return;
+      const R = 8.314;
+
+      const tMin = Math.min(250, t1, t2);
+      const tMax = Math.max(1100, t1, t2);
+      const xMin = 1000 / tMax;
+      const xMax = 1000 / tMin;
+
+      const linePts = [
+        { x: xMin, y: -(dhJ / R) * (xMin / 1000) + dsJ / R },
+        { x: xMax, y: -(dhJ / R) * (xMax / 1000) + dsJ / R }
+      ];
+      const highlightPts = [
+        { x: 1000 / t1, y: -(dhJ / R) / t1 + dsJ / R },
+        { x: 1000 / t2, y: -(dhJ / R) / t2 + dsJ / R }
+      ];
+
+      const c1 = getThemeColor(`--data-1`);
+      const c2 = getThemeColor(`--data-2`);
+      const gridColor = getThemeColor(`--outline-variant`);
+      const textColor = getThemeColor(`--on-surface-variant`);
+
+      if (vhChartInstance) {
+        vhChartInstance.data.datasets[0].data = linePts;
+        vhChartInstance.data.datasets[1].data = highlightPts;
+        vhChartInstance.update();
+        return;
+      }
+
+      vhChartInstance = new Chart(canvas.getContext(`2d`), {
+        type: `line`,
+        data: {
+          datasets: [
+            {
+              label: `Droite de Van’t Hoff ln(Kp) = f(1000/T)`,
+              data: linePts,
+              borderColor: c1,
+              borderWidth: 2.5,
+              pointRadius: 0,
+              fill: false
+            },
+            {
+              label: `Points T₁ et T₂ sélectionnés`,
+              data: highlightPts,
+              borderColor: c2,
+              backgroundColor: c2,
+              pointRadius: 6,
+              showLine: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              type: `linear`,
+              title: { display: true, text: `1000 / T (K⁻¹)`, color: textColor },
+              grid: { color: gridColor },
+              ticks: { color: textColor }
+            },
+            y: {
+              title: { display: true, text: `ln(Kp)`, color: textColor },
+              grid: { color: gridColor },
+              ticks: { color: textColor }
+            }
+          },
+          plugins: {
+            legend: { position: `top`, labels: { color: textColor } }
+          }
+        }
+      });
+    }
+
+    /* ==================================================================
+       4. CALCULATEUR DE VARIANCE DE GIBBS
+       ================================================================== */
+    function applyVarPreset(key, btn) {
+      const parent = btn?.closest(`.interactive-panel`);
+      if (parent) parent.querySelectorAll(`.btn--preset`).forEach(b => b.classList.remove(`active`));
+      if (btn) btn.classList.add(`active`);
+
+      const data = {
+        pbco3:      { n: 3, r: 1, phi: 3 },
+        nh3_stoech: { n: 3, r: 2, phi: 1 },
+        triple:     { n: 1, r: 0, phi: 3 }
+      };
+      const d = data[key];
+      if (!d) return;
+      const setV = (id, val) => { const e = document.getElementById(id); if (e) e.value = val; };
+      setV(`var-n`, d.n);
+      setV(`var-r`, d.r);
+      setV(`var-phi`, d.phi);
+      updateVariance();
+    }
+
+    function updateVariance() {
+      const n = parseInt(document.getElementById(`var-n`)?.value, 10) || 1;
+      const r = parseInt(document.getElementById(`var-r`)?.value, 10) || 0;
+      const phi = parseInt(document.getElementById(`var-phi`)?.value, 10) || 1;
+      const v = (n - r) + 2 - phi;
+
+      const labels = {
+        0: `Invariant (T et P fixés)`,
+        1: `Monovariant (1 paramètre intensif)`,
+        2: `Bivariant (2 paramètres intensifs)`,
+        3: `Trivariant (3 paramètres intensifs)`
+      };
+      const resEl = document.getElementById(`var-result`);
+      const expEl = document.getElementById(`var-explain`);
+
+      if (resEl) {
+        if (v < 0) {
+          resEl.textContent = `v = ${v} (Système impossible)`;
+        } else {
+          resEl.textContent = `v = ${v} (${labels[v] || `${v} degrés de liberté`})`;
+        }
+      }
+      if (expEl) {
+        expEl.textContent = `Calcul : v = (${n} - ${r}) + 2 - ${phi} = ${v}. ${
+          v === 0 ? `Aucune variable intensive ne peut être modifiée sans rompre l’équilibre.` :
+          v === 1 ? `Fixer T impose la pression d’équilibre (ou inversement).` :
+          v >= 2 ? `Il faut fixer ${v} variables intensives (ex. T, P et fractions molaires) pour définir l’état d’équilibre.` :
+          `Trop de contraintes ou de phases simultanées : équilibre impossible.`
+        }`;
+      }
+    }
+
+    /* ==================================================================
+       5. FORMULAIRE & MODE RÉVISION ACTIVE
+       ================================================================== */
+    function filterFormulas() {
+      const sel = document.getElementById(`formula-filter`)?.value || `all`;
+      const rows = document.querySelectorAll(`#formula-table tbody tr`);
+      rows.forEach(tr => {
+        const chap = tr.getAttribute(`data-chap`);
+        tr.style.display = (sel === `all` || chap === sel) ? `` : `none`;
+      });
+    }
+
+    function toggleActiveRecall() {
+      activeRecallOn = !activeRecallOn;
+      const cells = document.querySelectorAll(`#formula-table .formula-cell`);
+      cells.forEach(cell => {
+        if (activeRecallOn) {
+          cell.classList.add(`masked-formula`);
+        } else {
+          cell.classList.remove(`masked-formula`);
+        }
+      });
+      const btn = document.getElementById(`recall-toggle-btn`);
+      if (btn) {
+        btn.innerHTML = activeRecallOn
+          ? `<i data-lucide="eye" width="16" height="16" aria-hidden="true"></i><span>Tout afficher</span>`
+          : `<i data-lucide="eye-off" width="16" height="16" aria-hidden="true"></i><span>Activer le masquage</span>`;
+        if (window.lucide && typeof window.lucide.createIcons === `function`) {
+          window.lucide.createIcons();
+        }
+      }
+    }
+
+    function revealFormulaCell(cell) {
+      if (cell && cell.classList.contains(`masked-formula`)) {
+        cell.classList.remove(`masked-formula`);
+      }
+    }
+
+    /* ==================================================================
+       6. AUTO-ÉVALUATION TD / EXAMENS
+       ================================================================== */
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      container.innerHTML = QUIZ_DATA.map((q, idx) => {
+        const chosen = appState.quizAnswers[q.id];
+        const hasAnswered = typeof chosen === `number`;
+        const isCorrect = hasAnswered && chosen === q.correct;
+
+        const optionsHtml = q.options.map((opt, oIdx) => {
+          let cls = `btn quiz-option-btn`;
+          if (hasAnswered) {
+            if (oIdx === q.correct) cls += ` selected-correct`;
+            else if (oIdx === chosen) cls += ` selected-wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${oIdx})">${String.fromCharCode(65 + oIdx)}. ${opt}</button>`;
+        }).join(``);
+
+        const feedbackHtml = hasAnswered
+          ? `<div class="quiz-feedback ${isCorrect ? `quiz-feedback--ok` : `quiz-feedback--err`}">
+              <strong>${isCorrect ? `Réponse exacte.` : `Réponse inexacte.`}</strong> ${q.explanation}
+            </div>`
+          : ``;
+
+        return `
+          <article class="quiz-item">
+            <div class="concept-header">
+              <span class="index-num">QUESTION 0${idx + 1} · ${q.chap}</span>
+            </div>
+            <p class="meta-text" style="font-weight: 600; font-size: 1rem;">${q.prompt}</p>
+            <div class="quiz-options">${optionsHtml}</div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join(``);
+
+      updateQuizScore();
+      renderMathSafe(container);
+    }
+
+    function answerQuiz(qId, optIndex) {
+      appState.quizAnswers[qId] = optIndex;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function updateQuizScore() {
+      let score = 0;
+      QUIZ_DATA.forEach(q => {
+        if (appState.quizAnswers[q.id] === q.correct) score++;
+      });
+      const badge = document.getElementById(`quiz-score-badge`);
+      if (badge) badge.textContent = `Score : ${score} / ${QUIZ_DATA.length}`;
+    }
+
+    function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmer la réinitialisation`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i><span>Réinitialiser</span>`;
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      appState = { mastered: {}, quizAnswers: {} };
+      updateMasteryCounter();
+      renderQuiz();
+      saveAppState();
+    }
+
+    function exportProgressCsv() {
+      const lines = [`Type,Identifiant,Statut`];
+      document.querySelectorAll(`input[data-notion]`).forEach(cb => {
+        const id = cb.getAttribute(`data-notion`);
+        lines.push(`Notion,${id},${appState.mastered[id] ? `Maitrisee` : `A revoir`}`);
+      });
+      QUIZ_DATA.forEach(q => {
+        const ans = appState.quizAnswers[q.id];
+        const status = typeof ans === `number` ? (ans === q.correct ? `Correct` : `Incorrect`) : `Non repondu`;
+        lines.push(`Quiz,${q.id},${status}`);
+      });
+      const csv = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `bilan_thermochimie.csv`
+        });
+      } else {
+        const blob = new Blob([csv], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `bilan_thermochimie.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    /* ==================================================================
+       INITIALISATION GLOBALE
+       ================================================================== */
+    window.addEventListener(`DOMContentLoaded`, async () => {
+      await loadAppState();
+      updateMasteryCounter();
+      updatePvSimulation();
+      updateCalorimetry();
+      updateHeatingCurve();
+      updateEquilibrium();
+      updateVariance();
+      renderQuiz();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (typeof renderMathInElement === `function`) {
+        renderMathSafe(document.body);
+      } else {
+        window.addEventListener(`load`, () => renderMathSafe(document.body));
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>

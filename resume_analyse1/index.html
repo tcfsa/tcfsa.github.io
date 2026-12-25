@@ -1,0 +1,3125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=G-8BZT5VSZS3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>Analyse 1 — Guide complet, intuitif et interactif (Suites, Fonctions, DL, Courbes)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Semantic & Focus */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+      --chip-ok-bg: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      --chip-warn-bg: color-mix(in srgb, var(--warning) 14%, var(--background));
+      --chip-alert-bg: color-mix(in srgb, var(--error) 10%, var(--background));
+      --range-band-fill: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --focus-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 25%, transparent);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3vw, 3.5rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+
+    .chapter-title {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.12;
+    }
+
+    .subpart-title {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .lede {
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-sm) 0 0;
+    }
+
+    .prose {
+      max-width: 66ch;
+      margin: 0;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--primary);
+      display: inline-block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+      transition: text-decoration-thickness var(--dur-micro) var(--ease-out);
+    }
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+
+    /* Chips (Vitals Treatment 4) */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--chip-ok-bg);
+      color: var(--secondary);
+      line-height: 1.3;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warn"] {
+      background: var(--chip-warn-bg);
+      color: var(--on-surface);
+    }
+    .chip[data-status="alert"] {
+      background: var(--chip-alert-bg);
+      color: var(--error);
+    }
+
+    /* Status Accent Cards (Vitals Treatment 1) */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+
+    .callout-formula {
+      background: var(--primary-container);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      color: var(--on-primary-container);
+    }
+
+    /* Hero & Overview */
+    .hero {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .hero-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .progress-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .progress-count {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1;
+    }
+
+    .progress-bar-track {
+      width: 180px;
+      height: 10px;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.55rem 1.1rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--on-primary-container);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+    .btn-subtle {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-subtle:hover {
+      background: var(--surface-container);
+    }
+    .btn-subtle[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Chapter Roadmap Grid */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .roadmap-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .roadmap-card h2 {
+      font-size: 1.0625rem;
+      font-weight: 700;
+    }
+    .roadmap-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+
+    /* Chapter Wash & Sections */
+    .chapter-block {
+      display: grid;
+      gap: var(--space-xl);
+      padding-top: var(--space-xl);
+    }
+
+    .chapter-banner {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 6px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .subpart {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .subpart-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .mastery-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .mastery-toggle:hover {
+      background: var(--surface-container-low);
+    }
+    .mastery-toggle[aria-pressed="true"] {
+      background: var(--chip-ok-bg);
+      border-color: var(--tertiary);
+      color: var(--secondary);
+    }
+
+    /* 7-part Pedagogical Grid */
+    .pedagogy-block {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .block-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .step-num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: 0.8125rem;
+    }
+
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .props-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .props-list li {
+      padding-left: 0.25rem;
+    }
+
+    /* Formula Tables */
+    .formula-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      background: var(--background);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .formula-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .formula-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .formula-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Interactive Labs */
+    .lab-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .lab-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .viz-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 290px;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .viz-svg {
+      width: 100%;
+      height: 260px;
+      display: block;
+    }
+
+    .controls-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-group label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    select.control-input, input[type="range"].control-range {
+      width: 100%;
+    }
+    select.control-input {
+      min-height: 44px;
+      padding: 0.5rem 2rem 0.5rem 0.75rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    input[type="range"].control-range {
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 32px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .readout-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+
+    /* Exercise & Solution Blocks */
+    .exercise-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .solution-wrapper {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .solution-wrapper.is-hidden {
+      display: none;
+    }
+
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .step-marker {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 32px;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+
+    .step-body h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+    .step-body p {
+      margin: 0 0 var(--space-xs);
+    }
+    .step-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .math-display {
+      overflow-x: auto;
+      padding: var(--space-xs) 0;
+    }
+
+    .deep-why-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .trap-note {
+      background: var(--chip-alert-bg);
+      border-left: var(--status-bar-width) solid var(--error);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    .guide-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .two-col-asymmetric,
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .subpart {
+        padding: var(--space-md);
+      }
+      .chapter-banner {
+        padding: var(--space-md);
+      }
+      .step-item {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main class="page-grid">
+
+      <!-- HERO -->
+      <header class="hero">
+        <div>
+          <span class="kicker">Module Analyse S1 · Guide Pédagogique Complet</span>
+          <h1 class="title">Analyse 1 sans blocage : des suites aux courbes paramétrées</h1>
+          <p class="lede">
+            Un compagnon d'étude pensé pour partir de l'intuition concrète avant d'écrire la moindre formule. Chaque chapitre suit pas à pas le programme officiel (suites numériques, fonctions d'une variable réelle, développements limités et courbes paramétrées), avec des visualisations manipulables et les exercices clés des fiches de TD et de l'examen corrigés et expliqués en profondeur.
+          </p>
+        </div>
+
+        <div class="hero-toolbar" role="region" aria-label="Suivi de révision et options d'entraînement">
+          <div class="progress-summary">
+            <div>
+              <div class="kicker" style="margin-bottom: 2px;">Progression</div>
+              <div class="progress-count" id="progress-text">0 / 8 maîtrisés</div>
+            </div>
+            <div class="progress-bar-track" aria-hidden="true">
+              <div class="progress-bar-fill" id="progress-fill"></div>
+            </div>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-secondary" id="toggle-all-solutions-btn" onclick="toggleAllSolutions()">
+              Masquer tous les corrigés
+            </button>
+            <button type="button" class="btn btn-subtle" id="reset-progress-btn" onclick="resetProgress(this)">
+              Réinitialiser ma progression
+            </button>
+          </div>
+        </div>
+
+        <!-- SOMMAIRE -->
+        <nav class="roadmap-grid" aria-label="Plan des chapitres">
+          <div class="roadmap-card">
+            <span class="chip" data-status="info">Chapitre 1</span>
+            <h2><a href="#chap1">Suites numériques</a></h2>
+            <ul class="roadmap-links">
+              <li><a href="#sec1-1">1.1 Bornes, monotonie et récurrence</a></li>
+              <li><a href="#sec1-2">1.2 Limites, convergence et opérations</a></li>
+            </ul>
+          </div>
+          <div class="roadmap-card">
+            <span class="chip" data-status="info">Chapitre 2</span>
+            <h2><a href="#chap2">Fonctions d'une variable réelle</a></h2>
+            <ul class="roadmap-links">
+              <li><a href="#sec2-1">2.1 Limites, continuité et TVI</a></li>
+              <li><a href="#sec2-2">2.2 Dérivabilité, Rolle et TAF</a></li>
+            </ul>
+          </div>
+          <div class="roadmap-card">
+            <span class="chip" data-status="info">Chapitre 3</span>
+            <h2><a href="#chap3">Développements limités</a></h2>
+            <ul class="roadmap-links">
+              <li><a href="#sec3-1">3.1 Taylor-Young, DL usuels et calculs</a></li>
+              <li><a href="#sec3-2">3.2 Limites et formes indéterminées</a></li>
+            </ul>
+          </div>
+          <div class="roadmap-card">
+            <span class="chip" data-status="info">Chapitre 4</span>
+            <h2><a href="#chap4">Courbes paramétrées planes</a></h2>
+            <ul class="roadmap-links">
+              <li><a href="#sec4-1">4.1 Domaine d'étude et symétries</a></li>
+              <li><a href="#sec4-2">4.2 Tangentes, rebroussements et branches</a></li>
+            </ul>
+          </div>
+        </nav>
+      </header>
+
+      <!-- ========================================================= -->
+      <!-- CHAPITRE 1 : SUITES NUMÉRIQUES                             -->
+      <!-- ========================================================= -->
+      <section class="chapter-block" id="chap1" aria-labelledby="chap1-heading">
+        <div class="chapter-banner">
+          <span class="kicker">Chapitre 1 · Fondations de l'Analyse</span>
+          <h2 class="chapter-title" id="chap1-heading">Suites numériques</h2>
+          <p class="prose">
+            Une suite est la façon la plus simple d'observer un phénomène étape par étape : au rang $0$, au rang $1$, au rang $2$… Avant même de parler d'infini, on cherche à savoir si les valeurs restent coincées dans un couloir (bornées), si elles avancent toujours dans le même sens (monotones) et si elles finissent par se stabiliser (convergentes).
+          </p>
+        </div>
+
+        <!-- SOUS-PARTIE 1.1 -->
+        <article class="subpart" id="sec1-1">
+          <div class="subpart-header">
+            <div>
+              <span class="kicker">1. Titre du chapitre et sous-partie</span>
+              <h3 class="subpart-title">Chapitre 1.1 — Définition d'une suite, suites bornées et monotonie</h3>
+            </div>
+            <button type="button" class="mastery-toggle" data-sec="sec1-1" aria-pressed="false" onclick="toggleMastery('sec1-1')">
+              Marquer comme maîtrisé
+            </button>
+          </div>
+
+          <!-- 2. Définition -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">2</span> Définition claire et intuitive</div>
+            <div class="status-card">
+              <p class="prose">
+                <strong>L'image concrète :</strong> Imaginez une file numérotée de boîtes étiquetées $0, 1, 2, 3, \dots$ (les entiers naturels $\mathbb{N}$). Dans chaque boîte numéro $n$, on range un nombre réel appelé $u_n$. Une <strong>suite réelle</strong> $(u_n)_{n\in\mathbb{N}}$ n'est rien d'autre que cette liste infinie et ordonnée de nombres. Parfois la numérotation commence à $1$ (on note alors $\mathbb{N}^*$), par exemple pour $u_n = \frac{1}{n}$.
+              </p>
+              <p class="prose" style="margin-top: var(--space-sm);">
+                On distingue deux grandes façons de fabriquer une suite : par une <strong>formule directe</strong> (ex. $u_n = \sin(n)$ : il suffit de remplacer $n$ pour connaître le terme) ou par <strong>récurrence</strong> (ex. $u_{n+1} = f(u_n)$ avec $u_0 = a$ : pour calculer la boîte suivante, on a besoin du contenu de la boîte actuelle, comme la suite de Fibonacci $u_{n+1} = u_n + u_{n-1}$).
+              </p>
+            </div>
+          </div>
+
+          <!-- 3 & 4. Propriétés et Formules -->
+          <div class="two-col-asymmetric">
+            <div class="pedagogy-block">
+              <div class="block-label"><span class="step-num-badge">3</span> Propriétés essentielles</div>
+              <ul class="props-list">
+                <li><strong>Majorée / Minorée / Bornée :</strong> $(u_n)$ est majorée s'il existe un plafond $K$ tel que $\forall n,\; u_n \le K$ ; minorée s'il existe un plancher $k$ tel que $\forall n,\; k \le u_n$ ; <strong>bornée</strong> si elle a à la fois un plancher et un plafond (équivalent à : $\exists M \ge 0,\; |u_n| \le M$, Proposition 1).</li>
+                <li><strong>Monotonie :</strong> Croissante si chaque terme dépasse ou égale le précédent ($u_{n+1} \ge u_n$) ; décroissante si $u_{n+1} \le u_n$. Stricte si l'inégalité est stricte ($>$ ou $<$).</li>
+                <li><strong>Périodicité :</strong> Une suite est périodique de période $p \in \mathbb{N}^*$ si ses valeurs se répètent à l'identique tous les $p$ pas ($\forall n,\; u_{n+p} = u_n$). Exemple du cours : $u_n = \sin\!\left(\frac{2\pi n}{17}\right)$ est périodique de période $17$.</li>
+                <li><strong>À partir d'un certain rang :</strong> Une propriété peut être fausse pour les premiers termes et devenir vraie dès que $n \ge N$ (Remarque 1).</li>
+              </ul>
+            </div>
+
+            <div class="pedagogy-block">
+              <div class="block-label"><span class="step-num-badge">4</span> Relations utiles et formules clés</div>
+              <div class="callout-formula">
+                <table class="formula-table">
+                  <thead>
+                    <tr>
+                      <th>Famille / Outil</th>
+                      <th>Relation clé</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Suite arithmétique</td>
+                      <td>$u_{n+1} = u_n + a \implies u_n = n a + u_0$</td>
+                    </tr>
+                    <tr>
+                      <td>Suite géométrique</td>
+                      <td>$u_{n+1} = a u_n \implies u_n = a^n u_0$</td>
+                    </tr>
+                    <tr>
+                      <td>Test de monotonie (différence)</td>
+                      <td>Étudier le signe de $u_{n+1} - u_n$</td>
+                    </tr>
+                    <tr>
+                      <td>Test de monotonie (quotient, si $u_n > 0$)</td>
+                      <td>Comparer $\dfrac{u_{n+1}}{u_n}$ à $1$</td>
+                    </tr>
+                    <tr>
+                      <td>Suite bornée (Proposition 1)</td>
+                      <td>$(u_n)$ bornée $\iff (|u_n|)$ majorée</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Lab 1.1 -->
+          <div class="lab-panel" aria-label="Explorateur interactif des suites">
+            <div class="lab-header">
+              <div class="lab-title">Laboratoire visuel : observer les bornes et la monotonie d'une suite</div>
+              <span class="chip" id="seq-badge" data-status="ok">Croissante et bornée</span>
+            </div>
+            <div class="lab-grid">
+              <div class="viz-box">
+                <svg id="seq-svg" class="viz-svg" viewBox="0 0 560 260" role="img" aria-label="Nuage de points de la suite sélectionnée"></svg>
+                <div class="prose" id="seq-caption" style="font-size: 0.9375rem; color: var(--on-surface-variant);"></div>
+              </div>
+              <div class="controls-stack">
+                <div class="field-group">
+                  <label for="seq-select">Choisir une suite du cours ou du TD</label>
+                  <select id="seq-select" class="control-input" onchange="updateSeqExplorer()">
+                    <option value="inv">u_n = 1 / n (n ≥ 1) — Décroissante et bornée</option>
+                    <option value="td1ex2" selected>u_n = (2 + cos n) / (3 + sin n) — TD1 Ex. 2 (Bornée)</option>
+                    <option value="alt">u_n = (-1)^n — Bornée mais non monotone</option>
+                    <option value="geom_grow">u_n = (1,2)^n — Géométrique croissante non majorée</option>
+                    <option value="fib_ratio">u_{n+1} = √(2 + u_n), u_0 = 1 — Examen Janv. 2025</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="seq-nmax">Nombre de termes affichés : <span class="mono" id="seq-nmax-val">16</span></label>
+                  <input type="range" id="seq-nmax" class="control-range" min="6" max="24" step="1" value="16" oninput="updateSeqExplorer()">
+                </div>
+                <div class="readout-card">
+                  <div><strong>Plancher / Plafond (bande verte) :</strong> <span class="mono" id="seq-bounds">[0,25 ; 1,50]</span></div>
+                  <div><strong>Premiers termes :</strong> <span class="mono" id="seq-terms"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Exercice d'application -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">5</span> Exercice d'application</div>
+            <div class="status-card" data-status="warn">
+              <div class="exercise-header">
+                <strong>Montrer qu'une suite trigonométrique est bornée</strong>
+                <span class="chip" data-status="warn">Source : Fiche TD Série 1 — Exercice 2</span>
+              </div>
+              <p class="prose">
+                Soit la suite $(u_n)_{n\in\mathbb{N}}$ définie pour tout entier $n \in \mathbb{N}$ par :
+              </p>
+              <div class="math-display">$$u_n = \frac{2 + \cos(n)}{3 + \sin(n)}$$</div>
+              <p class="prose">
+                <strong>Question :</strong> Montrer que la suite $(u_n)_{n\in\mathbb{N}}$ est bornée (trouver un minorant $k$ et un majorant $K$ indépendants de $n$).
+              </p>
+            </div>
+          </div>
+
+          <!-- 6. Corrigé détaillé -->
+          <div class="pedagogy-block">
+            <div class="exercise-header">
+              <div class="block-label"><span class="step-num-badge">6</span> Corrigé détaillé étape par étape</div>
+              <button type="button" class="btn btn-subtle" data-sol-target="sol1-1" aria-expanded="true" onclick="toggleSingleSolution('sol1-1', this)">
+                Masquer ce corrigé
+              </button>
+            </div>
+            <div class="solution-wrapper" id="sol1-1">
+              <ol class="step-list">
+                <li class="step-item">
+                  <div class="step-marker">Étape 1</div>
+                  <div class="step-body">
+                    <h4>Encadrer le numérateur</h4>
+                    <p>Pour tout $n \in \mathbb{N}$, on sait que $-1 \le \cos(n) \le 1$. En ajoutant $2$ aux trois membres :</p>
+                    <div class="math-display">$$1 \le 2 + \cos(n) \le 3$$</div>
+                    <p>En particulier, le numérateur est toujours positif.</p>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <div class="step-marker">Étape 2</div>
+                  <div class="step-body">
+                    <h4>Encadrer le dénominateur et vérifier qu'il ne s'annule pas</h4>
+                    <p>Pour tout $n \in \mathbb{N}$, on a $-1 \le \sin(n) \le 1$. En ajoutant $3$ :</p>
+                    <div class="math-display">$$2 \le 3 + \sin(n) \le 4$$</div>
+                    <p>Le dénominateur est toujours strictement positif ($\ge 2 > 0$), donc $u_n$ est bien défini pour tout $n$.</p>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <div class="step-marker">Étape 3</div>
+                  <div class="step-body">
+                    <h4>Passer à l'inverse (attention à l'ordre !)</h4>
+                    <p>La fonction $x \mapsto \frac{1}{x}$ est décroissante sur $]0, +\infty[$, donc passer à l'inverse renverse les inégalités :</p>
+                    <div class="math-display">$$\frac{1}{4} \le \frac{1}{3 + \sin(n)} \le \frac{1}{2}$$</div>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <div class="step-marker">Étape 4</div>
+                  <div class="step-body">
+                    <h4>Multiplier les encadrements de nombres positifs</h4>
+                    <p>Tous les termes des deux encadrements étant positifs, on peut multiplier membre à membre :</p>
+                    <div class="math-display">$$1 \times \frac{1}{4} \le \frac{2 + \cos(n)}{3 + \sin(n)} \le 3 \times \frac{1}{2} \implies \frac{1}{4} \le u_n \le \frac{3}{2}$$</div>
+                    <p><strong>Conclusion :</strong> $(u_n)$ est minorée par $\frac{1}{4}$ et majorée par $\frac{3}{2}$ ; elle est donc <strong>bornée</strong>.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- 7. Explication approfondie -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">7</span> Explication approfondie du corrigé</div>
+            <div class="status-card" data-status="ok">
+              <div class="deep-why-grid">
+                <div><span class="chip">Comprendre le pourquoi</span></div>
+                <p class="prose">
+                  <strong>Pourquoi ne pas diviser directement deux encadrements ?</strong> En mathématiques, on ne sait pas « diviser » deux inégalités entre elles sans risquer une erreur de sens. La règle d'or consiste toujours à transformer le quotient $\frac{A}{B}$ en un produit $A \times \frac{1}{B}$ : on encadre d'abord $A$, puis $B$, on inverse $B$ (ce qui retourne les flèches $\le$), et enfin on multiplie deux encadrements positifs.
+                </p>
+                <div class="trap-note">
+                  <strong>Piège classique à éviter :</strong> Ne jamais écrire $\frac{1}{2} \le \frac{1}{3+\sin(n)} \le \frac{1}{4}$ ! C'est impossible car $0{,}5$ est plus grand que $0{,}25$. Pensez à des parts de gâteau : partager un gâteau en $4$ donne une part plus petite que de le partager en $2$.
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SOUS-PARTIE 1.2 -->
+        <article class="subpart" id="sec1-2">
+          <div class="subpart-header">
+            <div>
+              <span class="kicker">1. Titre du chapitre et sous-partie</span>
+              <h3 class="subpart-title">Chapitre 1.2 — Limite d'une suite, convergence et suites récurrentes</h3>
+            </div>
+            <button type="button" class="mastery-toggle" data-sec="sec1-2" aria-pressed="false" onclick="toggleMastery('sec1-2')">
+              Marquer comme maîtrisé
+            </button>
+          </div>
+
+          <!-- 2. Définition -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">2</span> Définition claire et intuitive</div>
+            <div class="status-card">
+              <p class="prose">
+                <strong>L'image concrète :</strong> Dire qu'une suite $(u_n)$ <strong>converge vers une limite $\ell \in \mathbb{R}$</strong> signifie que si vous choisissez n'importe quelle tolérance autour de $\ell$ — aussi minuscule soit-elle, notée $\varepsilon > 0$ (un « couloir » $[\ell - \varepsilon,\, \ell + \varepsilon]$) — alors à partir d'un certain rang $N$, <em>tous</em> les termes suivants $u_n$ entrent dans ce couloir et n'en sortent plus jamais :
+              </p>
+              <div class="math-display">$$\forall \varepsilon > 0,\quad \exists N \in \mathbb{N} \text{ tel que } \forall n \ge N,\quad |u_n - \ell| < \varepsilon$$</div>
+              <p class="prose">
+                Si la suite grandit au-delà de n'importe quel plafond $K$, on dit qu'elle tend vers $+\infty$ ($\forall K \in \mathbb{R},\, \exists N,\, \forall n \ge N,\, u_n \ge K$). Si elle n'admet aucune limite réelle finie (soit parce qu'elle part vers $\pm\infty$, soit parce qu'elle oscille sans fin comme $(-1)^n$), on dit qu'elle <strong>diverge</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- 3 & 4 -->
+          <div class="two-col-asymmetric">
+            <div class="pedagogy-block">
+              <div class="block-label"><span class="step-num-badge">3</span> Propriétés essentielles</div>
+              <ul class="props-list">
+                <li><strong>Unicité de la limite :</strong> Une suite ne peut pas s'approcher de deux nombres différents en même temps. Si elle converge, sa limite $\ell$ est unique.</li>
+                <li><strong>Convergente $\implies$ Bornée :</strong> Toute suite convergente est bornée. <em>Attention : la réciproque est fausse !</em> La suite $u_n = (-1)^n$ est bornée entre $-1$ et $1$, mais diverge (Remarque 2).</li>
+                <li><strong>Théorème de convergence monotone :</strong> Toute suite <em>croissante et majorée</em> converge (et toute suite décroissante et minorée converge). C'est l'outil numéro 1 pour prouver qu'une suite récurrente converge avant même de connaître sa limite !</li>
+                <li><strong>Bornée $\times$ Limite nulle :</strong> Si $(u_n)$ est bornée et $v_n \to 0$, alors le produit $u_n v_n \to 0$ (ex. $\frac{\sin(n)}{n} \to 0$).</li>
+              </ul>
+            </div>
+
+            <div class="pedagogy-block">
+              <div class="block-label"><span class="step-num-badge">4</span> Relations utiles et formules clés</div>
+              <div class="callout-formula">
+                <table class="formula-table">
+                  <thead>
+                    <tr>
+                      <th>Opération / Théorème</th>
+                      <th>Règle si $u_n \to \ell$ et $v_n \to \ell'$</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Somme</td>
+                      <td>$u_n + v_n \to \ell + \ell'$ (attention à $+\infty - \infty$, FI)</td>
+                    </tr>
+                    <tr>
+                      <td>Produit</td>
+                      <td>$u_n v_n \to \ell \cdot \ell'$</td>
+                    </tr>
+                    <tr>
+                      <td>Inverse ($u_n > 0$)</td>
+                      <td>$\frac{1}{u_n} \to \frac{1}{\ell}$ (si $\ell > 0$), $\to 0$ (si $u_n \to +\infty$), $\to +\infty$ (si $u_n \to 0$)</td>
+                    </tr>
+                    <tr>
+                      <td>Point fixe ($u_{n+1} = f(u_n)$)</td>
+                      <td>Si $u_n \to L$ et $f$ continue en $L$, alors $L = f(L)$</td>
+                    </tr>
+                    <tr>
+                      <td>Suite géométrique</td>
+                      <td>Si $|q| < 1$, alors $q^n \to 0$</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Lab 1.2 : Epsilon-N -->
+          <div class="lab-panel" aria-label="Simulateur interactif epsilon-N">
+            <div class="lab-header">
+              <div class="lab-title">Laboratoire visuel : comprendre « ∀ε &gt; 0, ∃N… » (le tube de tolérance)</div>
+              <span class="chip" id="eps-chip" data-status="ok">Rang N trouvé</span>
+            </div>
+            <div class="lab-grid">
+              <div class="viz-box">
+                <svg id="eps-svg" class="viz-svg" viewBox="0 0 560 260" role="img" aria-label="Visualisation du tube epsilon autour de la limite"></svg>
+                <div class="prose" id="eps-caption" style="font-size: 0.9375rem; color: var(--on-surface-variant);"></div>
+              </div>
+              <div class="controls-stack">
+                <div class="field-group">
+                  <label for="eps-seq-select">Suite étudiée</label>
+                  <select id="eps-seq-select" class="control-input" onchange="updateEpsLab()">
+                    <option value="exam">u_n de l'Examen 25/01/2025 (u_0=1, u_{n+1}=√(2+u_n), limite ℓ = 2)</option>
+                    <option value="inv">u_n = 1 / n (limite ℓ = 0)</option>
+                    <option value="alt_damp">u_n = (-1)^n / n (limite ℓ = 0)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="eps-slider">Tolérance ε (demi-largeur du couloir vert) : <span class="mono" id="eps-val">0.20</span></label>
+                  <input type="range" id="eps-slider" class="control-range" min="0.05" max="0.60" step="0.01" value="0.20" oninput="updateEpsLab()">
+                </div>
+                <div class="readout-card">
+                  <div><strong>Rang seuil $N$ :</strong> <span class="mono" id="eps-rank">N = 3</span></div>
+                  <div><strong>Sens concret :</strong> dès que $n \ge$ <span class="mono" id="eps-rank-repeat">3</span>, tous les points verts restent à l'intérieur du couloir $[\ell - \varepsilon,\, \ell + \varepsilon]$.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Exercice d'application -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">5</span> Exercice d'application</div>
+            <div class="status-card" data-status="warn">
+              <div class="exercise-header">
+                <strong>Étude complète d'une suite récurrente</strong>
+                <span class="chip" data-status="warn">Source : Examen d'Analyse S1 (25 janv. 2025) — Exercice 1</span>
+              </div>
+              <p class="prose">
+                On considère la suite $(u_n)_{n\in\mathbb{N}}$ définie par $u_0 = 1$ et $\forall n \in \mathbb{N} : u_{n+1} = \sqrt{2 + u_n}$.
+              </p>
+              <ol class="props-list" style="margin-top: var(--space-sm);">
+                <li>Montrer par récurrence que $\forall n \in \mathbb{N} : 0 < u_n < 2$.</li>
+                <li>Montrer que $(u_n)$ est une suite croissante, puis en déduire que $\forall n \in \mathbb{N} : 1 \le u_n < 2$.</li>
+                <li>En déduire que $(u_n)$ est convergente.</li>
+                <li>Montrer que $\forall n \in \mathbb{N} : 2 - u_{n+1} \le \frac{1}{2}(2 - u_n)$.</li>
+                <li>Montrer par récurrence que $\forall n \in \mathbb{N} : 2 - u_n \le \left(\frac{1}{2}\right)^n$.</li>
+                <li>Déterminer la limite $\lim_{n\to+\infty} u_n$.</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- 6. Corrigé détaillé -->
+          <div class="pedagogy-block">
+            <div class="exercise-header">
+              <div class="block-label"><span class="step-num-badge">6</span> Corrigé détaillé étape par étape</div>
+              <button type="button" class="btn btn-subtle" data-sol-target="sol1-2" aria-expanded="true" onclick="toggleSingleSolution('sol1-2', this)">
+                Masquer ce corrigé
+              </button>
+            </div>
+            <div class="solution-wrapper" id="sol1-2">
+              <ol class="step-list">
+                <li class="step-item">
+                  <div class="step-marker">Q1</div>
+                  <div class="step-body">
+                    <h4>Encadrement par récurrence : $0 < u_n < 2$</h4>
+                    <p><strong>Initialisation ($n=0$) :</strong> $u_0 = 1$, et $0 < 1 < 2$. La propriété est vraie au rang $0$.</p>
+                    <p><strong>Hérédité :</strong> Supposons $0 < u_n < 2$ pour un certain $n \in \mathbb{N}$. En ajoutant $2$, on a $2 < 2 + u_n < 4$. Comme la fonction racine carrée $\sqrt{\cdot}$ est strictement croissante sur $\mathbb{R}_+$ :</p>
+                    <div class="math-display">$$\sqrt{2} < \sqrt{2 + u_n} < \sqrt{4} \implies 0 < \sqrt{2} < u_{n+1} < 2$$</div>
+                    <p><strong>Conclusion :</strong> Par récurrence, $\forall n \in \mathbb{N},\; 0 < u_n < 2$.</p>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <div class="step-marker">Q2</div>
+                  <div class="step-body">
+                    <h4>Croissance de $(u_n)$ et encadrement $1 \le u_n < 2$</h4>
+                    <p>Calculons $u_{n+1} - u_n$ en multipliant par la quantité conjuguée $\sqrt{2+u_n} + u_n > 0$ :</p>
+                    <div class="math-display">$$u_{n+1} - u_n = \sqrt{2 + u_n} - u_n = \frac{(2 + u_n) - u_n^2}{\sqrt{2 + u_n} + u_n} = \frac{(2 - u_n)(1 + u_n)}{\sqrt{2 + u_n} + u_n}$$</div>
+                    <p>D'après Q1, $0 < u_n < 2$, donc $2 - u_n > 0$ et $1 + u_n > 0$. Ainsi $u_{n+1} - u_n > 0$ : la suite $(u_n)$ est <strong>strictement croissante</strong>. Comme elle est croissante à partir de $u_0 = 1$, on a $\forall n \in \mathbb{N},\; 1 = u_0 \le u_n < 2$.</p>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <div class="step-marker">Q3</div>
+                  <div class="step-body">
+                    <h4>Convergence de $(u_n)$</h4>
+                    <p>La suite $(u_n)$ est <strong>croissante</strong> (Q2) et <strong>majorée</strong> par $2$ (Q1). D'après le théorème de convergence monotone, $(u_n)$ est <strong>convergente</strong>.</p>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <div class="step-marker">Q4</div>
+                  <div class="step-body">
+                    <h4>Inégalité de contraction : $2 - u_{n+1} \le \frac{1}{2}(2 - u_n)$</h4>
+                    <p>Utilisons à nouveau la quantité conjuguée sur $2 - u_{n+1}$ :</p>
+                    <div class="math-display">$$2 - u_{n+1} = 2 - \sqrt{2 + u_n} = \frac{4 - (2 + u_n)}{2 + \sqrt{2 + u_n}} = \frac{2 - u_n}{2 + \sqrt{2 + u_n}}$$</div>
+                    <p>Or $\sqrt{2 + u_n} > 0$, donc $2 + \sqrt{2 + u_n} > 2$, ce qui donne en passant à l'inverse $\frac{1}{2 + \sqrt{2 + u_n}} \le \frac{1}{2}$. Comme $2 - u_n > 0$, on obtient bien :</p>
+                    <div class="math-display">$$2 - u_{n+1} \le \frac{1}{2}(2 - u_n)$$</div>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <div class="step-marker">Q5</div>
+                  <div class="step-body">
+                    <h4>Vitesse de convergence par récurrence : $2 - u_n \le \left(\frac{1}{2}\right)^n$</h4>
+                    <p><strong>Initialisation ($n=0$) :</strong> $2 - u_0 = 2 - 1 = 1 = \left(\frac{1}{2}\right)^0$. Vrai.</p>
+                    <p><strong>Hérédité :</strong> Supposons $2 - u_n \le \left(\frac{1}{2}\right)^n$. D'après Q4 :</p>
+                    <div class="math-display">$$2 - u_{n+1} \le \frac{1}{2}(2 - u_n) \le \frac{1}{2}\left(\frac{1}{2}\right)^n = \left(\frac{1}{2}\right)^{n+1}$$</div>
+                    <p>Par récurrence, $\forall n \in \mathbb{N},\; 2 - u_n \le \left(\frac{1}{2}\right)^n$.</p>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <div class="step-marker">Q6</div>
+                  <div class="step-body">
+                    <h4>Calcul de la limite $L$</h4>
+                    <p><strong>Méthode du cours (point fixe) :</strong> $(u_n)$ converge vers un réel $L$. En passant à la limite dans $u_{n+1} = \sqrt{2 + u_n}$ (car $x \mapsto \sqrt{2+x}$ est continue) :</p>
+                    <div class="math-display">$$L = \sqrt{2 + L} \implies L^2 = 2 + L \implies L^2 - L - 2 = 0$$</div>
+                    <p>Les racines sont $L = 2$ et $L = -1$. Comme $u_n \ge 1$ pour tout $n$, par passage à la limite $L \ge 1$, on exclut $-1$ et on conclut : $\lim_{n\to+\infty} u_n = 2$.</p>
+                    <p><em>(Alternative directe avec Q5 : $0 < 2 - u_n \le (1/2)^n \to 0$, donc par encadrement $u_n \to 2$.)</em></p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- 7. Explication approfondie -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">7</span> Explication approfondie du corrigé</div>
+            <div class="status-card" data-status="ok">
+              <div class="deep-why-grid">
+                <div><span class="chip">Comprendre le pourquoi</span></div>
+                <p class="prose">
+                  <strong>Pourquoi prouve-t-on la convergence (Q3) avant de calculer la limite (Q6) ?</strong> C'est l'erreur la plus fréquente des copies d'examen : écrire $L = \sqrt{2+L}$ dès le début n'a aucun sens si l'on n'a pas d'abord prouvé que la limite $L$ existe ! Pour une suite comme $v_{n+1} = 1 - v_n$ avec $v_0 = 0$, résoudre $L = 1 - L$ donne $L = 1/2$, alors que la suite oscille $0, 1, 0, 1, \dots$ et ne converge jamais.
+                </p>
+                <p class="prose">
+                  <strong>À quoi sert la quantité conjuguée en Q2 et Q4 ?</strong> Dès qu'une différence contient une racine carrée ($A - \sqrt{B}$), il est impossible de factoriser ou de connaître le signe directement. Multiplier par $\frac{A + \sqrt{B}}{A + \sqrt{B}}$ utilise $(A - \sqrt{B})(A + \sqrt{B}) = A^2 - B$ : la racine disparaît au numérateur et devient un simple polynôme du 2e degré facile à factoriser !
+                </p>
+                <div class="trap-note">
+                  <strong>Piège classique à éviter :</strong> En Q6, lorsque vous élevez $L = \sqrt{2+L}$ au carré, vous créez une solution parasite ($L = -1$, qui correspond en fait à $-\sqrt{2+L}$). Utilisez toujours la minorante ($u_n \ge 1 \implies L \ge 1$) pour éliminer la fausse solution.
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- CHAPITRE 2 : FONCTIONS D'UNE VARIABLE RÉELLE              -->
+      <!-- ========================================================= -->
+      <section class="chapter-block" id="chap2" aria-labelledby="chap2-heading">
+        <div class="chapter-banner">
+          <span class="kicker">Chapitre 2 · Du discret au continu</span>
+          <h2 class="chapter-title" id="chap2-heading">Fonctions numériques d'une variable réelle</h2>
+          <p class="prose">
+            Contrairement aux suites qui sautent d'un entier à l'autre, une fonction réelle $f(x)$ varie de manière continue sur tout un intervalle. On étudie ici deux super-pouvoirs : la <strong>continuité</strong> (ne jamais lever le crayon) et la <strong>dérivabilité</strong> (mesurer la pente exacte à chaque instant).
+          </p>
+        </div>
+
+        <!-- SOUS-PARTIE 2.1 -->
+        <article class="subpart" id="sec2-1">
+          <div class="subpart-header">
+            <div>
+              <span class="kicker">1. Titre du chapitre et sous-partie</span>
+              <h3 class="subpart-title">Chapitre 2.1 — Limites, continuité et Théorème des Valeurs Intermédiaires (TVI)</h3>
+            </div>
+            <button type="button" class="mastery-toggle" data-sec="sec2-1" aria-pressed="false" onclick="toggleMastery('sec2-1')">
+              Marquer comme maîtrisé
+            </button>
+          </div>
+
+          <!-- 2. Définition -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">2</span> Définition claire et intuitive</div>
+            <div class="status-card">
+              <p class="prose">
+                <strong>L'image concrète :</strong> Une fonction $f$ est <strong>continue en un point $x_0$</strong> s'il n'y a ni trou, ni saut brutal à cet endroit : quand $x$ s'approche de $x_0$ (par la gauche ou par la droite), $f(x)$ s'approche de la valeur attendue $f(x_0)$. Graphiquement, sur un intervalle $I$, on peut tracer la courbe sans jamais lever le crayon de la feuille.
+              </p>
+              <div class="math-display">$$f \text{ continue en } x_0 \iff \lim_{x \to x_0} f(x) = f(x_0)$$</div>
+            </div>
+          </div>
+
+          <!-- 3 & 4 -->
+          <div class="two-col-asymmetric">
+            <div class="pedagogy-block">
+              <div class="block-label"><span class="step-num-badge">3</span> Propriétés essentielles</div>
+              <ul class="props-list">
+                <li><strong>Continuité à gauche et à droite :</strong> $f$ est continue en $x_0$ si et seulement si $\lim_{x \to x_0^-} f(x) = \lim_{x \to x_0^+} f(x) = f(x_0)$.</li>
+                <li><strong>Théorème des Valeurs Intermédiaires (TVI) :</strong> Si $f$ est continue sur $[a, b]$, alors pour toute hauteur $k$ comprise entre $f(a)$ et $f(b)$, la courbe passe au moins une fois par la hauteur $k$ : il existe au moins un $c \in [a, b]$ tel que $f(c) = k$.</li>
+                <li><strong>Corollaire de la bijection :</strong> Si en plus $f$ est <em>strictement monotone</em> sur $[a, b]$, ce $c$ est <strong>unique</strong> !</li>
+                <li><strong>Image d'un segment :</strong> Une fonction continue sur un intervalle fermé borné $[a, b]$ est bornée et atteint son minimum et son maximum.</li>
+              </ul>
+            </div>
+
+            <div class="pedagogy-block">
+              <div class="block-label"><span class="step-num-badge">4</span> Relations utiles et formules clés</div>
+              <div class="callout-formula">
+                <table class="formula-table">
+                  <thead>
+                    <tr>
+                      <th>Résultat clé</th>
+                      <th>Formule / Condition</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>TVI (recherche de zéro)</td>
+                      <td>$f$ continue sur $[a,b]$ et $f(a)\cdot f(b) < 0 \implies \exists c \in ]a,b[,\; f(c) = 0$</td>
+                    </tr>
+                    <tr>
+                      <td>Limite logarithmique usuelle</td>
+                      <td>$\lim_{t \to 0} \dfrac{\ln(1+t)}{t} = 1$</td>
+                    </tr>
+                    <tr>
+                      <td>Limite exponentielle usuelle</td>
+                      <td>$\lim_{t \to 0} \dfrac{e^t - 1}{t} = 1$</td>
+                    </tr>
+                    <tr>
+                      <td>Composition des limites</td>
+                      <td>Si $u(x) \to \ell$ et $g$ continue en $\ell$, alors $g(u(x)) \to g(\ell)$</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Lab 2.1 : TVI -->
+          <div class="lab-panel" aria-label="Visualiseur du Théorème des Valeurs Intermédiaires">
+            <div class="lab-header">
+              <div class="lab-title">Laboratoire visuel : pourquoi la continuité garantit une solution (TVI)</div>
+              <span class="chip" id="tvi-chip" data-status="ok">Solution trouvée</span>
+            </div>
+            <div class="lab-grid">
+              <div class="viz-box">
+                <svg id="tvi-svg" class="viz-svg" viewBox="0 0 560 260" role="img" aria-label="Courbe et barre horizontale du TVI"></svg>
+                <div class="prose" id="tvi-caption" style="font-size: 0.9375rem; color: var(--on-surface-variant);"></div>
+              </div>
+              <div class="controls-stack">
+                <div class="field-group">
+                  <label for="tvi-mode">Type de courbe sur $[-1,5 ; 2]$ </label>
+                  <select id="tvi-mode" class="control-input" onchange="updateTviLab()">
+                    <option value="mono" selected>Continue et strictement croissante : f(x) = 0,4 x³ + 0,5 x</option>
+                    <option value="nonmono">Continue non monotone : f(x) = x³ - 2x</option>
+                    <option value="jump">Discontinue en x = 0 (saut brutal !)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="tvi-k">Hauteur cible $k$ : <span class="mono" id="tvi-k-val">0.50</span></label>
+                  <input type="range" id="tvi-k" class="control-range" min="-2.5" max="3.5" step="0.1" value="0.5" oninput="updateTviLab()">
+                </div>
+                <div class="readout-card">
+                  <div><strong>Solutions de $f(c) = k$ :</strong> <span class="mono" id="tvi-sols"></span></div>
+                  <div><strong>Leçon :</strong> Sans continuité, la barre horizontale peut passer « dans le trou » sans croiser la courbe !</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Exercice d'application -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">5</span> Exercice d'application</div>
+            <div class="status-card" data-status="warn">
+              <div class="exercise-header">
+                <strong>Limites à l'infini de fonctions puissances variables</strong>
+                <span class="chip" data-status="warn">Source : Fiche TD Série 2 — Exercice 4 (Question 3)</span>
+              </div>
+              <p class="prose">
+                Les fonctions $f$ et $g$ sont définies pour tout $x > 0$ par :
+              </p>
+              <div class="math-display">$$f(x) = \left(1 + \frac{1}{x}\right)^x \qquad \text{et} \qquad g(x) = \left(1 + \frac{1}{x}\right)^{x+1}$$</div>
+              <p class="prose">
+                <strong>Question :</strong> Déterminer les limites en $+\infty$ de $\ln(f(x))$ et $\ln(g(x))$, puis en déduire $\lim_{x \to +\infty} f(x)$ et $\lim_{x \to +\infty} g(x)$ (en utilisant la continuité de la fonction exponentielle).
+              </p>
+            </div>
+          </div>
+
+          <!-- 6. Corrigé détaillé -->
+          <div class="pedagogy-block">
+            <div class="exercise-header">
+              <div class="block-label"><span class="step-num-badge">6</span> Corrigé détaillé étape par étape</div>
+              <button type="button" class="btn btn-subtle" data-sol-target="sol2-1" aria-expanded="true" onclick="toggleSingleSolution('sol2-1', this)">
+                Masquer ce corrigé
+              </button>
+            </div>
+            <div class="solution-wrapper" id="sol2-1">
+              <ol class="step-list">
+                <li class="step-item">
+                  <div class="step-marker">Étape 1</div>
+                  <div class="step-body">
+                    <h4>Simplifier $\ln(f(x))$ grâce aux propriétés du logarithme</h4>
+                    <p>Pour tout $x > 0$, $1 + \frac{1}{x} > 0$, donc $f(x) > 0$. Par la propriété $\ln(a^b) = b\ln(a)$ :</p>
+                    <div class="math-display">$$\ln(f(x)) = x \ln\!\left(1 + \frac{1}{x}\right)$$</div>
+                    <p>En $+\infty$, c'est une forme indéterminée « $+\infty \times 0$ ».</p>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <div class="step-marker">Étape 2</div>
+                  <div class="step-body">
+                    <h4>Faire un changement de variable $t = \frac{1}{x}$</h4>
+                    <p>Quand $x \to +\infty$, la nouvelle variable $t = \frac{1}{x}$ tend vers $0^+$. Or $x = \frac{1}{t}$, donc :</p>
+                    <div class="math-display">$$\ln(f(x)) = \frac{\ln(1 + t)}{t} \xrightarrow[t \to 0^+]{} 1$$</div>
+                    <p>Donc $\lim_{x \to +\infty} \ln(f(x)) = 1$.</p>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <div class="step-marker">Étape 3</div>
+                  <div class="step-body">
+                    <h4>En déduire $\lim_{x \to +\infty} \ln(g(x))$</h4>
+                    <p>On remarque que $g(x) = \left(1 + \frac{1}{x}\right)^{x+1} = f(x) \cdot \left(1 + \frac{1}{x}\right)$. En prenant le $\ln$ :</p>
+                    <div class="math-display">$$\ln(g(x)) = \ln(f(x)) + \ln\!\left(1 + \frac{1}{x}\right) \xrightarrow[x \to +\infty]{} 1 + \ln(1) = 1 + 0 = 1$$</div>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <div class="step-marker">Étape 4</div>
+                  <div class="step-body">
+                    <h4>Revenir à $f(x)$ et $g(x)$ par continuité de $\exp$</h4>
+                    <p>Pour tout réel $A > 0$, on a $A = e^{\ln(A)}$. La fonction exponentielle $u \mapsto e^u$ étant continue sur $\mathbb{R}$ (en particulier en $1$) :</p>
+                    <div class="math-display">$$\lim_{x \to +\infty} f(x) = \lim_{x \to +\infty} e^{\ln(f(x))} = e^1 = e, \qquad \lim_{x \to +\infty} g(x) = \lim_{x \to +\infty} e^{\ln(g(x))} = e^1 = e$$</div>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- 7. Explication approfondie -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">7</span> Explication approfondie du corrigé</div>
+            <div class="status-card" data-status="ok">
+              <div class="deep-why-grid">
+                <div><span class="chip">Comprendre le pourquoi</span></div>
+                <p class="prose">
+                  <strong>Pourquoi passe-t-on systématiquement par le logarithme pour $u(x)^{v(x)}$ ?</strong> Dès que l'exposant dépend de $x$ (comme ici $x$ ou $x+1$), les règles habituelles des puissances ne s'appliquent plus. Passer par $A^B = e^{B \ln(A)}$ fait « tomber l'exposant devant » et transforme une forme indéterminée de type $1^{+\infty}$ en un simple produit $B \ln(A)$ !
+                </p>
+                <div class="trap-note">
+                  <strong>Piège classique à éviter :</strong> Ne jamais dire « $1 + \frac{1}{x} \to 1$, et $1^{+\infty} = 1$ » ! C'est faux : ici la base s'approche de $1$ mais reste strictement au-dessus de $1$, et l'exposant géant $+\infty$ amplifie ce petit écart jusqu'à fabriquer le nombre $e \approx 2{,}718$.
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SOUS-PARTIE 2.2 -->
+        <article class="subpart" id="sec2-2">
+          <div class="subpart-header">
+            <div>
+              <span class="kicker">1. Titre du chapitre et sous-partie</span>
+              <h3 class="subpart-title">Chapitre 2.2 — Dérivabilité, Théorème de Rolle et Théorème des Accroissements Finis (TAF)</h3>
+            </div>
+            <button type="button" class="mastery-toggle" data-sec="sec2-2" aria-pressed="false" onclick="toggleMastery('sec2-2')">
+              Marquer comme maîtrisé
+            </button>
+          </div>
+
+          <!-- 2. Définition -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">2</span> Définition claire et intuitive</div>
+            <div class="status-card">
+              <p class="prose">
+                <strong>L'image concrète :</strong> Si $f(t)$ représente votre distance parcourue sur une route au bout d'un temps $t$, alors le taux d'accroissement $\frac{f(b) - f(a)}{b - a}$ est votre <strong>vitesse moyenne</strong> entre $a$ et $b$, tandis que le nombre dérivé $f'(x_0)$ est ce qu'affiche votre compteur à l'instant précis $x_0$ (la <strong>vitesse instantanée</strong>, soit la pente de la tangente) :
+              </p>
+              <div class="math-display">$$f'(x_0) = \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0}$$</div>
+            </div>
+          </div>
+
+          <!-- 3 & 4 -->
+          <div class="two-col-asymmetric">
+            <div class="pedagogy-block">
+              <div class="block-label"><span class="step-num-badge">3</span> Propriétés essentielles</div>
+              <ul class="props-list">
+                <li><strong>Dérivable $\implies$ Continue :</strong> Toute fonction dérivable en $x_0$ y est forcément continue. <em>Réciproque fausse</em> : $x \mapsto |x|$ est continue en $0$, mais possède un « angle pointu » et n'est pas dérivable en $0$.</li>
+                <li><strong>Théorème de Rolle :</strong> Si $f$ est continue sur $[a,b]$, dérivable sur $]a,b[$ et revient à la même altitude ($f(a) = f(b)$), alors il existe au moins un sommet ou creux $c \in ]a,b[$ où la tangente est horizontale : $f'(c) = 0$.</li>
+                <li><strong>Théorème des Accroissements Finis (TAF) :</strong> Si $f$ est continue sur $[a,b]$ et dérivable sur $]a,b[$, il existe au moins un instant $c \in ]a,b[$ où la vitesse instantanée égale la vitesse moyenne : $f(b) - f(a) = f'(c)(b - a)$.</li>
+              </ul>
+            </div>
+
+            <div class="pedagogy-block">
+              <div class="block-label"><span class="step-num-badge">4</span> Relations utiles et formules clés</div>
+              <div class="callout-formula">
+                <table class="formula-table">
+                  <thead>
+                    <tr>
+                      <th>Outil</th>
+                      <th>Formule clé</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Équation de la tangente en $x_0$</td>
+                      <td>$y = f(x_0) + f'(x_0)(x - x_0)$</td>
+                    </tr>
+                    <tr>
+                      <td>TAF sur $[a,b]$</td>
+                      <td>$\exists c \in ]a,b[,\; \dfrac{f(b)-f(a)}{b-a} = f'(c)$</td>
+                    </tr>
+                    <tr>
+                      <td>Inégalité des accroissements finis</td>
+                      <td>Si $m \le f'(t) \le M$ sur $[a,b]$, alors $m(b-a) \le f(b)-f(a) \le M(b-a)$</td>
+                    </tr>
+                    <tr>
+                      <td>Dérivée d'une composée</td>
+                      <td>$(g \circ f)'(x) = f'(x) \cdot g'(f(x))$</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Lab 2.2 : TAF -->
+          <div class="lab-panel" aria-label="Visualiseur du Théorème des Accroissements Finis">
+            <div class="lab-header">
+              <div class="lab-title">Laboratoire visuel : la corde et la tangente parallèle (TAF sur $\ln$)</div>
+              <span class="chip" data-status="info">Lien direct TD2 Ex. 4</span>
+            </div>
+            <div class="lab-grid">
+              <div class="viz-box">
+                <svg id="taf-svg" class="viz-svg" viewBox="0 0 560 260" role="img" aria-label="Graphique de la fonction ln montrant la corde entre x et x+1 et la tangente parallèle en c"></svg>
+                <div class="prose" id="taf-caption" style="font-size: 0.9375rem; color: var(--on-surface-variant);"></div>
+              </div>
+              <div class="controls-stack">
+                <div class="field-group">
+                  <label for="taf-x">Choisir $x > 0$ (intervalle $[x,\, x+1]$) : <span class="mono" id="taf-x-val">1.00</span></label>
+                  <input type="range" id="taf-x" class="control-range" min="0.4" max="3.5" step="0.05" value="1.0" oninput="updateTafLab()">
+                </div>
+                <div class="readout-card">
+                  <div><strong>Pente min $\frac{1}{x+1}$ :</strong> <span class="mono" id="taf-low"></span></div>
+                  <div><strong>Pente corde $\ln(x+1)-\ln(x)$ :</strong> <span class="mono" id="taf-mid"></span></div>
+                  <div><strong>Pente max $\frac{1}{x}$ :</strong> <span class="mono" id="taf-high"></span></div>
+                  <div><strong>Point $c$ exact (où $1/c =$ corde) :</strong> <span class="mono" id="taf-c"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Exercice d'application -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">5</span> Exercice d'application</div>
+            <div class="status-card" data-status="warn">
+              <div class="exercise-header">
+                <strong>Encadrement par le TAF et sens de variation</strong>
+                <span class="chip" data-status="warn">Source : Fiche TD Série 2 — Exercice 4 (Questions 1 et 2)</span>
+              </div>
+              <ol class="props-list">
+                <li>Montrer à l'aide du Théorème des Accroissements Finis que pour tout $x > 0$, on a :
+                  <div class="math-display">$$\frac{1}{x+1} < \ln(x+1) - \ln(x) < \frac{1}{x}$$</div>
+                </li>
+                <li>Les fonctions $f$ et $g$ sont définies sur $]0, +\infty[$ par $f(x) = \left(1 + \frac{1}{x}\right)^x$ et $g(x) = \left(1 + \frac{1}{x}\right)^{x+1}$. Montrer que $f$ et $g$ sont monotones.</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- 6. Corrigé détaillé -->
+          <div class="pedagogy-block">
+            <div class="exercise-header">
+              <div class="block-label"><span class="step-num-badge">6</span> Corrigé détaillé étape par étape</div>
+              <button type="button" class="btn btn-subtle" data-sol-target="sol2-2" aria-expanded="true" onclick="toggleSingleSolution('sol2-2', this)">
+                Masquer ce corrigé
+              </button>
+            </div>
+            <div class="solution-wrapper" id="sol2-2">
+              <ol class="step-list">
+                <li class="step-item">
+                  <div class="step-marker">Q1</div>
+                  <div class="step-body">
+                    <h4>Appliquer le TAF à la fonction $\ln$ sur $[x, x+1]$</h4>
+                    <p>Soit $x > 0$ fixé. La fonction $h(t) = \ln(t)$ est continue sur $[x, x+1]$ et dérivable sur $]x, x+1[$, de dérivée $h'(t) = \frac{1}{t}$. D'après le TAF, il existe $c \in ]x, x+1[$ tel que :</p>
+                    <div class="math-display">$$\ln(x+1) - \ln(x) = h'(c)\cdot((x+1) - x) = \frac{1}{c}$$</div>
+                    <p>Or, comme $x < c < x+1$ et tous ces nombres sont strictement positifs, le passage à l'inverse renverse les inégalités :</p>
+                    <div class="math-display">$$\frac{1}{x+1} < \frac{1}{c} < \frac{1}{x} \implies \frac{1}{x+1} < \ln(x+1) - \ln(x) < \frac{1}{x}$$</div>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <div class="step-marker">Q2.a</div>
+                  <div class="step-body">
+                    <h4>Monotonie de $f(x) = \left(1 + \frac{1}{x}\right)^x$</h4>
+                    <p>Pour éviter de dériver une puissance variable, posons $u(x) = \ln(f(x)) = x\ln\!\left(\frac{x+1}{x}\right) = x\big(\ln(x+1) - \ln(x)\big)$. Comme $f(x) = e^{u(x)}$ et que $\exp$ est strictement croissante, $f$ a le même sens de variation que $u$. Dérivons $u$ comme un produit :</p>
+                    <div class="math-display">$$u'(x) = 1\cdot\big(\ln(x+1)-\ln(x)\big) + x\left(\frac{1}{x+1} - \frac{1}{x}\right) = \ln(x+1) - \ln(x) + \frac{x}{x+1} - 1$$</div>
+                    <p>Or $\frac{x}{x+1} - 1 = \frac{x - (x+1)}{x+1} = -\frac{1}{x+1}$. Donc :</p>
+                    <div class="math-display">$$u'(x) = \big(\ln(x+1) - \ln(x)\big) - \frac{1}{x+1} > 0 \quad (\text{d'après Q1})$$</div>
+                    <p>Ainsi $u$ est strictement croissante, donc <strong>$f$ est strictement croissante</strong> sur $]0, +\infty[$.</p>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <div class="step-marker">Q2.b</div>
+                  <div class="step-body">
+                    <h4>Monotonie de $g(x) = \left(1 + \frac{1}{x}\right)^{x+1}$</h4>
+                    <p>De même, posons $v(x) = \ln(g(x)) = (x+1)\big(\ln(x+1) - \ln(x)\big)$. Dérivons $v$ :</p>
+                    <div class="math-display">$$v'(x) = \big(\ln(x+1)-\ln(x)\big) + (x+1)\left(\frac{1}{x+1} - \frac{1}{x}\right) = \ln(x+1) - \ln(x) + 1 - \frac{x+1}{x}$$</div>
+                    <p>Or $1 - \frac{x+1}{x} = -\frac{1}{x}$, donc :</p>
+                    <div class="math-display">$$v'(x) = \big(\ln(x+1) - \ln(x)\big) - \frac{1}{x} < 0 \quad (\text{d'après Q1})$$</div>
+                    <p>Ainsi $v$ est strictement décroissante, donc <strong>$g$ est strictement décroissante</strong> sur $]0, +\infty[$.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- 7. Explication approfondie -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">7</span> Explication approfondie du corrigé</div>
+            <div class="status-card" data-status="ok">
+              <div class="deep-why-grid">
+                <div><span class="chip">Comprendre le pourquoi</span></div>
+                <p class="prose">
+                  <strong>Comment devine-t-on la fonction et l'intervalle pour le TAF ?</strong> Regardez l'expression centrale de la question 1 : $\ln(x+1) - \ln(x)$. Elle a exactement la forme $h(b) - h(a)$ avec $h = \ln$, $a = x$ et $b = x+1$ ! De plus, $b - a = (x+1) - x = 1$, ce qui simplifie le dénominateur du TAF. Le TAF est littéralement conçu pour encadrer des différences $h(b) - h(a)$ sans calcul compliqué.
+                </p>
+                <p class="prose">
+                  <strong>Pourquoi la question 2 découle-t-elle immédiatement de la question 1 ?</strong> En mathématiques d'examen, les questions sont presque toujours liées ! Quand on dérive $\ln(f(x))$, on voit apparaître précisément $\ln(x+1)-\ln(x) - \frac{1}{x+1}$ : il suffit de comparer avec la question 1 pour conclure en une ligne sans aucune étude de signe compliquée.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- CHAPITRE 3 : DÉVELOPPEMENTS LIMITÉS ET APPLICATIONS       -->
+      <!-- ========================================================= -->
+      <section class="chapter-block" id="chap3" aria-labelledby="chap3-heading">
+        <div class="chapter-banner">
+          <span class="kicker">Chapitre 3 · L'art de l'approximation locale</span>
+          <h2 class="chapter-title" id="chap3-heading">Développements limités et applications</h2>
+          <p class="prose">
+            Les fonctions comme $e^x$, $\cos(x)$, $\ln(1+x)$ ou $\arctan(x)$ sont compliquées à manipuler quand elles s'empilent. Le <strong>développement limité (DL)</strong> est un microscope mathématique : tout près d'un point (presque toujours $x = 0$), n'importe quelle fonction régulière ressemble à un simple polynôme $a_0 + a_1 x + a_2 x^2 + \dots$
+          </p>
+        </div>
+
+        <!-- SOUS-PARTIE 3.1 -->
+        <article class="subpart" id="sec3-1">
+          <div class="subpart-header">
+            <div>
+              <span class="kicker">1. Titre du chapitre et sous-partie</span>
+              <h3 class="subpart-title">Chapitre 3.1 — Formule de Taylor-Young, DL usuels et opérations</h3>
+            </div>
+            <button type="button" class="mastery-toggle" data-sec="sec3-1" aria-pressed="false" onclick="toggleMastery('sec3-1')">
+              Marquer comme maîtrisé
+            </button>
+          </div>
+
+          <!-- 2. Définition -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">2</span> Définition claire et intuitive</div>
+            <div class="status-card">
+              <p class="prose">
+                <strong>L'image concrète :</strong> Faire un <strong>développement limité à l'ordre $n$ en $0$</strong> ($DL_n(0)$) d'une fonction $f$, c'est remplacer $f(x)$ par un polynôme $P_n(x)$ de degré au plus $n$ tel que l'erreur commise soit infiniment plus petite que $x^n$ quand $x \to 0$. Cette erreur négligeable s'écrit $o(x^n)$ (prononcer « petit o de $x^n$ »).
+              </p>
+              <div class="math-display">$$f(x) = a_0 + a_1 x + a_2 x^2 + \dots + a_n x^n + o(x^n), \quad \text{avec } \lim_{x \to 0} \frac{o(x^n)}{x^n} = 0$$</div>
+              <p class="prose">
+                À l'ordre $1$, $a_0 + a_1 x$ est tout simplement l'équation de la tangente ! Plus l'ordre $n$ augmente, plus le polynôme épouse fidèlement la courbure de la fonction autour de $0$.
+              </p>
+            </div>
+          </div>
+
+          <!-- 3 & 4 -->
+          <div class="two-col-asymmetric">
+            <div class="pedagogy-block">
+              <div class="block-label"><span class="step-num-badge">3</span> Propriétés essentielles</div>
+              <ul class="props-list">
+                <li><strong>Formule de Taylor-Young :</strong> Si $f$ est $n$ fois dérivable en $0$, elle possède un unique $DL_n(0)$ donné par $a_k = \frac{f^{(k)}(0)}{k!}$.</li>
+                <li><strong>Troncature :</strong> Pour obtenir un $DL$ à un ordre plus petit ($p < n$), il suffit de supprimer tous les termes de degré $> p$.</li>
+                <li><strong>Parité :</strong> Si $f$ est paire ($\cos x$), son DL n'a que des puissances paires ; si $f$ est impaire ($\sin x, \arctan x$), il n'a que des puissances impaires.</li>
+                <li><strong>Règle d'or des produits :</strong> Lorsqu'on multiplie deux DL à l'ordre $n$, on jette dans $o(x^n)$ tout terme dont la puissance dépasse $n$.</li>
+                <li><strong>Composition $f(u(x))$ :</strong> Possible uniquement si $u(0) = 0$ ! (Sinon il faut d'abord factoriser une constante, comme dans $\frac{1}{4+3x} = \frac{1}{4}\cdot\frac{1}{1+\frac{3x}{4}}$).</li>
+              </ul>
+            </div>
+
+            <div class="pedagogy-block">
+              <div class="block-label"><span class="step-num-badge">4</span> Relations utiles : les 6 DL usuels en $0$</div>
+              <div class="callout-formula">
+                <table class="formula-table">
+                  <thead>
+                    <tr>
+                      <th>Fonction</th>
+                      <th>$DL_n(0)$ à connaître par cœur</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>$e^x$</td>
+                      <td>$1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots + \frac{x^n}{n!} + o(x^n)$</td>
+                    </tr>
+                    <tr>
+                      <td>$\sin(x)$</td>
+                      <td>$x - \frac{x^3}{3!} + \frac{x^5}{5!} - \dots + o(x^{2p+1})$</td>
+                    </tr>
+                    <tr>
+                      <td>$\cos(x)$</td>
+                      <td>$1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \dots + o(x^{2p})$</td>
+                    </tr>
+                    <tr>
+                      <td>$\dfrac{1}{1 - x}$</td>
+                      <td>$1 + x + x^2 + x^3 + \dots + x^n + o(x^n)$</td>
+                    </tr>
+                    <tr>
+                      <td>$\dfrac{1}{1 + x}$</td>
+                      <td>$1 - x + x^2 - x^3 + \dots + (-1)^n x^n + o(x^n)$</td>
+                    </tr>
+                    <tr>
+                      <td>$\ln(1 + x)$</td>
+                      <td>$x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + \dots + (-1)^{n-1}\frac{x^n}{n} + o(x^n)$</td>
+                    </tr>
+                    <tr>
+                      <td>$(1 + x)^\alpha$</td>
+                      <td>$1 + \alpha x + \frac{\alpha(\alpha-1)}{2!}x^2 + \dots + o(x^n)$</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Lab 3.1 : Taylor Zoom -->
+          <div class="lab-panel" aria-label="Visualiseur interactif d'approximation par développement limité">
+            <div class="lab-header">
+              <div class="lab-title">Laboratoire visuel : voir le polynôme épouser la courbe près de $0$</div>
+              <span class="chip" id="dl-order-chip" data-status="info">Ordre n = 2</span>
+            </div>
+            <div class="lab-grid">
+              <div class="viz-box">
+                <svg id="dl-svg" class="viz-svg" viewBox="0 0 560 260" role="img" aria-label="Comparaison entre une fonction réelle et son polynôme de Taylor en 0"></svg>
+                <div class="prose" id="dl-formula-text" style="font-size: 0.9375rem; color: var(--on-surface);"></div>
+              </div>
+              <div class="controls-stack">
+                <div class="field-group">
+                  <label for="dl-fn-select">Fonction à approximer</label>
+                  <select id="dl-fn-select" class="control-input" onchange="updateDlLab()">
+                    <option value="exp">f(x) = e^x</option>
+                    <option value="sin">f(x) = sin(x)</option>
+                    <option value="cos">f(x) = cos(x)</option>
+                    <option value="ln1x">f(x) = ln(1 + x)</option>
+                    <option value="rat43" selected>f(x) = 1 / (4 + 3x) — Examen 25/01/2025</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label>Choisir l'ordre $n$ du développement limité</label>
+                  <div class="btn-row" role="group" aria-label="Ordre du développement limité">
+                    <button type="button" class="btn btn-subtle dl-ord-btn" data-ord="0" aria-pressed="false" onclick="setDlOrder(0)">n = 0</button>
+                    <button type="button" class="btn btn-subtle dl-ord-btn" data-ord="1" aria-pressed="false" onclick="setDlOrder(1)">n = 1</button>
+                    <button type="button" class="btn btn-subtle dl-ord-btn" data-ord="2" aria-pressed="true" onclick="setDlOrder(2)">n = 2</button>
+                    <button type="button" class="btn btn-subtle dl-ord-btn" data-ord="3" aria-pressed="false" onclick="setDlOrder(3)">n = 3</button>
+                    <button type="button" class="btn btn-subtle dl-ord-btn" data-ord="4" aria-pressed="false" onclick="setDlOrder(4)">n = 4</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="dl-probe">Point de mesure $x_0$ : <span class="mono" id="dl-probe-val">0.40</span></label>
+                  <input type="range" id="dl-probe" class="control-range" min="-0.80" max="0.80" step="0.05" value="0.40" oninput="updateDlLab()">
+                </div>
+                <div class="readout-card">
+                  <div><strong>Vraie valeur $f(x_0)$ :</strong> <span class="mono" id="dl-true-val"></span></div>
+                  <div><strong>Polynôme $P_n(x_0)$ :</strong> <span class="mono" id="dl-poly-val"></span></div>
+                  <div><strong>Erreur $|f(x_0) - P_n(x_0)|$ :</strong> <span class="mono" id="dl-err-val"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Exercice d'application -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">5</span> Exercice d'application</div>
+            <div class="status-card" data-status="warn">
+              <div class="exercise-header">
+                <strong>Calculer un DL par factorisation et par produit</strong>
+                <span class="chip" data-status="warn">Source : Examen 25 janv. 2025 (Ex. 2) &amp; TD Série 3 (Ex. 4.1)</span>
+              </div>
+              <ol class="props-list">
+                <li>Calculer le développement limité à l'ordre $2$ en $x = 0$ de $f(x) = \dfrac{1}{4 + 3x}$ <em>(Examen 25 janv. 2025, Ex. 2)</em>.</li>
+                <li>Calculer le développement limité à l'ordre $4$ en $x = 0$ de $g(x) = \dfrac{\ln(1+x)}{1+x}$ <em>(Série 3, Ex. 4.1)</em>.</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- 6. Corrigé détaillé -->
+          <div class="pedagogy-block">
+            <div class="exercise-header">
+              <div class="block-label"><span class="step-num-badge">6</span> Corrigé détaillé étape par étape</div>
+              <button type="button" class="btn btn-subtle" data-sol-target="sol3-1" aria-expanded="true" onclick="toggleSingleSolution('sol3-1', this)">
+                Masquer ce corrigé
+              </button>
+            </div>
+            <div class="solution-wrapper" id="sol3-1">
+              <ol class="step-list">
+                <li class="step-item">
+                  <div class="step-marker">Q1</div>
+                  <div class="step-body">
+                    <h4>DL à l'ordre $2$ en $0$ de $f(x) = \frac{1}{4 + 3x}$</h4>
+                    <p>On factorise par $4$ au dénominateur pour faire apparaître la forme usuelle $\frac{1}{1+u}$ avec $u = \frac{3x}{4} \to 0$ :</p>
+                    <div class="math-display">$$\frac{1}{4 + 3x} = \frac{1}{4} \cdot \frac{1}{1 + \frac{3x}{4}} = \frac{1}{4}\left(1 - \frac{3x}{4} + \left(\frac{3x}{4}\right)^2 + o(x^2)\right)$$</div>
+                    <p>En développant les puissances et le facteur $\frac{1}{4}$ :</p>
+                    <div class="math-display">$$\frac{1}{4 + 3x} = \frac{1}{4} - \frac{3}{16}x + \frac{9}{64}x^2 + o(x^2)$$</div>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <div class="step-marker">Q2.a</div>
+                  <div class="step-body">
+                    <h4>Écrire les deux facteurs de $g(x) = \ln(1+x) \cdot \frac{1}{1+x}$</h4>
+                    <p>Puisque $\ln(1+x)$ commence par un terme en $x^1$, il suffit de connaître $\frac{1}{1+x}$ à l'ordre $3$ pour obtenir un produit exact à l'ordre $4$ :</p>
+                    <div class="math-display">$$\ln(1+x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + o(x^4), \qquad \frac{1}{1+x} = 1 - x + x^2 - x^3 + o(x^3)$$</div>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <div class="step-marker">Q2.b</div>
+                  <div class="step-body">
+                    <h4>Multiplier et trier puissance par puissance jusqu'à $x^4$</h4>
+                    <p>On collecte chaque degré $x^k$ en ignorant tous les termes de degré $\ge 5$ :</p>
+                    <ul class="props-list">
+                      <li>Terme en $x^1$ : $1 \cdot x = x$</li>
+                      <li>Terme en $x^2$ : $\left(-1 - \frac{1}{2}\right)x^2 = -\frac{3}{2}x^2$</li>
+                      <li>Terme en $x^3$ : $\left(1 + \frac{1}{2} + \frac{1}{3}\right)x^3 = \frac{11}{6}x^3$</li>
+                      <li>Terme en $x^4$ : $\left(-1 - \frac{1}{2} - \frac{1}{3} - \frac{1}{4}\right)x^4 = -\frac{25}{12}x^4$</li>
+                    </ul>
+                    <div class="math-display">$$\frac{\ln(1+x)}{1+x} = x - \frac{3}{2}x^2 + \frac{11}{6}x^3 - \frac{25}{12}x^4 + o(x^4)$$</div>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- 7. Explication approfondie -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">7</span> Explication approfondie du corrigé</div>
+            <div class="status-card" data-status="ok">
+              <div class="deep-why-grid">
+                <div><span class="chip">Comprendre le pourquoi</span></div>
+                <p class="prose">
+                  <strong>Pourquoi ne jamais utiliser Taylor-Young quand une formule usuelle marche ?</strong> Calculer $g'(0), g''(0), g^{(3)}(0), g^{(4)}(0)$ à la main pour $\frac{\ln(1+x)}{1+x}$ prendrait 15 minutes et serait un nid à erreurs de calcul. En écrivant $g(x)$ comme un produit de deux briques du tableau usuel, le calcul se fait en deux minutes par simple regroupement de puissances !
+                </p>
+                <div class="trap-note">
+                  <strong>Piège classique à éviter :</strong> Ne jamais écrire $\frac{1}{4 + 3x} = 1 - (3+3x) + \dots$ ! La formule $\frac{1}{1+u}$ ne fonctionne que si le premier terme vaut exactement $1$ et que $u(0) = 0$. D'où la factorisation obligatoire par $4$ au tout début.
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SOUS-PARTIE 3.2 -->
+        <article class="subpart" id="sec3-2">
+          <div class="subpart-header">
+            <div>
+              <span class="kicker">1. Titre du chapitre et sous-partie</span>
+              <h3 class="subpart-title">Chapitre 3.2 — Applications des DL : limites, formes indéterminées et tangentes</h3>
+            </div>
+            <button type="button" class="mastery-toggle" data-sec="sec3-2" aria-pressed="false" onclick="toggleMastery('sec3-2')">
+              Marquer comme maîtrisé
+            </button>
+          </div>
+
+          <!-- 2. Définition -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">2</span> Définition claire et intuitive</div>
+            <div class="status-card">
+              <p class="prose">
+                <strong>L'image concrète :</strong> Face à une limite « $\frac{0}{0}$ » en $0$ comme $\frac{e^x - \cos(x) - x}{x^2}$, les termes principaux s'annulent et se cachent. Utiliser un DL revient à « déshabiller » chaque fonction en polynôme : les termes qui s'annulent disparaissent proprement, et le tout premier terme survivant donne immédiatement la limite (et même la position de la courbe par rapport à sa tangente).
+              </p>
+            </div>
+          </div>
+
+          <!-- 3 & 4 -->
+          <div class="two-col-asymmetric">
+            <div class="pedagogy-block">
+              <div class="block-label"><span class="step-num-badge">3</span> Propriétés essentielles</div>
+              <ul class="props-list">
+                <li><strong>Comment choisir l'ordre $n$ ?</strong> Si le dénominateur est $x^p$, développez le numérateur au moins jusqu'à l'ordre $p$. Si tout s'annule à l'ordre $p$, recommencez à l'ordre $p+1$ jusqu'à voir apparaître un terme non nul !</li>
+                <li><strong>Tangente et position relative :</strong> Si $f(x) = a_0 + a_1 x + a_k x^k + o(x^k)$ avec $a_k \ne 0$ ($k \ge 2$), alors la tangente en $0$ est $y = a_0 + a_1 x$, et la position de la courbe par rapport à la tangente est donnée par le signe de $a_k x^k$.</li>
+                <li><strong>DL en $x_0 \ne 0$ ou en $+\infty$ :</strong> On pose $h = x - x_0 \to 0$ (pour un DL en $x_0$) ou $t = \frac{1}{x} \to 0$ (pour un DL en $+\infty$, comme dans Série 3 Ex. 4.3).</li>
+              </ul>
+            </div>
+
+            <div class="pedagogy-block">
+              <div class="block-label"><span class="step-num-badge">4</span> Relations utiles et formules clés</div>
+              <div class="callout-formula">
+                <table class="formula-table">
+                  <thead>
+                    <tr>
+                      <th>Situation</th>
+                      <th>Méthode réflexe</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Limite $\lim_{x\to 0} \frac{N(x)}{x^p}$</td>
+                      <td>$DL_p(0)$ de $N(x)$ $\implies$ simplifier par $x^p$</td>
+                    </tr>
+                    <tr>
+                      <td>Puissance $(1+x)^{1/x}$ en $0$</td>
+                      <td>Écrire $\exp\!\left(\frac{\ln(1+x)}{x}\right)$ puis DL de $\frac{\ln(1+x)}{x}$</td>
+                    </tr>
+                    <tr>
+                      <td>$\lim_{x\to 0} \frac{o(x^p)}{x^p}$</td>
+                      <td>Toujours égal à $0$ par définition de $o(x^p)$</td>
+                    </tr>
+                    <tr>
+                      <td>Inflexion en $0$</td>
+                      <td>$k$ impair ($a_k x^k$ change de signe) $\implies$ la courbe traverse sa tangente</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Exercice d'application -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">5</span> Exercice d'application</div>
+            <div class="status-card" data-status="warn">
+              <div class="exercise-header">
+                <strong>Lever des formes indéterminées avec les DL</strong>
+                <span class="chip" data-status="warn">Source : Fiche TD Série 3 — Exercice 5 (Questions 1 et 2)</span>
+              </div>
+              <p class="prose">Calculer les limites suivantes à l'aide des développements limités :</p>
+              <ol class="props-list" style="margin-top: var(--space-xs);">
+                <li>$L_1 = \lim_{x \to 0} \dfrac{e^x - (\cos(x) + x)}{x^2}$</li>
+                <li>$L_2 = \lim_{x \to 0} \dfrac{(1+x)^{1/x} - e}{x}$</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- 6. Corrigé détaillé -->
+          <div class="pedagogy-block">
+            <div class="exercise-header">
+              <div class="block-label"><span class="step-num-badge">6</span> Corrigé détaillé étape par étape</div>
+              <button type="button" class="btn btn-subtle" data-sol-target="sol3-2" aria-expanded="true" onclick="toggleSingleSolution('sol3-2', this)">
+                Masquer ce corrigé
+              </button>
+            </div>
+            <div class="solution-wrapper" id="sol3-2">
+              <ol class="step-list">
+                <li class="step-item">
+                  <div class="step-marker">Q1</div>
+                  <div class="step-body">
+                    <h4>Calcul de $L_1 = \lim_{x \to 0} \frac{e^x - (\cos(x) + x)}{x^2}$</h4>
+                    <p>Le dénominateur est $x^2$, donc on développe $e^x$ et $\cos(x)$ à l'ordre $2$ en $0$ :</p>
+                    <div class="math-display">$$e^x = 1 + x + \frac{x^2}{2} + o(x^2), \qquad \cos(x) = 1 - \frac{x^2}{2} + o(x^2)$$</div>
+                    <p>Calculons le numérateur :</p>
+                    <div class="math-display">$$e^x - \cos(x) - x = \left(1 + x + \frac{x^2}{2}\right) - \left(1 - \frac{x^2}{2}\right) - x + o(x^2) = x^2 + o(x^2)$$</div>
+                    <p>Divisons par $x^2$ (pour $x \ne 0$) :</p>
+                    <div class="math-display">$$\frac{e^x - (\cos(x) + x)}{x^2} = \frac{x^2 + o(x^2)}{x^2} = 1 + \frac{o(x^2)}{x^2} \xrightarrow[x \to 0]{} 1 + 0 = 1$$</div>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <div class="step-marker">Q2.a</div>
+                  <div class="step-body">
+                    <h4>Développer $(1+x)^{1/x}$ à l'ordre $1$ en $0$</h4>
+                    <p>On passe à l'exponentielle : $(1+x)^{1/x} = \exp\!\left(\frac{\ln(1+x)}{x}\right)$. Comme on divisera finalement par $x$, il faut le DL du numérateur à l'ordre $1$, donc celui de $\ln(1+x)$ à l'ordre $2$ :</p>
+                    <div class="math-display">$$\frac{\ln(1+x)}{x} = \frac{x - \frac{x^2}{2} + o(x^2)}{x} = 1 - \frac{x}{2} + o(x)$$</div>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <div class="step-marker">Q2.b</div>
+                  <div class="step-body">
+                    <h4>Sortir le facteur $e^1$ pour utiliser le DL de $e^u$ en $0$</h4>
+                    <p>Attention : $1 - \frac{x}{2}$ ne tend pas vers $0$, il tend vers $1$. On utilise $e^{1 + u} = e \cdot e^u$ avec $u = -\frac{x}{2} + o(x) \to 0$ :</p>
+                    <div class="math-display">$$(1+x)^{1/x} = e \cdot \exp\!\left(-\frac{x}{2} + o(x)\right) = e\left(1 - \frac{x}{2} + o(x)\right) = e - \frac{e}{2}x + o(x)$$</div>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <div class="step-marker">Q2.c</div>
+                  <div class="step-body">
+                    <h4>Conclure sur $L_2$</h4>
+                    <div class="math-display">$$\frac{(1+x)^{1/x} - e}{x} = \frac{-\frac{e}{2}x + o(x)}{x} = -\frac{e}{2} + o(1) \xrightarrow[x \to 0]{} -\frac{e}{2}$$</div>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- 7. Explication approfondie -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">7</span> Explication approfondie du corrigé</div>
+            <div class="status-card" data-status="ok">
+              <div class="deep-why-grid">
+                <div><span class="chip">Comprendre le pourquoi</span></div>
+                <p class="prose">
+                  <strong>Pourquoi faut-il développer $\ln(1+x)$ à l'ordre $2$ dans Q2 alors que le dénominateur final n'est que $x^1$ ?</strong> Parce qu'à l'intérieur de l'exponentielle, on divise $\ln(1+x)$ par $x$ ! Cette division fait perdre un degré au polynôme : l'ordre $2$ devient un ordre $1$. Toujours anticiper les divisions par $x$ en montant d'un degré avant de diviser.
+                </p>
+                <div class="trap-note">
+                  <strong>Piège classique à éviter :</strong> Ne jamais écrire $\exp(1 - \frac{x}{2}) \approx 1 + (1 - \frac{x}{2})$. Le DL de $e^u$ n'est valable que si $u \to 0$ ! Ici $1 - \frac{x}{2} \to 1 \ne 0$, il est donc obligatoire de factoriser $e^1$ à l'extérieur.
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- CHAPITRE 4 : COURBES PARAMÉTRÉES PLANES                    -->
+      <!-- ========================================================= -->
+      <section class="chapter-block" id="chap4" aria-labelledby="chap4-heading">
+        <div class="chapter-banner">
+          <span class="kicker">Chapitre 4 · Géométrie en mouvement</span>
+          <h2 class="chapter-title" id="chap4-heading">Courbes paramétrées planes</h2>
+          <p class="prose">
+            Beaucoup de formes élégantes (cercles, boucles, nœuds, pointes) ne peuvent pas s'écrire $y = f(x)$ car une même abscisse $x$ peut avoir plusieurs hauteurs $y$. L'astuce consiste à piloter séparément l'abscisse $x(t)$ et l'ordonnée $y(t)$ grâce à un curseur $t$ appelé le <strong>paramètre</strong> (comme le temps qui s'écoule).
+          </p>
+        </div>
+
+        <!-- SOUS-PARTIE 4.1 -->
+        <article class="subpart" id="sec4-1">
+          <div class="subpart-header">
+            <div>
+              <span class="kicker">1. Titre du chapitre et sous-partie</span>
+              <h3 class="subpart-title">Chapitre 4.1 — Définition, domaine d'étude et réduction par symétrie</h3>
+            </div>
+            <button type="button" class="mastery-toggle" data-sec="sec4-1" aria-pressed="false" onclick="toggleMastery('sec4-1')">
+              Marquer comme maîtrisé
+            </button>
+          </div>
+
+          <!-- 2. Définition -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">2</span> Définition claire et intuitive</div>
+            <div class="status-card">
+              <p class="prose">
+                <strong>L'image concrète :</strong> Une courbe paramétrée est la trace laissée sur une feuille par la pointe d'un stylo dont la position à l'instant $t$ est donnée par ses deux coordonnées $M(t) = \big(x(t),\, y(t)\big)$. Avant de tracer quoi que ce soit, on cherche à réduire notre travail en repérant si la courbe se répète (périodicité) ou si elle se plie comme un miroir (symétries).
+              </p>
+            </div>
+          </div>
+
+          <!-- 3 & 4 -->
+          <div class="two-col-asymmetric">
+            <div class="pedagogy-block">
+              <div class="block-label"><span class="step-num-badge">3</span> Propriétés essentielles</div>
+              <ul class="props-list">
+                <li><strong>Domaine de définition $D$ :</strong> C'est l'intersection des domaines où $x(t)$ et $y(t)$ existent simultanément.</li>
+                <li><strong>Réduction par périodicité :</strong> Si $x(t+T) = x(t)$ et $y(t+T) = y(t)$ pour un même $T > 0$, la boucle est complète sur tout intervalle de longueur $T$ (par exemple $[-T/2,\, T/2]$).</li>
+                <li><strong>Tableau de variations conjointes :</strong> On étudie sur le même tableau les signes de $x'(t)$ et $y'(t)$ : $x(t)$ indique si le stylo va à droite ($\nearrow$) ou à gauche ($\swarrow$) ; $y(t)$ indique s'il monte ($\uparrow$) ou descend ($\downarrow$).</li>
+              </ul>
+            </div>
+
+            <div class="pedagogy-block">
+              <div class="block-label"><span class="step-num-badge">4</span> Relations utiles : dictionnaire des symétries</div>
+              <div class="callout-formula">
+                <table class="formula-table">
+                  <thead>
+                    <tr>
+                      <th>Quand on change $t \mapsto -t$</th>
+                      <th>Transformation géométrique</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>$x(-t) = x(t)$ et $y(-t) = -y(t)$</td>
+                      <td>Symétrie par rapport à l'axe $(Ox)$</td>
+                    </tr>
+                    <tr>
+                      <td>$x(-t) = -x(t)$ et $y(-t) = y(t)$</td>
+                      <td>Symétrie par rapport à l'axe $(Oy)$</td>
+                    </tr>
+                    <tr>
+                      <td>$x(-t) = -x(t)$ et $y(-t) = -y(t)$</td>
+                      <td>Symétrie centrale par rapport à l'origine $O$</td>
+                    </tr>
+                    <tr>
+                      <td>$x(-t) = y(t)$ et $y(-t) = x(t)$</td>
+                      <td>Symétrie par rapport à la première bissectrice $y = x$</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Lab 4.1 & 4.2 : Parametric Curve Tracer -->
+          <div class="lab-panel" aria-label="Traceur interactif de courbes paramétrées">
+            <div class="lab-header">
+              <div class="lab-title">Laboratoire visuel : suivre $M(t)$, sa symétrie $M(-t)$ et le vecteur vitesse</div>
+              <span class="chip" id="curve-regime-chip" data-status="ok">Point régulier</span>
+            </div>
+            <div class="lab-grid">
+              <div class="viz-box">
+                <svg id="curve-svg" class="viz-svg" viewBox="0 0 560 260" role="img" aria-label="Tracé dynamique d'une courbe paramétrée et de son vecteur vitesse"></svg>
+                <div class="prose" id="curve-caption" style="font-size: 0.9375rem; color: var(--on-surface-variant);"></div>
+              </div>
+              <div class="controls-stack">
+                <div class="field-group">
+                  <label for="curve-select">Choisir une courbe d'étude</label>
+                  <select id="curve-select" class="control-input" onchange="updateCurveLab()">
+                    <option value="nodal" selected>Courbe nodale : x(t) = t² - 1, y(t) = t(t² - 1)</option>
+                    <option value="cusp">Point de rebroussement : x(t) = t², y(t) = -3t² + t³</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="curve-t">Paramètre $t$ : <span class="mono" id="curve-t-val">0.80</span></label>
+                  <input type="range" id="curve-t" class="control-range" min="-1.5" max="1.5" step="0.05" value="0.80" oninput="updateCurveLab()">
+                </div>
+                <div class="readout-card">
+                  <div><strong>Position $M(t)$ :</strong> <span class="mono" id="curve-pos"></span></div>
+                  <div><strong>Vitesse $\vec{V}(t) = (x'(t), y'(t))$ :</strong> <span class="mono" id="curve-vel"></span></div>
+                  <div><strong>Miroir $M(-t)$ (en orange) :</strong> <span class="mono" id="curve-mirror"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Exercice d'application -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">5</span> Exercice d'application</div>
+            <div class="status-card" data-status="warn">
+              <div class="exercise-header">
+                <strong>Réduction du domaine, variations et point double d'une courbe nodale</strong>
+                <span class="chip" data-status="warn">Exercice classique du programme d'Analyse S1</span>
+              </div>
+              <p class="prose">On considère la courbe paramétrée $\mathcal{C}$ définie pour tout $t \in \mathbb{R}$ par :</p>
+              <div class="math-display">$$\begin{cases} x(t) = t^2 - 1 \\ y(t) = t(t^2 - 1) = t^3 - t \end{cases}$$</div>
+              <ol class="props-list">
+                <li>Utiliser les symétries pour réduire le domaine d'étude à $[0, +\infty[$.</li>
+                <li>Dresser le tableau de variations conjointes de $x$ et $y$ sur $[0, +\infty[$.</li>
+                <li>Trouver les points où la tangente est horizontale ou verticale, ainsi que le point double en $O(0,0)$.</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- 6. Corrigé détaillé -->
+          <div class="pedagogy-block">
+            <div class="exercise-header">
+              <div class="block-label"><span class="step-num-badge">6</span> Corrigé détaillé étape par étape</div>
+              <button type="button" class="btn btn-subtle" data-sol-target="sol4-1" aria-expanded="true" onclick="toggleSingleSolution('sol4-1', this)">
+                Masquer ce corrigé
+              </button>
+            </div>
+            <div class="solution-wrapper" id="sol4-1">
+              <ol class="step-list">
+                <li class="step-item">
+                  <div class="step-marker">Q1</div>
+                  <div class="step-body">
+                    <h4>Symétrie et réduction à $[0, +\infty[$</h4>
+                    <p>Le domaine est $\mathbb{R}$. Remplaçons $t$ par $-t$ :</p>
+                    <div class="math-display">$$x(-t) = (-t)^2 - 1 = x(t), \qquad y(-t) = (-t)\big((-t)^2 - 1\big) = -y(t)$$</div>
+                    <p>Ainsi $M(-t)$ est le symétrique de $M(t)$ par rapport à l'axe $(Ox)$. On peut donc étudier la courbe uniquement sur $[0, +\infty[$, puis compléter par symétrie orthogonale d'axe $(Ox)$.</p>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <div class="step-marker">Q2</div>
+                  <div class="step-body">
+                    <h4>Dérivées et variations conjointes sur $[0, +\infty[$</h4>
+                    <p>Calculons les dérivées :</p>
+                    <div class="math-display">$$x'(t) = 2t, \qquad y'(t) = 3t^2 - 1$$</div>
+                    <p>Sur $[0, +\infty[$ : $x'(t) \ge 0$ (s'annule uniquement en $t=0$), donc $x$ croît de $-1$ à $+\infty$. Pour $y'$, $3t^2 - 1 = 0 \iff t = \frac{1}{\sqrt{3}}$ : $y$ décroît sur $[0, \frac{1}{\sqrt{3}}]$ de $0$ à $-\frac{2}{3\sqrt{3}}$, puis croît sur $[\frac{1}{\sqrt{3}}, +\infty[$ vers $+\infty$.</p>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <div class="step-marker">Q3</div>
+                  <div class="step-body">
+                    <h4>Tangentes remarquables et point double</h4>
+                    <p>En $t = 0$ : $x'(0) = 0$ et $y'(0) = -1 \ne 0$. La vitesse est purement verticale : la courbe passe en $(-1, 0)$ avec une <strong>tangente verticale</strong>.</p>
+                    <p>En $t = \frac{1}{\sqrt{3}}$ : $x'\!\left(\frac{1}{\sqrt{3}}\right) = \frac{2}{\sqrt{3}} \ne 0$ et $y'\!\left(\frac{1}{\sqrt{3}}\right) = 0$. La courbe admet une <strong>tangente horizontale</strong> au point le plus bas de la boucle.</p>
+                    <p>Enfin, quand $t = 1$ (et par symétrie $t = -1$), on a $M(1) = (0, 0)$ et $M(-1) = (0, 0)$ : la courbe repasse deux fois par l'origine $O(0,0)$ (c'est le nœud visible dans le simulateur ci-dessus).</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- 7. Explication approfondie -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">7</span> Explication approfondie du corrigé</div>
+            <div class="status-card" data-status="ok">
+              <div class="deep-why-grid">
+                <div><span class="chip">Comprendre le pourquoi</span></div>
+                <p class="prose">
+                  <strong>Comment retenir l'axe de symétrie sans se tromper ?</strong> Retenez cette astuce visuelle : la coordonnée qui ne bouge pas donne l'axe ! Quand $x(-t) = x(t)$ et $y(-t) = -y(t)$, l'abscisse reste la même et seule la hauteur change de signe : le point bascule au-dessus / en dessous de l'axe horizontal $(Ox)$.
+                </p>
+                <div class="trap-note">
+                  <strong>Piège classique à éviter :</strong> Quand $x'(0) = 0$, la dérivée $x'$ est nulle mais cela ne veut pas dire que le point est stationnaire ! Il faut vérifier $y'(0)$ : comme $y'(0) = -1 \ne 0$, le vecteur vitesse $(0, -1)$ n'est pas nul, le point est donc bien régulier avec une tangente verticale.
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SOUS-PARTIE 4.2 -->
+        <article class="subpart" id="sec4-2">
+          <div class="subpart-header">
+            <div>
+              <span class="kicker">1. Titre du chapitre et sous-partie</span>
+              <h3 class="subpart-title">Chapitre 4.2 — Étude locale : tangentes, points stationnaires et branches infinies</h3>
+            </div>
+            <button type="button" class="mastery-toggle" data-sec="sec4-2" aria-pressed="false" onclick="toggleMastery('sec4-2')">
+              Marquer comme maîtrisé
+            </button>
+          </div>
+
+          <!-- 2. Définition -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">2</span> Définition claire et intuitive</div>
+            <div class="status-card">
+              <p class="prose">
+                <strong>L'image concrète :</strong> Le vecteur $\vec{V}(t) = \big(x'(t),\, y'(t)\big)$ est le vecteur vitesse de votre stylo. Tant que le stylo ne s'arrête pas ($\vec{V}(t_0) \ne \vec{0}$), le point est dit <strong>régulier</strong> et la tangente suit simplement la direction de $\vec{V}(t_0)$. En revanche, si le stylo freine jusqu'à l'arrêt complet ($\vec{V}(t_0) = \vec{0}$), le point est dit <strong>stationnaire</strong> (ou singulier) : le stylo peut alors faire demi-tour brutalement (point de rebroussement) ou continuer en traversant sa tangente (inflexion).
+              </p>
+            </div>
+          </div>
+
+          <!-- 3 & 4 -->
+          <div class="two-col-asymmetric">
+            <div class="pedagogy-block">
+              <div class="block-label"><span class="step-num-badge">3</span> Propriétés essentielles</div>
+              <ul class="props-list">
+                <li><strong>Classer un point stationnaire $M(t_0)$ :</strong> On fait un DL de $M(t_0 + h) - M(t_0)$ (ou on calcule les dérivées successives) jusqu'à trouver deux vecteurs non colinéaires $\vec{v}_p$ (premier non nul, d'ordre $p \ge 2$) et $\vec{v}_q$ (premier non colinéaire à $\vec{v}_p$, d'ordre $q > p$) :
+                  $$M(t_0 + h) - M(t_0) = h^p \vec{v}_p + h^q \vec{v}_q + o(h^q)$$
+                </li>
+                <li><strong>Direction de la tangente :</strong> Même en un point stationnaire, la tangente est toujours dirigée par le premier vecteur non nul $\vec{v}_p$.</li>
+                <li><strong>Les 4 allures selon la parité de $(p, q)$ :</strong>
+                  $p$ impair, $q$ pair $\implies$ point ordinaire ;
+                  $p$ impair, $q$ impair $\implies$ inflexion ;
+                  $p$ pair, $q$ impair $\implies$ <strong>rebroussement de 1re espèce</strong> (deux branches de part et d'autre de la tangente) ;
+                  $p$ pair, $q$ pair $\implies$ rebroussement de 2e espèce (deux branches du même côté).
+                </li>
+              </ul>
+            </div>
+
+            <div class="pedagogy-block">
+              <div class="block-label"><span class="step-num-badge">4</span> Relations utiles : branches infinies quand $t \to t_0$ ou $\pm\infty$</div>
+              <div class="callout-formula">
+                <table class="formula-table">
+                  <thead>
+                    <tr>
+                      <th>Comportement de $(x(t), y(t))$</th>
+                      <th>Nature de la branche</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>$x(t) \to a$ (fini) et $y(t) \to \pm\infty$</td>
+                      <td>Asymptote verticale $x = a$</td>
+                    </tr>
+                    <tr>
+                      <td>$x(t) \to \pm\infty$ et $y(t) \to b$ (fini)</td>
+                      <td>Asymptote horizontale $y = b$</td>
+                    </tr>
+                    <tr>
+                      <td>$x(t) \to \infty$, $y(t) \to \infty$ et $\frac{y(t)}{x(t)} \to \pm\infty$</td>
+                      <td>Branche parabolique de direction $(Oy)$</td>
+                    </tr>
+                    <tr>
+                      <td>$\frac{y(t)}{x(t)} \to a \in \mathbb{R}^*$ et $y(t) - a x(t) \to b$</td>
+                      <td>Asymptote oblique $y = ax + b$</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Exercice d'application -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">5</span> Exercice d'application</div>
+            <div class="status-card" data-status="warn">
+              <div class="exercise-header">
+                <strong>Étude d'un point stationnaire et d'une branche infinie</strong>
+                <span class="chip" data-status="warn">Exercice classique du programme d'Analyse S1</span>
+              </div>
+              <p class="prose">On considère la courbe $\Gamma$ définie sur $\mathbb{R}$ par (deuxième courbe du simulateur ci-dessus) :</p>
+              <div class="math-display">$$\begin{cases} x(t) = t^2 \\ y(t) = -3t^2 + t^3 \end{cases}$$</div>
+              <ol class="props-list">
+                <li>Montrer que $t = 0$ est un point stationnaire et déterminer sa nature (tangente et espèce de rebroussement).</li>
+                <li>Étudier la branche infinie lorsque $t \to \pm\infty$.</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- 6. Corrigé détaillé -->
+          <div class="pedagogy-block">
+            <div class="exercise-header">
+              <div class="block-label"><span class="step-num-badge">6</span> Corrigé détaillé étape par étape</div>
+              <button type="button" class="btn btn-subtle" data-sol-target="sol4-2" aria-expanded="true" onclick="toggleSingleSolution('sol4-2', this)">
+                Masquer ce corrigé
+              </button>
+            </div>
+            <div class="solution-wrapper" id="sol4-2">
+              <ol class="step-list">
+                <li class="step-item">
+                  <div class="step-marker">Q1.a</div>
+                  <div class="step-body">
+                    <h4>Vérifier que $t = 0$ est stationnaire</h4>
+                    <p>Calculons le vecteur vitesse $\vec{V}(t) = (x'(t), y'(t)) = (2t,\, -6t + 3t^2)$. En $t = 0$, on a bien $\vec{V}(0) = (0, 0)$ : le point $M(0) = (0, 0)$ est donc <strong>stationnaire</strong>.</p>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <div class="step-marker">Q1.b</div>
+                  <div class="step-body">
+                    <h4>Décomposer $M(0 + h) - M(0)$ par puissances de $h$</h4>
+                    <p>Ici $x$ et $y$ sont déjà des polynômes ! On lit directement les vecteurs pour $h \to 0$ :</p>
+                    <div class="math-display">$$M(h) - M(0) = \begin{pmatrix} h^2 \\ -3h^2 + h^3 \end{pmatrix} = h^2 \begin{pmatrix} 1 \\ -3 \end{pmatrix} + h^3 \begin{pmatrix} 0 \\ 1 \end{pmatrix}$$</div>
+                    <p>Le premier vecteur non nul apparaît à l'ordre $p = 2$ : $\vec{v}_2 = (1, -3)$. Le vecteur suivant à l'ordre $q = 3$, $\vec{v}_3 = (0, 1)$, n'est pas colinéaire à $\vec{v}_2$ (leur déterminant vaut $1 \cdot 1 - (-3) \cdot 0 = 1 \ne 0$).</p>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <div class="step-marker">Q1.c</div>
+                  <div class="step-body">
+                    <h4>Conclure sur la tangente et la nature du point</h4>
+                    <p>La tangente en $(0,0)$ est dirigée par $\vec{v}_2 = (1, -3)$ : son équation est donc $y = -3x$. Comme $p = 2$ est <strong>pair</strong> et $q = 3$ est <strong>impair</strong>, $M(0)$ est un <strong>point de rebroussement de première espèce</strong>.</p>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <div class="step-marker">Q2</div>
+                  <div class="step-body">
+                    <h4>Branche infinie quand $t \to \pm\infty$</h4>
+                    <p>Quand $t \to \pm\infty$, $x(t) = t^2 \to +\infty$ et $y(t) = t^3(1 - 3/t) \to \pm\infty$. Calculons le rapport :</p>
+                    <div class="math-display">$$\frac{y(t)}{x(t)} = \frac{-3t^2 + t^3}{t^2} = -3 + t \xrightarrow[t \to \pm\infty]{} \pm\infty$$</div>
+                    <p>La courbe présente donc une <strong>branche parabolique de direction $(Oy)$</strong> lorsque $t \to +\infty$ (vers $y \to +\infty$) et lorsque $t \to -\infty$ (vers $y \to -\infty$).</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- 7. Explication approfondie -->
+          <div class="pedagogy-block">
+            <div class="block-label"><span class="step-num-badge">7</span> Explication approfondie du corrigé</div>
+            <div class="status-card" data-status="ok">
+              <div class="deep-why-grid">
+                <div><span class="chip">Comprendre le pourquoi</span></div>
+                <p class="prose">
+                  <strong>Pourquoi $p$ pair et $q$ impair crée-t-il un rebroussement de 1re espèce ?</strong> Imaginez les coordonnées dans le repère $(\vec{v}_2, \vec{v}_3)$ ! La distance parcourue le long de la tangente est proportionnelle à $h^2$, qui est toujours positive pour $h < 0$ et pour $h > 0$ : la courbe repart donc dans le même sens le long de la tangente (demi-tour en $h = 0$). Pendant ce temps, l'écart perpendiculaire à la tangente est proportionnel à $h^3$, qui change de signe : la branche d'arrivée ($h < 0$) et la branche de départ ($h > 0$) se trouvent donc de part et d'autre de la tangente !
+                </p>
+                <div class="trap-note">
+                  <strong>Piège classique à éviter :</strong> Si $\vec{v}_3$ avait été colinéaire à $\vec{v}_2$ (par exemple $\vec{v}_3 = (2, -6)$), il ne faut surtout pas utiliser $q = 3$ ! Il faut continuer le développement limité jusqu'au premier vecteur $\vec{v}_q$ véritablement indépendant de $\vec{v}_p$.
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="guide-footer">
+        <div>
+          <strong>Sources du module Analyse 1 (Filière Physique, S1 — Faculté des Sciences d'Agadir, Université Ibn Zohr) :</strong>
+          Cours « Chapitre I : Suites numériques » (Pr. Ezzaki Hassan, 30 septembre 2024), cours des chapitres 2, 3 et 4 (« Fonctions numériques d'une variable réelle », « Développements limités et applications », « Courbes paramétrées planes »), fiches de Travaux Dirigés (Séries 1, 2 et 3), ainsi que le sujet et le corrigé officiel de l'examen d'Analyse du 25 janvier 2025.
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================
+    // STATE PERSISTENCE (notebookAppApi) & UI CONTROLS
+    // =========================================================
+    var guideState = {
+      mastered: {},
+      hideAllSolutions: false
+    };
+
+    function updateProgressUI() {
+      var keys = Object.keys(guideState.mastered).filter(function(k) { return guideState.mastered[k]; });
+      var total = 8;
+      var count = keys.length;
+      var textEl = document.getElementById('progress-text');
+      var fillEl = document.getElementById('progress-fill');
+      if (textEl) textEl.textContent = count + ` / ` + total + ` maîtrisés`;
+      if (fillEl) fillEl.style.width = Math.round((count / total) * 100) + `%`;
+
+      var toggles = document.querySelectorAll('.mastery-toggle');
+      for (var i = 0; i < toggles.length; i++) {
+        var btn = toggles[i];
+        var sec = btn.getAttribute('data-sec');
+        var isDone = Boolean(guideState.mastered[sec]);
+        btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+        btn.textContent = isDone ? `Maîtrisé` : `Marquer comme maîtrisé`;
+      }
+    }
+
+    async function saveGuideState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(guideState);
+        }
+      } catch (err) {
+        // Ignore persistence error in standalone mode
+      }
+    }
+
+    function toggleMastery(secId) {
+      guideState.mastered[secId] = !guideState.mastered[secId];
+      updateProgressUI();
+      saveGuideState();
+    }
+
+    function resetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Cliquer encore pour confirmer`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Réinitialiser ma progression`;
+      guideState.mastered = {};
+      updateProgressUI();
+      saveGuideState();
+    }
+
+    function applyAllSolutionsState() {
+      var wrappers = document.querySelectorAll('.solution-wrapper');
+      var globalBtn = document.getElementById('toggle-all-solutions-btn');
+      for (var i = 0; i < wrappers.length; i++) {
+        var w = wrappers[i];
+        if (guideState.hideAllSolutions) {
+          w.classList.add('is-hidden');
+        } else {
+          w.classList.remove('is-hidden');
+        }
+        var btn = document.querySelector('[data-sol-target="' + w.id + '"]');
+        if (btn) {
+          btn.setAttribute('aria-expanded', guideState.hideAllSolutions ? 'false' : 'true');
+          btn.textContent = guideState.hideAllSolutions ? `Afficher ce corrigé` : `Masquer ce corrigé`;
+        }
+      }
+      if (globalBtn) {
+        globalBtn.textContent = guideState.hideAllSolutions ? `Afficher tous les corrigés` : `Masquer tous les corrigés`;
+      }
+    }
+
+    function toggleAllSolutions() {
+      guideState.hideAllSolutions = !guideState.hideAllSolutions;
+      applyAllSolutionsState();
+      saveGuideState();
+    }
+
+    function toggleSingleSolution(targetId, btn) {
+      var el = document.getElementById(targetId);
+      if (!el) return;
+      var willHide = !el.classList.contains('is-hidden');
+      if (willHide) {
+        el.classList.add('is-hidden');
+      } else {
+        el.classList.remove('is-hidden');
+      }
+      if (btn) {
+        btn.setAttribute('aria-expanded', willHide ? 'false' : 'true');
+        btn.textContent = willHide ? `Afficher ce corrigé` : `Masquer ce corrigé`;
+      }
+    }
+
+    // =========================================================
+    // SVG HELPER UTILITIES
+    // =========================================================
+    function svgEl(tag, attrs) {
+      var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (var k in attrs) {
+        if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+          el.setAttribute(k, String(attrs[k]));
+        }
+      }
+      return el;
+    }
+
+    function clearSvg(svg) {
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+    }
+
+    // =========================================================
+    // LAB 1.1 : SEQUENCE EXPLORER
+    // =========================================================
+    function computeSequenceData(kind, nMax) {
+      var pts = [];
+      var u = 1;
+      for (var n = 0; n <= nMax; n++) {
+        if (kind === 'inv') {
+          if (n === 0) continue;
+          pts.push({ n: n, v: 1 / n });
+        } else if (kind === 'td1ex2') {
+          pts.push({ n: n, v: (2 + Math.cos(n)) / (3 + Math.sin(n)) });
+        } else if (kind === 'alt') {
+          pts.push({ n: n, v: Math.pow(-1, n) });
+        } else if (kind === 'geom_grow') {
+          pts.push({ n: n, v: Math.pow(1.2, n) });
+        } else if (kind === 'fib_ratio') {
+          if (n === 0) u = 1;
+          else u = Math.sqrt(2 + u);
+          pts.push({ n: n, v: u });
+        }
+      }
+      return pts;
+    }
+
+    function updateSeqExplorer() {
+      var selectEl = document.getElementById('seq-select');
+      var sliderEl = document.getElementById('seq-nmax');
+      var nMaxValEl = document.getElementById('seq-nmax-val');
+      var svg = document.getElementById('seq-svg');
+      var badge = document.getElementById('seq-badge');
+      var boundsEl = document.getElementById('seq-bounds');
+      var termsEl = document.getElementById('seq-terms');
+      var capEl = document.getElementById('seq-caption');
+      if (!selectEl || !sliderEl || !svg) return;
+
+      var kind = selectEl.value;
+      var nMax = parseInt(sliderEl.value, 10) || 16;
+      if (nMaxValEl) nMaxValEl.textContent = String(nMax);
+
+      var pts = computeSequenceData(kind, nMax);
+      var meta = {
+        inv: { minY: 0, maxY: 1.2, low: 0, high: 1, bText: `[0 ; 1]`, status: 'ok', badge: `Décroissante et bornée`, cap: `Chaque terme se rapproche de 0 par le dessus : 0 est un minorant et 1 est un majorant.` },
+        td1ex2: { minY: 0, maxY: 1.8, low: 0.25, high: 1.5, bText: `[0,25 ; 1,50]`, status: 'info', badge: `Bornée, non monotone`, cap: `Tous les points restent coincés dans la bande verte [1/4 ; 3/2] malgré les oscillations de cos(n) et sin(n).` },
+        alt: { minY: -1.4, maxY: 1.4, low: -1, high: 1, bText: `[-1 ; 1]`, status: 'warn', badge: `Bornée mais divergente`, cap: `Contre-exemple clé (Remarque 2) : la suite est bien bornée entre -1 et 1 mais saute sans jamais converger.` },
+        geom_grow: { minY: 0, maxY: Math.max(5, Math.pow(1.2, nMax) * 1.1), low: 1, high: null, bText: `[1 ; +∞[ (non majorée)`, status: 'alert', badge: `Croissante non majorée`, cap: `Avec a = 1,2 > 1, les termes dépassent n'importe quel plafond et partent vers +∞.` },
+        fib_ratio: { minY: 0.5, maxY: 2.3, low: 1, high: 2, bText: `[1 ; 2[`, status: 'ok', badge: `Croissante et bornée`, cap: `Suite de l'Examen (25 janv. 2025) : elle monte de 1 vers son plafond 2 sans jamais l'atteindre.` }
+      }[kind];
+
+      if (badge) {
+        badge.setAttribute('data-status', meta.status);
+        badge.textContent = meta.badge;
+      }
+      if (boundsEl) boundsEl.textContent = meta.bText;
+      if (capEl) capEl.textContent = meta.cap;
+      if (termsEl) {
+        var preview = pts.slice(0, 5).map(function(p) { return `u` + p.n + `=` + p.v.toFixed(2); }).join(` · `);
+        termsEl.textContent = preview;
+      }
+
+      clearSvg(svg);
+      var W = 560, H = 260, padL = 48, padR = 20, padT = 20, padB = 34;
+      var plotW = W - padL - padR;
+      var plotH = H - padT - padB;
+      var yMin = meta.minY, yMax = meta.maxY;
+
+      function mapX(n) { return padL + (n / Math.max(1, nMax)) * plotW; }
+      function mapY(v) { return padT + plotH - ((v - yMin) / (yMax - yMin)) * plotH; }
+
+      // Gridlines
+      for (var g = 0; g <= 4; g++) {
+        var gv = yMin + (g / 4) * (yMax - yMin);
+        var gy = mapY(gv);
+        svg.appendChild(svgEl('line', { x1: padL, y1: gy, x2: W - padR, y2: gy, stroke: 'var(--outline-variant)', 'stroke-width': 1 }));
+        var lbl = svgEl('text', { x: padL - 8, y: gy + 4, 'text-anchor': 'end', fill: 'var(--on-surface-variant)', 'font-size': 11, 'font-family': 'IBM Plex Mono, monospace' });
+        lbl.textContent = gv.toFixed(1);
+        svg.appendChild(lbl);
+      }
+
+      // Bounded target band (Vitals Treatment 5)
+      if (meta.low !== null && meta.high !== null) {
+        var topY = mapY(meta.high);
+        var botY = mapY(meta.low);
+        svg.appendChild(svgEl('rect', {
+          x: padL, y: topY, width: plotW, height: Math.max(2, botY - topY),
+          fill: 'var(--tertiary)', 'fill-opacity': '0.12'
+        }));
+        svg.appendChild(svgEl('line', { x1: padL, y1: topY, x2: W - padR, y2: topY, stroke: 'var(--tertiary)', 'stroke-dasharray': '5 4', 'stroke-width': 1.5 }));
+        svg.appendChild(svgEl('line', { x1: padL, y1: botY, x2: W - padR, y2: botY, stroke: 'var(--tertiary)', 'stroke-dasharray': '5 4', 'stroke-width': 1.5 }));
+      }
+
+      // Baseline
+      svg.appendChild(svgEl('line', { x1: padL, y1: padT + plotH, x2: W - padR, y2: padT + plotH, stroke: 'var(--outline)', 'stroke-width': 1.5 }));
+
+      // Points & stems
+      for (var i = 0; i < pts.length; i++) {
+        var px = mapX(pts[i].n);
+        var py = mapY(pts[i].v);
+        svg.appendChild(svgEl('line', { x1: px, y1: padT + plotH, x2: px, y2: py, stroke: 'var(--data-context)', 'stroke-width': 1.2 }));
+        svg.appendChild(svgEl('circle', { cx: px, cy: py, r: 4.5, fill: 'var(--data-1)' }));
+      }
+
+      var xLbl = svgEl('text', { x: W - padR, y: H - 8, 'text-anchor': 'end', fill: 'var(--on-surface-variant)', 'font-size': 11, 'font-family': 'Figtree, sans-serif', 'font-weight': 600 });
+      xLbl.textContent = `Rang n (0 → ` + nMax + `)`;
+      svg.appendChild(xLbl);
+    }
+
+    // =========================================================
+    // LAB 1.2 : EPSILON-N TUBE
+    // =========================================================
+    function updateEpsLab() {
+      var selectEl = document.getElementById('eps-seq-select');
+      var sliderEl = document.getElementById('eps-slider');
+      var valEl = document.getElementById('eps-val');
+      var rankEl = document.getElementById('eps-rank');
+      var rankRepEl = document.getElementById('eps-rank-repeat');
+      var capEl = document.getElementById('eps-caption');
+      var svg = document.getElementById('eps-svg');
+      if (!selectEl || !sliderEl || !svg) return;
+
+      var kind = selectEl.value;
+      var eps = parseFloat(sliderEl.value) || 0.2;
+      if (valEl) valEl.textContent = eps.toFixed(2);
+
+      var maxN = 28;
+      var pts = [];
+      var ell = 0;
+      var yMin = -0.8, yMax = 1.2;
+      var u = 1;
+
+      if (kind === 'exam') {
+        ell = 2; yMin = 0.8; yMax = 2.5;
+        for (var n = 0; n <= maxN; n++) {
+          if (n === 0) u = 1;
+          else u = Math.sqrt(2 + u);
+          pts.push({ n: n, v: u });
+        }
+      } else if (kind === 'inv') {
+        ell = 0; yMin = -0.35; yMax = 1.15;
+        for (var n2 = 1; n2 <= maxN; n2++) {
+          pts.push({ n: n2, v: 1 / n2 });
+        }
+      } else {
+        ell = 0; yMin = -1.1; yMax = 1.1;
+        for (var n3 = 1; n3 <= maxN; n3++) {
+          pts.push({ n: n3, v: Math.pow(-1, n3) / n3 });
+        }
+      }
+
+      // Find exact rank N from which all remaining points stay strictly within eps
+      var foundN = maxN;
+      for (var i = 0; i < pts.length; i++) {
+        var okFromHere = true;
+        for (var j = i; j < pts.length; j++) {
+          if (Math.abs(pts[j].v - ell) >= eps) {
+            okFromHere = false;
+            break;
+          }
+        }
+        if (okFromHere) {
+          foundN = pts[i].n;
+          break;
+        }
+      }
+
+      if (rankEl) rankEl.textContent = `N = ` + foundN;
+      if (rankRepEl) rankRepEl.textContent = String(foundN);
+      if (capEl) capEl.textContent = `Couloir cible : [` + (ell - eps).toFixed(2) + ` ; ` + (ell + eps).toFixed(2) + `]. Plus vous diminuez ε, plus N se déplace vers la droite.`;
+
+      clearSvg(svg);
+      var W = 560, H = 260, padL = 48, padR = 20, padT = 20, padB = 34;
+      var plotW = W - padL - padR;
+      var plotH = H - padT - padB;
+      function mapX(n) { return padL + (n / maxN) * plotW; }
+      function mapY(v) { return padT + plotH - ((v - yMin) / (yMax - yMin)) * plotH; }
+
+      // Grid
+      for (var g = 0; g <= 4; g++) {
+        var gv = yMin + (g / 4) * (yMax - yMin);
+        var gy = mapY(gv);
+        svg.appendChild(svgEl('line', { x1: padL, y1: gy, x2: W - padR, y2: gy, stroke: 'var(--outline-variant)', 'stroke-width': 1 }));
+        var lbl = svgEl('text', { x: padL - 8, y: gy + 4, 'text-anchor': 'end', fill: 'var(--on-surface-variant)', 'font-size': 11, 'font-family': 'IBM Plex Mono, monospace' });
+        lbl.textContent = gv.toFixed(1);
+        svg.appendChild(lbl);
+      }
+
+      // Target band [ell - eps, ell + eps]
+      var topY = mapY(Math.min(yMax, ell + eps));
+      var botY = mapY(Math.max(yMin, ell - eps));
+      svg.appendChild(svgEl('rect', {
+        x: padL, y: topY, width: plotW, height: Math.max(2, botY - topY),
+        fill: 'var(--tertiary)', 'fill-opacity': '0.14'
+      }));
+      // Limit line
+      var limY = mapY(ell);
+      svg.appendChild(svgEl('line', { x1: padL, y1: limY, x2: W - padR, y2: limY, stroke: 'var(--primary)', 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }));
+
+      // Rank N vertical threshold
+      var nx = mapX(foundN);
+      svg.appendChild(svgEl('line', { x1: nx, y1: padT, x2: nx, y2: padT + plotH, stroke: 'var(--data-3)', 'stroke-width': 1.8, 'stroke-dasharray': '4 3' }));
+      var nTag = svgEl('text', { x: nx + 5, y: padT + 14, fill: 'var(--on-surface)', 'font-size': 11, 'font-family': 'Figtree, sans-serif', 'font-weight': 700 });
+      nTag.textContent = `Rang N = ` + foundN;
+      svg.appendChild(nTag);
+
+      // Points
+      for (var p = 0; p < pts.length; p++) {
+        var px = mapX(pts[p].n);
+        var py = mapY(pts[p].v);
+        var inZone = pts[p].n >= foundN;
+        svg.appendChild(svgEl('circle', {
+          cx: px, cy: py, r: inZone ? 4.5 : 4,
+          fill: inZone ? 'var(--data-2)' : 'var(--data-3)'
+        }));
+      }
+
+      var baseLbl = svgEl('text', { x: W - padR, y: H - 8, 'text-anchor': 'end', fill: 'var(--on-surface-variant)', 'font-size': 11, 'font-family': 'Figtree, sans-serif', 'font-weight': 600 });
+      baseLbl.textContent = `Vert = dans le couloir pour tout n ≥ N`;
+      svg.appendChild(baseLbl);
+    }
+
+    // =========================================================
+    // LAB 2.1 : TVI VISUALIZER
+    // =========================================================
+    function evalTviFn(mode, x) {
+      if (mode === 'mono') return 0.4 * x * x * x + 0.5 * x;
+      if (mode === 'nonmono') return x * x * x - 2 * x;
+      // jump discontinuity at x = 0
+      return x < 0 ? 0.5 * x - 0.8 : 0.5 * x + 1.2;
+    }
+
+    function updateTviLab() {
+      var modeEl = document.getElementById('tvi-mode');
+      var kSlider = document.getElementById('tvi-k');
+      var kValEl = document.getElementById('tvi-k-val');
+      var solsEl = document.getElementById('tvi-sols');
+      var chipEl = document.getElementById('tvi-chip');
+      var capEl = document.getElementById('tvi-caption');
+      var svg = document.getElementById('tvi-svg');
+      if (!modeEl || !kSlider || !svg) return;
+
+      var mode = modeEl.value;
+      var k = parseFloat(kSlider.value);
+      if (kValEl) kValEl.textContent = k.toFixed(2);
+
+      var xMin = -1.5, xMax = 2.0, yMin = -3.0, yMax = 4.5;
+      var roots = [];
+      var prevX = xMin, prevY = evalTviFn(mode, prevX);
+      var steps = 280;
+      for (var i = 1; i <= steps; i++) {
+        var cx = xMin + (i / steps) * (xMax - xMin);
+        var cy = evalTviFn(mode, cx);
+        var crossedJump = (mode === 'jump' && prevX < 0 && cx >= 0);
+        if (!crossedJump && ((prevY - k) * (cy - k) <= 0)) {
+          var t = (cy === prevY) ? 0.5 : (k - prevY) / (cy - prevY);
+          roots.push(prevX + t * (cx - prevX));
+        }
+        prevX = cx; prevY = cy;
+      }
+
+      if (roots.length > 0) {
+        if (chipEl) { chipEl.setAttribute('data-status', 'ok'); chipEl.textContent = roots.length + (roots.length > 1 ? ` solutions` : ` solution unique`); }
+        if (solsEl) solsEl.textContent = roots.map(function(r) { return `c ≈ ` + r.toFixed(2); }).join(` · `);
+      } else {
+        if (chipEl) { chipEl.setAttribute('data-status', 'alert'); chipEl.textContent = `Aucune solution !`; }
+        if (solsEl) solsEl.textContent = `Aucune intersection`;
+      }
+
+      if (capEl) {
+        if (mode === 'jump') capEl.textContent = `En x = 0, la fonction saute de -0,8 à +1,2 : si k est dans ce trou, f(c) = k n'a aucune solution !`;
+        else if (mode === 'mono') capEl.textContent = `Continue et strictement croissante : il existe exactement une unique solution c pour chaque k entre f(a) et f(b).`;
+        else capEl.textContent = `Continue mais non monotone : le TVI garantit au moins une solution (parfois 3 ici !).`;
+      }
+
+      clearSvg(svg);
+      var W = 560, H = 260, padL = 48, padR = 20, padT = 18, padB = 30;
+      var plotW = W - padL - padR, plotH = H - padT - padB;
+      function mapX(x) { return padL + ((x - xMin) / (xMax - xMin)) * plotW; }
+      function mapY(y) { return padT + plotH - ((y - yMin) / (yMax - yMin)) * plotH; }
+
+      // Grid & axes
+      for (var g = -2; g <= 4; g += 2) {
+        var gy = mapY(g);
+        svg.appendChild(svgEl('line', { x1: padL, y1: gy, x2: W - padR, y2: gy, stroke: 'var(--outline-variant)', 'stroke-width': 1 }));
+        var lbl = svgEl('text', { x: padL - 8, y: gy + 4, 'text-anchor': 'end', fill: 'var(--on-surface-variant)', 'font-size': 11, 'font-family': 'IBM Plex Mono, monospace' });
+        lbl.textContent = String(g);
+        svg.appendChild(lbl);
+      }
+      svg.appendChild(svgEl('line', { x1: mapX(0), y1: padT, x2: mapX(0), y2: padT + plotH, stroke: 'var(--outline)', 'stroke-width': 1 }));
+
+      // Curve
+      if (mode === 'jump') {
+        var d1 = ``, d2 = ``;
+        for (var s = 0; s <= 120; s++) {
+          var sx1 = xMin + (s / 120) * (0 - xMin - 0.01);
+          d1 += (s === 0 ? `M` : `L`) + mapX(sx1).toFixed(1) + ` ` + mapY(evalTviFn(mode, sx1)).toFixed(1) + ` `;
+        }
+        for (var s2 = 0; s2 <= 120; s2++) {
+          var sx2 = 0 + (s2 / 120) * (xMax - 0);
+          d2 += (s2 === 0 ? `M` : `L`) + mapX(sx2).toFixed(1) + ` ` + mapY(evalTviFn(mode, sx2)).toFixed(1) + ` `;
+        }
+        svg.appendChild(svgEl('path', { d: d1, fill: 'none', stroke: 'var(--data-1)', 'stroke-width': 2.5 }));
+        svg.appendChild(svgEl('path', { d: d2, fill: 'none', stroke: 'var(--data-1)', 'stroke-width': 2.5 }));
+        svg.appendChild(svgEl('circle', { cx: mapX(0), cy: mapY(-0.8), r: 4.5, fill: 'var(--background)', stroke: 'var(--data-1)', 'stroke-width': 2 }));
+        svg.appendChild(svgEl('circle', { cx: mapX(0), cy: mapY(1.2), r: 4.5, fill: 'var(--data-1)' }));
+      } else {
+        var d = ``;
+        for (var s3 = 0; s3 <= 180; s3++) {
+          var sx = xMin + (s3 / 180) * (xMax - xMin);
+          d += (s3 === 0 ? `M` : `L`) + mapX(sx).toFixed(1) + ` ` + mapY(evalTviFn(mode, sx)).toFixed(1) + ` `;
+        }
+        svg.appendChild(svgEl('path', { d: d, fill: 'none', stroke: 'var(--data-1)', 'stroke-width': 2.5 }));
+      }
+
+      // Target k line
+      var ky = mapY(k);
+      svg.appendChild(svgEl('line', { x1: padL, y1: ky, x2: W - padR, y2: ky, stroke: 'var(--data-3)', 'stroke-width': 2, 'stroke-dasharray': '6 4' }));
+
+      // Intersections
+      for (var r = 0; r < roots.length; r++) {
+        var rx = mapX(roots[r]);
+        svg.appendChild(svgEl('line', { x1: rx, y1: ky, x2: rx, y2: padT + plotH, stroke: 'var(--data-2)', 'stroke-dasharray': '3 3', 'stroke-width': 1.5 }));
+        svg.appendChild(svgEl('circle', { cx: rx, cy: ky, r: 5.5, fill: 'var(--data-2)' }));
+      }
+    }
+
+    // =========================================================
+    // LAB 2.2 : TAF VISUALIZER
+    // =========================================================
+    function updateTafLab() {
+      var xSlider = document.getElementById('taf-x');
+      var xValEl = document.getElementById('taf-x-val');
+      var lowEl = document.getElementById('taf-low');
+      var midEl = document.getElementById('taf-mid');
+      var highEl = document.getElementById('taf-high');
+      var cEl = document.getElementById('taf-c');
+      var capEl = document.getElementById('taf-caption');
+      var svg = document.getElementById('taf-svg');
+      if (!xSlider || !svg) return;
+
+      var x = parseFloat(xSlider.value) || 1.0;
+      if (xValEl) xValEl.textContent = x.toFixed(2);
+
+      var slopeChord = Math.log(x + 1) - Math.log(x);
+      var c = 1 / slopeChord;
+      var low = 1 / (x + 1);
+      var high = 1 / x;
+
+      if (lowEl) lowEl.textContent = low.toFixed(4);
+      if (midEl) midEl.textContent = slopeChord.toFixed(4);
+      if (highEl) highEl.textContent = high.toFixed(4);
+      if (cEl) cEl.textContent = `c = ` + c.toFixed(3) + ` ∈ [` + x.toFixed(2) + ` ; ` + (x + 1).toFixed(2) + `]`;
+      if (capEl) capEl.textContent = `La droite verte (tangente en c) est exactement parallèle à la corde orange reliant (` + x.toFixed(1) + `, ln x) à (` + (x + 1).toFixed(1) + `, ln(x+1)).`;
+
+      clearSvg(svg);
+      var W = 560, H = 260, padL = 48, padR = 20, padT = 18, padB = 30;
+      var plotW = W - padL - padR, plotH = H - padT - padB;
+      var xMin = 0.2, xMax = 4.8, yMin = -1.2, yMax = 1.8;
+      function mapX(vx) { return padL + ((vx - xMin) / (xMax - xMin)) * plotW; }
+      function mapY(vy) { return padT + plotH - ((vy - yMin) / (yMax - yMin)) * plotH; }
+
+      for (var g = -1; g <= 1.5; g += 0.5) {
+        var gy = mapY(g);
+        svg.appendChild(svgEl('line', { x1: padL, y1: gy, x2: W - padR, y2: gy, stroke: 'var(--outline-variant)', 'stroke-width': 1 }));
+        var lbl = svgEl('text', { x: padL - 8, y: gy + 4, 'text-anchor': 'end', fill: 'var(--on-surface-variant)', 'font-size': 11, 'font-family': 'IBM Plex Mono, monospace' });
+        lbl.textContent = g.toFixed(1);
+        svg.appendChild(lbl);
+      }
+
+      // Curve ln(t)
+      var d = ``;
+      for (var s = 0; s <= 160; s++) {
+        var sx = 0.3 + (s / 160) * (xMax - 0.3);
+        d += (s === 0 ? `M` : `L`) + mapX(sx).toFixed(1) + ` ` + mapY(Math.log(sx)).toFixed(1) + ` `;
+      }
+      svg.appendChild(svgEl('path', { d: d, fill: 'none', stroke: 'var(--data-1)', 'stroke-width': 2.5 }));
+
+      // Chord
+      var yA = Math.log(x), yB = Math.log(x + 1);
+      svg.appendChild(svgEl('line', { x1: mapX(x), y1: mapY(yA), x2: mapX(x + 1), y2: mapY(yB), stroke: 'var(--data-3)', 'stroke-width': 2.2 }));
+      svg.appendChild(svgEl('circle', { cx: mapX(x), cy: mapY(yA), r: 4.5, fill: 'var(--data-3)' }));
+      svg.appendChild(svgEl('circle', { cx: mapX(x + 1), cy: mapY(yB), r: 4.5, fill: 'var(--data-3)' }));
+
+      // Parallel tangent at c
+      var yC = Math.log(c);
+      var tx1 = Math.max(0.3, c - 0.9), tx2 = Math.min(xMax, c + 0.9);
+      var ty1 = yC + slopeChord * (tx1 - c), ty2 = yC + slopeChord * (tx2 - c);
+      svg.appendChild(svgEl('line', { x1: mapX(tx1), y1: mapY(ty1), x2: mapX(tx2), y2: mapY(ty2), stroke: 'var(--data-2)', 'stroke-width': 2.2, 'stroke-dasharray': '5 3' }));
+      svg.appendChild(svgEl('circle', { cx: mapX(c), cy: mapY(yC), r: 5.5, fill: 'var(--data-2)' }));
+    }
+
+    // =========================================================
+    // LAB 3.1 : TAYLOR DL ZOOM
+    // =========================================================
+    var currentDlOrder = 2;
+
+    function setDlOrder(ord) {
+      currentDlOrder = ord;
+      var btns = document.querySelectorAll('.dl-ord-btn');
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        var active = parseInt(b.getAttribute('data-ord'), 10) === ord;
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      }
+      updateDlLab();
+    }
+
+    function evalDlTrue(fn, x) {
+      if (fn === 'exp') return Math.exp(x);
+      if (fn === 'sin') return Math.sin(x);
+      if (fn === 'cos') return Math.cos(x);
+      if (fn === 'ln1x') return Math.log(1 + x);
+      return 1 / (4 + 3 * x);
+    }
+
+    function evalDlPoly(fn, n, x) {
+      var coeffs = [];
+      if (fn === 'exp') coeffs = [1, 1, 0.5, 1 / 6, 1 / 24];
+      else if (fn === 'sin') coeffs = [0, 1, 0, -1 / 6, 0];
+      else if (fn === 'cos') coeffs = [1, 0, -0.5, 0, 1 / 24];
+      else if (fn === 'ln1x') coeffs = [0, 1, -0.5, 1 / 3, -0.25];
+      else coeffs = [0.25, -3 / 16, 9 / 64, -27 / 256, 81 / 1024];
+
+      var sum = 0;
+      for (var k = 0; k <= n; k++) {
+        sum += coeffs[k] * Math.pow(x, k);
+      }
+      return sum;
+    }
+
+    function getDlFormulaLabel(fn, n) {
+      var terms = {
+        exp: [`1`, `+ x`, `+ x²/2`, `+ x³/6`, `+ x⁴/24`],
+        sin: [`0`, `+ x`, ``, `- x³/6`, ``],
+        cos: [`1`, ``, `- x²/2`, ``, `+ x⁴/24`],
+        ln1x: [`0`, `+ x`, `- x²/2`, `+ x³/3`, `- x⁴/4`],
+        rat43: [`1/4`, `- (3/16)x`, `+ (9/64)x²`, `- (27/256)x³`, `+ (81/1024)x⁴`]
+      }[fn];
+      var out = [];
+      for (var k = 0; k <= n; k++) {
+        if (terms[k]) out.push(terms[k]);
+      }
+      var joined = out.join(` `).replace(/^\+\s*/, '');
+      if (!joined) joined = `0`;
+      return `P_` + n + `(x) = ` + joined + ` + o(x^` + n + `)`;
+    }
+
+    function updateDlLab() {
+      var fnEl = document.getElementById('dl-fn-select');
+      var probeEl = document.getElementById('dl-probe');
+      var probeValEl = document.getElementById('dl-probe-val');
+      var trueValEl = document.getElementById('dl-true-val');
+      var polyValEl = document.getElementById('dl-poly-val');
+      var errValEl = document.getElementById('dl-err-val');
+      var formulaEl = document.getElementById('dl-formula-text');
+      var chipEl = document.getElementById('dl-order-chip');
+      var svg = document.getElementById('dl-svg');
+      if (!fnEl || !probeEl || !svg) return;
+
+      var fn = fnEl.value;
+      var x0 = parseFloat(probeEl.value) || 0.4;
+      var n = currentDlOrder;
+
+      if (chipEl) chipEl.textContent = `Ordre n = ` + n;
+      if (probeValEl) probeValEl.textContent = x0.toFixed(2);
+      if (formulaEl) formulaEl.textContent = getDlFormulaLabel(fn, n);
+
+      var yTrue = evalDlTrue(fn, x0);
+      var yPoly = evalDlPoly(fn, n, x0);
+      var err = Math.abs(yTrue - yPoly);
+
+      if (trueValEl) trueValEl.textContent = yTrue.toFixed(5);
+      if (polyValEl) polyValEl.textContent = yPoly.toFixed(5);
+      if (errValEl) errValEl.textContent = err.toExponential(2);
+
+      clearSvg(svg);
+      var W = 560, H = 260, padL = 48, padR = 20, padT = 18, padB = 30;
+      var plotW = W - padL - padR, plotH = H - padT - padB;
+      var xMin = -0.9, xMax = 1.2;
+      var yMin = fn === 'rat43' ? -0.1 : -1.2;
+      var yMax = fn === 'rat43' ? 0.9 : 2.6;
+      function mapX(vx) { return padL + ((vx - xMin) / (xMax - xMin)) * plotW; }
+      function mapY(vy) { return padT + plotH - ((vy - yMin) / (yMax - yMin)) * plotH; }
+
+      for (var g = 0; g <= 4; g++) {
+        var gv = yMin + (g / 4) * (yMax - yMin);
+        var gy = mapY(gv);
+        svg.appendChild(svgEl('line', { x1: padL, y1: gy, x2: W - padR, y2: gy, stroke: 'var(--outline-variant)', 'stroke-width': 1 }));
+        var lbl = svgEl('text', { x: padL - 8, y: gy + 4, 'text-anchor': 'end', fill: 'var(--on-surface-variant)', 'font-size': 11, 'font-family': 'IBM Plex Mono, monospace' });
+        lbl.textContent = gv.toFixed(1);
+        svg.appendChild(lbl);
+      }
+      svg.appendChild(svgEl('line', { x1: mapX(0), y1: padT, x2: mapX(0), y2: padT + plotH, stroke: 'var(--outline)', 'stroke-width': 1.2 }));
+
+      // True curve
+      var dTrue = ``, dPoly = ``;
+      for (var s = 0; s <= 150; s++) {
+        var sx = xMin + (s / 150) * (xMax - xMin);
+        var ty = evalDlTrue(fn, sx);
+        var py = evalDlPoly(fn, n, sx);
+        ty = Math.max(yMin - 0.5, Math.min(yMax + 0.5, ty));
+        py = Math.max(yMin - 0.5, Math.min(yMax + 0.5, py));
+        dTrue += (s === 0 ? `M` : `L`) + mapX(sx).toFixed(1) + ` ` + mapY(ty).toFixed(1) + ` `;
+        dPoly += (s === 0 ? `M` : `L`) + mapX(sx).toFixed(1) + ` ` + mapY(py).toFixed(1) + ` `;
+      }
+      svg.appendChild(svgEl('path', { d: dTrue, fill: 'none', stroke: 'var(--data-context)', 'stroke-width': 3 }));
+      svg.appendChild(svgEl('path', { d: dPoly, fill: 'none', stroke: 'var(--data-1)', 'stroke-width': 2.5, 'stroke-dasharray': '6 3' }));
+
+      // Probe vertical segment showing error
+      var px0 = mapX(x0);
+      svg.appendChild(svgEl('line', { x1: px0, y1: mapY(yTrue), x2: px0, y2: mapY(yPoly), stroke: 'var(--data-3)', 'stroke-width': 2 }));
+      svg.appendChild(svgEl('circle', { cx: px0, cy: mapY(yTrue), r: 4.5, fill: 'var(--on-surface-variant)' }));
+      svg.appendChild(svgEl('circle', { cx: px0, cy: mapY(yPoly), r: 4.5, fill: 'var(--data-1)' }));
+
+      var legendLbl = svgEl('text', { x: padL + 8, y: padT + 14, fill: 'var(--on-surface-variant)', 'font-size': 11, 'font-family': 'Figtree, sans-serif', 'font-weight': 600 });
+      legendLbl.textContent = `Gris plein = vraie courbe · Bleu tireté = polynôme P_` + n + `(x)`;
+      svg.appendChild(legendLbl);
+    }
+
+    // =========================================================
+    // LAB 4.1 : PARAMETRIC CURVE TRACER
+    // =========================================================
+    function evalCurve(kind, t) {
+      if (kind === 'nodal') {
+        return {
+          x: t * t - 1,
+          y: t * (t * t - 1),
+          dx: 2 * t,
+          dy: 3 * t * t - 1
+        };
+      }
+      return {
+        x: t * t,
+        y: -3 * t * t + t * t * t,
+        dx: 2 * t,
+        dy: -6 * t + 3 * t * t
+      };
+    }
+
+    function updateCurveLab() {
+      var selEl = document.getElementById('curve-select');
+      var tEl = document.getElementById('curve-t');
+      var tValEl = document.getElementById('curve-t-val');
+      var posEl = document.getElementById('curve-pos');
+      var velEl = document.getElementById('curve-vel');
+      var mirEl = document.getElementById('curve-mirror');
+      var chipEl = document.getElementById('curve-regime-chip');
+      var capEl = document.getElementById('curve-caption');
+      var svg = document.getElementById('curve-svg');
+      if (!selEl || !tEl || !svg) return;
+
+      var kind = selEl.value;
+      var t = parseFloat(tEl.value) || 0;
+      if (tValEl) tValEl.textContent = t.toFixed(2);
+
+      var pt = evalCurve(kind, t);
+      var mir = evalCurve(kind, -t);
+      var speed = Math.hypot(pt.dx, pt.dy);
+
+      if (posEl) posEl.textContent = `(` + pt.x.toFixed(2) + ` ; ` + pt.y.toFixed(2) + `)`;
+      if (velEl) velEl.textContent = `(` + pt.dx.toFixed(2) + ` ; ` + pt.dy.toFixed(2) + `)`;
+      if (mirEl) mirEl.textContent = `(` + mir.x.toFixed(2) + ` ; ` + mir.y.toFixed(2) + `)`;
+
+      if (chipEl) {
+        if (speed < 0.08) {
+          chipEl.setAttribute('data-status', 'alert');
+          chipEl.textContent = `Point stationnaire (V = 0 !)`;
+        } else {
+          chipEl.setAttribute('data-status', 'ok');
+          chipEl.textContent = `Point régulier`;
+        }
+      }
+
+      if (capEl) {
+        if (kind === 'nodal') {
+          capEl.textContent = `M(-t) est toujours le symétrique de M(t) par rapport à l'axe horizontal (Ox). Observez le nœud en (0,0) pour t = ±1.`;
+        } else {
+          capEl.textContent = `Approchez t de 0 : la flèche de vitesse rétrécit jusqu'à zéro, puis repart en sens inverse — c'est un rebroussement de 1re espèce !`;
+        }
+      }
+
+      clearSvg(svg);
+      var W = 560, H = 260, padL = 40, padR = 20, padT = 18, padB = 26;
+      var plotW = W - padL - padR, plotH = H - padT - padB;
+      var xMin = kind === 'nodal' ? -1.4 : -0.4;
+      var xMax = kind === 'nodal' ? 1.6 : 2.5;
+      var yMin = kind === 'nodal' ? -1.4 : -4.2;
+      var yMax = kind === 'nodal' ? 1.4 : 1.2;
+      function mapX(vx) { return padL + ((vx - xMin) / (xMax - xMin)) * plotW; }
+      function mapY(vy) { return padT + plotH - ((vy - yMin) / (yMax - yMin)) * plotH; }
+
+      // Axes
+      svg.appendChild(svgEl('line', { x1: padL, y1: mapY(0), x2: W - padR, y2: mapY(0), stroke: 'var(--outline-variant)', 'stroke-width': 1.2 }));
+      svg.appendChild(svgEl('line', { x1: mapX(0), y1: padT, x2: mapX(0), y2: padT + plotH, stroke: 'var(--outline-variant)', 'stroke-width': 1.2 }));
+
+      // Curve trace for t in [-1.5, 1.5]
+      var d = ``;
+      for (var s = 0; s <= 180; s++) {
+        var st = -1.5 + (s / 180) * 3.0;
+        var sp = evalCurve(kind, st);
+        d += (s === 0 ? `M` : `L`) + mapX(sp.x).toFixed(1) + ` ` + mapY(sp.y).toFixed(1) + ` `;
+      }
+      svg.appendChild(svgEl('path', { d: d, fill: 'none', stroke: 'var(--data-1)', 'stroke-width': 2.5 }));
+
+      // Mirror point M(-t)
+      svg.appendChild(svgEl('circle', { cx: mapX(mir.x), cy: mapY(mir.y), r: 5, fill: 'var(--data-3)', 'fill-opacity': '0.85' }));
+
+      // Velocity vector scaled cleanly
+      var scale = 0.25;
+      var vxEnd = pt.x + pt.dx * scale;
+      var vyEnd = pt.y + pt.dy * scale;
+      svg.appendChild(svgEl('line', { x1: mapX(pt.x), y1: mapY(pt.y), x2: mapX(vxEnd), y2: mapY(vyEnd), stroke: 'var(--data-2)', 'stroke-width': 2.5 }));
+      svg.appendChild(svgEl('circle', { cx: mapX(vxEnd), cy: mapY(vyEnd), r: 3, fill: 'var(--data-2)' }));
+
+      // Active point M(t)
+      svg.appendChild(svgEl('circle', { cx: mapX(pt.x), cy: mapY(pt.y), r: 6, fill: 'var(--primary)', stroke: 'var(--background)', 'stroke-width': 2 }));
+    }
+
+    // =========================================================
+    // BOOTSTRAP
+    // =========================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.mastered && typeof saved.mastered === 'object') guideState.mastered = saved.mastered;
+            if (typeof saved.hideAllSolutions === 'boolean') guideState.hideAllSolutions = saved.hideAllSolutions;
+          }
+        }
+      } catch (err) {
+        // Ignore load error in standalone environment
+      }
+
+      updateProgressUI();
+      applyAllSolutionsState();
+
+      updateSeqExplorer();
+      updateEpsLab();
+      updateTviLab();
+      updateTafLab();
+      updateDlLab();
+      updateCurveLab();
+
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err2) {
+        // Ignore in standalone
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

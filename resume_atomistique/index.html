@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=G-8BZT5VSZS3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Atomistique &amp; Liaison Chimique — Synthèse Complète, Démonstrations &amp; Méthodes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-control: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --tag-warm-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --card-border: 1px solid var(--outline-variant);
+      --control-border: 1px solid var(--border-control);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.08rem);
+      --label-size: clamp(0.72rem, 0.7rem + 0.12vw, 0.78rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier bars & pills (Briefing treatment 1) */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Typography */
+    h1.title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.06rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 68ch;
+      line-height: 1.45;
+    }
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    h3.sub-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: var(--space-lg) 0 var(--space-sm);
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+    }
+    ul, ol {
+      margin: 0 0 var(--space-md);
+      padding-left: var(--space-lg);
+      max-width: 68ch;
+    }
+    li { margin-bottom: var(--space-xs); }
+
+    /* Navigation strip */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      margin-top: var(--space-lg);
+    }
+    .toc-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-decoration: none;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: 0.45rem 0.75rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Constants & Figure Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .figure-card .note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Formula & Demonstration Blocks */
+    .formula-block {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+    .formula-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .formula-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.18rem;
+      color: var(--on-surface);
+    }
+    .formula-tag {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+    }
+    .math-display {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin: var(--space-sm) 0 var(--space-md);
+      overflow-x: auto;
+      text-align: center;
+    }
+    .two-col-method {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .method-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .method-box h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    /* Aside / Methodology callouts (Briefing treatment 5) */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .aside-box-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Collapsible Proofs */
+    details.proof-details {
+      margin-top: var(--space-md);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+    details.proof-details summary {
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--secondary);
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      list-style: none;
+    }
+    details.proof-details summary::-webkit-details-marker { display: none; }
+    details.proof-details summary::before {
+      content: '+';
+      font-family: var(--font-label);
+      font-weight: 700;
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      flex-shrink: 0;
+    }
+    details.proof-details[open] summary::before {
+      content: '−';
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .proof-body {
+      padding: var(--space-sm) 0 var(--space-xs) var(--space-md);
+      border-left: 2px solid var(--outline-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin: var(--space-md) 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    .num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+    thead th.num { text-align: right; }
+
+    /* Interactive Tool Panels */
+    .tool-panel {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+    .tool-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-md);
+    }
+    .tool-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 140px;
+      flex: 1 1 160px;
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    input[type="number"], input[type="text"], select {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.75rem;
+      min-height: 44px;
+      width: 100%;
+    }
+    select { padding-right: 2rem; }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.55rem 1rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: var(--control-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background: var(--surface-container); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--secondary); border-color: var(--secondary); }
+    .btn-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.4rem 0.7rem;
+      min-height: 44px;
+    }
+    .btn-chip.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .error-msg {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--error);
+      margin-top: var(--space-xs);
+      min-height: 1.2em;
+    }
+    .output-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .output-tile {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .output-tile .k {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .output-tile .v {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* Quantum Boxes Visualization */
+    .orbital-boxes-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .subshell-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .subshell-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .boxes-row {
+      display: flex;
+      gap: 2px;
+    }
+    .q-box {
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--outline);
+      background: var(--surface-container-low);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .q-box.valence {
+      border-color: var(--data-2);
+      background: var(--tag-warm-bg);
+    }
+
+    /* SVG Diagram styles using CSS tokens only */
+    .svg-stage {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .svg-level-line { stroke: var(--on-surface); stroke-width: 1.5; }
+    .svg-level-active { stroke: var(--data-1); stroke-width: 2.5; }
+    .svg-grid-dash { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 3 3; }
+    .svg-arrow-emit { stroke: var(--data-4); stroke-width: 2.5; }
+    .svg-arrow-absorb { stroke: var(--data-3); stroke-width: 2.5; }
+    .svg-label-mono { font-family: var(--font-label); font-size: 11px; fill: var(--on-surface); }
+    .svg-label-muted { font-family: var(--font-label); font-size: 10px; fill: var(--on-surface-variant); }
+    .svg-label-accent { font-family: var(--font-label); font-size: 11px; font-weight: 600; fill: var(--secondary); }
+    .svg-dot-emit { fill: var(--data-4); }
+    .svg-dot-absorb { fill: var(--data-3); }
+
+    /* Reveal animation */
+    .chapter-section {
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+    .fade-in {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Footer */
+    footer.dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 760px) {
+      .two-col-method { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md) var(--space-sm) var(--space-xl); gap: var(--space-lg); }
+      .formula-block, .tool-panel { padding: var(--space-md); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <span class="dossier-pill">Module PC1 · Semestre 1</span>
+        <span class="dossier-meta">Atomistique &amp; Liaison Chimique — Cours, TP &amp; Annales</span>
+      </div>
+      <h1 class="title">Atomistique : Relations Fondamentales, Démonstrations &amp; Méthodes de Calcul</h1>
+      <p class="standfirst">
+        Synthèse complète des chapitres I à IV, du TP de spectroscopie de l’hydrogène et des sujets d’examen corrigés. Chaque loi est accompagnée de sa démonstration mathématique et physique, de sa méthode d’application pas à pas et d’un outil interactif de vérification.
+      </p>
+
+      <nav class="toc-nav" aria-label="Navigation par chapitre">
+        <a class="toc-link" href="#constantes"><span class="index-num">00</span> Constantes</a>
+        <a class="toc-link" href="#chapitre-1"><span class="index-num">01</span> Matière &amp; Isotopie</a>
+        <a class="toc-link" href="#chapitre-2"><span class="index-num">02</span> Bohr &amp; Spectroscopie</a>
+        <a class="toc-link" href="#chapitre-3"><span class="index-num">03</span> Modèle Quantique</a>
+        <a class="toc-link" href="#chapitre-4"><span class="index-num">04</span> Slater &amp; Périodicité</a>
+        <a class="toc-link" href="#liaison"><span class="index-num">05</span> Liaison Chimique (Examen)</a>
+      </nav>
+    </header>
+
+    <!-- 00 : CONSTANTES FONDAMENTALES -->
+    <section id="constantes">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Référentiel 00</span>
+        <span class="dossier-meta">Constantes physiques et facteurs de conversion</span>
+      </div>
+      <div class="card-grid">
+        <div class="figure-card">
+          <span class="label">Constante de Planck (h)</span>
+          <div class="value">6,626 × 10<sup>−34</sup> J·s</div>
+          <div class="note">ℏ = h / 2π ≈ 1,055 × 10<sup>−34</sup> J·s</div>
+        </div>
+        <div class="figure-card">
+          <span class="label">Masse &amp; Charge de l’électron</span>
+          <div class="value">m<sub>e</sub> = 9,109 × 10<sup>−31</sup> kg</div>
+          <div class="note">|e| = 1,602 × 10<sup>−19</sup> C · 1 eV = 1,602 × 10<sup>−19</sup> J</div>
+        </div>
+        <div class="figure-card">
+          <span class="label">Rayon &amp; Vitesse de Bohr (H)</span>
+          <div class="value">a<sub>0</sub> = 0,529 Å</div>
+          <div class="note">v<sub>0</sub> = 2,188 × 10<sup>6</sup> m·s<sup>−1</sup> (sujet : 2,214 × 10<sup>6</sup>)</div>
+        </div>
+        <div class="figure-card">
+          <span class="label">Constante de Rydberg (R<sub>H</sub>)</span>
+          <div class="value">1,097 × 10<sup>7</sup> m<sup>−1</sup></div>
+          <div class="note">c = 3,00 × 10<sup>8</sup> m·s<sup>−1</sup> · 1 Å = 10<sup>−10</sup> m</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE I -->
+    <section id="chapitre-1" class="chapter-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Chapitre I</span>
+        <span class="dossier-meta">Constitution de la matière, noyau &amp; isotopie</span>
+      </div>
+      <h2 class="section-title">De l’atome indivisible au noyau lacunaire et aux isotopes</h2>
+      <p>
+        La théorie atomique moderne s’est construite par étapes expérimentales : Dalton (1807) postule l’atome comme grain élémentaire, J.J. Thomson (1897) identifie l’électron via la déviation des rayons cathodiques et mesure le rapport $e/m$, Millikan détermine $e$, Rutherford (1911) démontre la structure lacunaire de la matière par la diffusion de particules $\alpha$ sur une feuille d’or, et Chadwick (1932) découvre le neutron.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Particule</th>
+              <th>Symbole</th>
+              <th class="num">Masse (kg)</th>
+              <th class="num">Charge électrique (C)</th>
+              <th>Localisation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Proton</td>
+              <td>$p^+$</td>
+              <td class="num">1,673 × 10<sup>−27</sup></td>
+              <td class="num">+1,602 × 10<sup>−19</sup> (+e)</td>
+              <td>Noyau ($m_p \approx 1836\,m_e$)</td>
+            </tr>
+            <tr>
+              <td>Neutron</td>
+              <td>$n^0$</td>
+              <td class="num">1,675 × 10<sup>−27</sup></td>
+              <td class="num">0 (neutre)</td>
+              <td>Noyau</td>
+            </tr>
+            <tr>
+              <td>Électron</td>
+              <td>$e^-$</td>
+              <td class="num">9,109 × 10<sup>−31</sup></td>
+              <td class="num">−1,602 × 10<sup>−19</sup> (−e)</td>
+              <td>Nuage électronique</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Relation 1.1 : A = Z + N -->
+      <div class="formula-block">
+        <div class="formula-header">
+          <span class="formula-name">1.1 — Nombre de masse $A$ et composition d’un nucléide ${}^A_Z X$</span>
+          <span class="formula-tag">À mémoriser</span>
+        </div>
+        <div class="math-display">
+          $$A = Z + N \qquad \text{et pour un ion } {}^A_Z X^{q} : \quad n_{e^-} = Z - q$$
+        </div>
+        <div class="two-col-method">
+          <div class="method-box">
+            <h4>Méthode de calcul</h4>
+            <ol>
+              <li>Identifier le numéro atomique $Z$ (nombre de protons, caractéristique de l’élément) et le nombre de neutrons $N$.</li>
+              <li>Additionner $A = Z + N$ pour obtenir le nombre de nucléons.</li>
+              <li>Pour un ion de charge algébrique $q$, ajuster les électrons : $n_{e^-} = Z - q$ (un cation $q > 0$ perd des électrons).</li>
+            </ol>
+          </div>
+          <div class="method-box">
+            <h4>Application Examen (23 janv. 2025)</h4>
+            <p>Avec $N = 5, 6, 12, 20$ respectivement pour ${}_4\text{Be}, {}_5\text{B}, {}_{11}\text{Na}, {}_{19}\text{K}$ :</p>
+            <ul>
+              <li>${}_4\text{Be} : A = 4 + 5 = \mathbf{9}$ (${}^9_4\text{Be}$)</li>
+              <li>${}_5\text{B} : A = 5 + 6 = \mathbf{11}$ (${}^{11}_5\text{B}$)</li>
+              <li>${}_{11}\text{Na} : A = 11 + 12 = \mathbf{23}$ (${}^{23}_{11}\text{Na}$)</li>
+              <li>${}_{19}\text{K} : A = 19 + 20 = \mathbf{39}$ (${}^{39}_{19}\text{K}$)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Relation 1.2 : Masse atomique moyenne -->
+      <div class="formula-block">
+        <div class="formula-header">
+          <span class="formula-name">1.2 — Masse atomique moyenne d’un élément poly-isotopique</span>
+          <span class="formula-tag">Cours &amp; Examen Q2</span>
+        </div>
+        <div class="math-display">
+          $$M_{\text{moy}} = \sum_{i=1}^{k} x_i \cdot m_i = \frac{\sum_{i=1}^{k} p_i \cdot m_i}{100} \qquad \text{avec } \sum_{i=1}^{k} x_i = 1$$
+        </div>
+        <details class="proof-details">
+          <summary>Justification mathématique et physique (espérance pondérée)</summary>
+          <div class="proof-body">
+            <p>
+              Un échantillon macroscopique contient $N_{\text{tot}}$ atomes répartis entre $k$ isotopes de même $Z$ mais de nombres de masse $A_i$ différents. Si l’isotope $i$ compte $N_i$ atomes de masse $m_i$, sa fraction molaire (abondance relative) est $x_i = N_i / N_{\text{tot}} = p_i / 100$. La masse totale vaut $m_{\text{tot}} = \sum N_i m_i$, d’où la masse moyenne par atome :
+              $$M_{\text{moy}} = \frac{m_{\text{tot}}}{N_{\text{tot}}} = \sum_{i=1}^k \left(\frac{N_i}{N_{\text{tot}}}\right) m_i = \sum_{i=1}^k x_i m_i.$$
+            </p>
+          </div>
+        </details>
+        <div class="two-col-method">
+          <div class="method-box">
+            <h4>Méthode de calcul</h4>
+            <ol>
+              <li>Vérifier que la somme des abondances en pourcentage vaut $100\%$.</li>
+              <li>Convertir chaque pourcentage $p_i$ en fraction décimale $x_i = p_i / 100$.</li>
+              <li>Sommer les produits $x_i \times m_i$ en conservant l’unité u.m.a (ou $\text{g}\cdot\text{mol}^{-1}$).</li>
+            </ol>
+          </div>
+          <div class="method-box">
+            <h4>Application Examen (Lithium)</h4>
+            <p>Données : ${}^6\text{Li}$ ($7{,}5\%$, $6{,}015\text{ u.m.a}$) et ${}^7\text{Li}$ ($92{,}5\%$, $7{,}05\text{ u.m.a}$).</p>
+            <p>$$M(\text{Li}) = \frac{7{,}5 \times 6{,}015 + 92{,}5 \times 7{,}05}{100}$$
+            $$M(\text{Li}) = 0{,}4511 + 6{,}5213 = \mathbf{6{,}9724\text{ u.m.a}}$$</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Outil Interactif 1 : Isotopes -->
+      <div class="tool-panel" id="tool-isotope">
+        <div class="tool-header">
+          <span class="tool-title">Calculateur Interactif — Composition Nucléaire &amp; Masse Isotopique</span>
+          <button type="button" class="btn btn-chip" onclick="loadIsotopePreset('Li')">Charger : Examen Li</button>
+        </div>
+        <div class="controls-row">
+          <div class="field">
+            <label for="iso-m1">Masse isotope 1 (u.m.a)</label>
+            <input type="number" id="iso-m1" step="0.001" value="6.015" oninput="calcIsotope()">
+          </div>
+          <div class="field">
+            <label for="iso-p1">Abondance 1 (%)</label>
+            <input type="number" id="iso-p1" step="0.1" min="0" max="100" value="7.5" oninput="syncIsoP1(this.value)">
+          </div>
+          <div class="field">
+            <label for="iso-m2">Masse isotope 2 (u.m.a)</label>
+            <input type="number" id="iso-m2" step="0.001" value="7.050" oninput="calcIsotope()">
+          </div>
+          <div class="field">
+            <label for="iso-p2">Abondance 2 (%)</label>
+            <input type="number" id="iso-p2" step="0.1" min="0" max="100" value="92.5" oninput="syncIsoP2(this.value)">
+          </div>
+        </div>
+        <div class="error-msg" id="iso-error" aria-live="polite"></div>
+        <div class="output-grid">
+          <div class="output-tile">
+            <span class="k">Masse atomique moyenne</span>
+            <span class="v" id="iso-out-moy">6,9724 u.m.a</span>
+          </div>
+          <div class="output-tile">
+            <span class="k">Contribution Isotope 1</span>
+            <span class="v" id="iso-out-c1">0,4511 u.m.a</span>
+          </div>
+          <div class="output-tile">
+            <span class="k">Contribution Isotope 2</span>
+            <span class="v" id="iso-out-c2">6,5213 u.m.a</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE II -->
+    <section id="chapitre-2" class="chapter-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Chapitre II</span>
+        <span class="dossier-meta">Modèle de Bohr, Hydrogénoïdes &amp; TP Spectroscopie</span>
+      </div>
+      <h2 class="section-title">Quantification des orbites de Bohr et spectres d’émission</h2>
+      <p>
+        Un <strong>ion hydrogénoïde</strong> est un édifice monoatomique ne possédant qu’un seul électron gravitant autour d’un noyau de charge $+Ze$ (exemples : $\text{H}$ avec $Z=1$, $\text{He}^+$ avec $Z=2$, ${}_3\text{Li}^{2+}$ avec $Z=3$). L’absence de répulsion interélectronique permet une résolution analytique exacte dans le modèle semi-classique de Niels Bohr (1913).
+      </p>
+
+      <!-- Relation 2.1 : Rayon, Vitesse et Énergie de Bohr -->
+      <div class="formula-block">
+        <div class="formula-header">
+          <span class="formula-name">2.1 — Rayon $r_n$, Vitesse $v_n$ et Énergie quantifiée $E_n$ (Modèle de Bohr)</span>
+          <span class="formula-tag">Démonstration exigée</span>
+        </div>
+        <div class="math-display">
+          $$r_n = \frac{n^2}{Z}\,a_0 \qquad v_n = \frac{Z}{n}\,v_0 \qquad E_n = \frac{Z^2}{n^2}\,E_1(\text{H}) = -13{,}6\,\frac{Z^2}{n^2}\text{ eV}$$
+        </div>
+
+        <details class="proof-details" open>
+          <summary>Démonstration mathématique et physique complète ($r_n$, $v_n$, $E_n$)</summary>
+          <div class="proof-body">
+            <p><strong>Étape 1 — Stabilité mécanique (2e loi de Newton en mouvement circulaire uniforme) :</strong><br>
+            L’électron de masse $m$ et de charge $-e$ subit l’attraction électrostatique de Coulomb exercée par le noyau $+Ze$. Celle-ci joue le rôle de force centripète :</p>
+            $$F_e = F_c \implies \frac{Z e^2}{4\pi \varepsilon_0 r^2} = \frac{m v^2}{r} \implies m v^2 r = \frac{Z e^2}{4\pi \varepsilon_0} \quad (1)$$
+            <p><strong>Étape 2 — Postulat de quantification du moment cinétique orbital :</strong><br>
+            Bohr impose que le moment cinétique $L = mvr$ soit un multiple entier de $\hbar = \frac{h}{2\pi}$ ($n \in \mathbb{N}^*$) :</p>
+            $$m v r = n \frac{h}{2\pi} \implies v = \frac{n h}{2\pi m r} \quad (2)$$
+            <p><strong>Étape 3 — Déduction du rayon $r_n$ et de la vitesse $v_n$ :</strong><br>
+            En injectant $(2)$ dans $(1)$ :
+            $$m \left(\frac{n^2 h^2}{4\pi^2 m^2 r^2}\right) r = \frac{Z e^2}{4\pi \varepsilon_0} \implies r_n = \frac{n^2 h^2 \varepsilon_0}{\pi m e^2 Z} = \frac{n^2}{Z}\,a_0, \quad \text{avec } a_0 = \frac{h^2 \varepsilon_0}{\pi m e^2} \approx 0{,}529\text{ Å}.$$
+            En remplaçant $r_n$ dans $(2)$ :
+            $$v_n = \frac{n h}{2\pi m} \cdot \frac{\pi m e^2 Z}{n^2 h^2 \varepsilon_0} = \frac{Z e^2}{2 \varepsilon_0 h n} = \frac{Z}{n}\,v_0, \quad \text{avec } v_0 = \frac{e^2}{2 \varepsilon_0 h} \approx 2{,}188 \times 10^6\text{ m}\cdot\text{s}^{-1}.$$
+            </p>
+            <p><strong>Étape 4 — Déduction de l’énergie mécanique totale $E_n = E_c + E_p$ :</strong><br>
+            D’après $(1)$, l’énergie cinétique vaut $E_c = \frac{1}{2}m v^2 = \frac{Z e^2}{8\pi \varepsilon_0 r}$. L’énergie potentielle électrostatique vaut $E_p = -\frac{Z e^2}{4\pi \varepsilon_0 r} = -2 E_c$. Ainsi :
+            $$E_n = E_c + E_p = -\frac{Z e^2}{8\pi \varepsilon_0 r_n}.$$
+            En substituant l’expression de $r_n$ :
+            $$E_n = -\frac{Z e^2}{8\pi \varepsilon_0} \cdot \frac{\pi m e^2 Z}{n^2 h^2 \varepsilon_0} = -\left(\frac{m e^4}{8 \varepsilon_0^2 h^2}\right) \frac{Z^2}{n^2} = E_1(\text{H}) \frac{Z^2}{n^2}, \quad \text{avec } E_1(\text{H}) = -13{,}6\text{ eV}.$$
+            </p>
+          </div>
+        </details>
+
+        <div class="two-col-method">
+          <div class="method-box">
+            <h4>Méthode de calcul</h4>
+            <ul>
+              <li>Repérer $Z$ de l’ion hydrogénoïde et le niveau $n$ demandé ($n=1$ pour l’état fondamental, $n=2$ pour le 1<sup>er</sup> état excité).</li>
+              <li>Utiliser directement les lois d’échelle depuis l’hydrogène ($a_0$, $v_0$, $-13{,}6\text{ eV}$) pour éviter les erreurs de puissance de 10.</li>
+              <li>Convertir $r_n$ en $\text{m}$ ($1\text{ Å} = 10^{-10}\text{ m}$) avant d’utiliser de Broglie.</li>
+            </ul>
+          </div>
+          <div class="method-box">
+            <h4>Application Examen (${}_3\text{Li}^{2+}$, Q5 &amp; Q6)</h4>
+            <p>Pour ${}_3\text{Li}^{2+}$, $Z = 3$. À l’état fondamental ($n = 1$) avec les données $a_0 = 0{,}53\text{ Å}$ et $v_0 = 2{,}214 \times 10^6\text{ m}\cdot\text{s}^{-1}$ :</p>
+            <ul>
+              <li>$r_1 = \frac{1^2}{3} \times 0{,}53 = \mathbf{0{,}1767\text{ Å}}$ ($1{,}767 \times 10^{-11}\text{ m}$)</li>
+              <li>$v_1 = \frac{3}{1} \times 2{,}214 \times 10^6 = \mathbf{6{,}642 \times 10^6\text{ m}\cdot\text{s}^{-1}}$</li>
+              <li>$E_1 = -13{,}6 \times \frac{9}{1} = \mathbf{-122{,}4\text{ eV}}$</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Relation 2.2 : Ritz-Rydberg & Énergie d'ionisation -->
+      <div class="formula-block">
+        <div class="formula-header">
+          <span class="formula-name">2.2 — Relation de Ritz-Rydberg, Séries Spectrales &amp; Énergie d’Ionisation</span>
+          <span class="formula-tag">Cours, TP &amp; Examen Q3–Q4</span>
+        </div>
+        <div class="math-display">
+          $$\bar{\nu} = \frac{1}{\lambda} = Z^2 R_H \left(\frac{1}{n_1^2} - \frac{1}{n_2^2}\right) \quad (n_1 < n_2) \qquad \text{et} \qquad EI(n) = E_\infty - E_n = +13{,}6\,\frac{Z^2}{n^2}\text{ eV}$$
+        </div>
+
+        <details class="proof-details">
+          <summary>Démonstration de la loi de Ritz-Rydberg à partir de la conservation de l’énergie</summary>
+          <div class="proof-body">
+            <p>Lors d’une transition d’un niveau supérieur $n_2$ vers un niveau inférieur $n_1$ ($n_2 > n_1$), l’atome émet un photon d’énergie $h\nu = \frac{hc}{\lambda} = E_{n_2} - E_{n_1} > 0$. En utilisant $E_n = -\frac{m e^4}{8\varepsilon_0^2 h^2} \frac{Z^2}{n^2}$ :</p>
+            $$\frac{hc}{\lambda} = -\frac{m e^4 Z^2}{8\varepsilon_0^2 h^2 n_2^2} - \left(-\frac{m e^4 Z^2}{8\varepsilon_0^2 h^2 n_1^2}\right) = \frac{m e^4}{8\varepsilon_0^2 h^2} Z^2 \left(\frac{1}{n_1^2} - \frac{1}{n_2^2}\right).$$
+            <p>En divisant par $hc$, on obtient le nombre d’onde $\bar{\nu} = \frac{1}{\lambda}$ avec $R_H = \frac{m e^4}{8\varepsilon_0^2 h^3 c} \approx 1{,}097 \times 10^7\text{ m}^{-1}$.</p>
+          </div>
+        </details>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Série spectrale</th>
+                <th class="num">Niveau bas $n_1$</th>
+                <th>Première raie ($n_2$)</th>
+                <th>Raie limite ($n_2 \to \infty$)</th>
+                <th>Domaine lumineux (pour H)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Lyman</strong> (TP)</td>
+                <td class="num">1</td>
+                <td>$n_2 = 2 \to 1$ ($\lambda_{\max}$)</td>
+                <td>$n_2 = \infty \to 1$ ($\lambda_{\min}$)</td>
+                <td>Ultraviolet (UV)</td>
+              </tr>
+              <tr>
+                <td><strong>Balmer</strong> (TP &amp; Examen)</td>
+                <td class="num">2</td>
+                <td>$n_2 = 3 \to 2$ ($H_\alpha$)</td>
+                <td>$n_2 = \infty \to 2$</td>
+                <td>Visible (380–780 nm)</td>
+              </tr>
+              <tr>
+                <td><strong>Paschen</strong></td>
+                <td class="num">3</td>
+                <td>$n_2 = 4 \to 3$</td>
+                <td>$n_2 = \infty \to 3$</td>
+                <td>Infrarouge (IR)</td>
+              </tr>
+              <tr>
+                <td><strong>Brackett / Pfund</strong></td>
+                <td class="num">4 / 5</td>
+                <td>$n_2 = 5\to 4$ / $6\to 5$</td>
+                <td>$n_2 = \infty \to 4, 5$</td>
+                <td>Infrarouge lointain</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="two-col-method">
+          <div class="method-box">
+            <h4>Méthode TP &amp; Examen</h4>
+            <ul>
+              <li><strong>Première raie</strong> d’une série : transition la moins énergétique, donc $n_2 = n_1 + 1$ ($\lambda_{\max}$).</li>
+              <li><strong>Raie limite</strong> : $n_2 = \infty$, donc $1/n_2^2 = 0$ ($\lambda_{\min}$).</li>
+              <li><strong>Tableau du TP</strong> : connaissant $\lambda$ (en $\text{nm} = 10^{-9}\text{ m}$), calculer $\bar{\nu} = 1/\lambda$ ($\text{m}^{-1}$), $\nu = c/\lambda$ ($\text{Hz}$) et $|\Delta E| = h\nu$ ($\text{J}$ puis $\text{eV}$ en divisant par $1{,}602 \times 10^{-19}$).</li>
+            </ul>
+          </div>
+          <div class="method-box">
+            <h4>Application Examen (${}_3\text{Li}^{2+}$, Q3 &amp; Q4)</h4>
+            <p><strong>Q3 — 1<sup>re</sup> raie de Balmer ($n_1=2, n_2=3$) :</strong></p>
+            $$\frac{1}{\lambda} = 3^2 \times 1{,}097\times 10^7 \left(\frac{1}{4} - \frac{1}{9}\right) = 1{,}371\times 10^7\text{ m}^{-1} \implies \lambda \approx \mathbf{72{,}9\text{ nm}}$$
+            <p><strong>Q4 — Ionisation depuis le 1<sup>er</sup> état excité ($n=2$) :</strong></p>
+            $$EI = E_\infty - E_2 = 0 - \left(-13{,}6 \times \frac{3^2}{2^2}\right) = \mathbf{30{,}6\text{ eV}}$$
+          </div>
+        </div>
+      </div>
+
+      <!-- Outil Interactif 2 : Simulateur Bohr + Diagramme SVG -->
+      <div class="tool-panel" id="tool-bohr">
+        <div class="tool-header">
+          <span class="tool-title">Simulateur Interactif — Orbites de Bohr &amp; Diagramme Énergétique (TP &amp; Examen)</span>
+          <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap;">
+            <button type="button" class="btn btn-chip" onclick="loadBohrPreset(3, 3, 2)">Examen : Li²⁺ (3→2)</button>
+            <button type="button" class="btn btn-chip" onclick="loadBohrPreset(1, 3, 2)">TP Balmer : H (3→2)</button>
+            <button type="button" class="btn btn-chip" onclick="loadBohrPreset(1, 1, 4)">TP Lyman : H (1→4)</button>
+          </div>
+        </div>
+        <div class="controls-row">
+          <div class="field">
+            <label for="bohr-z">Espèce hydrogénoïde (Z)</label>
+            <select id="bohr-z" onchange="updateBohr()">
+              <option value="1">Z = 1 · Hydrogène H</option>
+              <option value="2">Z = 2 · Ion Hélium He⁺</option>
+              <option value="3" selected>Z = 3 · Ion Lithium Li²⁺</option>
+              <option value="4">Z = 4 · Ion Béryllium Be³⁺</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bohr-ni">Niveau initial n<sub>i</sub></label>
+            <input type="number" id="bohr-ni" min="1" max="7" value="3" oninput="updateBohr()">
+          </div>
+          <div class="field">
+            <label for="bohr-nf">Niveau final n<sub>f</sub></label>
+            <input type="number" id="bohr-nf" min="1" max="7" value="2" oninput="updateBohr()">
+          </div>
+        </div>
+        <div class="error-msg" id="bohr-error" aria-live="polite"></div>
+
+        <div class="output-grid">
+          <div class="output-tile">
+            <span class="k">Phénomène</span>
+            <span class="v" id="bohr-type">Émission (n₃ → n₂)</span>
+          </div>
+          <div class="output-tile">
+            <span class="k">Longueur d’onde λ</span>
+            <span class="v" id="bohr-lambda">72,93 nm</span>
+          </div>
+          <div class="output-tile">
+            <span class="k">Nombre d’onde ν̄</span>
+            <span class="v" id="bohr-wavenum">1,371 × 10⁷ m⁻¹</span>
+          </div>
+          <div class="output-tile">
+            <span class="k">Fréquence ν</span>
+            <span class="v" id="bohr-freq">4,111 × 10¹⁵ Hz</span>
+          </div>
+          <div class="output-tile">
+            <span class="k">|ΔE| Transition</span>
+            <span class="v" id="bohr-de">17,00 eV</span>
+          </div>
+          <div class="output-tile">
+            <span class="k">Rayon r(n<sub>i</sub>) &amp; Vitesse v(n<sub>i</sub>)</span>
+            <span class="v" id="bohr-rv">1,59 Å · 2,19×10⁶ m/s</span>
+          </div>
+          <div class="output-tile">
+            <span class="k">Ionisation EI(n<sub>i</sub>)</span>
+            <span class="v" id="bohr-ei">13,60 eV</span>
+          </div>
+        </div>
+
+        <div class="svg-stage">
+          <svg id="bohr-svg" viewBox="0 0 680 280" width="100%" style="max-height:280px; display:block;" role="img" aria-label="Diagramme des niveaux d'énergie de Bohr"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE III -->
+    <section id="chapitre-3" class="chapter-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Chapitre III</span>
+        <span class="dossier-meta">Mécanique ondulatoire, Schrödinger &amp; Nombres quantiques</span>
+      </div>
+      <h2 class="section-title">De la dualité onde-corpuscule aux orbitales atomiques</h2>
+      <p>
+        Le modèle de Bohr échoue pour les atomes polyélectroniques et viole le principe d’incertitude d’Heisenberg ($\Delta x \cdot \Delta p_x \ge \hbar / 2$) : à l’échelle microscopique, l’électron ne suit plus une trajectoire définie, mais est décrit par une fonction d’onde $\Psi(x,y,z)$ solution de l’équation de Schrödinger.
+      </p>
+
+      <!-- Relation 3.1 : Louis de Broglie -->
+      <div class="formula-block">
+        <div class="formula-header">
+          <span class="formula-name">3.1 — Hypothèse de Louis de Broglie (1923) &amp; échelle macroscopique</span>
+          <span class="formula-tag">Cours &amp; Examen Q7</span>
+        </div>
+        <div class="math-display">
+          $$\lambda = \frac{h}{p} = \frac{h}{m v} \qquad \text{et} \qquad \Delta x \cdot \Delta p_x \ge \frac{\hbar}{2}$$
+        </div>
+
+        <details class="proof-details">
+          <summary>Démonstration reliant de Broglie à la quantification de Bohr ($2\pi r = n\lambda$)</summary>
+          <div class="proof-body">
+            <p>Pour que l’onde associée à l’électron forme une onde stationnaire autour du noyau (sans interférence destructive), la circonférence de l’orbite doit contenir un nombre entier de longueurs d’onde :
+            $$2\pi r = n\lambda = n\frac{h}{mv} \implies mvr = n\frac{h}{2\pi} = n\hbar.$$
+            On retrouve exactement le second postulat de Bohr comme conséquence directe de la nature ondulatoire de l’électron.</p>
+          </div>
+        </details>
+
+        <div class="two-col-method">
+          <div class="method-box">
+            <h4>Méthode de calcul</h4>
+            <ol>
+              <li>Convertir la masse $m$ en $\text{kg}$ ($1\text{ g} = 10^{-3}\text{ kg}$) et la vitesse $v$ en $\text{m}\cdot\text{s}^{-1}$.</li>
+              <li>Calculer $\lambda = h / (mv)$ en mètres, puis comparer $\lambda$ aux dimensions caractéristiques du système (rayon atomique $\sim 10^{-10}\text{ m}$).</li>
+            </ol>
+          </div>
+          <div class="method-box">
+            <h4>Application Examen (Q7 : $\text{Li}^{2+}$ vs Bille $1\text{ g}$)</h4>
+            <p>Avec $v_1 = 6{,}642 \times 10^6\text{ m}\cdot\text{s}^{-1}$ et $h = 6{,}626 \times 10^{-34}\text{ J}\cdot\text{s}$ :</p>
+            <ul>
+              <li><strong>Électron ($m_e = 9{,}109\times 10^{-31}\text{ kg}$) :</strong> $\lambda_e = \frac{6{,}626\times 10^{-34}}{9{,}109\times 10^{-31} \times 6{,}642\times 10^6} = \mathbf{1{,}095\times 10^{-10}\text{ m} \approx 1{,}10\text{ Å}}$ (comparable à la taille de l’atome $\Rightarrow$ comportement ondulatoire manifeste).</li>
+              <li><strong>Bille ($m = 10^{-3}\text{ kg}$) :</strong> $\lambda_{\text{bille}} = \mathbf{9{,}98\times 10^{-38}\text{ m}}$ (infiniment faible et non mesurable $\Rightarrow$ mécanique classique).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Relation 3.2 : Schrödinger & Nombres Quantiques -->
+      <div class="formula-block">
+        <div class="formula-header">
+          <span class="formula-name">3.2 — Équation de Schrödinger &amp; Les 4 Nombres Quantiques $(n, l, m, m_s)$</span>
+          <span class="formula-tag">Cours &amp; Examen Q8–Q10</span>
+        </div>
+        <div class="math-display">
+          $$\hat{H}\Psi = E\Psi \iff \left(-\frac{\hbar^2}{2m_e}\Delta - \frac{Z e^2}{4\pi \varepsilon_0 r}\right)\Psi(r,\theta,\varphi) = E\,\Psi(r,\theta,\varphi)$$
+        </div>
+        <p>Pour l’ion ${}_3\text{Li}^{2+}$ (Examen Q8), il suffit de remplacer $Z = 3$ dans le potentiel coulombien : $V(r) = -\frac{3e^2}{4\pi\varepsilon_0 r}$.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre quantique</th>
+                <th>Symbole</th>
+                <th>Valeurs autorisées</th>
+                <th>Signification physique &amp; Cases quantiques</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Principal</td>
+                <td>$n$</td>
+                <td>$1, 2, 3, \dots$ ($\mathbb{N}^*$)</td>
+                <td>Couche électronique ($K, L, M\dots$), énergie et taille de l’orbitale.</td>
+              </tr>
+              <tr>
+                <td>Secondaire (azimutal)</td>
+                <td>$l$</td>
+                <td>$0 \le l \le n - 1$</td>
+                <td>Sous-couche et forme : $l=0\,(s)$, $l=1\,(p)$, $l=2\,(d)$, $l=3\,(f)$.</td>
+              </tr>
+              <tr>
+                <td>Magnétique</td>
+                <td>$m$ (ou $m_l$)</td>
+                <td>$-l \le m \le +l$</td>
+                <td>Orientation spatiale ($2l+1$ orbitales / cases quantiques par sous-couche).</td>
+              </tr>
+              <tr>
+                <td>De spin</td>
+                <td>$m_s$ (ou $s$)</td>
+                <td>$+1/2$ ($\uparrow$) ou $-1/2$ ($\downarrow$)</td>
+                <td>Moment magnétique intrinsèque (maximum 2 électrons par case quantique).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="aside-box">
+          <div class="aside-box-title">Les 4 règles de remplissage &amp; Cas du Lithium ${}_3\text{Li}$ (Examen Q9)</div>
+          <p style="margin-bottom:var(--space-xs);">
+            <strong>1. Stabilité (Klechkowski) :</strong> remplissage par $(n+l)$ croissant ; à $(n+l)$ égal, $n$ croissant.<br>
+            <strong>2. Pauli :</strong> deux électrons d’un même atome ne peuvent avoir leurs 4 nombres quantiques identiques.<br>
+            <strong>3. Hund :</strong> dans une sous-couche dégénérée, on occupe le maximum de cases avec des spins parallèles.<br>
+            <strong>Application ${}_3\text{Li}$ ($1s^2\,2s^1$) :</strong> l’électron de valence ($2s^1$) possède $n = 2,\; l = 0,\; m = 0,\; m_s = +1/2$ (ou $-1/2$), d’où sa fonction d’onde spatiale $\Psi_{2,0,0}(r,\theta,\varphi)$ (ou état complet $\Psi_{2,0,0,+1/2}$).
+          </p>
+        </div>
+      </div>
+
+      <!-- Outil Interactif 3 : Configurateur Electronique -->
+      <div class="tool-panel" id="tool-config">
+        <div class="tool-header">
+          <span class="tool-title">Constructeur Interactif — Configuration Électronique, Cases Quantiques &amp; Classification</span>
+          <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap;">
+            <button type="button" class="btn btn-chip" onclick="setConfigZ(3)">₃Li</button>
+            <button type="button" class="btn btn-chip" onclick="setConfigZ(4)">₄Be</button>
+            <button type="button" class="btn btn-chip" onclick="setConfigZ(5)">₅B</button>
+            <button type="button" class="btn btn-chip" onclick="setConfigZ(11)">₁₁Na</button>
+            <button type="button" class="btn btn-chip" onclick="setConfigZ(19)">₁₉K</button>
+            <button type="button" class="btn btn-chip" onclick="setConfigZ(24)">₂₄Cr (exception)</button>
+            <button type="button" class="btn btn-chip" onclick="setConfigZ(29)">₂₉Cu (exception)</button>
+          </div>
+        </div>
+        <div class="controls-row">
+          <div class="field">
+            <label for="cfg-z-slider">Numéro atomique Z (curseur)</label>
+            <input type="range" id="cfg-z-slider" min="1" max="36" value="3" oninput="syncConfigFromSlider(this.value)">
+          </div>
+          <div class="field" style="max-width:160px;">
+            <label for="cfg-z-num">Valeur Z (1–36)</label>
+            <input type="number" id="cfg-z-num" min="1" max="36" value="3" oninput="syncConfigFromNumber(this.value)">
+          </div>
+        </div>
+        <div class="output-grid">
+          <div class="output-tile">
+            <span class="k">Élément &amp; Configuration</span>
+            <span class="v" id="cfg-out-str">₃Li : 1s² 2s¹</span>
+          </div>
+          <div class="output-tile">
+            <span class="k">Période · Bloc · Groupe</span>
+            <span class="v" id="cfg-out-pos">Période 2 · Bloc s · Groupe 1</span>
+          </div>
+          <div class="output-tile">
+            <span class="k">Dernier électron (n, l, m, m<sub>s</sub>)</span>
+            <span class="v" id="cfg-out-qn">(2, 0, 0, +1/2)</span>
+          </div>
+        </div>
+        <div class="orbital-boxes-wrap" id="cfg-boxes" aria-label="Représentation en cases quantiques"></div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE IV -->
+    <section id="chapitre-4" class="chapter-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Chapitre IV</span>
+        <span class="dossier-meta">Approximation de Slater &amp; Propriétés périodiques</span>
+      </div>
+      <h2 class="section-title">Charge effective $Z^*$, énergie totale et tendances du tableau périodique</h2>
+      <p>
+        Dans un atome polyélectronique, chaque électron ressent une charge nucléaire réduite par l’effet d’écran $\sigma$ des autres électrons : $Z^* = Z - \sigma$. Les règles empiriques de Slater (1930) permettent de chiffrer l’énergie totale d’un atome et d’expliquer les variations du rayon atomique et de l’énergie d’ionisation.
+      </p>
+
+      <!-- Relation 4.1 : Slater -->
+      <div class="formula-block">
+        <div class="formula-header">
+          <span class="formula-name">4.1 — Règles de Slater : Charge effective $Z^*$ et Énergie totale $E_{\text{tot}}$</span>
+          <span class="formula-tag">Cours &amp; Examen Q12</span>
+        </div>
+        <div class="math-display">
+          $$Z_i^* = Z - \sum_{j \ne i} \sigma_{j\to i} \qquad E_i = -13{,}6\left(\frac{Z_i^*}{n_i^*}\right)^2\text{ eV} \qquad E_{\text{tot}} = \sum_{\text{groupes}} n_k \cdot E_k$$
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Électron étudié ($i$)</th>
+                <th>Électrons externes</th>
+                <th>Même groupe $(j)$</th>
+                <th>Couche $n-1$</th>
+                <th>Couches $\le n-2$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Groupe $(1s)$</td>
+                <td class="num">0</td>
+                <td class="num">0,31 (ou 0,30)</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+              </tr>
+              <tr>
+                <td>Groupe $(ns\,np)$ ($n \ge 2$)</td>
+                <td class="num">0</td>
+                <td class="num">0,35</td>
+                <td class="num">0,85</td>
+                <td class="num">1,00</td>
+              </tr>
+              <tr>
+                <td>Groupe $(nd)$ ou $(nf)$</td>
+                <td class="num">0</td>
+                <td class="num">0,35</td>
+                <td class="num">1,00 (tout groupe inférieur)</td>
+                <td class="num">1,00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="two-col-method">
+          <div class="method-box">
+            <h4>Méthode de calcul (pour $n \le 3$, $n^* = n$)</h4>
+            <ol>
+              <li>Regrouper les orbitales selon Slater : $(1s)(2s\,2p)(3s\,3p)(3d)\dots$</li>
+              <li>Pour chaque groupe occupé, sommer les écrans des autres électrons du même groupe et des groupes internes (les groupes externes n’écrantent pas).</li>
+              <li>Calculer $Z_i^* = Z - \sigma_i$, puis $E_i = -13{,}6(Z_i^*/n_i^*)^2$.</li>
+              <li>Multiplier chaque $E_i$ par le nombre d’électrons du groupe et sommer.</li>
+            </ol>
+          </div>
+          <div class="method-box">
+            <h4>Application Examen (${}_3\text{Li} : (1s)^2 (2s)^1$, Q12)</h4>
+            <ul>
+              <li><strong>Électron $(1s)$ :</strong> 1 autre électron $1s \implies \sigma_{1s} = 1 \times 0{,}31 = 0{,}31 \implies Z_{1s}^* = 3 - 0{,}31 = 2{,}69$.<br>
+              $E_{1s} = -13{,}6 \times (2{,}69 / 1)^2 = -98{,}41\text{ eV}$.</li>
+              <li><strong>Électron $(2s)$ :</strong> 2 électrons en $1s$ ($n-1$) $\implies \sigma_{2s} = 2 \times 0{,}85 = 1{,}70 \implies Z_{2s}^* = 3 - 1{,}70 = 1{,}30$.<br>
+              $E_{2s} = -13{,}6 \times (1{,}30 / 2)^2 = -5{,}746\text{ eV}$.</li>
+              <li><strong>Énergie totale :</strong> $E(\text{Li}) = 2 E_{1s} + 1 E_{2s} = 2(-98{,}41) - 5{,}75 = \mathbf{-202{,}57\text{ eV}}$.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Relation 4.2 : Rayon atomique et EI -->
+      <div class="formula-block">
+        <div class="formula-header">
+          <span class="formula-name">4.2 — Propriétés périodiques : Rayon atomique $r_a$ &amp; Énergie d’ionisation $EI$</span>
+          <span class="formula-tag">Cours &amp; Examen Q11</span>
+        </div>
+        <div class="math-display">
+          $$r_a \approx \frac{n^2\,a_0}{Z^*} \qquad \text{et} \qquad EI_1 : \text{A}_{(g)} \longrightarrow \text{A}^+_{(g)} + 1e^- \quad (EI_1 > 0)$$
+        </div>
+        <div class="two-col-method">
+          <div class="method-box">
+            <h4>Lois de variation &amp; Anomalies</h4>
+            <ul>
+              <li><strong>Dans une même période (gauche $\to$ droite) :</strong> $n$ est constant, $Z$ et $Z^*$ augmentent $\implies r_a$ <strong>diminue</strong> et $EI$ <strong>augmente</strong> généralement.</li>
+              <li><strong>Dans une même colonne (haut $\to$ bas) :</strong> $n$ augmente (couches supplémentaires) $\implies r_a$ <strong>augmente</strong> et $EI$ <strong>diminue</strong>.</li>
+              <li><strong>Exception sur $EI$ :</strong> une sous-couche saturée ($ns^2$) ou demi-saturée ($np^3$) est plus stable, d’où $EI(ns^2) > EI(ns^2 np^1)$.</li>
+            </ul>
+          </div>
+          <div class="method-box">
+            <h4>Justifications d’Examen (Q11)</h4>
+            <ul>
+              <li><strong>Rayon atomique de ${}_3\text{Li}, {}_{11}\text{Na}, {}_{19}\text{K}$ :</strong> même colonne (groupe 1, alcalins). De haut en bas, $n$ passe de $2$ à $3$ puis $4$ :
+              $$r_a(\text{Li}) < r_a(\text{Na}) < r_a(\text{K})$$</li>
+              <li><strong>Énergie d’ionisation de ${}_3\text{Li}, {}_4\text{Be}, {}_5\text{B}$ :</strong> même période ($n=2$). Bien que $Z(\text{B}) > Z(\text{Be})$, le Béryllium ($2s^2$) possède une sous-couche $2s$ pleine très stable alors que le Bore ($2s^2 2p^1$) perd plus facilement son électron $2p^1$ :
+              $$EI(\text{Li}) < EI(\text{B}) < EI(\text{Be})$$</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Outil Interactif 4 : Calculateur Slater -->
+      <div class="tool-panel" id="tool-slater">
+        <div class="tool-header">
+          <span class="tool-title">Calculateur Pas-à-Pas de Slater ($Z^*$ et $E_{\text{tot}}$ pour $Z = 1$ à $18$)</span>
+          <button type="button" class="btn btn-chip" onclick="loadSlaterPreset(3)">Examen : ₃Li</button>
+        </div>
+        <div class="controls-row">
+          <div class="field">
+            <label for="slater-z">Élément ($Z = 1$ à $18$)</label>
+            <select id="slater-z" onchange="calcSlater()"></select>
+          </div>
+          <div class="field">
+            <label for="slater-1s-const">Constante d’écran $(1s \to 1s)$</label>
+            <select id="slater-1s-const" onchange="calcSlater()">
+              <option value="0.31" selected>0,31 (barème examen 2025)</option>
+              <option value="0.30">0,30 (Slater classique)</option>
+            </select>
+          </div>
+        </div>
+        <div class="output-grid" id="slater-summary"></div>
+        <div class="table-wrap" style="margin-bottom:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Groupe de Slater</th>
+                <th class="num">Occupation</th>
+                <th class="num">Écran σ</th>
+                <th class="num">Charge eff. Z*</th>
+                <th class="num">Énergie E<sub>i</sub> (eV)</th>
+                <th class="num">Contribution (eV)</th>
+              </tr>
+            </thead>
+            <tbody id="slater-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE V / PARTIE II EXAMEN : LIAISON CHIMIQUE -->
+    <section id="liaison" class="chapter-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Complément Examen · Partie II</span>
+        <span class="dossier-meta">Lewis, Hybridation, Moment Dipolaire &amp; Orbitales Moléculaires</span>
+      </div>
+      <h2 class="section-title">Synthèse de la liaison chimique : applications de l’épreuve 2025</h2>
+
+      <div class="card-grid-2">
+        <div class="formula-block" style="margin:0;">
+          <div class="formula-header">
+            <span class="formula-name">5.1 — Lewis &amp; Hybridation de $\text{BH}_3$ et $\text{BH}_4^-$</span>
+            <span class="formula-tag">Examen Q1–Q2</span>
+          </div>
+          <p>Le Bore (${}_5\text{B} : 1s^2\,2s^2\,2p^1$) possède 3 électrons de valence.</p>
+          <ul>
+            <li><strong>$\text{BH}_3$ :</strong> 3 liaisons $\sigma(\text{B}-\text{H})$ et 1 lacune électronique (case vide) sur B $\implies$ type $\text{AX}_3\text{E}_0$, géométrie trigonale plane ($120^\circ$), <strong>hybridation $sp^2$</strong>.</li>
+            <li><strong>$\text{BH}_4^-$ :</strong> l’ion hydrure $\text{H}^-$ apporte un doublet dans la lacune du bore $\implies$ 4 liaisons $\sigma(\text{B}-\text{H})$, type $\text{AX}_4\text{E}_0$, géométrie tétraédrique ($109{,}5^\circ$), <strong>hybridation $sp^3$</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="formula-block" style="margin:0;">
+          <div class="formula-header">
+            <span class="formula-name">5.2 — Moment dipolaire &amp; Caractère ionique</span>
+            <span class="formula-tag">Examen Q3</span>
+          </div>
+          <div class="math-display">
+            $$\mu_{\text{th}} = e \cdot d \qquad \text{et} \qquad \%C.I = \frac{\mu_{\text{exp}}}{\mu_{\text{th}}} \times 100$$
+          </div>
+          <p><strong>Application $\text{B}-\text{H}$ ($d = 1{,}21\text{ Å}$, $\%C.I = 3{,}17\%$) :</strong></p>
+          <p>
+            $$\mu_{\text{th}} = \frac{1{,}602\times 10^{-19} \times 1{,}21\times 10^{-10}}{3{,}33\times 10^{-30}} = 5{,}82\text{ D}$$
+            $$\mu_{\text{exp}} = 0{,}0317 \times 5{,}82 = \mathbf{0{,}184\text{ D}}$$
+          </p>
+        </div>
+      </div>
+
+      <div class="formula-block">
+        <div class="formula-header">
+          <span class="formula-name">5.3 — Orbitales Moléculaires (OM) &amp; Stabilité de $\text{BO}$, $\text{BO}^+$ et $\text{BO}^-$</span>
+          <span class="formula-tag">Examen Q4–Q6</span>
+        </div>
+        <div class="math-display">
+          $$I_L = \frac{N_l - N_{al}}{2} \qquad \text{(plus } I_L \text{ est élevé, plus l'espèce est stable)}$$
+        </div>
+        <p>
+          La molécule $\text{BO}$ associe ${}_5\text{B}$ ($2s^2\,2p^1$, 3 $e^-$ de valence) et ${}_8\text{O}$ ($2s^2\,2p^4$, 6 $e^-$ de valence), soit <strong>9 électrons de valence</strong> (ou 13 $e^-$ totaux avec $1s$). En présence de l’interaction $s-p$ (due au bore $Z \le 7$), le niveau $\sigma_z$ se situe au-dessus des deux niveaux dégénérés $\pi_x, \pi_y$ :
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Espèce</th>
+                <th class="num">e⁻ de valence</th>
+                <th>Structure électronique des OM (valence)</th>
+                <th class="num">N<sub>l</sub></th>
+                <th class="num">N<sub>al</sub></th>
+                <th class="num">Indice I<sub>L</sub></th>
+                <th>Magnétisme</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>$\text{BO}^+$</strong></td>
+                <td class="num">8</td>
+                <td>$(\sigma_{2s})^2 (\sigma_{2s}^*)^2 (\pi_{x,y})^4$</td>
+                <td class="num">6</td>
+                <td class="num">2</td>
+                <td class="num"><strong>2</strong></td>
+                <td>Diamagnétique</td>
+              </tr>
+              <tr>
+                <td><strong>$\text{BO}$</strong></td>
+                <td class="num">9</td>
+                <td>$(\sigma_{2s})^2 (\sigma_{2s}^*)^2 (\pi_{x,y})^4 (\sigma_z)^1$</td>
+                <td class="num">7</td>
+                <td class="num">2</td>
+                <td class="num"><strong>2,5</strong></td>
+                <td>Paramagnétique</td>
+              </tr>
+              <tr>
+                <td><strong>$\text{BO}^-$</strong></td>
+                <td class="num">10</td>
+                <td>$(\sigma_{2s})^2 (\sigma_{2s}^*)^2 (\pi_{x,y})^4 (\sigma_z)^2$</td>
+                <td class="num">8</td>
+                <td class="num">2</td>
+                <td class="num"><strong>3</strong></td>
+                <td>Diamagnétique</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-bottom:0;">
+          <strong>Conclusion sur la stabilité :</strong> l’indice de liaison croît dans le sens $I_L(\text{BO}^+) = 2 < I_L(\text{BO}) = 2{,}5 < I_L(\text{BO}^-) = 3$. La stabilité augmente donc selon l’ordre croissant : $\mathbf{\text{BO}^+ < \text{BO} < \text{BO}^-}$.
+        </p>
+      </div>
+    </section>
+
+    <footer class="dossier-footer">
+      <p style="margin-bottom:var(--space-xs);">
+        <strong>Sources documentaires du module PC1 :</strong> Cours d’Atomistique et Liaison Chimique (Chapitres I, II, III, III-suite et IV — Pr. Rachid Ait Akbour, Université Ibn Zohr Agadir) · Polycopié de Travaux Pratiques (Spectroscopie de l’hydrogène) · Sujet et corrigé de l’examen de rattrapage du 23 janvier 2025.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const H_PLANCK = 6.626e-34;
+    const M_ELECTRON = 9.109e-31;
+    const E_CHARGE = 1.602e-19;
+    const C_LIGHT = 3.0e8;
+    const A0_ANG = 0.529;
+    const V0_MS = 2.188e6;
+    const RH_M = 1.097e7;
+
+    const ELEMENTS_36 = [
+      { z: 1, sym: `H`, name: `Hydrogène`, p: 1, b: `s`, g: 1 },
+      { z: 2, sym: `He`, name: `Hélium`, p: 1, b: `s`, g: 18 },
+      { z: 3, sym: `Li`, name: `Lithium`, p: 2, b: `s`, g: 1 },
+      { z: 4, sym: `Be`, name: `Béryllium`, p: 2, b: `s`, g: 2 },
+      { z: 5, sym: `B`, name: `Bore`, p: 2, b: `p`, g: 13 },
+      { z: 6, sym: `C`, name: `Carbone`, p: 2, b: `p`, g: 14 },
+      { z: 7, sym: `N`, name: `Azote`, p: 2, b: `p`, g: 15 },
+      { z: 8, sym: `O`, name: `Oxygène`, p: 2, b: `p`, g: 16 },
+      { z: 9, sym: `F`, name: `Fluor`, p: 2, b: `p`, g: 17 },
+      { z: 10, sym: `Ne`, name: `Néon`, p: 2, b: `p`, g: 18 },
+      { z: 11, sym: `Na`, name: `Sodium`, p: 3, b: `s`, g: 1 },
+      { z: 12, sym: `Mg`, name: `Magnésium`, p: 3, b: `s`, g: 2 },
+      { z: 13, sym: `Al`, name: `Aluminium`, p: 3, b: `p`, g: 13 },
+      { z: 14, sym: `Si`, name: `Silicium`, p: 3, b: `p`, g: 14 },
+      { z: 15, sym: `P`, name: `Phosphore`, p: 3, b: `p`, g: 15 },
+      { z: 16, sym: `S`, name: `Soufre`, p: 3, b: `p`, g: 16 },
+      { z: 17, sym: `Cl`, name: `Chlore`, p: 3, b: `p`, g: 17 },
+      { z: 18, sym: `Ar`, name: `Argon`, p: 3, b: `p`, g: 18 },
+      { z: 19, sym: `K`, name: `Potassium`, p: 4, b: `s`, g: 1 },
+      { z: 20, sym: `Ca`, name: `Calcium`, p: 4, b: `s`, g: 2 },
+      { z: 21, sym: `Sc`, name: `Scandium`, p: 4, b: `d`, g: 3 },
+      { z: 22, sym: `Ti`, name: `Titane`, p: 4, b: `d`, g: 4 },
+      { z: 23, sym: `V`, name: `Vanadium`, p: 4, b: `d`, g: 5 },
+      { z: 24, sym: `Cr`, name: `Chrome`, p: 4, b: `d`, g: 6 },
+      { z: 25, sym: `Mn`, name: `Manganèse`, p: 4, b: `d`, g: 7 },
+      { z: 26, sym: `Fe`, name: `Fer`, p: 4, b: `d`, g: 8 },
+      { z: 27, sym: `Co`, name: `Cobalt`, p: 4, b: `d`, g: 9 },
+      { z: 28, sym: `Ni`, name: `Nickel`, p: 4, b: `d`, g: 10 },
+      { z: 29, sym: `Cu`, name: `Cuivre`, p: 4, b: `d`, g: 11 },
+      { z: 30, sym: `Zn`, name: `Zinc`, p: 4, b: `d`, g: 12 },
+      { z: 31, sym: `Ga`, name: `Gallium`, p: 4, b: `p`, g: 13 },
+      { z: 32, sym: `Ge`, name: `Germanium`, p: 4, b: `p`, g: 14 },
+      { z: 33, sym: `As`, name: `Arsenic`, p: 4, b: `p`, g: 15 },
+      { z: 34, sym: `Se`, name: `Sélénium`, p: 4, b: `p`, g: 16 },
+      { z: 35, sym: `Br`, name: `Brome`, p: 4, b: `p`, g: 17 },
+      { z: 36, sym: `Kr`, name: `Krypton`, p: 4, b: `p`, g: 18 }
+    ];
+
+    /* --- 1. ISOTOPE CALCULATOR --- */
+    function syncIsoP1(val) {
+      const p1 = parseFloat(val);
+      const p2El = document.getElementById('iso-p2');
+      if (!isNaN(p1) && p1 >= 0 && p1 <= 100 && p2El) {
+        p2El.value = (100 - p1).toFixed(1);
+      }
+      calcIsotope();
+    }
+    function syncIsoP2(val) {
+      const p2 = parseFloat(val);
+      const p1El = document.getElementById('iso-p1');
+      if (!isNaN(p2) && p2 >= 0 && p2 <= 100 && p1El) {
+        p1El.value = (100 - p2).toFixed(1);
+      }
+      calcIsotope();
+    }
+    function loadIsotopePreset(kind) {
+      const m1 = document.getElementById('iso-m1');
+      const p1 = document.getElementById('iso-p1');
+      const m2 = document.getElementById('iso-m2');
+      const p2 = document.getElementById('iso-p2');
+      if (kind === 'Li' && m1 && p1 && m2 && p2) {
+        m1.value = 6.015; p1.value = 7.5;
+        m2.value = 7.050; p2.value = 92.5;
+      }
+      calcIsotope();
+    }
+    function calcIsotope() {
+      const m1 = parseFloat(document.getElementById('iso-m1')?.value || '0');
+      const p1 = parseFloat(document.getElementById('iso-p1')?.value || '0');
+      const m2 = parseFloat(document.getElementById('iso-m2')?.value || '0');
+      const p2 = parseFloat(document.getElementById('iso-p2')?.value || '0');
+      const errEl = document.getElementById('iso-error');
+      const outMoy = document.getElementById('iso-out-moy');
+      const outC1 = document.getElementById('iso-out-c1');
+      const outC2 = document.getElementById('iso-out-c2');
+
+      if (!errEl || !outMoy || !outC1 || !outC2) return;
+      if (isNaN(m1) || isNaN(p1) || isNaN(m2) || isNaN(p2) || m1 <= 0 || m2 <= 0) {
+        errEl.textContent = `Veuillez saisir des masses positives et des pourcentages valides.`;
+        return;
+      }
+      if (Math.abs((p1 + p2) - 100) > 0.2) {
+        errEl.textContent = `Attention : la somme des abondances vaut ${(p1 + p2).toFixed(1)}% au lieu de 100%.`;
+      } else {
+        errEl.textContent = ``;
+      }
+      const c1 = (p1 / 100) * m1;
+      const c2 = (p2 / 100) * m2;
+      const moy = c1 + c2;
+      outMoy.textContent = `${moy.toFixed(4).replace('.', ',')} u.m.a`;
+      outC1.textContent = `${c1.toFixed(4).replace('.', ',')} u.m.a`;
+      outC2.textContent = `${c2.toFixed(4).replace('.', ',')} u.m.a`;
+    }
+
+    /* --- 2. BOHR SIMULATOR & SVG DIAGRAM --- */
+    function loadBohrPreset(z, ni, nf) {
+      const zEl = document.getElementById('bohr-z');
+      const niEl = document.getElementById('bohr-ni');
+      const nfEl = document.getElementById('bohr-nf');
+      if (zEl) zEl.value = String(z);
+      if (niEl) niEl.value = String(ni);
+      if (nfEl) nfEl.value = String(nf);
+      updateBohr();
+    }
+    function formatSci(num, digits) {
+      if (num === 0) return `0`;
+      const exp = Math.floor(Math.log10(Math.abs(num)));
+      const mant = num / Math.pow(10, exp);
+      return `${mant.toFixed(digits).replace('.', ',')} × 10^${exp}`;
+    }
+    function updateBohr() {
+      const z = parseInt(document.getElementById('bohr-z')?.value || '3', 10);
+      const ni = parseInt(document.getElementById('bohr-ni')?.value || '3', 10);
+      const nf = parseInt(document.getElementById('bohr-nf')?.value || '2', 10);
+      const errEl = document.getElementById('bohr-error');
+      if (!errEl) return;
+
+      if (isNaN(ni) || isNaN(nf) || ni < 1 || ni > 7 || nf < 1 || nf > 7) {
+        errEl.textContent = `Veuillez choisir des niveaux entiers compris entre 1 et 7.`;
+        return;
+      }
+      if (ni === nf) {
+        errEl.textContent = `Aucune transition radiative : n_i et n_f doivent être distincts.`;
+      } else {
+        errEl.textContent = ``;
+      }
+
+      const nLow = Math.min(ni, nf);
+      const nHigh = Math.max(ni, nf);
+      const isEmission = ni > nf;
+
+      const typeEl = document.getElementById('bohr-type');
+      const lamEl = document.getElementById('bohr-lambda');
+      const wavEl = document.getElementById('bohr-wavenum');
+      const frqEl = document.getElementById('bohr-freq');
+      const deEl = document.getElementById('bohr-de');
+      const rvEl = document.getElementById('bohr-rv');
+      const eiEl = document.getElementById('bohr-ei');
+
+      const r_ni = (ni * ni / z) * A0_ANG;
+      const v_ni = (z / ni) * V0_MS;
+      const ei_ni = 13.6 * (z * z) / (ni * ni);
+
+      if (rvEl) rvEl.textContent = `${r_ni.toFixed(2).replace('.', ',')} Å · ${formatSci(v_ni, 2)} m/s`;
+      if (eiEl) eiEl.textContent = `${ei_ni.toFixed(2).replace('.', ',')} eV`;
+
+      if (ni === nf) {
+        if (typeEl) typeEl.textContent = `État stationnaire (n=${ni})`;
+        if (lamEl) lamEl.textContent = `—`;
+        if (wavEl) wavEl.textContent = `—`;
+        if (frqEl) frqEl.textContent = `—`;
+        if (deEl) deEl.textContent = `0 eV`;
+      } else {
+        const wavenum = z * z * RH_M * ((1 / (nLow * nLow)) - (1 / (nHigh * nHigh)));
+        const lambda_m = 1 / wavenum;
+        const lambda_nm = lambda_m * 1e9;
+        const freq = C_LIGHT / lambda_m;
+        const de_ev = 13.6 * z * z * ((1 / (nLow * nLow)) - (1 / (nHigh * nHigh)));
+
+        if (typeEl) typeEl.textContent = `${isEmission ? 'Émission' : 'Absorption'} (n${ni} → n${nf})`;
+        if (lamEl) lamEl.textContent = `${lambda_nm.toFixed(2).replace('.', ',')} nm`;
+        if (wavEl) wavEl.textContent = `${formatSci(wavenum, 3)} m⁻¹`;
+        if (frqEl) frqEl.textContent = `${formatSci(freq, 3)} Hz`;
+        if (deEl) deEl.textContent = `${de_ev.toFixed(2).replace('.', ',')} eV`;
+      }
+
+      drawBohrSvg(z, ni, nf);
+    }
+
+    function drawBohrSvg(z, ni, nf) {
+      const svg = document.getElementById('bohr-svg');
+      if (!svg) return;
+      const W = 680, H = 280;
+      const topY = 24, botY = 256;
+      const e1 = -13.6 * z * z;
+      // Nonlinear compression (square-root scale) so n=1..6 remain visually distinct
+      function yForN(n) {
+        const frac = (1 - 1 / (n * n));
+        return botY - frac * (botY - topY);
+      }
+
+      let html = `<defs>
+        <marker id="arr-emit" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" class="svg-dot-emit"></path>
+        </marker>
+        <marker id="arr-absorb" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" class="svg-dot-absorb"></path>
+        </marker>
+      </defs>`;
+
+      // Continuum line n = infinity
+      html += `<line x1="90" y1="${topY}" x2="560" y2="${topY}" class="svg-grid-dash"></line>`;
+      html += `<text x="570" y="${topY + 4}" class="svg-label-muted">n = ∞ (E = 0 eV)</text>`;
+
+      for (let n = 1; n <= 6; n++) {
+        const y = yForN(n);
+        const en = e1 / (n * n);
+        const isSel = (n === ni || n === nf);
+        html += `<line x1="90" y1="${y.toFixed(1)}" x2="560" y2="${y.toFixed(1)}" class="${isSel ? 'svg-level-active' : 'svg-level-line'}"></line>`;
+        html += `<text x="20" y="${(y + 4).toFixed(1)}" class="${isSel ? 'svg-label-accent' : 'svg-label-mono'}">n = ${n}</text>`;
+        html += `<text x="570" y="${(y + 4).toFixed(1)}" class="svg-label-mono">${en.toFixed(2).replace('.', ',')} eV</text>`;
+      }
+
+      if (ni !== nf) {
+        const y1 = yForN(ni);
+        const y2 = yForN(nf);
+        const isEmit = ni > nf;
+        const xArrow = 325;
+        const yStart = y1 + (isEmit ? 4 : -4);
+        const yEnd = y2 + (isEmit ? -6 : 6);
+        html += `<line x1="${xArrow}" y1="${yStart.toFixed(1)}" x2="${xArrow}" y2="${yEnd.toFixed(1)}" class="${isEmit ? 'svg-arrow-emit' : 'svg-arrow-absorb'}" marker-end="url(#${isEmit ? 'arr-emit' : 'arr-absorb'})"></line>`;
+        html += `<circle cx="${xArrow}" cy="${y1.toFixed(1)}" r="4.5" class="${isEmit ? 'svg-dot-emit' : 'svg-dot-absorb'}"></circle>`;
+        const midY = (y1 + y2) / 2;
+        html += `<text x="${xArrow + 14}" y="${(midY + 4).toFixed(1)}" class="svg-label-accent">${isEmit ? 'Émission' : 'Absorption'} n${ni} → n${nf}</text>`;
+      }
+      svg.innerHTML = html;
+    }
+
+    /* --- 3. QUANTUM CONFIGURATOR --- */
+    const SUBSHELL_ORDER = [
+      { name: `1s`, n: 1, l: 0, cap: 2, boxes: 1 },
+      { name: `2s`, n: 2, l: 0, cap: 2, boxes: 1 },
+      { name: `2p`, n: 2, l: 1, cap: 6, boxes: 3 },
+      { name: `3s`, n: 3, l: 0, cap: 2, boxes: 1 },
+      { name: `3p`, n: 3, l: 1, cap: 6, boxes: 3 },
+      { name: `4s`, n: 4, l: 0, cap: 2, boxes: 1 },
+      { name: `3d`, n: 3, l: 2, cap: 10, boxes: 5 },
+      { name: `4p`, n: 4, l: 1, cap: 6, boxes: 3 }
+    ];
+    const SUPERSCRIPTS = [`⁰`, `¹`, `²`, `³`, `⁴`, `⁵`, `⁶`, `⁷`, `⁸`, `⁹`, `¹⁰`];
+
+    function computeConfig(z) {
+      let rem = z;
+      const occ = {};
+      for (const s of SUBSHELL_ORDER) {
+        const put = Math.min(rem, s.cap);
+        if (put > 0) occ[s.name] = put;
+        rem -= put;
+        if (rem <= 0) break;
+      }
+      // Klechkowski exceptions for Cr (24) and Cu (29)
+      if (z === 24) { occ[`4s`] = 1; occ[`3d`] = 5; }
+      if (z === 29) { occ[`4s`] = 1; occ[`3d`] = 10; }
+      return occ;
+    }
+
+    function setConfigZ(z) {
+      const s = document.getElementById('cfg-z-slider');
+      const n = document.getElementById('cfg-z-num');
+      if (s) s.value = String(z);
+      if (n) n.value = String(z);
+      renderConfig(z);
+    }
+    function syncConfigFromSlider(val) {
+      const nEl = document.getElementById('cfg-z-num');
+      if (nEl) nEl.value = val;
+      renderConfig(parseInt(val, 10));
+    }
+    function syncConfigFromNumber(val) {
+      let z = parseInt(val, 10);
+      if (isNaN(z)) return;
+      if (z < 1) z = 1;
+      if (z > 36) z = 36;
+      const sEl = document.getElementById('cfg-z-slider');
+      if (sEl) sEl.value = String(z);
+      renderConfig(z);
+    }
+
+    function renderConfig(z) {
+      const el = ELEMENTS_36[z - 1];
+      if (!el) return;
+      const occ = computeConfig(z);
+      const parts = [];
+      let lastSub = SUBSHELL_ORDER[0];
+      let lastCount = 1;
+
+      for (const s of SUBSHELL_ORDER) {
+        if (occ[s.name]) {
+          parts.push(`${s.name}${SUPERSCRIPTS[occ[s.name]]}`);
+          lastSub = s;
+          lastCount = occ[s.name];
+        }
+      }
+
+      // Determine quantum numbers (n, l, m, ms) for the last added electron in lastSub
+      const nBoxes = lastSub.boxes;
+      const idx = (lastCount - 1) % nBoxes;
+      const m = -lastSub.l + idx;
+      const ms = lastCount <= nBoxes ? `+1/2` : `-1/2`;
+
+      const strEl = document.getElementById('cfg-out-str');
+      const posEl = document.getElementById('cfg-out-pos');
+      const qnEl = document.getElementById('cfg-out-qn');
+      const boxesEl = document.getElementById('cfg-boxes');
+
+      if (strEl) strEl.textContent = `${el.z}${el.sym} (${el.name}) : ${parts.join(' ')}`;
+      if (posEl) posEl.textContent = `Période ${el.p} · Bloc ${el.b} · Groupe ${el.g}`;
+      if (qnEl) qnEl.textContent = `(${lastSub.n}, ${lastSub.l}, ${m > 0 ? '+' + m : m}, ${ms})`;
+
+      if (boxesEl) {
+        let html = ``;
+        for (const s of SUBSHELL_ORDER) {
+          const cnt = occ[s.name] || 0;
+          if (cnt === 0) continue;
+          const isValence = (s.n === el.p || s.name === `3d` && el.b === `d`);
+          html += `<div class="subshell-group"><span class="subshell-label">${s.name}</span><div class="boxes-row">`;
+          for (let b = 0; b < s.boxes; b++) {
+            let content = ``;
+            if (cnt > b && cnt > b + s.boxes) content = `↑↓`;
+            else if (cnt > b) content = `↑`;
+            html += `<div class="q-box ${isValence ? 'valence' : ''}">${content}</div>`;
+          }
+          html += `</div></div>`;
+        }
+        boxesEl.innerHTML = html;
+      }
+    }
+
+    /* --- 4. SLATER CALCULATOR --- */
+    function initSlaterSelect() {
+      const sel = document.getElementById('slater-z');
+      if (!sel) return;
+      let opts = ``;
+      for (let i = 0; i < 18; i++) {
+        const el = ELEMENTS_36[i];
+        opts += `<option value="${el.z}" ${el.z === 3 ? 'selected' : ''}>Z = ${el.z} · ${el.sym} (${el.name})</option>`;
+      }
+      sel.innerHTML = opts;
+    }
+    function loadSlaterPreset(z) {
+      const sel = document.getElementById('slater-z');
+      if (sel) sel.value = String(z);
+      calcSlater();
+    }
+    function calcSlater() {
+      const z = parseInt(document.getElementById('slater-z')?.value || '3', 10);
+      const c1s = parseFloat(document.getElementById('slater-1s-const')?.value || '0.31');
+      const tbody = document.getElementById('slater-tbody');
+      const sumDiv = document.getElementById('slater-summary');
+      if (!tbody || !sumDiv) return;
+
+      const n1s = Math.min(z, 2);
+      const n2sp = Math.max(0, Math.min(z - 2, 8));
+      const n3sp = Math.max(0, Math.min(z - 10, 8));
+
+      const groups = [];
+      if (n1s > 0) groups.push({ label: `(1s)`, n: 1, occ: n1s });
+      if (n2sp > 0) groups.push({ label: `(2s 2p)`, n: 2, occ: n2sp });
+      if (n3sp > 0) groups.push({ label: `(3s 3p)`, n: 3, occ: n3sp });
+
+      let eTot = 0;
+      let rowsHtml = ``;
+      let zStarValence = z;
+
+      for (const g of groups) {
+        let sigma = 0;
+        if (g.n === 1) {
+          sigma = (g.occ - 1) * c1s;
+        } else if (g.n === 2) {
+          sigma = (g.occ - 1) * 0.35 + n1s * 0.85;
+        } else if (g.n === 3) {
+          sigma = (g.occ - 1) * 0.35 + n2sp * 0.85 + n1s * 1.00;
+        }
+        const zStar = Math.max(0.1, z - sigma);
+        const ei = -13.6 * Math.pow(zStar / g.n, 2);
+        const contrib = g.occ * ei;
+        eTot += contrib;
+        zStarValence = zStar;
+
+        rowsHtml += `<tr>
+          <td><strong>${g.label}</strong></td>
+          <td class="num">${g.occ}</td>
+          <td class="num">${sigma.toFixed(2).replace('.', ',')}</td>
+          <td class="num">${zStar.toFixed(2).replace('.', ',')}</td>
+          <td class="num">${ei.toFixed(2).replace('.', ',')}</td>
+          <td class="num"><strong>${contrib.toFixed(2).replace('.', ',')}</strong></td>
+        </tr>`;
+      }
+
+      tbody.innerHTML = rowsHtml;
+      const el = ELEMENTS_36[z - 1];
+      sumDiv.innerHTML = `
+        <div class="output-tile">
+          <span class="k">Atome étudié</span>
+          <span class="v">${el.z}${el.sym} (${el.name})</span>
+        </div>
+        <div class="output-tile">
+          <span class="k">Z* de valence</span>
+          <span class="v">${zStarValence.toFixed(2).replace('.', ',')}</span>
+        </div>
+        <div class="output-tile">
+          <span class="k">Énergie totale E<sub>tot</sub></span>
+          <span class="v">${eTot.toFixed(2).replace('.', ',')} eV</span>
+        </div>
+      `;
+    }
+
+    /* --- INITIALIZATION --- */
+    document.addEventListener('DOMContentLoaded', function () {
+      initSlaterSelect();
+      calcIsotope();
+      updateBohr();
+      renderConfig(3);
+      calcSlater();
+
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

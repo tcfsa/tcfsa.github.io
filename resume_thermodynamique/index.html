@@ -1,0 +1,3376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=G-8BZT5VSZS3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Thermodynamique 1 — Dossier complet de cours, TD &amp; TP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-muted: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic & subtle tints */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+      --positive-tint: #e8f3ee;
+      --warning-tint: #f5e6c4;
+      --error-tint: #fdeceb;
+      --secondary-tint: #e8f0f3;
+      --area-fill-1: rgba(31, 78, 95, 0.14);
+      --area-fill-2: rgba(217, 144, 0, 0.16);
+      --area-fill-3: rgba(43, 110, 82, 0.16);
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --hairline-rule: 1px solid var(--outline-variant);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.35rem + 3vw, 3.35rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.5vw, 2.2rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.97rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier bars & typography */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 24ch;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 68ch;
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .prose + .prose {
+      margin-top: var(--space-sm);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+    }
+
+    /* Hero KPI & Summary Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-card .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .figure-card .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .figure-card .caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Action Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-muted);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border: 1px solid var(--error);
+    }
+    .status-banner {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--positive-tint);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .status-banner.visible {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Table of Contents / Chapter Index */
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline-rule);
+    }
+    .toc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-item:hover {
+      background: var(--surface-container);
+    }
+    .toc-item strong {
+      display: block;
+      font-size: 0.9375rem;
+      line-height: 1.3;
+    }
+    .toc-item span.toc-sub {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    /* Chapter Sections */
+    .chapter-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+    }
+
+    /* Aside / Methodology callout */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    /* Structured Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.dossier-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      color: var(--on-surface);
+    }
+    table.dossier-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-rule);
+      vertical-align: top;
+      font-variant-numeric: tabular-nums;
+    }
+    table.dossier-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Relation Cards */
+    .relations-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .relation-card-wrap {
+      container-type: inline-size;
+    }
+    .relation-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .relation-card.is-mastered {
+      border-left: 4px solid var(--positive);
+    }
+    .relation-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .relation-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .relation-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .rel-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--secondary-tint);
+      color: var(--secondary);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .cond-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      background: var(--warning-tint);
+      color: var(--tertiary);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .relation-name {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .mastery-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-muted);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .mastery-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .mastery-btn.active {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: var(--positive);
+      font-weight: 600;
+    }
+
+    .formula-box {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      overflow-x: auto;
+    }
+    .formula-secondary {
+      margin-top: var(--space-xs);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    .relation-pillars {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+    @container (min-width: 620px) {
+      .relation-pillars {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      }
+    }
+    .pillar {
+      background: var(--background);
+      border: var(--hairline-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .pillar-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+      display: block;
+    }
+    .pillar-label.cond {
+      color: var(--tertiary);
+    }
+    .pillar p, .pillar ul {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+    .pillar ul {
+      padding-left: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Collapsible Proof */
+    details.proof-details {
+      border-top: var(--hairline-rule);
+      padding-top: var(--space-sm);
+    }
+    details.proof-details summary {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--secondary);
+      cursor: pointer;
+      list-style: none;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      user-select: none;
+    }
+    details.proof-details summary::-webkit-details-marker { display: none; }
+    details.proof-details summary .chevron {
+      display: inline-flex;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    details.proof-details[open] summary .chevron {
+      transform: rotate(90deg);
+    }
+    .proof-body {
+      margin-top: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Interactive Lab Panels */
+    .lab-card-wrap {
+      container-type: inline-size;
+    }
+    .lab-card {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .lab-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 2px var(--space-sm);
+      border-radius: var(--badge-radius);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+    @container (min-width: 680px) {
+      .lab-grid {
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        align-items: start;
+      }
+    }
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .control-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .control-field label span.val-readout {
+      color: var(--on-surface);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .control-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    input[type="number"], select {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--border-muted);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    select {
+      padding-right: var(--space-xl);
+      width: 100%;
+    }
+    .segmented-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .seg-btn {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-muted);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover {
+      background: var(--surface-container);
+    }
+    .seg-btn.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .readout-tile {
+      background: var(--background);
+      border: var(--hairline-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .readout-tile .r-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      display: block;
+    }
+    .readout-tile .r-val {
+      font-family: var(--font-label);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-top: 2px;
+      display: block;
+    }
+    .readout-tile .r-val.accent-1 { color: var(--data-1); }
+    .readout-tile .r-val.accent-2 { color: var(--tertiary); }
+    .readout-tile .r-val.accent-3 { color: var(--data-3); }
+    .readout-tile .r-val.accent-4 { color: var(--data-4); }
+
+    /* SVG chart well */
+    .svg-well {
+      background: var(--background);
+      border: var(--hairline-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .svg-well svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+    .svg-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Quiz Section */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--border-muted);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: var(--surface-container);
+    }
+    .quiz-opt.correct {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .quiz-opt.wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      font-size: 0.9375rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .quiz-feedback.visible {
+      display: block;
+    }
+    .quiz-feedback.ok {
+      background: var(--positive-tint);
+      border-left: 3px solid var(--positive);
+    }
+    .quiz-feedback.ko {
+      background: var(--error-tint);
+      border-left: 3px solid var(--error);
+    }
+
+    /* Sources footer */
+    .sources-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .readout-grid {
+        grid-template-columns: 1fr;
+      }
+      .relation-card, .lab-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- EN-TÊTE DU DOSSIER -->
+    <header>
+      <div class="dossier-bar">
+        <span class="dossier-pill">Dossier de Révision · S1</span>
+        <span class="dossier-meta">Thermodynamique 1 · Cours, Travaux Dirigés &amp; Travaux Pratiques</span>
+      </div>
+      <h1 class="title">Thermodynamique 1 — Synthèse complète des lois, démonstrations et méthodes</h1>
+      <p class="standfirst">
+        L’ensemble des cinq chapitres du programme (variables d’état, énergie et travail, premier principe, entropie, machines thermiques), les protocoles de TP et les exercices-types d’examen réunis en fiches structurées.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <div class="label-row">
+            <span class="label">01 · Maîtrise des relations</span>
+            <span class="index-num" id="kpi-rel-pct">0 %</span>
+          </div>
+          <div class="value" id="kpi-rel-count">0 / 18</div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="kpi-rel-bar"></div>
+          </div>
+          <span class="caption">Relations fondamentales validées</span>
+        </div>
+
+        <div class="figure-card">
+          <div class="label-row">
+            <span class="label">02 · Périmètre couvert</span>
+            <span class="index-num">COURS + TD + TP</span>
+          </div>
+          <div class="value">5 Chapitres</div>
+          <span class="caption">18 fiches-relations + 4 simulateurs interactifs</span>
+        </div>
+
+        <div class="figure-card">
+          <div class="label-row">
+            <span class="label">03 · Auto-évaluation examen</span>
+            <span class="index-num" id="kpi-quiz-status">En attente</span>
+          </div>
+          <div class="value" id="kpi-quiz-score">0 / 6</div>
+          <span class="caption">Questions annales &amp; TD corrigées</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button type="button" class="btn btn-primary" id="btn-toggle-proofs" onclick="toggleAllProofs()">
+          Déplier toutes les démonstrations
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="exportSummaryTxt()">
+          Exporter ma fiche de suivi (.txt)
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-reset-progress" onclick="resetProgress(this)">
+          Réinitialiser la progression
+        </button>
+        <span class="status-banner" id="status-msg" role="status" aria-live="polite"></span>
+      </div>
+
+      <nav class="toc-grid" aria-label="Sommaire des chapitres">
+        <a class="toc-item" href="#chap1">
+          <span class="index-num">01</span>
+          <div>
+            <strong>Systèmes &amp; Équations d’état</strong>
+            <span class="toc-sub">Différentielles exactes, Schwarz, GP &amp; Van der Waals</span>
+          </div>
+        </a>
+        <a class="toc-item" href="#chap2">
+          <span class="index-num">02</span>
+          <div>
+            <strong>Travail, Chaleur &amp; Calorimétrie</strong>
+            <span class="toc-sub">Réversible vs irréversible, coefficients calorimétriques</span>
+          </div>
+        </a>
+        <a class="toc-item" href="#chap3">
+          <span class="index-num">03</span>
+          <div>
+            <strong>Premier Principe, U, H &amp; Laplace</strong>
+            <span class="toc-sub">Lois de Joule, Mayer, 4 transformations du GP</span>
+          </div>
+        </a>
+        <a class="toc-item" href="#chap4">
+          <span class="index-num">04</span>
+          <div>
+            <strong>Second Principe &amp; Entropie S</strong>
+            <span class="toc-sub">Clausius, identités dS, chemin réversible fictif</span>
+          </div>
+        </a>
+        <a class="toc-item" href="#chap5">
+          <span class="index-num">05</span>
+          <div>
+            <strong>Machines Thermiques &amp; Carnot</strong>
+            <span class="toc-sub">Moteur, frigo, pompe à chaleur &amp; bilan cyclique</span>
+          </div>
+        </a>
+        <a class="toc-item" href="#chap6">
+          <span class="index-num">06</span>
+          <div>
+            <strong>Travaux Pratiques, Examen &amp; Quiz</strong>
+            <span class="toc-sub">Clément-Desormes, calorimétrie &amp; QCM annales</span>
+          </div>
+        </a>
+      </nav>
+    </header>
+
+    <!-- ================================================================== -->
+    <!-- CHAPITRE 1                                                          -->
+    <!-- ================================================================== -->
+    <section id="chap1" class="chapter-section">
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">Chapitre 01</span>
+          <span class="dossier-meta">Notions fondamentales · Outils mathématiques · Équations d’état</span>
+        </div>
+        <h2 class="section-title">Décrire l’état d’un système et remonter à son équation d’état</h2>
+        <p class="prose">
+          Un système thermodynamique est la portion de l’univers délimitée par une frontière réelle ou fictive au sein de laquelle s’effectue la transformation étudiée. Son état macroscopique à l’équilibre est fixé par un jeu minimal de <strong>variables d’état</strong> : <em>intensives</em> si elles ne dépendent pas de la quantité de matière (\(T, P, \rho, C_{v,m}\)) et <em>extensives</em> si elles sont proportionnelles à la taille du système (\(V, n, m, U, H, S\)).
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>Type de système</th>
+              <th>Échange de matière</th>
+              <th>Échange de travail (\(W\))</th>
+              <th>Échange de chaleur (\(Q\))</th>
+              <th>Convention de signe (système)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Système isolé</strong></td>
+              <td>Non</td>
+              <td>Non</td>
+              <td>Non</td>
+              <td>\(\Delta U = 0\), \(\Delta S_{\text{isolé}} \ge 0\)</td>
+            </tr>
+            <tr>
+              <td><strong>Système fermé</strong></td>
+              <td>Non</td>
+              <td>Oui</td>
+              <td>Oui</td>
+              <td>\(W &gt; 0, Q &gt; 0\) reçus ; \(W &lt; 0, Q &lt; 0\) cédés</td>
+            </tr>
+            <tr>
+              <td><strong>Système ouvert</strong></td>
+              <td>Oui</td>
+              <td>Oui</td>
+              <td>Oui</td>
+              <td>Bilan incluant le flux massique</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="relations-stack">
+        <!-- R1.1 -->
+        <div class="relation-card-wrap">
+          <article class="relation-card" id="card-rel-1-1">
+            <div class="relation-header">
+              <div class="relation-title-group">
+                <div class="relation-meta">
+                  <span class="rel-code">R1.1</span>
+                  <span class="cond-tag">Fonction d’état</span>
+                  <span class="cond-tag">2 variables indépendantes</span>
+                </div>
+                <h3 class="relation-name">Différentielle totale exacte, théorème de Schwarz et relation cyclique</h3>
+              </div>
+              <button type="button" class="mastery-btn" data-rel="rel-1-1" onclick="toggleMastery('rel-1-1')">Marquer maîtrisée</button>
+            </div>
+            <div class="formula-box">
+              $$df = M(x,y)\,dx + N(x,y)\,dy \text{ est exacte} \iff \left(\frac{\partial M}{\partial y}\right)_x = \left(\frac{\partial N}{\partial x}\right)_y$$
+              <div class="formula-secondary">
+                Identité des dérivées partielles (système divariant \(f(P,V,T)=0\)) : \(\displaystyle \left(\frac{\partial P}{\partial V}\right)_T \left(\frac{\partial V}{\partial T}\right)_P \left(\frac{\partial T}{\partial P}\right)_V = -1\)
+              </div>
+            </div>
+            <div class="relation-pillars">
+              <div class="pillar">
+                <span class="pillar-label">Méthode de calcul (TD &amp; Examen 2021-2022)</span>
+                <ul>
+                  <li><strong>Vérifier l’exactitude :</strong> identifier \(M\) et \(N\), dériver \(M\) par rapport à \(y\) (\(x\) constant) et \(N\) par rapport à \(x\) (\(y\) constant). Si égales, \(f\) est une fonction d’état.</li>
+                  <li><strong>Intégrer \(df\) (trouver \(f(P,V,T)=0\)) :</strong> intégrer \(M(x,y)\) par rapport à \(x\) en ajoutant une fonction \(g(y)\), dériver le résultat par rapport à \(y\) et égaler à \(N(x,y)\) pour identifier \(g'(y)\) puis \(g(y)\).</li>
+                  <li><strong>Pour un chemin quelconque :</strong> \(\Delta f = f_2 - f_1\) ne dépend pas du chemin suivi.</li>
+                </ul>
+              </div>
+              <div class="pillar">
+                <span class="pillar-label cond">Conditions d’application</span>
+                <ul>
+                  <li>La fonction \(f(x,y)\) doit être continue et de classe \(\mathcal{C}^2\) (dérivées secondes croisées continues).</li>
+                  <li>Le système doit être <strong>divariant</strong> (décrit par deux variables indépendantes, ex. fluide pur homogène à \(n\) constant).</li>
+                  <li>Ne s’applique <em>pas</em> à \(\delta W\) ni à \(\delta Q\), qui ne sont pas des différentielles exactes.</li>
+                </ul>
+              </div>
+            </div>
+            <details class="proof-details">
+              <summary><span class="chevron" aria-hidden="true">▸</span> Démonstration associée — Schwarz &amp; relation cyclique</summary>
+              <div class="proof-body">
+                <p>Si \(f(x,y)\) est une fonction d’état différentiable, alors \(M = (\partial f/\partial x)_y\) et \(N = (\partial f/\partial y)_x\). D’après le théorème de Schwarz sur l’égalité des dérivées secondes croisées : \(\frac{\partial}{\partial y}\left(\frac{\partial f}{\partial x}\right) = \frac{\partial}{\partial x}\left(\frac{\partial f}{\partial y}\right)\), d’où \((\partial M/\partial y)_x = (\partial N/\partial x)_y\).</p>
+                <p>Pour la relation cyclique : en écrivant \(V = V(P,T)\), on a \(dV = \left(\frac{\partial V}{\partial P}\right)_T dP + \left(\frac{\partial V}{\partial T}\right)_P dT\). Pour une transformation à \(V = \text{Cte}\) (\(dV = 0\)), on divise par \(dT\) : \(0 = \left(\frac{\partial V}{\partial P}\right)_T \left(\frac{\partial P}{\partial T}\right)_V + \left(\frac{\partial V}{\partial T}\right)_P\), ce qui donne \(\left(\frac{\partial P}{\partial V}\right)_T \left(\frac{\partial V}{\partial T}\right)_P \left(\frac{\partial T}{\partial P}\right)_V = -1\).</p>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <!-- R1.2 -->
+        <div class="relation-card-wrap">
+          <article class="relation-card" id="card-rel-1-2">
+            <div class="relation-header">
+              <div class="relation-title-group">
+                <div class="relation-meta">
+                  <span class="rel-code">R1.2</span>
+                  <span class="cond-tag">Gaz parfait / Gaz réel</span>
+                  <span class="cond-tag">Équilibre thermodynamique</span>
+                </div>
+                <h3 class="relation-name">Équations d’état : Gaz Parfait et Van der Waals</h3>
+              </div>
+              <button type="button" class="mastery-btn" data-rel="rel-1-2" onclick="toggleMastery('rel-1-2')">Marquer maîtrisée</button>
+            </div>
+            <div class="formula-box">
+              $$P\,V = n\,R\,T \qquad\text{et}\qquad \left(P + \frac{a\,n^2}{V^2}\right)(V - n\,b) = n\,R\,T$$
+              <div class="formula-secondary">
+                Avec \(R = 8{,}314\ \text{J}\cdot\text{mol}^{-1}\cdot\text{K}^{-1}\), \(P\) en Pa, \(V\) en \(\text{m}^3\), \(T\) en K (\(T(\text{K}) = t(^\circ\text{C}) + 273{,}15\)).
+              </div>
+            </div>
+            <div class="relation-pillars">
+              <div class="pillar">
+                <span class="pillar-label">Méthode de calcul</span>
+                <ul>
+                  <li>Convertir systématiquement en unités SI avant tout calcul numérique : \(1\ \text{bar} = 10^5\ \text{Pa}\), \(1\ \text{atm} = 1{,}01325 \times 10^5\ \text{Pa}\), \(1\ \text{L} = 10^{-3}\ \text{m}^3\).</li>
+                  <li>Lors d’un changement d’état à \(n = \text{Cte}\) pour un GP, utiliser les rapports \(\frac{P_1 V_1}{T_1} = \frac{P_2 V_2}{T_2}\) pour éviter les erreurs d’arrondi sur \(nR\).</li>
+                  <li>Pour un gaz réel (Van der Waals), \(a\) corrige les interactions attractives (pression interne \(a n^2/V^2\)) et \(b\) est le covolume molaire exclu.</li>
+                </ul>
+              </div>
+              <div class="pillar">
+                <span class="pillar-label cond">Conditions d’application</span>
+                <ul>
+                  <li><strong>Gaz parfait :</strong> valable à faible pression (\(P \to 0\)) et température modérée/élevée (molécules ponctuelles sans interactions à distance).</li>
+                  <li><strong>Van der Waals :</strong> valable pour des gaz modérément denses en phase fluide homogène (au-dessus de la courbe de saturation ou à \(T &gt; T_c\)).</li>
+                  <li>L’état doit être à l’équilibre interne (\(P\) et \(T\) uniformes).</li>
+                </ul>
+              </div>
+            </div>
+            <details class="proof-details">
+              <summary><span class="chevron" aria-hidden="true">▸</span> Démonstration associée — Origine des lois limites et corrections VdW</summary>
+              <div class="proof-body">
+                <p>Le modèle du gaz parfait synthétise expérimentalement la loi de Boyle-Mariotte (\(PV = \text{Cte}\) à \(T\) fixé), la loi de Charles (\(V/T = \text{Cte}\) à \(P\) fixé), la loi de Gay-Lussac (\(P/T = \text{Cte}\) à \(V\) fixé) et l’hypothèse d’Avogadro (\(V \propto n\)).</p>
+                <p>Van der Waals corrige le volume accessible en retirant le covolume propre des molécules (\(V_{\text{libre}} = V - nb\)) et corrige la pression exercée sur les parois en tenant compte de l’attraction des molécules du sein du gaz sur celles frappant la paroi, proportionnelle au carré de la densité moléculaire \((n/V)^2\), soit \(P_{\text{cinétique}} = P + a(n/V)^2\).</p>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <!-- R1.3 -->
+        <div class="relation-card-wrap">
+          <article class="relation-card" id="card-rel-1-3">
+            <div class="relation-header">
+              <div class="relation-title-group">
+                <div class="relation-meta">
+                  <span class="rel-code">R1.3</span>
+                  <span class="cond-tag">Corps pur divariant</span>
+                </div>
+                <h3 class="relation-name">Coefficients thermoélastiques (\(\alpha, \beta, \chi_T\))</h3>
+              </div>
+              <button type="button" class="mastery-btn" data-rel="rel-1-3" onclick="toggleMastery('rel-1-3')">Marquer maîtrisée</button>
+            </div>
+            <div class="formula-box">
+              $$\alpha = \frac{1}{V}\left(\frac{\partial V}{\partial T}\right)_P \quad;\quad \beta = \frac{1}{P}\left(\frac{\partial P}{\partial T}\right)_V \quad;\quad \chi_T = -\frac{1}{V}\left(\frac{\partial V}{\partial P}\right)_T$$
+              <div class="formula-secondary">
+                Relation générale : \(\alpha = P\,\beta\,\chi_T\) · Pour un gaz parfait : \(\alpha = \beta = \frac{1}{T}\) et \(\chi_T = \frac{1}{P}\).
+              </div>
+            </div>
+            <div class="relation-pillars">
+              <div class="pillar">
+                <span class="pillar-label">Méthode de calcul</span>
+                <ul>
+                  <li>Si l’équation d’état est donnée, isoler la variable à dériver (\(V(T,P)\) pour \(\alpha\) et \(\chi_T\) ; \(P(T,V)\) pour \(\beta\)) puis dériver en maintenant la troisième variable constante.</li>
+                  <li>Inversement, en TD, si l’énoncé donne \(\alpha(T,P)\) et \(\chi_T(T,P)\), écrire \(dV = V(\alpha\, dT - \chi_T\, dP)\) puis intégrer pour retrouver \(V(T,P)\).</li>
+                  <li>Vérifier le signe : \(\chi_T &gt; 0\) toujours (le volume diminue quand la pression augmente).</li>
+                </ul>
+              </div>
+              <div class="pillar">
+                <span class="pillar-label cond">Conditions d’application</span>
+                <ul>
+                  <li>Système fermé (\(n = \text{Cte}\)), monophasique et à l’équilibre.</li>
+                  <li>Les simplifications \(\alpha = 1/T\) et \(\chi_T = 1/P\) sont strictement réservées au <strong>gaz parfait</strong>.</li>
+                  <li>Pour un solide ou un liquide peu dilatable/compressible, \(\alpha\) et \(\chi_T\) sont souvent supposés constants sur un petit intervalle de \(T\) et \(P\).</li>
+                </ul>
+              </div>
+            </div>
+            <details class="proof-details">
+              <summary><span class="chevron" aria-hidden="true">▸</span> Démonstration associée — Relation \(\alpha = P\,\beta\,\chi_T\)</summary>
+              <div class="proof-body">
+                <p>À partir de l’identité cyclique (R1.1) : \(\left(\frac{\partial V}{\partial T}\right)_P \left(\frac{\partial T}{\partial P}\right)_V \left(\frac{\partial P}{\partial V}\right)_T = -1\).</p>
+                <p>En remplaçant \(\left(\frac{\partial V}{\partial T}\right)_P = V\alpha\), \(\left(\frac{\partial T}{\partial P}\right)_V = \frac{1}{P\beta}\) et \(\left(\frac{\partial P}{\partial V}\right)_T = -\frac{1}{V\chi_T}\), on obtient : \((V\alpha) \cdot \left(\frac{1}{P\beta}\right) \cdot \left(-\frac{1}{V\chi_T}\right) = -1\), d’où \(\alpha = P\,\beta\,\chi_T\).</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div>
+
+      <!-- ATELIER INTERACTIF 1 -->
+      <div class="lab-card-wrap">
+        <div class="lab-card">
+          <div class="lab-header">
+            <div>
+              <span class="lab-badge">Atelier Chapitre 1</span>
+              <h3 class="relation-name" style="margin-top: var(--space-xs);">Comparateur Gaz Parfait vs Van der Waals (1 mole)</h3>
+            </div>
+            <span class="dossier-meta">Influence de \(V_m\) et \(T\) sur l’écart au gaz parfait</span>
+          </div>
+          <div class="lab-grid">
+            <div class="controls-stack">
+              <div class="control-field">
+                <label for="vdw-gas">Gaz étudié (constantes \(a, b\))</label>
+                <select id="vdw-gas" onchange="updateVdwLab()">
+                  <option value="co2">Dioxyde de carbone CO₂ (a = 0,364 Pa·m⁶/mol², b = 4,27×10⁻⁵ m³/mol)</option>
+                  <option value="n2">Diazote N₂ (a = 0,137 Pa·m⁶/mol², b = 3,87×10⁻⁵ m³/mol)</option>
+                  <option value="h2o">Vapeur d’eau H₂O (a = 0,554 Pa·m⁶/mol², b = 3,05×10⁻⁵ m³/mol)</option>
+                </select>
+              </div>
+              <div class="control-field">
+                <label for="vdw-temp-slider">
+                  Température \(T\) (K)
+                  <span class="val-readout" id="vdw-temp-val">350 K</span>
+                </label>
+                <div class="control-row">
+                  <input type="range" id="vdw-temp-slider" min="250" max="800" step="5" value="350" oninput="syncVdwTempSlider(this.value)">
+                  <input type="number" id="vdw-temp-num" min="250" max="800" step="5" value="350" aria-label="Température en Kelvin" oninput="syncVdwTempNum(this.value)">
+                </div>
+              </div>
+              <div class="control-field">
+                <label for="vdw-vol-slider">
+                  Volume molaire \(V_m\) (L/mol)
+                  <span class="val-readout" id="vdw-vol-val">0,50 L/mol</span>
+                </label>
+                <div class="control-row">
+                  <input type="range" id="vdw-vol-slider" min="0.15" max="5.0" step="0.05" value="0.50" oninput="syncVdwVolSlider(this.value)">
+                  <input type="number" id="vdw-vol-num" min="0.15" max="5.0" step="0.05" value="0.50" aria-label="Volume molaire en L/mol" oninput="syncVdwVolNum(this.value)">
+                </div>
+              </div>
+            </div>
+            <div class="controls-stack">
+              <div class="readout-grid">
+                <div class="readout-tile">
+                  <span class="r-label">Pression Gaz Parfait</span>
+                  <span class="r-val accent-1" id="vdw-p-gp">58,20 bar</span>
+                </div>
+                <div class="readout-tile">
+                  <span class="r-label">Pression Van der Waals</span>
+                  <span class="r-val accent-2" id="vdw-p-vdw">48,59 bar</span>
+                </div>
+                <div class="readout-tile">
+                  <span class="r-label">Facteur de compressibilité Z</span>
+                  <span class="r-val" id="vdw-z">0,835</span>
+                </div>
+                <div class="readout-tile">
+                  <span class="r-label">Écart relatif |ΔP| / P_GP</span>
+                  <span class="r-val accent-4" id="vdw-err">16,5 %</span>
+                </div>
+              </div>
+              <div class="aside-box" id="vdw-insight" style="margin-top: 0;">
+                À faible volume molaire, l’attraction intermoléculaire (\(a/V_m^2\)) domine et abaisse la pression réelle sous celle du gaz parfait (\(Z &lt; 1\)). Augmentez \(V_m\) pour voir \(Z \to 1\).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- CHAPITRE 2                                                          -->
+    <!-- ================================================================== -->
+    <section id="chap2" class="chapter-section">
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">Chapitre 02</span>
+          <span class="dossier-meta">Échanges d’énergie · Travail des forces de pression · Calorimétrie</span>
+        </div>
+        <h2 class="section-title">Quantifier le travail \(W\) et la chaleur \(Q\) selon le chemin suivi</h2>
+        <p class="prose">
+          Contrairement aux fonctions d’état, le travail \(W\) et la chaleur \(Q\) sont des <strong>grandeurs de transfert</strong> échangées à la frontière du système pendant une transformation. Leurs valeurs dépendent explicitement du chemin suivi, en particulier du caractère <em>réversible</em> (quasi-statique, \(P_{\text{ext}} = P_{\text{gaz}}\) à tout instant) ou <em>irréversible</em> (détente ou compression brutale contre une pression extérieure imposée).
+        </p>
+      </div>
+
+      <div class="relations-stack">
+        <!-- R2.1 -->
+        <div class="relation-card-wrap">
+          <article class="relation-card" id="card-rel-2-1">
+            <div class="relation-header">
+              <div class="relation-title-group">
+                <div class="relation-meta">
+                  <span class="rel-code">R2.1</span>
+                  <span class="cond-tag">Tout système fermé</span>
+                  <span class="cond-tag">Réversible ou Irréversible</span>
+                </div>
+                <h3 class="relation-name">Travail des forces de pression (formule générale &amp; cas irréversible)</h3>
+              </div>
+              <button type="button" class="mastery-btn" data-rel="rel-2-1" onclick="toggleMastery('rel-2-1')">Marquer maîtrisée</button>
+            </div>
+            <div class="formula-box">
+              $$\delta W = -P_{\text{ext}}\,dV \implies W = -\int_{V_1}^{V_2} P_{\text{ext}}\,dV$$
+              <div class="formula-secondary">
+                Si \(P_{\text{ext}} = P_2 = \text{Cte}\) (compression ou détente brutale isobare) : \(\displaystyle W_{\text{irrév}} = -P_{\text{ext}}(V_2 - V_1)\).
+              </div>
+            </div>
+            <div class="relation-pillars">
+              <div class="pillar">
+                <span class="pillar-label">Méthode de calcul</span>
+                <ul>
+                  <li><strong>Toujours identifier \(P_{\text{ext}}\) en premier :</strong> dans un exercice de piston où l’on pose ou retire brutalement une masse (\(m_1 \to m_2\)), \(P_{\text{ext}}\) vaut dès \(t = 0^+\) la pression d’équilibre finale \(P_2\) (constante).</li>
+                  <li>Sortir \(P_{\text{ext}}\) de l’intégrale et calculer \(-P_2(V_2 - V_1)\).</li>
+                  <li><strong>Contrôle de signe :</strong> compression (\(V_2 &lt; V_1\)) \(\implies dV &lt; 0 \implies W &gt; 0\) ; détente (\(V_2 &gt; V_1\)) \(\implies dV &gt; 0 \implies W &lt; 0\).</li>
+                </ul>
+              </div>
+              <div class="pillar">
+                <span class="pillar-label cond">Conditions d’application</span>
+                <ul>
+                  <li>Forces de pression uniquement (pas de travail électrique ou d’arbre) et parois mobiles sans frottements solides.</li>
+                  <li>La forme \(W = -P_{\text{ext}}(V_2 - V_1)\) exige que la <strong>pression extérieure soit constante</strong> tout au long du déplacement du piston.</li>
+                  <li>Attention : ne jamais remplacer \(P_{\text{ext}}\) par \(P_{\text{gaz}}\) lors d’une transformation irréversible !</li>
+                </ul>
+              </div>
+            </div>
+            <details class="proof-details">
+              <summary><span class="chevron" aria-hidden="true">▸</span> Démonstration associée — Piston d’aire \(S\) et travail élémentaire</summary>
+              <div class="proof-body">
+                <p>Considérons un gaz enfermé par un piston mobile de section \(S\) soumis à une pression extérieure \(P_{\text{ext}}\). La force extérieure exercée sur le piston est \(\vec{F}_{\text{ext}}\) de norme \(F_{\text{ext}} = P_{\text{ext}}\,S\), dirigée vers l’intérieur du cylindre.</p>
+                <p>Pour un déplacement élémentaire \(d\vec{l}\) du piston vers l’extérieur (\(dl &gt; 0\) correspond à une augmentation de volume \(dV = S\,dl &gt; 0\)), le travail reçu par le gaz est \(\delta W = \vec{F}_{\text{ext}}\cdot d\vec{l} = -F_{\text{ext}}\,dl = -(P_{\text{ext}}S)\,dl = -P_{\text{ext}}\,dV\).</p>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <!-- R2.2 -->
+        <div class="relation-card-wrap">
+          <article class="relation-card" id="card-rel-2-2">
+            <div class="relation-header">
+              <div class="relation-title-group">
+                <div class="relation-meta">
+                  <span class="rel-code">R2.2</span>
+                  <span class="cond-tag">Gaz parfait</span>
+                  <span class="cond-tag">Isotherme + Réversible</span>
+                </div>
+                <h3 class="relation-name">Travail d’une transformation isotherme réversible d’un gaz parfait</h3>
+              </div>
+              <button type="button" class="mastery-btn" data-rel="rel-2-2" onclick="toggleMastery('rel-2-2')">Marquer maîtrisée</button>
+            </div>
+            <div class="formula-box">
+              $$W_{\text{rév}} = -n\,R\,T\,\ln\left(\frac{V_2}{V_1}\right) = -n\,R\,T\,\ln\left(\frac{P_1}{P_2}\right) = n\,R\,T\,\ln\left(\frac{P_2}{P_1}\right)$$
+            </div>
+            <div class="relation-pillars">
+              <div class="pillar">
+                <span class="pillar-label">Méthode de calcul</span>
+                <ul>
+                  <li>Si \(V_1, V_2\) sont connus : utiliser \(-nRT \ln(V_2/V_1)\).</li>
+                  <li>Si \(P_1, P_2\) sont donnés : par la loi de Boyle-Mariotte (\(P_1 V_1 = P_2 V_2\)), remplacer \(V_2/V_1\) par \(P_1/P_2\).</li>
+                  <li>En diagramme de Clapeyron (\(P\) en ordonnée, \(V\) en abscisse), \(|W_{\text{rév}}|\) est l’<strong>aire sous l’hyperbole</strong> \(P = nRT/V\).</li>
+                </ul>
+              </div>
+              <div class="pillar">
+                <span class="pillar-label cond">Conditions d’application</span>
+                <ul>
+                  <li><strong>Réversibilité mécanique :</strong> \(P_{\text{ext}} = P_{\text{gaz}}\) à chaque instant (ajout de grains de sable infinitésimaux).</li>
+                  <li><strong>Isotherme :</strong> température du gaz constante (\(T = T_1 = T_2\)).</li>
+                  <li><strong>Gaz parfait fermé :</strong> \(n\) constant et \(P_{\text{gaz}} = nRT/V\).</li>
+                </ul>
+              </div>
+            </div>
+            <details class="proof-details">
+              <summary><span class="chevron" aria-hidden="true">▸</span> Démonstration associée — Intégration le long de l’hyperbole isotherme</summary>
+              <div class="proof-body">
+                <p>La transformation étant réversible, à chaque instant \(P_{\text{ext}} = P_{\text{int}} = P_{\text{gaz}}\). Le travail élémentaire vaut \(\delta W_{\text{rév}} = -P_{\text{gaz}}\,dV\).</p>
+                <p>Pour \(n\) moles de gaz parfait, \(P_{\text{gaz}} = \frac{nRT}{V}\). Comme \(T = \text{Cte}\), on sort \(nRT\) de l’intégrale :
+                \[W_{\text{rév}} = -\int_{V_1}^{V_2} \frac{nRT}{V}\,dV = -nRT \int_{V_1}^{V_2} \frac{dV}{V} = -nRT\ln\left(\frac{V_2}{V_1}\right).\]
+                Puisque \(P_1 V_1 = P_2 V_2\) à température constante, \(\frac{V_2}{V_1} = \frac{P_1}{P_2}\), ce qui fournit l’expression en fonction des pressions.</p>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <!-- R2.3 -->
+        <div class="relation-card-wrap">
+          <article class="relation-card" id="card-rel-2-3">
+            <div class="relation-header">
+              <div class="relation-title-group">
+                <div class="relation-meta">
+                  <span class="rel-code">R2.3</span>
+                  <span class="cond-tag">Réversible</span>
+                  <span class="cond-tag">Calorimétrie TP</span>
+                </div>
+                <h3 class="relation-name">Chaleur élémentaire, coefficients calorimétriques et bilan calorimétrique</h3>
+              </div>
+              <button type="button" class="mastery-btn" data-rel="rel-2-3" onclick="toggleMastery('rel-2-3')">Marquer maîtrisée</button>
+            </div>
+            <div class="formula-box">
+              $$\delta Q_{\text{rév}} = C_v\,dT + l\,dV = C_p\,dT + h\,dP = \lambda\,dP + \mu\,dV$$
+              <div class="formula-secondary">
+                Chaleur latente de changement d’état : \(Q = m\,L\) · Bilan en calorimètre adiabatique : \(\displaystyle \sum_i Q_i + \mu_c c_e (T_{\text{éq}} - T_0) = 0\).
+              </div>
+            </div>
+            <div class="relation-pillars">
+              <div class="pillar">
+                <span class="pillar-label">Méthode de calcul</span>
+                <ul>
+                  <li>Choisir le couple de variables adapté à la contrainte : \((T,V)\) si isochore (\(dV=0 \implies Q_V = \int C_v dT\)) ; \((T,P)\) si isobare (\(dP=0 \implies Q_P = \int C_p dT\)).</li>
+                  <li>Pour un gaz parfait : \(l = P\) et \(h = -V\).</li>
+                  <li>En calorimétrie (TP) : sommer toutes les chaleurs algébriques (\(m_i c_i (T_f - T_i)\)) y compris celle du calorimètre (\(C_{\text{cal}}(T_f - T_0)\) avec \(C_{\text{cal}} = \mu_c c_{\text{eau}}\)) et poser la somme nulle.</li>
+                </ul>
+              </div>
+              <div class="pillar">
+                <span class="pillar-label cond">Conditions d’application</span>
+                <ul>
+                  <li>Les écritures différentielles avec \(C_v, C_p, l, h\) supposent une transformation <strong>réversible</strong> (quasi-statique).</li>
+                  <li>Pour le bilan \(\sum Q_i = 0\), l’enceinte calorimétrique doit être <strong>adiabatique</strong> (pas de pertes vers l’extérieur) et à pression constante.</li>
+                  <li>Attention aux changements de phase à \(T_{\text{fus}}\) ou \(T_{\text{éb}}\) constants : inclure \(\pm m L\).</li>
+                </ul>
+              </div>
+            </div>
+            <details class="proof-details">
+              <summary><span class="chevron" aria-hidden="true">▸</span> Démonstration associée — Relations entre \((C_v, l)\) et \((C_p, h)\)</summary>
+              <div class="proof-body">
+                <p>À l’aide de la différentielle de \(T(P,V)\) ou \(P(T,V)\) : en partant de \(\delta Q = C_v dT + l dV\) et en substituant \(dV = \left(\frac{\partial V}{\partial T}\right)_P dT + \left(\frac{\partial V}{\partial P}\right)_T dP\), on regroupe les termes en \(dT\) et \(dP\) :</p>
+                <p>\(\delta Q = \left[C_v + l\left(\frac{\partial V}{\partial T}\right)_P\right] dT + \left[l\left(\frac{\partial V}{\partial P}\right)_T\right] dP\). Par identification avec \(C_p dT + h dP\), on obtient les relations exactes : \(C_p - C_v = l\left(\frac{\partial V}{\partial T}\right)_P\) et \(h = l\left(\frac{\partial V}{\partial P}\right)_T\).</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div>
+
+      <!-- ATELIER INTERACTIF 2 -->
+      <div class="lab-card-wrap">
+        <div class="lab-card">
+          <div class="lab-header">
+            <div>
+              <span class="lab-badge">Atelier Chapitre 2</span>
+              <h3 class="relation-name" style="margin-top: var(--space-xs);">Comparateur Travail Réversible vs Irréversible (1 mole de GP à T = 300 K)</h3>
+            </div>
+            <span class="dossier-meta">Diagramme de Clapeyron P–V &amp; comparaison d’aires</span>
+          </div>
+          <div class="lab-grid">
+            <div class="controls-stack">
+              <div class="control-field">
+                <label>Sens de la transformation isotherme</label>
+                <div class="segmented-row">
+                  <button type="button" class="seg-btn active" id="wlab-mode-comp" onclick="setWLabMode('compression')">Compression (\(P_1 \to P_2\))</button>
+                  <button type="button" class="seg-btn" id="wlab-mode-exp" onclick="setWLabMode('detente')">Détente (\(P_1 \to P_2\))</button>
+                </div>
+              </div>
+              <div class="control-field">
+                <label for="wlab-ratio-slider">
+                  Rapport de pression \(P_{\text{max}} / P_{\text{min}}\)
+                  <span class="val-readout" id="wlab-ratio-val">3,0</span>
+                </label>
+                <div class="control-row">
+                  <input type="range" id="wlab-ratio-slider" min="1.5" max="5.0" step="0.1" value="3.0" oninput="syncWLabRatioSlider(this.value)">
+                  <input type="number" id="wlab-ratio-num" min="1.5" max="5.0" step="0.1" value="3.0" aria-label="Rapport de pression" oninput="syncWLabRatioNum(this.value)">
+                </div>
+              </div>
+              <div class="readout-grid">
+                <div class="readout-tile">
+                  <span class="r-label">Travail réversible \(W_{\text{rév}}\)</span>
+                  <span class="r-val accent-1" id="wlab-wrev">+2,74 kJ</span>
+                </div>
+                <div class="readout-tile">
+                  <span class="r-label">Travail irréversible \(W_{\text{irrév}}\)</span>
+                  <span class="r-val accent-2" id="wlab-wirr">+4,99 kJ</span>
+                </div>
+              </div>
+              <div class="aside-box" id="wlab-conclusion" style="margin-top: 0;">
+                <strong>Inégalité fondamentale :</strong> \(W_{\text{irrév}} &gt; W_{\text{rév}}\) toujours en valeur algébrique ! Comprimer brutalement coûte plus de travail ; détendre brutalement fournit moins de travail utile.
+              </div>
+            </div>
+            <div class="svg-well">
+              <svg id="svg-wlab" viewBox="0 0 420 260" role="img" aria-label="Comparaison des aires de travail réversible et irréversible sur un diagramme P-V"></svg>
+              <span class="svg-caption">Aire hachurée/dorée : travail irréversible contre \(P_{\text{ext}} = P_2\) ; aire pétrole : travail réversible le long de l’isotherme.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- CHAPITRE 3                                                          -->
+    <!-- ================================================================== -->
+    <section id="chap3" class="chapter-section">
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">Chapitre 03</span>
+          <span class="dossier-meta">Premier principe · Énergie interne U · Enthalpie H · Loi de Laplace</span>
+        </div>
+        <h2 class="section-title">Conserver l’énergie totale et modéliser les quatre transformations types</h2>
+        <p class="prose">
+          Le premier principe pose l’existence d’une fonction d’état extensive, l’<strong>énergie interne \(U\)</strong>, qui mesure l’énergie microscopique du système (cinétique thermique + potentielle d’interaction). Pour un système fermé au repos macroscopique, sa variation entre deux états ne dépend que du bilan global \(W + Q\).
+        </p>
+      </div>
+
+      <div class="relations-stack">
+        <!-- R3.1 -->
+        <div class="relation-card-wrap">
+          <article class="relation-card" id="card-rel-3-1">
+            <div class="relation-header">
+              <div class="relation-title-group">
+                <div class="relation-meta">
+                  <span class="rel-code">R3.1</span>
+                  <span class="cond-tag">Système fermé</span>
+                  <span class="cond-tag">1re loi de Joule (GP)</span>
+                </div>
+                <h3 class="relation-name">Premier principe de la thermodynamique et Énergie interne \(U\)</h3>
+              </div>
+              <button type="button" class="mastery-btn" data-rel="rel-3-1" onclick="toggleMastery('rel-3-1')">Marquer maîtrisée</button>
+            </div>
+            <div class="formula-box">
+              $$\Delta U = U_2 - U_1 = W + Q \qquad;\qquad dU = \delta W + \delta Q$$
+              <div class="formula-secondary">
+                1<sup>re</sup> loi de Joule (gaz parfait) : \(U = U(T)\) uniquement \(\implies dU = C_v\,dT = n\,C_{v,m}\,dT\) et \(\Delta U = \int_{T_1}^{T_2} C_v\,dT\).
+              </div>
+            </div>
+            <div class="relation-pillars">
+              <div class="pillar">
+                <span class="pillar-label">Méthode de calcul</span>
+                <ul>
+                  <li><strong>Pour un gaz parfait :</strong> calculer directement \(\Delta U = n C_{v,m}(T_2 - T_1)\) (si \(C_{v,m}\) constant) quelle que soit la transformation (même irréversible ou isobare !).</li>
+                  <li>En déduire \(Q = \Delta U - W\) ou \(W = \Delta U - Q\) lorsque l’un des deux transferts est déjà connu.</li>
+                  <li>Sur une transformation <strong>isochore</strong> (\(V = \text{Cte}\)) sans autre travail : \(W = 0 \implies \Delta U = Q_V\).</li>
+                  <li>Sur un <strong>cycle</strong> : \(\Delta U_{\text{cycle}} = 0 \implies W_{\text{cycle}} + Q_{\text{cycle}} = 0\).</li>
+                </ul>
+              </div>
+              <div class="pillar">
+                <span class="pillar-label cond">Conditions d’application</span>
+                <ul>
+                  <li>\(\Delta U = W + Q\) est valable pour tout <strong>système fermé</strong> sans variation d’énergie mécanique macroscopique (\(\Delta E_c = \Delta E_p = 0\)), réversible ou non.</li>
+                  <li>\(\Delta U = n C_{v,m}\Delta T\) exige le modèle du <strong>gaz parfait</strong> (1<sup>re</sup> loi de Joule : \(l = P\)) et une capacité calorifique indépendante de \(T\).</li>
+                </ul>
+              </div>
+            </div>
+            <details class="proof-details">
+              <summary><span class="chevron" aria-hidden="true">▸</span> Démonstration associée — 1<sup>re</sup> loi de Joule et cas isotherme / isobare</summary>
+              <div class="proof-body">
+                <p>Pour une transformation réversible élémentaire : \(dU = \delta Q + \delta W = C_v\,dT + l\,dV - P\,dV = C_v\,dT + (l - P)\,dV\).</p>
+                <p>L’expérience de détente de Joule-Gay-Lussac (détente dans le vide à enceinte isolée, \(W=0, Q=0 \implies \Delta U = 0\)) montre que \(\Delta T = 0\) pour un gaz parfait : \(U\) ne dépend donc pas de \(V\) à \(T\) fixé, soit \(\left(\frac{\partial U}{\partial V}\right)_T = l - P = 0 \implies l = P\) et \(dU = C_v\,dT\).</p>
+                <p>En transformation isobare réversible (polycopié), \(dU = C_p\,dT - P\,dV \implies \Delta U = \int_{T_1}^{T_2} C_p\,dT - P(V_2 - V_1)\).</p>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <!-- R3.2 -->
+        <div class="relation-card-wrap">
+          <article class="relation-card" id="card-rel-3-2">
+            <div class="relation-header">
+              <div class="relation-title-group">
+                <div class="relation-meta">
+                  <span class="rel-code">R3.2</span>
+                  <span class="cond-tag">Fonction d’état H</span>
+                  <span class="cond-tag">2e loi de Joule (GP)</span>
+                </div>
+                <h3 class="relation-name">Enthalpie \(H\) et chaleur échangée à pression constante</h3>
+              </div>
+              <button type="button" class="mastery-btn" data-rel="rel-3-2" onclick="toggleMastery('rel-3-2')">Marquer maîtrisée</button>
+            </div>
+            <div class="formula-box">
+              $$H = U + P\,V \qquad;\qquad dH = \delta Q + V\,dP \quad (\text{rév. ou } P_{\text{ext}}=P)$$
+              <div class="formula-secondary">
+                À pression constante (\(P_1 = P_2 = P_{\text{ext}}\)) : \(\Delta H = Q_P\) · 2<sup>e</sup> loi de Joule (GP) : \(dH = C_p\,dT = n\,C_{p,m}\,dT\).
+              </div>
+            </div>
+            <div class="relation-pillars">
+              <div class="pillar">
+                <span class="pillar-label">Méthode de calcul</span>
+                <ul>
+                  <li>Pour tout gaz parfait (quelle que soit la transformation) : \(\Delta H = n C_{p,m}(T_2 - T_1)\).</li>
+                  <li>Lors d’une transformation <strong>isobare</strong> (ou monobare \(P_{\text{ext}} = P_1 = P_2\)), calculer la chaleur reçue sans passer par \(W\) : \(Q_P = \Delta H\).</li>
+                  <li>Pour une phase condensée (solide/liquide peu dilatable), \(\Delta H \approx \Delta U \approx m c (T_2 - T_1)\).</li>
+                </ul>
+              </div>
+              <div class="pillar">
+                <span class="pillar-label cond">Conditions d’application</span>
+                <ul>
+                  <li>\(H = U + PV\) est définie pour tout système à l’équilibre (\(P, V\) définis).</li>
+                  <li>\(\Delta H = Q_P\) exige une transformation <strong>monobare avec équilibre mécanique initial et final</strong> (\(P_1 = P_2 = P_{\text{ext}}\)) et uniquement du travail de pression.</li>
+                  <li>\(dH = C_p\,dT\) n’est exacte que pour un <strong>gaz parfait</strong> (2<sup>e</sup> loi de Joule : \(h = -V\)).</li>
+                </ul>
+              </div>
+            </div>
+            <details class="proof-details">
+              <summary><span class="chevron" aria-hidden="true">▸</span> Démonstration associée — Différentielle de \(H\) et \(\Delta H = Q_P\)</summary>
+              <div class="proof-body">
+                <p>Par définition \(H = U + PV\), donc \(dH = dU + P\,dV + V\,dP\).</p>
+                <p>En injectant le premier principe \(dU = \delta Q + \delta W = \delta Q - P_{\text{ext}}\,dV\), si la transformation est réversible (\(P_{\text{ext}} = P\)) on obtient \(dH = \delta Q - P\,dV + P\,dV + V\,dP = \delta Q + V\,dP\).</p>
+                <p>Plus généralement, pour une transformation à pression extérieure constante \(P_{\text{ext}}\) entre deux états d’équilibre à la même pression \(P_1 = P_2 = P_{\text{ext}}\) : \(\Delta H = \Delta U + P_{\text{ext}}(V_2 - V_1) = (W + Q_P) - W = Q_P\).</p>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <!-- R3.3 -->
+        <div class="relation-card-wrap">
+          <article class="relation-card" id="card-rel-3-3">
+            <div class="relation-header">
+              <div class="relation-title-group">
+                <div class="relation-meta">
+                  <span class="rel-code">R3.3</span>
+                  <span class="cond-tag">Gaz parfait</span>
+                  <span class="cond-tag">Monoatomique / Diatomique</span>
+                </div>
+                <h3 class="relation-name">Relation de Mayer et expressions de \(C_v, C_p\) en fonction de \(\gamma\)</h3>
+              </div>
+              <button type="button" class="mastery-btn" data-rel="rel-3-3" onclick="toggleMastery('rel-3-3')">Marquer maîtrisée</button>
+            </div>
+            <div class="formula-box">
+              $$C_p - C_v = n\,R \qquad (\text{ou } C_{p,m} - C_{v,m} = R)$$
+              <div class="formula-secondary">
+                Avec \(\gamma = \frac{C_p}{C_v} &gt; 1\) : \(\displaystyle C_{v,m} = \frac{R}{\gamma - 1}\) et \(\displaystyle C_{p,m} = \frac{\gamma\,R}{\gamma - 1}\) (GP monoatomique : \(\gamma = \frac{5}{3}\) ; diatomique : \(\gamma = \frac{7}{5}\)).
+              </div>
+            </div>
+            <div class="relation-pillars">
+              <div class="pillar">
+                <span class="pillar-label">Méthode de calcul</span>
+                <ul>
+                  <li>En examen (ex. sujet 2021-2022 : « gaz parfait diatomique »), si \(C_v\) et \(C_p\) ne sont pas donnés numériquement, utiliser \(C_{v,m} = \frac{5}{2}R\), \(C_{p,m} = \frac{7}{2}R\) et \(\gamma = 1{,}4\).</li>
+                  <li>Si \(\gamma\) et \(R\) sont donnés, calculer immédiatement \(C_v = \frac{nR}{\gamma-1}\) avant d’évaluer \(\Delta U\) et \(\Delta H\).</li>
+                </ul>
+              </div>
+              <div class="pillar">
+                <span class="pillar-label cond">Conditions d’application</span>
+                <ul>
+                  <li>Strictement valable pour un <strong>gaz parfait</strong>.</li>
+                  <li>Pour un solide ou un liquide incompressible, \(C_p \approx C_v\) (\(\gamma \approx 1\)).</li>
+                  <li>Les valeurs \(\gamma = 5/3\) et \(7/5\) supposent les degrés de liberté translationnels (et rotationnels pour le diatomique) actifs sans vibration excitée (températures usuelles).</li>
+                </ul>
+              </div>
+            </div>
+            <details class="proof-details">
+              <summary><span class="chevron" aria-hidden="true">▸</span> Démonstration associée — Dérivation de \(H = U + nRT\)</summary>
+              <div class="proof-body">
+                <p>Pour \(n\) moles de gaz parfait, \(PV = nRT\), donc \(H = U + PV = U + nRT\).</p>
+                <p>En différenciant : \(dH = dU + nR\,dT\). Or d’après les deux lois de Joule, \(dH = C_p\,dT\) et \(dU = C_v\,dT\). Donc \(C_p\,dT = C_v\,dT + nR\,dT\), ce qui donne pour tout \(dT \ne 0\) : \(C_p - C_v = nR\).</p>
+                <p>En posant \(C_p = \gamma C_v\), il vient \((\gamma - 1)C_v = nR \implies C_v = \frac{nR}{\gamma - 1}\) et \(C_p = \frac{\gamma nR}{\gamma - 1}\).</p>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <!-- R3.4 -->
+        <div class="relation-card-wrap">
+          <article class="relation-card" id="card-rel-3-4">
+            <div class="relation-header">
+              <div class="relation-title-group">
+                <div class="relation-meta">
+                  <span class="rel-code">R3.4</span>
+                  <span class="cond-tag">Gaz parfait</span>
+                  <span class="cond-tag">Adiabatique + Réversible</span>
+                </div>
+                <h3 class="relation-name">Loi de Laplace et travail d’une transformation adiabatique réversible</h3>
+              </div>
+              <button type="button" class="mastery-btn" data-rel="rel-3-4" onclick="toggleMastery('rel-3-4')">Marquer maîtrisée</button>
+            </div>
+            <div class="formula-box">
+              $$P\,V^\gamma = \text{Cte} \quad;\quad T\,V^{\gamma - 1} = \text{Cte} \quad;\quad T^\gamma\,P^{1-\gamma} = \text{Cte}$$
+              <div class="formula-secondary">
+                Travail adiabatique (\(Q=0\)) : \(\displaystyle W_{\text{adiab}} = \Delta U = n\,C_{v,m}(T_2 - T_1) = \frac{P_2 V_2 - P_1 V_1}{\gamma - 1}\).
+              </div>
+            </div>
+            <div class="relation-pillars">
+              <div class="pillar">
+                <span class="pillar-label">Méthode de calcul</span>
+                <ul>
+                  <li>Choisir la forme adaptée aux inconnues (ex. \(T_1 V_1^{\gamma-1} = T_2 V_2^{\gamma-1}\) pour trouver \(T_2\) à partir du rapport volumique).</li>
+                  <li>Ne jamais intégrer \(-\int P\,dV\) directement sans besoin : comme \(Q = 0\), le premier principe donne immédiatement \(W = \Delta U = \frac{P_2 V_2 - P_1 V_1}{\gamma - 1}\) !</li>
+                  <li>Sur un diagramme \(P\)–\(V\), l’adiabatique réversible a une pente \(\gamma\) fois plus raide que l’isotherme : \(\left(\frac{\partial P}{\partial V}\right)_S = -\gamma \frac{P}{V}\).</li>
+                </ul>
+              </div>
+              <div class="pillar">
+                <span class="pillar-label cond">Conditions d’application</span>
+                <ul>
+                  <li><strong>Quatre hypothèses cumulatives obligatoires :</strong> (1) gaz parfait, (2) transformation adiabatique (\(\delta Q = 0\)), (3) transformation réversible (\(P_{\text{ext}} = P\)), (4) \(\gamma = C_p/C_v\) constant.</li>
+                  <li><strong>Piège classique :</strong> si l’adiabatique est <em>irréversible</em>, la loi de Laplace \(PV^\gamma = \text{Cte}\) est <strong>fausse</strong> ! Utiliser alors \(W = -P_{\text{ext}}(V_2 - V_1) = \Delta U = n C_{v,m}(T_2 - T_1)\).</li>
+                </ul>
+              </div>
+            </div>
+            <details class="proof-details">
+              <summary><span class="chevron" aria-hidden="true">▸</span> Démonstration associée — Intégration de \(dU = \delta W\)</summary>
+              <div class="proof-body">
+                <p>La transformation étant adiabatique (\(\delta Q = 0\)) et réversible (\(\delta W = -P\,dV\)), le premier principe appliqué à un gaz parfait donne \(dU = C_v\,dT = -P\,dV\).</p>
+                <p>Or \(C_v = \frac{nR}{\gamma - 1}\) et \(P = \frac{nRT}{V}\), donc : \(\frac{nR}{\gamma - 1}\,dT = -\frac{nRT}{V}\,dV \implies \frac{dT}{T} + (\gamma - 1)\frac{dV}{V} = 0\).</p>
+                <p>En intégrant avec \(\gamma\) constant : \(\ln T + (\gamma - 1)\ln V = \text{Cte} \implies T\,V^{\gamma - 1} = \text{Cte}\). En remplaçant \(T = PV/(nR)\), on obtient \(P\,V^\gamma = \text{Cte}\).</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div>
+
+      <!-- TABLEAU RÉCAPITULATIF DES 4 TRANSFORMATIONS -->
+      <div class="table-wrap">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>Transformation réversible (GP)</th>
+              <th>Contrainte</th>
+              <th>Travail \(W\)</th>
+              <th>Chaleur \(Q\)</th>
+              <th>\(\Delta U\)</th>
+              <th>\(\Delta H\)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Isochore</strong></td>
+              <td>\(V = \text{Cte}\)</td>
+              <td>\(0\)</td>
+              <td>\(n C_{v,m} \Delta T\)</td>
+              <td>\(n C_{v,m} \Delta T\)</td>
+              <td>\(n C_{p,m} \Delta T\)</td>
+            </tr>
+            <tr>
+              <td><strong>Isobare</strong></td>
+              <td>\(P = \text{Cte}\)</td>
+              <td>\(-P \Delta V = -nR\Delta T\)</td>
+              <td>\(n C_{p,m} \Delta T\)</td>
+              <td>\(n C_{v,m} \Delta T\)</td>
+              <td>\(n C_{p,m} \Delta T\)</td>
+            </tr>
+            <tr>
+              <td><strong>Isotherme</strong></td>
+              <td>\(T = \text{Cte}\)</td>
+              <td>\(-nRT \ln\left(\frac{V_2}{V_1}\right)\)</td>
+              <td>\(-W = nRT \ln\left(\frac{V_2}{V_1}\right)\)</td>
+              <td>\(0\)</td>
+              <td>\(0\)</td>
+            </tr>
+            <tr>
+              <td><strong>Adiabatique</strong></td>
+              <td>\(\delta Q = 0\)</td>
+              <td>\(\frac{P_2 V_2 - P_1 V_1}{\gamma - 1}\)</td>
+              <td>\(0\)</td>
+              <td>\(n C_{v,m} \Delta T\)</td>
+              <td>\(n C_{p,m} \Delta T\)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ATELIER INTERACTIF 3 -->
+      <div class="lab-card-wrap">
+        <div class="lab-card">
+          <div class="lab-header">
+            <div>
+              <span class="lab-badge">Atelier Chapitre 3</span>
+              <h3 class="relation-name" style="margin-top: var(--space-xs);">Explorateur des 4 transformations d’un gaz parfait (\(n = 1\text{ mol}\), \(T_1 = 300\text{ K}\))</h3>
+            </div>
+            <span class="dossier-meta">Courbe P–V &amp; bilan énergétique instantané</span>
+          </div>
+          <div class="lab-grid">
+            <div class="controls-stack">
+              <div class="control-field">
+                <label>Type de transformation réversible</label>
+                <div class="segmented-row">
+                  <button type="button" class="seg-btn active" id="tlab-btn-isotherme" onclick="setTLabType('isotherme')">Isotherme</button>
+                  <button type="button" class="seg-btn" id="tlab-btn-adiab" onclick="setTLabType('adiabatique')">Adiabatique</button>
+                  <button type="button" class="seg-btn" id="tlab-btn-isobare" onclick="setTLabType('isobare')">Isobare</button>
+                  <button type="button" class="seg-btn" id="tlab-btn-isochore" onclick="setTLabType('isochore')">Isochore</button>
+                </div>
+              </div>
+              <div class="control-field">
+                <label for="tlab-gamma">Nature du gaz parfait (\(\gamma\))</label>
+                <select id="tlab-gamma" onchange="updateTLab()">
+                  <option value="1.4">Diatomique (ex. N₂, O₂, air) — γ = 7/5 = 1,40</option>
+                  <option value="1.6667">Monoatomique (ex. He, Ar) — γ = 5/3 = 1,67</option>
+                </select>
+              </div>
+              <div class="control-field">
+                <label for="tlab-param-slider">
+                  <span id="tlab-param-label">Rapport final \(V_2 / V_1\)</span>
+                  <span class="val-readout" id="tlab-param-val">2,50</span>
+                </label>
+                <div class="control-row">
+                  <input type="range" id="tlab-param-slider" min="0.4" max="4.0" step="0.1" value="2.5" oninput="syncTLabSlider(this.value)">
+                  <input type="number" id="tlab-param-num" min="0.4" max="4.0" step="0.1" value="2.5" aria-label="Paramètre de transformation" oninput="syncTLabNum(this.value)">
+                </div>
+              </div>
+              <div class="readout-grid">
+                <div class="readout-tile">
+                  <span class="r-label">Travail \(W\)</span>
+                  <span class="r-val accent-1" id="tlab-w">-2,29 kJ</span>
+                </div>
+                <div class="readout-tile">
+                  <span class="r-label">Chaleur \(Q\)</span>
+                  <span class="r-val accent-2" id="tlab-q">+2,29 kJ</span>
+                </div>
+                <div class="readout-tile">
+                  <span class="r-label">\(\Delta U\)</span>
+                  <span class="r-val accent-3" id="tlab-du">0,00 kJ</span>
+                </div>
+                <div class="readout-tile">
+                  <span class="r-label">\(\Delta H\) &amp; \(T_2\)</span>
+                  <span class="r-val" id="tlab-dh">0,00 kJ · 300 K</span>
+                </div>
+              </div>
+            </div>
+            <div class="svg-well">
+              <svg id="svg-tlab" viewBox="0 0 420 265" role="img" aria-label="Diagramme P-V de la transformation sélectionnée"></svg>
+              <span class="svg-caption" id="tlab-caption">Point initial \(A\) (\(P_1 = 1\text{ bar}, V_1 = 24{,}9\text{ L}, T_1 = 300\text{ K}\)). Aire grisée = \(|W|\).</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- CHAPITRE 4                                                          -->
+    <!-- ================================================================== -->
+    <section id="chap4" class="chapter-section">
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">Chapitre 04</span>
+          <span class="dossier-meta">Second principe · Inégalité de Clausius · Entropie S &amp; Irréversibilité</span>
+        </div>
+        <h2 class="section-title">Prédire le sens d’évolution et calculer l’entropie créée</h2>
+        <p class="prose">
+          Le premier principe conserve l’énergie sans interdire qu’un corps froid cède spontanément de la chaleur à un corps chaud. Le <strong>second principe</strong> introduit la flèche du temps thermodynamique via l’énoncé de Clausius et l’énoncé de Kelvin-Planck, et définit une nouvelle fonction d’état extensive : l’<strong>entropie \(S\)</strong>, mesure du désordre microscopique.
+        </p>
+      </div>
+
+      <div class="relations-stack">
+        <!-- R4.1 -->
+        <div class="relation-card-wrap">
+          <article class="relation-card" id="card-rel-4-1">
+            <div class="relation-header">
+              <div class="relation-title-group">
+                <div class="relation-meta">
+                  <span class="rel-code">R4.1</span>
+                  <span class="cond-tag">Cycle fermé</span>
+                  <span class="cond-tag">Postulat de Clausius</span>
+                </div>
+                <h3 class="relation-name">Inégalité de Clausius (discrète et intégrale)</h3>
+              </div>
+              <button type="button" class="mastery-btn" data-rel="rel-4-1" onclick="toggleMastery('rel-4-1')">Marquer maîtrisée</button>
+            </div>
+            <div class="formula-box">
+              $$\sum_{i=1}^{n} \frac{Q_i}{T_i} \le 0 \qquad\text{et}\qquad \oint \frac{\delta Q}{T_{\text{ext}}} \le 0$$
+              <div class="formula-secondary">
+                Égalité (\(=\)) : cycle entièrement <strong>réversible</strong> · Inégalité stricte (\(&lt;\)) : cycle présentant au moins une étape <strong>irréversible</strong>.
+              </div>
+            </div>
+            <div class="relation-pillars">
+              <div class="pillar">
+                <span class="pillar-label">Méthode de calcul</span>
+                <ul>
+                  <li>Repérer chaque source de température \(T_i\) (en Kelvin !) et la chaleur algébrique \(Q_i\) reçue par le fluide depuis cette source.</li>
+                  <li>Calculer \(\sum Q_i / T_i\) pour vérifier si un cycle annoncé est réversible (\(=0\)), irréversible réalisable (\(&lt;0\)) ou physiquement impossible (\(&gt;0\)).</li>
+                </ul>
+              </div>
+              <div class="pillar">
+                <span class="pillar-label cond">Conditions d’application</span>
+                <ul>
+                  <li>Valable uniquement sur un <strong>cycle fermé</strong> (l’état final coïncide avec l’état initial).</li>
+                  <li>\(T_i\) ou \(T_{\text{ext}}\) désigne la température absolue de la <strong>source thermique</strong> avec laquelle le système échange \(\delta Q\) (et non la température interne si la transformation est brutale).</li>
+                </ul>
+              </div>
+            </div>
+            <details class="proof-details">
+              <summary><span class="chevron" aria-hidden="true">▸</span> Démonstration associée — De l’énoncé de Kelvin-Planck à Clausius</summary>
+              <div class="proof-body">
+                <p>Pour un cycle ditherme entre deux sources \(T_C\) et \(T_F\), si le cycle était tel que \(\frac{Q_C}{T_C} + \frac{Q_F}{T_F} &gt; 0\), on pourrait lui coupler une machine de Carnot auxiliaire annulant \(Q_C\) et obtenir un moteur monotherme produisant du travail positif à partir d’une seule source, en contradiction avec l’énoncé de Kelvin-Planck.</p>
+                <p>En généralisant à \(n\) sources puis à une infinité continue de sources (\(T_i = T_{i-1} + dT\)), la somme devient l’intégrale cyclique \(\oint \frac{\delta Q}{T_{\text{ext}}} \le 0\).</p>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <!-- R4.2 -->
+        <div class="relation-card-wrap">
+          <article class="relation-card" id="card-rel-4-2">
+            <div class="relation-header">
+              <div class="relation-title-group">
+                <div class="relation-meta">
+                  <span class="rel-code">R4.2</span>
+                  <span class="cond-tag">Tout système fermé</span>
+                  <span class="cond-tag">Fonction d’état S</span>
+                </div>
+                <h3 class="relation-name">Différentielle de l’entropie et bilan entropique (\(\Delta S = S_{\text{éch}} + S_{\text{créée}}\))</h3>
+              </div>
+              <button type="button" class="mastery-btn" data-rel="rel-4-2" onclick="toggleMastery('rel-4-2')">Marquer maîtrisée</button>
+            </div>
+            <div class="formula-box">
+              $$dS = \frac{\delta Q_{\text{rév}}}{T} \qquad;\qquad \Delta S = S_{\text{éch}} + S_{\text{créée}}$$
+              <div class="formula-secondary">
+                Avec \(\displaystyle S_{\text{éch}} = \int \frac{\delta Q}{T_{\text{ext}}}\) (ou \(\frac{Q}{T_{\text{ext}}}\) si thermostat) et \(\displaystyle S_{\text{créée}} \ge 0\) (\(S_{\text{créée}} = 0\) si réversible, \(&gt; 0\) si irréversible).
+              </div>
+            </div>
+            <div class="relation-pillars">
+              <div class="pillar">
+                <span class="pillar-label">Méthode de calcul (transformation irréversible)</span>
+                <ul>
+                  <li><strong>Étape 1 (calcul de \(\Delta S\)) :</strong> \(S\) est une fonction d’état ! Remplacer le chemin réel irréversible par un <strong>chemin réversible fictif</strong> reliant les mêmes états \(1 \to 2\) et intégrer \(\int \delta Q_{\text{rév}}/T\).</li>
+                  <li><strong>Étape 2 (calcul de \(S_{\text{éch}}\)) :</strong> évaluer \(\int \delta Q_{\text{réelle}} / T_{\text{ext}}\) sur le chemin réel.</li>
+                  <li><strong>Étape 3 (entropie créée) :</strong> déduire \(S_{\text{créée}} = \Delta S - S_{\text{éch}}\) et vérifier \(S_{\text{créée}} &gt; 0\).</li>
+                  <li>Pour un système <strong>isolé</strong> (\(S_{\text{éch}} = 0\)) : \(\Delta S_{\text{univers}} = S_{\text{créée}} \ge 0\).</li>
+                </ul>
+              </div>
+              <div class="pillar">
+                <span class="pillar-label cond">Conditions d’application</span>
+                <ul>
+                  <li>\(dS = \delta Q / T\) ne s’applique directement qu’à un chemin <strong>réversible</strong>.</li>
+                  <li>Si la transformation est <strong>adiabatique et réversible</strong> (\(\delta Q = 0\) et \(S_{\text{créée}} = 0\)), elle est dite <em>isentropique</em> (\(\Delta S = 0\)). Attention : une adiabatique irréversible a \(\Delta S = S_{\text{créée}} &gt; 0\) !</li>
+                </ul>
+              </div>
+            </div>
+            <details class="proof-details">
+              <summary><span class="chevron" aria-hidden="true">▸</span> Démonstration associée — Inégalité de Clausius sur un cycle mixte</summary>
+              <div class="proof-body">
+                <p>Considérons un aller réel (éventuellement irréversible) de \(1 \to 2\) suivi d’un retour réversible de \(2 \to 1\). L’inégalité de Clausius sur le cycle complet s’écrit : \(\int_{1\to 2}^{\text{réel}} \frac{\delta Q}{T_{\text{ext}}} + \int_{2\to 1}^{\text{rév}} \frac{\delta Q_{\text{rév}}}{T} \le 0\).</p>
+                <p>La seconde intégrale vaut \(S_1 - S_2 = -\Delta S\). On en déduit \(\Delta S \ge \int_{1\to 2}^{\text{réel}} \frac{\delta Q}{T_{\text{ext}}} = S_{\text{éch}}\), d’où en posant l’écart \(S_{\text{créée}} = \Delta S - S_{\text{éch}}\), on obtient \(S_{\text{créée}} \ge 0\).</p>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <!-- R4.3 -->
+        <div class="relation-card-wrap">
+          <article class="relation-card" id="card-rel-4-3">
+            <div class="relation-header">
+              <div class="relation-title-group">
+                <div class="relation-meta">
+                  <span class="rel-code">R4.3</span>
+                  <span class="cond-tag">Identités thermo</span>
+                  <span class="cond-tag">Examen 2021-2022</span>
+                </div>
+                <h3 class="relation-name">Identités thermodynamiques \(dS(U,V)\), \(dS(H,P)\) et entropie du gaz parfait</h3>
+              </div>
+              <button type="button" class="mastery-btn" data-rel="rel-4-3" onclick="toggleMastery('rel-4-3')">Marquer maîtrisée</button>
+            </div>
+            <div class="formula-box">
+              $$dS = \frac{1}{T}dU + \frac{P}{T}dV = \frac{1}{T}dH - \frac{V}{T}dP$$
+              <div class="formula-secondary">
+                Dérivées partielles : \(\displaystyle \left(\frac{\partial S}{\partial U}\right)_V = \frac{1}{T}\) et \(\displaystyle \left(\frac{\partial S}{\partial V}\right)_U = \frac{P}{T}\) · Gaz parfait (\(C_v, C_p\) cts) : \(\displaystyle \Delta S = n\,C_{v,m}\ln\frac{T_2}{T_1} + n\,R\ln\frac{V_2}{V_1} = n\,C_{p,m}\ln\frac{T_2}{T_1} - n\,R\ln\frac{P_2}{P_1}\).
+              </div>
+            </div>
+            <div class="relation-pillars">
+              <div class="pillar">
+                <span class="pillar-label">Méthode de calcul</span>
+                <ul>
+                  <li>Choisir la forme selon les données de l’état initial et final : \((T,V)\) ou \((T,P)\) ou \((P,V)\).</li>
+                  <li>En variables \((P,V)\), remplacer \(T_2/T_1 = (P_2 V_2)/(P_1 V_1)\) et utiliser \(C_{p,m} - C_{v,m} = R\) pour obtenir : \(\Delta S = n C_{v,m}\ln(P_2/P_1) + n C_{p,m}\ln(V_2/V_1)\).</li>
+                  <li>Pour une phase condensée (\(V \approx \text{Cte}\)) : \(\Delta S = m\,c\,\ln(T_2/T_1)\).</li>
+                </ul>
+              </div>
+              <div class="pillar">
+                <span class="pillar-label cond">Conditions d’application</span>
+                <ul>
+                  <li>Les deux identités différentielles \(dS = \frac{1}{T}dU + \frac{P}{T}dV\) et \(\frac{1}{T}dH - \frac{V}{T}dP\) sont vraies pour <strong>tout fluide pur</strong> (car \(S, U, H, P, V, T\) sont des variables/fonctions d’état).</li>
+                  <li>Les expressions logarithmiques intégrées exigent un <strong>gaz parfait</strong> à capacités thermiques constantes et sans changement d’état.</li>
+                </ul>
+              </div>
+            </div>
+            <details class="proof-details">
+              <summary><span class="chevron" aria-hidden="true">▸</span> Démonstration associée — Identités \(dS\) et dérivation des formules GP</summary>
+              <div class="proof-body">
+                <p>Pour un chemin réversible élémentaire sans autre travail que pression : \(dU = \delta Q_{\text{rév}} + \delta W_{\text{rév}} = T\,dS - P\,dV\), d’où en divisant par \(T\) : \(dS = \frac{1}{T}dU + \frac{P}{T}dV\). Par identification avec la différentielle totale \(dS(U,V)\), on lit immédiatement \(\left(\frac{\partial S}{\partial U}\right)_V = \frac{1}{T}\) et \(\left(\frac{\partial S}{\partial V}\right)_U = \frac{P}{T}\) (question de l’Examen 2021-2022).</p>
+                <p>De même, \(dH = dU + P\,dV + V\,dP = T\,dS + V\,dP \implies dS = \frac{1}{T}dH - \frac{V}{T}dP\).</p>
+                <p>Pour un gaz parfait (\(dU = n C_{v,m} dT\) et \(P/T = nR/V\)), l’intégration entre \(1\) et \(2\) donne : \(\Delta S = n C_{v,m} \ln\frac{T_2}{T_1} + nR \ln\frac{V_2}{V_1}\).</p>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <!-- R4.4 -->
+        <div class="relation-card-wrap">
+          <article class="relation-card" id="card-rel-4-4">
+            <div class="relation-header">
+              <div class="relation-title-group">
+                <div class="relation-meta">
+                  <span class="rel-code">R4.4</span>
+                  <span class="cond-tag">Cas classiques TD</span>
+                  <span class="cond-tag">Irréversibilité</span>
+                </div>
+                <h3 class="relation-name">Entropie créée lors d’un mélange thermique et d’une détente de Joule-Gay-Lussac</h3>
+              </div>
+              <button type="button" class="mastery-btn" data-rel="rel-4-4" onclick="toggleMastery('rel-4-4')">Marquer maîtrisée</button>
+            </div>
+            <div class="formula-box">
+              $$\text{Contact thermique (système isolé) : } \Delta S_{\text{créée}} = m_1 c_1 \ln\frac{T_f}{T_1} + m_2 c_2 \ln\frac{T_f}{T_2} &gt; 0$$
+              <div class="formula-secondary">
+                Détente dans le vide (Joule-Gay-Lussac d’un GP, \(T_1 = T_2\)) : \(\Delta S_{\text{gaz}} = S_{\text{créée}} = n\,R\,\ln\left(\frac{V_2}{V_1}\right) &gt; 0\).
+              </div>
+            </div>
+            <div class="relation-pillars">
+              <div class="pillar">
+                <span class="pillar-label">Méthode de calcul</span>
+                <ul>
+                  <li><strong>Mélange de deux corps :</strong> trouver d’abord \(T_f\) par le 1<sup>er</sup> principe (\(\Delta U = 0 \implies m_1 c_1(T_f - T_1) + m_2 c_2(T_f - T_2) = 0\)), puis sommer les \(\Delta S_i\) de chaque sous-système.</li>
+                  <li><strong>Détente dans le vide :</strong> \(W=0, Q=0 \implies \Delta U=0 \implies T_2 = T_1\) (GP) et \(S_{\text{éch}} = 0\), d’où \(S_{\text{créée}} = \Delta S_{\text{GP}}(T_1=T_2) = nR\ln(V_2/V_1)\).</li>
+                </ul>
+              </div>
+              <div class="pillar">
+                <span class="pillar-label cond">Conditions d’application</span>
+                <ul>
+                  <li>L’enceinte globale \(\{\text{corps } 1 + \text{corps } 2\}\) ou \(\{\text{gaz} + \text{compartiment vide}\}\) doit être <strong>isolée</strong> (\(Q_{\text{ext}} = 0, W_{\text{ext}} = 0\)).</li>
+                  <li>Pour \(T_1 = T_2\) dans Joule-Gay-Lussac, le gaz doit être <strong>parfait</strong> (pour un gaz réel, \(T\) baisse légèrement).</li>
+                </ul>
+              </div>
+            </div>
+            <details class="proof-details">
+              <summary><span class="chevron" aria-hidden="true">▸</span> Démonstration associée — Positivité de l’entropie créée dans les deux cas</summary>
+              <div class="proof-body">
+                <p>Pour le contact thermique de deux corps identiques (\(m_1 c_1 = m_2 c_2 = C\)), \(T_f = \frac{T_1 + T_2}{2}\). La variation d’entropie totale vaut \(\Delta S = C\ln\left(\frac{T_f^2}{T_1 T_2}\right) = C\ln\left(\frac{(T_1+T_2)^2}{4 T_1 T_2}\right)\). Or \((T_1+T_2)^2 - 4T_1 T_2 = (T_1 - T_2)^2 &gt; 0\) dès que \(T_1 \ne T_2\), donc le logarithme est strictement positif : \(\Delta S = S_{\text{créée}} &gt; 0\).</p>
+                <p>Pour la détente dans le vide, \(V_2 &gt; V_1 \implies \ln(V_2/V_1) &gt; 0 \implies S_{\text{créée}} &gt; 0\).</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- CHAPITRE 5                                                          -->
+    <!-- ================================================================== -->
+    <section id="chap5" class="chapter-section">
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">Chapitre 05</span>
+          <span class="dossier-meta">Machines thermiques · Cycle de Carnot · Rendement &amp; Efficacité</span>
+        </div>
+        <h2 class="section-title">Convertir chaleur et travail entre deux sources thermiques</h2>
+        <p class="prose">
+          Une machine thermique fonctionne de façon cyclique avec un fluide qui échange de la chaleur avec au moins deux sources (chaude à \(T_C\), froide à \(T_F &lt; T_C\)) pour produire du travail (<em>moteur</em>, \(W &lt; 0\)) ou transférer de la chaleur du froid vers le chaud en consommant du travail (<em>réfrigérateur</em> ou <em>pompe à chaleur</em>, \(W &gt; 0\)).
+        </p>
+      </div>
+
+      <div class="relations-stack">
+        <!-- R5.1 -->
+        <div class="relation-card-wrap">
+          <article class="relation-card" id="card-rel-5-1">
+            <div class="relation-header">
+              <div class="relation-title-group">
+                <div class="relation-meta">
+                  <span class="rel-code">R5.1</span>
+                  <span class="cond-tag">Moteur ditherme</span>
+                  <span class="cond-tag">Théorème de Carnot</span>
+                </div>
+                <h3 class="relation-name">Rendement d’un moteur thermique et limite maximale de Carnot</h3>
+              </div>
+              <button type="button" class="mastery-btn" data-rel="rel-5-1" onclick="toggleMastery('rel-5-1')">Marquer maîtrisée</button>
+            </div>
+            <div class="formula-box">
+              $$\eta = \frac{|W|}{Q_C} = \frac{-(W_{\text{cycle}})}{Q_{\text{reçue}}} = 1 - \frac{|Q_F|}{Q_C} \le \eta_{\text{Carnot}} = 1 - \frac{T_F}{T_C}$$
+              <div class="formula-secondary">
+                Attention : \(T_F\) et \(T_C\) sont impérativement exprimées en <strong>Kelvin</strong> (K).
+              </div>
+            </div>
+            <div class="relation-pillars">
+              <div class="pillar">
+                <span class="pillar-label">Méthode de calcul</span>
+                <ul>
+                  <li>Définir le rendement comme le ratio <em>énergie utile / énergie coûteuse</em> : ici \(|W|\) fourni au milieu extérieur divisé par \(Q_C &gt; 0\) achetée à la source chaude.</li>
+                  <li>Attention sur un cycle complexe (ex. Examen 2021-2022 avec 4 branches) : \(Q_{\text{reçue}}\) est la somme de <strong>toutes les chaleurs positives</strong> (\(Q_i &gt; 0\)) sur le cycle, et \(|W_{\text{cycle}}| = -\sum W_i\).</li>
+                  <li>Comparer \(\eta\) à \(\eta_{\text{Carnot}} = 1 - T_F/T_C\) pour vérifier la cohérence thermodynamique.</li>
+                </ul>
+              </div>
+              <div class="pillar">
+                <span class="pillar-label cond">Conditions d’application</span>
+                <ul>
+                  <li>\(\eta = 1 - |Q_F|/Q_C\) suppose un régime <strong>cyclique stationnaire</strong> (\(\Delta U = 0 \implies W + Q_C + Q_F = 0\)) avec exactement deux sources thermiques.</li>
+                  <li>L’égalité \(\eta = 1 - T_F/T_C\) n’est atteinte que pour un cycle <strong>ditherme entièrement réversible</strong> (cycle de Carnot : 2 isothermes à \(T_C, T_F\) et 2 adiabatiques réversibles).</li>
+                </ul>
+              </div>
+            </div>
+            <details class="proof-details">
+              <summary><span class="chevron" aria-hidden="true">▸</span> Démonstration associée — Rendement de Carnot à partir du 1<sup>er</sup> et 2<sup>e</sup> principe</summary>
+              <div class="proof-body">
+                <p>Sur un cycle moteur, \(W &lt; 0, Q_C &gt; 0, Q_F &lt; 0\). Le 1<sup>er</sup> principe donne \(\Delta U = W + Q_C + Q_F = 0 \implies |W| = -W = Q_C + Q_F = Q_C - |Q_F|\). Ainsi \(\eta = \frac{|W|}{Q_C} = 1 - \frac{|Q_F|}{Q_C}\).</p>
+                <p>D’après l’inégalité de Clausius : \(\frac{Q_C}{T_C} + \frac{Q_F}{T_F} \le 0 \implies \frac{|Q_F|}{T_F} \ge \frac{Q_C}{T_C} \implies \frac{|Q_F|}{Q_C} \ge \frac{T_F}{T_C}\). On conclut : \(\eta = 1 - \frac{|Q_F|}{Q_C} \le 1 - \frac{T_F}{T_C}\), l’égalité correspondant au cycle réversible de Carnot.</p>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <!-- R5.2 -->
+        <div class="relation-card-wrap">
+          <article class="relation-card" id="card-rel-5-2">
+            <div class="relation-header">
+              <div class="relation-title-group">
+                <div class="relation-meta">
+                  <span class="rel-code">R5.2</span>
+                  <span class="cond-tag">Machine réceptrice</span>
+                  <span class="cond-tag">COP &gt; 1 possible</span>
+                </div>
+                <h3 class="relation-name">Efficacité (COP) d’un réfrigérateur et d’une pompe à chaleur</h3>
+              </div>
+              <button type="button" class="mastery-btn" data-rel="rel-5-2" onclick="toggleMastery('rel-5-2')">Marquer maîtrisée</button>
+            </div>
+            <div class="formula-box">
+              $$\text{COP}_{\text{frigo}} = \frac{Q_F}{W} \le \frac{T_F}{T_C - T_F} \qquad;\qquad \text{COP}_{\text{PAC}} = \frac{|Q_C|}{W} \le \frac{T_C}{T_C - T_F}$$
+              <div class="formula-secondary">
+                Relation exacte entre les deux efficacités (à mêmes flux) : \(\text{COP}_{\text{PAC}} = \text{COP}_{\text{frigo}} + 1\).
+              </div>
+            </div>
+            <div class="relation-pillars">
+              <div class="pillar">
+                <span class="pillar-label">Méthode de calcul</span>
+                <ul>
+                  <li>Signes pour une machine réceptrice : \(W &gt; 0\) (travail électrique reçu), \(Q_F &gt; 0\) (chaleur extraite à la source froide), \(Q_C &lt; 0\) (chaleur rejetée à la source chaude).</li>
+                  <li><strong>Réfrigérateur :</strong> l’effet utile est \(Q_F &gt; 0\) extrait de l’enceinte froide ; la dépense est \(W &gt; 0\).</li>
+                  <li><strong>Pompe à chaleur :</strong> l’effet utile est \(|Q_C| = -Q_C\) cédé au local chauffé ; la dépense est \(W &gt; 0\).</li>
+                </ul>
+              </div>
+              <div class="pillar">
+                <span class="pillar-label cond">Conditions d’application</span>
+                <ul>
+                  <li>Cycle ditherme fermé (\(\Delta U = 0 \implies W + Q_F + Q_C = 0\)).</li>
+                  <li>Les bornes maximales \(\frac{T_F}{T_C - T_F}\) et \(\frac{T_C}{T_C - T_F}\) ne sont atteintes qu’en fonctionnement <strong>réversible de Carnot</strong>.</li>
+                  <li>Contrairement à \(\eta &lt; 1\), un \(\text{COP}\) est usuellement supérieur à \(1\) (typiquement \(3\) à \(5\)).</li>
+                </ul>
+              </div>
+            </div>
+            <details class="proof-details">
+              <summary><span class="chevron" aria-hidden="true">▸</span> Démonstration associée — Bornes de Carnot et \(\text{COP}_{\text{PAC}} = \text{COP}_{\text{frigo}} + 1\)</summary>
+              <div class="proof-body">
+                <p>Par le 1<sup>er</sup> principe : \(W + Q_F + Q_C = 0 \implies |Q_C| = -Q_C = W + Q_F\). En divisant par \(W &gt; 0\), il vient immédiatement \(\frac{|Q_C|}{W} = 1 + \frac{Q_F}{W}\), soit \(\text{COP}_{\text{PAC}} = \text{COP}_{\text{frigo}} + 1\).</p>
+                <p>Par Clausius : \(\frac{Q_F}{T_F} - \frac{|Q_C|}{T_C} \le 0 \implies \frac{W + Q_F}{T_C} \ge \frac{Q_F}{T_F} \implies Q_F\left(\frac{1}{T_F} - \frac{1}{T_C}\right) \le \frac{W}{T_C}\), d’où \(\frac{Q_F}{W} \le \frac{T_F}{T_C - T_F}\).</p>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <!-- R5.3 -->
+        <div class="relation-card-wrap">
+          <article class="relation-card" id="card-rel-5-3">
+            <div class="relation-header">
+              <div class="relation-title-group">
+                <div class="relation-meta">
+                  <span class="rel-code">R5.3</span>
+                  <span class="cond-tag">Méthode d’examen</span>
+                  <span class="cond-tag">Cycle complet</span>
+                </div>
+                <h3 class="relation-name">Protocole de bilan complet sur un cycle réversible quelconque (sens horaire / trigo)</h3>
+              </div>
+              <button type="button" class="mastery-btn" data-rel="rel-5-3" onclick="toggleMastery('rel-5-3')">Marquer maîtrisée</button>
+            </div>
+            <div class="formula-box">
+              $$W_{\text{cycle}} = -\oint P\,dV \quad;\quad \sum_{\text{cycle}} \Delta U_i = 0 \quad;\quad \sum_{\text{cycle}} \Delta H_i = 0 \quad;\quad \sum_{\text{cycle}} \Delta S_i = 0$$
+              <div class="formula-secondary">
+                En diagramme \(P\)–\(V\) : cycle parcouru dans le <strong>sens horaire</strong> \(\implies W_{\text{cycle}} &lt; 0\) (<strong>moteur</strong>) · <strong>Sens trigonométrique</strong> \(\implies W_{\text{cycle}} &gt; 0\) (<strong>récepteur</strong>).
+              </div>
+            </div>
+            <div class="relation-pillars">
+              <div class="pillar">
+                <span class="pillar-label">Méthode de calcul en 4 étapes</span>
+                <ul>
+                  <li><strong>1. Tableau d’état :</strong> calculer \((P, V, T)\) à chaque sommet \(A, B, C, D\) grâce à \(PV=nRT\) et aux contraintes (isobare, isotherme, adiabatique).</li>
+                  <li><strong>2. Tableau énergétique :</strong> calculer \(W_i, Q_i, \Delta U_i, \Delta H_i, \Delta S_i\) sur chaque branche.</li>
+                  <li><strong>3. Auto-vérification :</strong> vérifier que \(\sum \Delta U_i = 0\), \(\sum \Delta H_i = 0\), \(\sum \Delta S_i = 0\) et \(\sum W_i + \sum Q_i = 0\).</li>
+                  <li><strong>4. Performance :</strong> identifier le signe de \(W_{\text{cycle}}\) puis calculer \(\eta = -W_{\text{cycle}}/\sum Q_{&gt;0}\) (moteur) ou le COP (récepteur).</li>
+                </ul>
+              </div>
+              <div class="pillar">
+                <span class="pillar-label cond">Conditions d’application</span>
+                <ul>
+                  <li>\(\sum \Delta U_i = \sum \Delta H_i = \sum \Delta S_i = 0\) est toujours vrai sur tout cycle fermé (propriété des fonctions d’état).</li>
+                  <li>La règle du sens horaire s’entend dans un repère \((V\text{ en abscisse}, P\text{ en ordonnée})\) pour un cycle réversible.</li>
+                </ul>
+              </div>
+            </div>
+            <details class="proof-details">
+              <summary><span class="chevron" aria-hidden="true">▸</span> Démonstration associée — Signe du travail selon le sens de parcours en P–V</summary>
+              <div class="proof-body">
+                <p>Pour un cycle parcouru dans le sens horaire, la détente (branche supérieure, \(dV &gt; 0\)) se produit à une pression moyenne \(P_{\text{haut}}\) supérieure à celle de la compression (branche inférieure, \(dV &lt; 0\), à \(P_{\text{bas}}\)).</p>
+                <p>Ainsi, l’intégrale \(\oint P\,dV\) égale l’aire intérieure du cycle (positive), donc \(W_{\text{cycle}} = -\oint P\,dV = -\text{Aire} &lt; 0\) : le système fournit du travail (moteur).</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div>
+
+      <!-- ATELIER INTERACTIF 4 : SIMULATEUR DE CARNOT -->
+      <div class="lab-card-wrap">
+        <div class="lab-card">
+          <div class="lab-header">
+            <div>
+              <span class="lab-badge">Atelier Chapitre 5</span>
+              <h3 class="relation-name" style="margin-top: var(--space-xs);">Simulateur de Cycle de Carnot (\(n = 1\text{ mol}\) de GP diatomique)</h3>
+            </div>
+            <span class="dossier-meta">Diagrammes P–V et T–S couplés · Moteur / Frigo / PAC</span>
+          </div>
+          <div class="lab-grid">
+            <div class="controls-stack">
+              <div class="control-field">
+                <label>Mode de fonctionnement du cycle</label>
+                <div class="segmented-row">
+                  <button type="button" class="seg-btn active" id="clab-mode-moteur" onclick="setCarnotMode('moteur')">Moteur (horaire)</button>
+                  <button type="button" class="seg-btn" id="clab-mode-frigo" onclick="setCarnotMode('frigo')">Réfrigérateur</button>
+                  <button type="button" class="seg-btn" id="clab-mode-pac" onclick="setCarnotMode('pac')">Pompe à chaleur</button>
+                </div>
+              </div>
+              <div class="control-field">
+                <label for="clab-tc-slider">
+                  Source chaude \(T_C\) (K)
+                  <span class="val-readout" id="clab-tc-val">600 K</span>
+                </label>
+                <div class="control-row">
+                  <input type="range" id="clab-tc-slider" min="350" max="1000" step="10" value="600" oninput="syncCarnotTcSlider(this.value)">
+                  <input type="number" id="clab-tc-num" min="350" max="1000" step="10" value="600" aria-label="Température source chaude" oninput="syncCarnotTcNum(this.value)">
+                </div>
+              </div>
+              <div class="control-field">
+                <label for="clab-tf-slider">
+                  Source froide \(T_F\) (K)
+                  <span class="val-readout" id="clab-tf-val">300 K</span>
+                </label>
+                <div class="control-row">
+                  <input type="range" id="clab-tf-slider" min="150" max="550" step="10" value="300" oninput="syncCarnotTfSlider(this.value)">
+                  <input type="number" id="clab-tf-num" min="150" max="550" step="10" value="300" aria-label="Température source froide" oninput="syncCarnotTfNum(this.value)">
+                </div>
+              </div>
+              <div class="control-field">
+                <label for="clab-r-slider">
+                  Rapport isotherme \(V_B / V_A\)
+                  <span class="val-readout" id="clab-r-val">2,5</span>
+                </label>
+                <div class="control-row">
+                  <input type="range" id="clab-r-slider" min="1.2" max="5.0" step="0.1" value="2.5" oninput="syncCarnotRSlider(this.value)">
+                  <input type="number" id="clab-r-num" min="1.2" max="5.0" step="0.1" value="2.5" aria-label="Rapport isotherme" oninput="syncCarnotRNum(this.value)">
+                </div>
+              </div>
+              <div class="readout-grid">
+                <div class="readout-tile">
+                  <span class="r-label" id="clab-perf-label">Rendement Carnot \(\eta\)</span>
+                  <span class="r-val accent-1" id="clab-perf-val">50,0 %</span>
+                </div>
+                <div class="readout-tile">
+                  <span class="r-label">Travail du cycle \(W\)</span>
+                  <span class="r-val accent-2" id="clab-w">-2,29 kJ</span>
+                </div>
+                <div class="readout-tile">
+                  <span class="r-label">Chaleur \(Q_C\) (chaud)</span>
+                  <span class="r-val accent-4" id="clab-qc">+4,57 kJ</span>
+                </div>
+                <div class="readout-tile">
+                  <span class="r-label">Chaleur \(Q_F\) (froid)</span>
+                  <span class="r-val accent-3" id="clab-qf">-2,29 kJ</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-stack">
+              <div class="svg-well">
+                <svg id="svg-carnot-pv" viewBox="0 0 420 210" role="img" aria-label="Cycle de Carnot dans le diagramme P-V"></svg>
+                <svg id="svg-carnot-ts" viewBox="0 0 420 155" role="img" aria-label="Rectangle de Carnot dans le diagramme T-S"></svg>
+                <span class="svg-caption">En haut : diagramme de Clapeyron \(P\)–\(V\) (2 isothermes, 2 adiabatiques). En bas : rectangle de Carnot \(T\)–\(S\) d’aire \(|W_{\text{cycle}}| = |Q_C + Q_F|\) et \(\Delta S_{\text{cycle}} = 0\).</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- CHAPITRE 6 : TP, ANNALES & AUTO-ÉVALUATION                         -->
+    <!-- ================================================================== -->
+    <section id="chap6" class="chapter-section">
+      <div>
+        <div class="dossier-bar">
+          <span class="dossier-pill">Chapitre 06</span>
+          <span class="dossier-meta">Travaux Pratiques · Méthodologie d’Examen · Auto-évaluation</span>
+        </div>
+        <h2 class="section-title">Protocoles de Travaux Pratiques, annales et quiz de vérification</h2>
+        <p class="prose">
+          Les épreuves pratiques et l’examen terminal (dont le sujet 2021-2022) mobilisent simultanément le formalisme différentiel, la calorimétrie et l’analyse d’un cycle complet. Voici les relations de TP à retenir et six questions de validation immédiate.
+        </p>
+      </div>
+
+      <div class="relations-stack">
+        <!-- R6.1 TP Clément-Desormes & Calorimétrie -->
+        <div class="relation-card-wrap">
+          <article class="relation-card" id="card-rel-6-1">
+            <div class="relation-header">
+              <div class="relation-title-group">
+                <div class="relation-meta">
+                  <span class="rel-code">TP 1 &amp; 2</span>
+                  <span class="cond-tag">Calorimétrie</span>
+                  <span class="cond-tag">Clément-Desormes</span>
+                </div>
+                <h3 class="relation-name">Mesure de capacité thermique (TP 1) et de \(\gamma = C_p/C_v\) par Clément-Desormes (TP 2)</h3>
+              </div>
+              <button type="button" class="mastery-btn" data-rel="rel-6-1" onclick="toggleMastery('rel-6-1')">Marquer maîtrisée</button>
+            </div>
+            <div class="formula-box">
+              $$\text{TP1 : } C_{\text{cal}} = \mu_c c_e = -\frac{m_2 c_e (T_{\text{éq}} - T_2)}{T_{\text{éq}} - T_1} - m_1 c_e \qquad;\qquad \text{TP2 : } \gamma = \frac{\ln(P_1/P_0)}{\ln(P_1/P_2)} \approx \frac{h_1}{h_1 - h_2}$$
+            </div>
+            <div class="relation-pillars">
+              <div class="pillar">
+                <span class="pillar-label">Méthode expérimentale &amp; incertitudes</span>
+                <ul>
+                  <li><strong>TP Calorimétrie :</strong> on détermine d’abord la capacité calorifique du vase \(C_{\text{cal}}\) en mélangeant une masse \(m_1\) d’eau froide (\(T_1\)) et \(m_2\) d’eau chaude (\(T_2\)), puis on mesure la chaleur massique d’un métal \(c_m\) par la même loi des mélanges.</li>
+                  <li><strong>TP Clément-Desormes :</strong> on comprime l’air (\(h_1\)), on ouvre brièvement le robinet (détente adiabatique \(P_1 \to P_0\)), puis on laisse revenir à \(T_0\) (échauffement isochore jusqu’à \(h_2\)).</li>
+                </ul>
+              </div>
+              <div class="pillar">
+                <span class="pillar-label cond">Conditions d’application</span>
+                <ul>
+                  <li><strong>Clément-Desormes :</strong> l’approximation \(\frac{h_1}{h_1 - h_2}\) suppose de faibles surpressions (\(\Delta P \ll P_0\), \(\ln(1+x) \approx x\)), une ouverture assez rapide pour être adiabatique mais sans oscillations, et un gaz parfait.</li>
+                  <li><strong>Calorimétrie :</strong> enceinte adiabatique et agitation homogène avant relevé de \(T_{\text{éq}}\).</li>
+                </ul>
+              </div>
+            </div>
+            <details class="proof-details">
+              <summary><span class="chevron" aria-hidden="true">▸</span> Démonstration associée — Formule approchée de Clément-Desormes</summary>
+              <div class="proof-body">
+                <p>État initial \((P_1 = P_0 + \rho g h_1, V_1, T_0)\). Après détente adiabatique réversible jusqu’à \(P_0\) : \(P_1 V_1^\gamma = P_0 V_2^\gamma\). Puis retour isochore à \(T_0\) jusqu’à \(P_2 = P_0 + \rho g h_2\) : l’état final \((P_2, V_2, T_0)\) est sur la même isotherme que l’état initial, donc \(P_1 V_1 = P_2 V_2 \implies \frac{V_2}{V_1} = \frac{P_1}{P_2}\).</p>
+                <p>En injectant dans Laplace : \(\frac{P_1}{P_0} = \left(\frac{V_2}{V_1}\right)^\gamma = \left(\frac{P_1}{P_2}\right)^\gamma \implies \gamma = \frac{\ln(P_1/P_0)}{\ln(P_1/P_2)} = \frac{\ln(1 + \Delta P_1/P_0)}{\ln(1 + \Delta P_1/P_0) - \ln(1 + \Delta P_2/P_0)} \approx \frac{h_1}{h_1 - h_2}\).</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div>
+
+      <!-- RAPPEL EXAMEN 2021-2022 -->
+      <div class="aside-box">
+        <p class="aside-title">Points clés issus du sujet d’Examen 2021-2022</p>
+        <p class="prose" style="max-width: none;">
+          <strong>1. Équation d’état depuis \(dV\) :</strong> vérifier que \(dV = \left(\frac{\partial V}{\partial P}\right)_T dP + \left(\frac{\partial V}{\partial T}\right)_P dT\) satisfait Schwarz, puis intégrer par rapport à \(P\) puis \(T\) pour retrouver \(f(P,V,T) = 0\).
+          &nbsp;·&nbsp; <strong>2. Dérivées partielles de \(S(U,V)\) :</strong> partir de \(dU = T\,dS - P\,dV \implies dS = \frac{1}{T}dU + \frac{P}{T}dV\) pour obtenir \((\partial S/\partial U)_V = 1/T\) et \((\partial S/\partial V)_U = P/T\).
+          &nbsp;·&nbsp; <strong>3. Cycle d’un GP diatomique :</strong> retenir \(C_{v,m} = \frac{5}{2}R\), \(C_{p,m} = \frac{7}{2}R\), \(\gamma = \frac{7}{5}\) et appliquer les deux lois de Joule.
+        </p>
+      </div>
+
+      <!-- AUTO-ÉVALUATION INTERACTIVE -->
+      <div>
+        <h3 class="relation-name" style="margin-bottom: var(--space-md);">Auto-évaluation interactive (6 questions types d’examen)</h3>
+        <div class="quiz-grid" id="quiz-container"></div>
+      </div>
+    </section>
+
+    <footer class="sources-footer">
+      <strong>Sources pédagogiques utilisées pour l’élaboration de ce dossier :</strong>
+      <span>Polycopié de cours « Thermodynamique 1 » (édition 2025-2026) · Support de cours SMPC1 Chapitre 1 (2023-2024) · Résumé de cours de Thermodynamique 1 (Entropie &amp; Second principe) · Sujet d’Examen 2021-2022 &amp; fiches de Travaux Dirigés / Travaux Pratiques.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // CONSTANTES & ÉTAT GLOBAL PERSISTANT
+    // =========================================================================
+    var R_GAS = 8.314462618;
+    var ALL_REL_IDS = [
+      'rel-1-1', 'rel-1-2', 'rel-1-3',
+      'rel-2-1', 'rel-2-2', 'rel-2-3',
+      'rel-3-1', 'rel-3-2', 'rel-3-3', 'rel-3-4',
+      'rel-4-1', 'rel-4-2', 'rel-4-3', 'rel-4-4',
+      'rel-5-1', 'rel-5-2', 'rel-5-3', 'rel-6-1'
+    ];
+    // Note: 16 relations fondamentales + 1 synthèse TP -> display count dynamically from ALL_REL_IDS.length
+    var VDW_PARAMS = {
+      co2: { name: `CO₂`, a: 0.3640, b: 4.267e-5 },
+      n2:  { name: `N₂`,  a: 0.1370, b: 3.870e-5 },
+      h2o: { name: `H₂O`, a: 0.5536, b: 3.049e-5 }
+    };
+
+    var QUIZ_DATA = [
+      {
+        id: 'q1',
+        question: `1. Lors d’une compression isotherme brutale (irréversible) d’un gaz sous l’action d’une surcharge passant instantanément la pression extérieure de P₁ à P₂, quel travail reçoit le gaz ?`,
+        options: [
+          `W = −nRT ln(V₂ / V₁)`,
+          `W = −P₂ (V₂ − V₁) > 0`,
+          `W = −P₁ (V₂ − V₁) < 0`,
+          `W = 0 car la température reste constante`
+        ],
+        correct: 1,
+        explanation: `Lors d’une transformation brutale, la pression extérieure vaut P₂ dès t = 0⁺ et reste constante pendant le déplacement : W_irrév = −P₂(V₂ − V₁). Comme V₂ < V₁, W_irrév > 0 et est supérieur à W_rév.`
+      },
+      {
+        id: 'q2',
+        question: `2. Pour une mole de gaz parfait, que valent les dérivées partielles (∂S/∂U)_V et (∂S/∂V)_U issues de l’identité thermodynamique ?`,
+        options: [
+          `1/T et −P/T`,
+          `T et P`,
+          `1/T et P/T`,
+          `C_v/T et R/V`
+        ],
+        correct: 2,
+        explanation: `D’après le 1er et le 2e principe en transformation réversible, dU = T dS − P dV, donc dS = (1/T) dU + (P/T) dV. Par identification, (∂S/∂U)_V = 1/T et (∂S/∂V)_U = P/T.`
+      },
+      {
+        id: 'q3',
+        question: `3. Lors d’une détente adiabatique irréversible d’un gaz parfait (dans le vide, enceinte isolée, V₂ = 2 V₁), que vaut la variation d’entropie ΔS du gaz ?`,
+        options: [
+          `ΔS = 0 car Q = 0`,
+          `ΔS = nR ln(2) > 0`,
+          `ΔS = −nR ln(2) < 0`,
+          `La loi de Laplace PV^γ = Cte donne T₂`
+        ],
+        correct: 1,
+        explanation: `S est une fonction d’état : pour calculer ΔS on imagine un chemin isotherme réversible entre (T₁, V₁) et (T₁, 2V₁), car pour un GP en détente de Joule-Gay-Lussac ΔU = 0 donc T₂ = T₁. Ainsi ΔS = S_créée = nR ln(2) > 0.`
+      },
+      {
+        id: 'q4',
+        question: `4. Quelle est l’expression exacte de C_v,m et γ pour un gaz parfait diatomique aux températures usuelles (sujet d’examen 2021-2022) ?`,
+        options: [
+          `C_v,m = (3/2)R et γ = 5/3`,
+          `C_v,m = (5/2)R et γ = 7/5`,
+          `C_v,m = (7/2)R et γ = 7/5`,
+          `C_v,m = R/(γ+1) et γ = 1,4`
+        ],
+        correct: 1,
+        explanation: `Un gaz parfait diatomique possède 3 degrés de liberté de translation et 2 de rotation (5 au total) : C_v,m = (5/2)R. Par la relation de Mayer, C_p,m = (7/2)R, d’où γ = C_p,m / C_v,m = 7/5 = 1,4.`
+      },
+      {
+        id: 'q5',
+        question: `5. Une pompe à chaleur réversible fonctionne entre l’extérieur à T_F = 273 K (0 °C) et une pièce à T_C = 294 K (21 °C). Quelle est son efficacité maximale (COP_PAC) ?`,
+        options: [
+          `η = 7,1 %`,
+          `COP_PAC = 13,0`,
+          `COP_PAC = 14,0`,
+          `COP_PAC = 0,93`
+        ],
+        correct: 2,
+        explanation: `COP_PAC,max = T_C / (T_C − T_F) = 294 / (294 − 273) = 294 / 21 = 14,0. On retrouve aussi COP_PAC = COP_frigo + 1 = (273/21) + 1 = 13 + 1 = 14.`
+      },
+      {
+        id: 'q6',
+        question: `6. Dans la manipulation de Clément-Desormes, quelles sont les deux transformations successives subies par l’air après ouverture brève du robinet ?`,
+        options: [
+          `Isotherme réversible puis isobare`,
+          `Adiabatique réversible jusqu’à P₀, puis retour isochore jusqu’à T₀`,
+          `Isochore puis adiabatique irréversible`,
+          `Isobare puis isotherme`
+        ],
+        correct: 1,
+        explanation: `L’ouverture rapide provoque une détente adiabatique quasi-réversible de P₁ à P₀ (refroidissement), puis le robinet fermé l’air se réchauffe à volume constant (isochore) jusqu’à T₀, atteignant P₂.`
+      }
+    ];
+
+    var appState = {
+      masteredIds: [],
+      quizAnswers: {},
+      proofsExpanded: false,
+      vdw: { gas: 'co2', temp: 350, vol: 0.50 },
+      wlab: { mode: 'compression', ratio: 3.0 },
+      tlab: { type: 'isotherme', gamma: 1.4, param: 2.5 },
+      carnot: { mode: 'moteur', tc: 600, tf: 300, r: 2.5 }
+    };
+
+    // =========================================================================
+    // PERSISTENCE VIA notebookAppApi
+    // =========================================================================
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        showStatus(`Erreur de sauvegarde : ${err.message}`);
+      }
+    }
+
+    function showStatus(msg) {
+      var el = document.getElementById('status-msg');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('visible');
+      setTimeout(function() {
+        var target = document.getElementById('status-msg');
+        if (target) target.classList.remove('visible');
+      }, 3000);
+    }
+
+    // =========================================================================
+    // MAÎTRISE DES RELATIONS & DÉMONSTRATIONS
+    // =========================================================================
+    function toggleMastery(relId) {
+      var idx = appState.masteredIds.indexOf(relId);
+      if (idx === -1) {
+        appState.masteredIds.push(relId);
+      } else {
+        appState.masteredIds.splice(idx, 1);
+      }
+      renderMasteryUI();
+      saveState();
+    }
+
+    function renderMasteryUI() {
+      var total = ALL_REL_IDS.length;
+      var count = 0;
+      for (var i = 0; i < total; i++) {
+        var id = ALL_REL_IDS[i];
+        var isMastered = appState.masteredIds.indexOf(id) !== -1;
+        if (isMastered) count++;
+        var card = document.getElementById(`card-${id}`);
+        if (card) {
+          if (isMastered) card.classList.add('is-mastered');
+          else card.classList.remove('is-mastered');
+        }
+        var btn = document.querySelector(`.mastery-btn[data-rel="${id}"]`);
+        if (btn) {
+          if (isMastered) {
+            btn.classList.add('active');
+            btn.textContent = `Maîtrisée ✓`;
+          } else {
+            btn.classList.remove('active');
+            btn.textContent = `Marquer maîtrisée`;
+          }
+        }
+      }
+      var pct = Math.round((count / total) * 100);
+      var countEl = document.getElementById('kpi-rel-count');
+      var pctEl = document.getElementById('kpi-rel-pct');
+      var barEl = document.getElementById('kpi-rel-bar');
+      if (countEl) countEl.textContent = `${count} / ${total}`;
+      if (pctEl) pctEl.textContent = `${pct} %`;
+      if (barEl) barEl.style.width = `${pct}%`;
+    }
+
+    function toggleAllProofs() {
+      appState.proofsExpanded = !appState.proofsExpanded;
+      applyProofsState();
+      saveState();
+    }
+
+    function applyProofsState() {
+      var detailsList = document.querySelectorAll('details.proof-details');
+      for (var i = 0; i < detailsList.length; i++) {
+        detailsList[i].open = !!appState.proofsExpanded;
+      }
+      var btn = document.getElementById('btn-toggle-proofs');
+      if (btn) {
+        btn.textContent = appState.proofsExpanded
+          ? `Replier toutes les démonstrations`
+          : `Déplier toutes les démonstrations`;
+      }
+    }
+
+    function resetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.remove('btn-secondary');
+        btn.classList.add('btn-danger-armed');
+        btn.textContent = `Confirmer la réinitialisation ?`;
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn-danger-armed');
+            btn.classList.add('btn-secondary');
+            btn.textContent = `Réinitialiser la progression`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-danger-armed');
+      btn.classList.add('btn-secondary');
+      btn.textContent = `Réinitialiser la progression`;
+      appState.masteredIds = [];
+      appState.quizAnswers = {};
+      renderMasteryUI();
+      renderQuiz();
+      saveState();
+      showStatus(`Progression réinitialisée.`);
+    }
+
+    function exportSummaryTxt() {
+      var lines = [];
+      lines.push(`FICHE DE SUIVI — THERMODYNAMIQUE 1`);
+      lines.push(`Relations maîtrisées : ${appState.masteredIds.length} / ${ALL_REL_IDS.length}`);
+      lines.push(``);
+      for (var i = 0; i < ALL_REL_IDS.length; i++) {
+        var id = ALL_REL_IDS[i];
+        var ok = appState.masteredIds.indexOf(id) !== -1 ? `[X]` : `[ ]`;
+        var card = document.getElementById(`card-${id}`);
+        var titleEl = card ? card.querySelector('.relation-name') : null;
+        var title = titleEl ? titleEl.textContent.trim() : id;
+        lines.push(`${ok} ${id.toUpperCase()} — ${title}`);
+      }
+      lines.push(``);
+      var score = computeQuizScore();
+      lines.push(`Score auto-évaluation : ${score.correct} / ${QUIZ_DATA.length} (${score.answered} répondues)`);
+      var content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'suivi_thermodynamique_1.txt'
+        });
+        showStatus(`Fiche exportée (suivi_thermodynamique_1.txt).`);
+      } else {
+        showStatus(`Export disponible dans l’environnement Notebook.`);
+      }
+    }
+
+    // =========================================================================
+    // ATELIER 1 : GAZ PARFAIT VS VAN DER WAALS
+    // =========================================================================
+    function syncVdwTempSlider(val) {
+      var num = parseFloat(val);
+      if (isNaN(num)) return;
+      appState.vdw.temp = num;
+      var numInput = document.getElementById('vdw-temp-num');
+      if (numInput) numInput.value = num;
+      updateVdwLab();
+      saveState();
+    }
+    function syncVdwTempNum(val) {
+      var num = parseFloat(val);
+      if (isNaN(num)) return;
+      if (num < 250) num = 250;
+      if (num > 800) num = 800;
+      appState.vdw.temp = num;
+      var slider = document.getElementById('vdw-temp-slider');
+      if (slider) slider.value = num;
+      updateVdwLab();
+      saveState();
+    }
+    function syncVdwVolSlider(val) {
+      var num = parseFloat(val);
+      if (isNaN(num)) return;
+      appState.vdw.vol = num;
+      var numInput = document.getElementById('vdw-vol-num');
+      if (numInput) numInput.value = num.toFixed(2);
+      updateVdwLab();
+      saveState();
+    }
+    function syncVdwVolNum(val) {
+      var num = parseFloat(val);
+      if (isNaN(num)) return;
+      if (num < 0.15) num = 0.15;
+      if (num > 5.0) num = 5.0;
+      appState.vdw.vol = num;
+      var slider = document.getElementById('vdw-vol-slider');
+      if (slider) slider.value = num;
+      updateVdwLab();
+      saveState();
+    }
+
+    function updateVdwLab() {
+      var gasSel = document.getElementById('vdw-gas');
+      if (gasSel) appState.vdw.gas = gasSel.value;
+      var g = VDW_PARAMS[appState.vdw.gas] || VDW_PARAMS.co2;
+      var T = appState.vdw.temp;
+      var VmL = appState.vdw.vol;
+      var Vm = VmL * 1e-3; // m3/mol
+
+      var pGP = (R_GAS * T) / Vm; // Pa
+      var pVdw = (R_GAS * T) / (Vm - g.b) - g.a / (Vm * Vm);
+      var pGPBar = pGP / 1e5;
+      var pVdwBar = pVdw / 1e5;
+      var Z = pVdw / pGP;
+      var errPct = (Math.abs(pVdw - pGP) / pGP) * 100;
+
+      var tVal = document.getElementById('vdw-temp-val');
+      var vVal = document.getElementById('vdw-vol-val');
+      var elGp = document.getElementById('vdw-p-gp');
+      var elVdw = document.getElementById('vdw-p-vdw');
+      var elZ = document.getElementById('vdw-z');
+      var elErr = document.getElementById('vdw-err');
+      var elInsight = document.getElementById('vdw-insight');
+
+      if (tVal) tVal.textContent = `${T.toFixed(0)} K`;
+      if (vVal) vVal.textContent = `${VmL.toFixed(2).replace('.', ',')} L/mol`;
+      if (elGp) elGp.textContent = `${pGPBar.toFixed(2).replace('.', ',')} bar`;
+      if (elVdw) elVdw.textContent = `${pVdwBar.toFixed(2).replace('.', ',')} bar`;
+      if (elZ) elZ.textContent = Z.toFixed(3).replace('.', ',');
+      if (elErr) elErr.textContent = `${errPct.toFixed(1).replace('.', ',')} %`;
+
+      if (elInsight) {
+        if (errPct < 2.0) {
+          elInsight.innerHTML = `<strong>Régime gaz parfait validé :</strong> l’écart relatif est inférieur à 2 % (<i>Z</i> ≈ 1). L’équation <i>PV = nRT</i> est directement applicable pour ${g.name}.`;
+        } else if (Z < 1) {
+          elInsight.innerHTML = `<strong>Interactions attractives dominantes (<i>Z</i> &lt; 1) :</strong> la pression réelle de ${g.name} est inférieure à celle du gaz parfait à cause du terme −<i>a/V</i><sub>m</sub><sup>2</sup>.`;
+        } else {
+          elInsight.innerHTML = `<strong>Covolume répulsif dominant (<i>Z</i> &gt; 1) :</strong> le volume exclu <i>b</i> réduit l’espace libre et fait dépasser la pression du gaz parfait.`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // ATELIER 2 : TRAVAIL RÉVERSIBLE VS IRRÉVERSIBLE
+    // =========================================================================
+    function setWLabMode(mode) {
+      appState.wlab.mode = mode;
+      updateWLab();
+      saveState();
+    }
+    function syncWLabRatioSlider(val) {
+      var num = parseFloat(val);
+      if (isNaN(num)) return;
+      appState.wlab.ratio = num;
+      var numInput = document.getElementById('wlab-ratio-num');
+      if (numInput) numInput.value = num.toFixed(1);
+      updateWLab();
+      saveState();
+    }
+    function syncWLabRatioNum(val) {
+      var num = parseFloat(val);
+      if (isNaN(num)) return;
+      if (num < 1.5) num = 1.5;
+      if (num > 5.0) num = 5.0;
+      appState.wlab.ratio = num;
+      var slider = document.getElementById('wlab-ratio-slider');
+      if (slider) slider.value = num;
+      updateWLab();
+      saveState();
+    }
+
+    function updateWLab() {
+      var mode = appState.wlab.mode;
+      var ratio = appState.wlab.ratio;
+      var btnComp = document.getElementById('wlab-mode-comp');
+      var btnExp = document.getElementById('wlab-mode-exp');
+      if (btnComp) btnComp.classList.toggle('active', mode === 'compression');
+      if (btnExp) btnExp.classList.toggle('active', mode === 'detente');
+
+      var rVal = document.getElementById('wlab-ratio-val');
+      if (rVal) rVal.textContent = ratio.toFixed(1).replace('.', ',');
+
+      var T = 300;
+      var nRT = R_GAS * T; // J (n=1 mol)
+      var P1, P2, V1, V2, wRev, wIrr;
+      // Reference state: P_low = 1 bar, P_high = ratio bar
+      if (mode === 'compression') {
+        P1 = 1.0; P2 = ratio;
+        V1 = 1.0; V2 = 1.0 / ratio;
+        wRev = -nRT * Math.log(V2 / V1); // > 0
+        wIrr = -nRT * (1 - ratio / 1.0); // -P2*(V2 - V1) = nRT*(ratio - 1) > wRev
+      } else {
+        P1 = ratio; P2 = 1.0;
+        V1 = 1.0 / ratio; V2 = 1.0;
+        wRev = -nRT * Math.log(V2 / V1); // < 0
+        wIrr = -nRT * (1.0 - 1.0 / ratio); // -P2*(V2 - V1) < 0, |wIrr| < |wRev|
+      }
+
+      var elRev = document.getElementById('wlab-wrev');
+      var elIrr = document.getElementById('wlab-wirr');
+      var elConc = document.getElementById('wlab-conclusion');
+      if (elRev) elRev.textContent = `${wRev >= 0 ? '+' : ''}${(wRev / 1000).toFixed(2).replace('.', ',')} kJ`;
+      if (elIrr) elIrr.textContent = `${wIrr >= 0 ? '+' : ''}${(wIrr / 1000).toFixed(2).replace('.', ',')} kJ`;
+
+      if (elConc) {
+        if (mode === 'compression') {
+          elConc.innerHTML = `<strong>Compression :</strong> <i>W</i><sub>irrév</sub> &gt; <i>W</i><sub>rév</sub> &gt; 0. Comprimer brutalement sous <i>P</i><sub>2</sub> exige ${(Math.abs(wIrr - wRev) / 1000).toFixed(2).replace('.', ',')} kJ supplémentaires dissipés en chaleur.`;
+        } else {
+          elConc.innerHTML = `<strong>Détente :</strong> 0 &gt; <i>W</i><sub>irrév</sub> &gt; <i>W</i><sub>rév</sub>. Détendre brutalement contre <i>P</i><sub>2</sub> fournit ${(Math.abs(wRev - wIrr) / 1000).toFixed(2).replace('.', ',')} kJ de travail utile en moins.`;
+        }
+      }
+
+      drawWLabSvg(mode, ratio, P1, P2, V1, V2);
+    }
+
+    function drawWLabSvg(mode, ratio, P1, P2, V1, V2) {
+      var svg = document.getElementById('svg-wlab');
+      if (!svg) return;
+      var W = 420, H = 260;
+      var padL = 48, padR = 24, padT = 20, padB = 34;
+      var pw = W - padL - padR;
+      var ph = H - padT - padB;
+      var maxV = 1.12;
+      var maxP = 5.4;
+
+      function sx(v) { return padL + (v / maxV) * pw; }
+      function sy(p) { return padT + ph - (p / maxP) * ph; }
+
+      // Isotherm curve points between V_min = 1/ratio and V_max = 1
+      var vMin = 1.0 / ratio;
+      var vMax = 1.0;
+      var ptsCurve = [];
+      var steps = 40;
+      for (var i = 0; i <= steps; i++) {
+        var v = vMin + (vMax - vMin) * (i / steps);
+        var p = 1.0 / v;
+        ptsCurve.push({ x: sx(v), y: sy(p) });
+      }
+      var polyRev = `${sx(vMin).toFixed(1)},${sy(0).toFixed(1)} ` +
+        ptsCurve.map(function(pt) { return `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`; }).join(' ') +
+        ` ${sx(vMax).toFixed(1)},${sy(0).toFixed(1)}`;
+
+      var pathIso = `M ${ptsCurve[0].x.toFixed(1)} ${ptsCurve[0].y.toFixed(1)}`;
+      for (var k = 1; k < ptsCurve.length; k++) {
+        pathIso += ` L ${ptsCurve[k].x.toFixed(1)} ${ptsCurve[k].y.toFixed(1)}`;
+      }
+
+      // Rectangle for irreversible work under P2 between V1 and V2
+      var rx = Math.min(sx(V1), sx(V2));
+      var rw = Math.abs(sx(V2) - sx(V1));
+      var ry = sy(P2);
+      var rh = sy(0) - sy(P2);
+
+      var x1 = sx(V1), y1 = sy(P1);
+      var x2 = sx(V2), y2 = sy(P2);
+
+      svg.innerHTML = `
+        <line x1="${padL}" y1="${sy(0)}" x2="${W - padR}" y2="${sy(0)}" stroke="var(--on-surface)" stroke-width="1.5"/>
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${sy(0)}" stroke="var(--on-surface)" stroke-width="1.5"/>
+        <text x="${W - padR}" y="${sy(0) + 22}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">V (V / V_max)</text>
+        <text x="${padL - 8}" y="${padT + 4}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">P (bar)</text>
+
+        <polygon points="${polyRev}" fill="var(--area-fill-1)"/>
+        <rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" fill="var(--area-fill-2)" stroke="var(--data-2)" stroke-width="1.8" stroke-dasharray="5 4"/>
+
+        <path d="${pathIso}" fill="none" stroke="var(--data-1)" stroke-width="2.8"/>
+
+        <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${sy(0).toFixed(1)}" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+        <line x1="${x2.toFixed(1)}" y1="${y2.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${sy(0).toFixed(1)}" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+
+        <circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="5" fill="var(--on-surface)"/>
+        <text x="${(x1 + 8).toFixed(1)}" y="${(y1 - 6).toFixed(1)}" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="600">1 (${P1.toFixed(1)} bar)</text>
+
+        <circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="5" fill="var(--data-2)"/>
+        <text x="${(x2 + 8).toFixed(1)}" y="${(y2 - 8).toFixed(1)}" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="600">2 (${P2.toFixed(1)} bar)</text>
+
+        <text x="${(rx + rw / 2).toFixed(1)}" y="${(sy(P2) + 18).toFixed(1)}" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="600">P_ext = P₂</text>
+      `;
+    }
+
+    // =========================================================================
+    // ATELIER 3 : EXPLORATEUR DES 4 TRANSFORMATIONS
+    // =========================================================================
+    function setTLabType(type) {
+      appState.tlab.type = type;
+      var lbl = document.getElementById('tlab-param-label');
+      if (lbl) {
+        lbl.textContent = (type === 'isochore') ? `Rapport de pression P₂ / P₁` : `Rapport volumique V₂ / V₁`;
+      }
+      updateTLab();
+      saveState();
+    }
+    function syncTLabSlider(val) {
+      var num = parseFloat(val);
+      if (isNaN(num)) return;
+      appState.tlab.param = num;
+      var numInput = document.getElementById('tlab-param-num');
+      if (numInput) numInput.value = num.toFixed(1);
+      updateTLab();
+      saveState();
+    }
+    function syncTLabNum(val) {
+      var num = parseFloat(val);
+      if (isNaN(num)) return;
+      if (num < 0.4) num = 0.4;
+      if (num > 4.0) num = 4.0;
+      appState.tlab.param = num;
+      var slider = document.getElementById('tlab-param-slider');
+      if (slider) slider.value = num;
+      updateTLab();
+      saveState();
+    }
+
+    function updateTLab() {
+      var type = appState.tlab.type;
+      var btns = ['isotherme', 'adiab', 'isobare', 'isochore'];
+      var map = { isotherme: 'isotherme', adiab: 'adiabatique', isobare: 'isobare', isochore: 'isochore' };
+      for (var i = 0; i < btns.length; i++) {
+        var b = document.getElementById(`tlab-btn-${btns[i]}`);
+        if (b) b.classList.toggle('active', map[btns[i]] === type);
+      }
+
+      var gSel = document.getElementById('tlab-gamma');
+      if (gSel) appState.tlab.gamma = parseFloat(gSel.value);
+      var gamma = appState.tlab.gamma;
+      var Cv = R_GAS / (gamma - 1);
+      var Cp = (gamma * R_GAS) / (gamma - 1);
+      var ratio = appState.tlab.param;
+
+      var pValEl = document.getElementById('tlab-param-val');
+      if (pValEl) pValEl.textContent = ratio.toFixed(2).replace('.', ',');
+
+      var T1 = 300, P1 = 1.0, V1 = 1.0; // Normalized V1=1 -> V1_real = R*300/1e5 = 24.94 L
+      var P2, V2, T2, W, Q, dU, dH;
+
+      if (type === 'isotherme') {
+        V2 = V1 * ratio;
+        T2 = T1;
+        P2 = P1 / ratio;
+        W = -R_GAS * T1 * Math.log(ratio);
+        dU = 0;
+        dH = 0;
+        Q = -W;
+      } else if (type === 'adiabatique') {
+        V2 = V1 * ratio;
+        T2 = T1 * Math.pow(ratio, 1 - gamma);
+        P2 = P1 * Math.pow(ratio, -gamma);
+        dU = Cv * (T2 - T1);
+        dH = Cp * (T2 - T1);
+        Q = 0;
+        W = dU;
+      } else if (type === 'isobare') {
+        V2 = V1 * ratio;
+        P2 = P1;
+        T2 = T1 * ratio;
+        W = -R_GAS * (T2 - T1);
+        dU = Cv * (T2 - T1);
+        dH = Cp * (T2 - T1);
+        Q = dH;
+      } else {
+        V2 = V1;
+        P2 = P1 * ratio;
+        T2 = T1 * ratio;
+        W = 0;
+        dU = Cv * (T2 - T1);
+        dH = Cp * (T2 - T1);
+        Q = dU;
+      }
+
+      var elW = document.getElementById('tlab-w');
+      var elQ = document.getElementById('tlab-q');
+      var elDU = document.getElementById('tlab-du');
+      var elDH = document.getElementById('tlab-dh');
+      if (elW) elW.textContent = `${W >= 0 ? '+' : ''}${(W / 1000).toFixed(2).replace('.', ',')} kJ`;
+      if (elQ) elQ.textContent = `${Q >= 0 ? '+' : ''}${(Q / 1000).toFixed(2).replace('.', ',')} kJ`;
+      if (elDU) elDU.textContent = `${dU >= 0 ? '+' : ''}${(dU / 1000).toFixed(2).replace('.', ',')} kJ`;
+      if (elDH) elDH.textContent = `${dH >= 0 ? '+' : ''}${(dH / 1000).toFixed(2).replace('.', ',')} kJ · ${T2.toFixed(0)} K`;
+
+      drawTLabSvg(type, gamma, ratio, P1, V1, P2, V2);
+    }
+
+    function drawTLabSvg(type, gamma, ratio, P1, V1, P2, V2) {
+      var svg = document.getElementById('svg-tlab');
+      if (!svg) return;
+      var W = 420, H = 265;
+      var padL = 48, padR = 24, padT = 20, padB = 34;
+      var pw = W - padL - padR;
+      var ph = H - padT - padB;
+      var maxV = 4.3;
+      var maxP = 5.0;
+
+      function sx(v) { return padL + (v / maxV) * pw; }
+      function sy(p) { return padT + ph - (Math.min(p, maxP) / maxP) * ph; }
+
+      var pts = [];
+      var N = 40;
+      if (type === 'isochore') {
+        pts.push({ x: sx(V1), y: sy(P1) });
+        pts.push({ x: sx(V2), y: sy(P2) });
+      } else {
+        for (var i = 0; i <= N; i++) {
+          var v = V1 + (V2 - V1) * (i / N);
+          var p = P1;
+          if (type === 'isotherme') p = P1 * (V1 / v);
+          else if (type === 'adiabatique') p = P1 * Math.pow(V1 / v, gamma);
+          pts.push({ x: sx(v), y: sy(p) });
+        }
+      }
+
+      var pathStr = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      for (var k = 1; k < pts.length; k++) {
+        pathStr += ` L ${pts[k].x.toFixed(1)} ${pts[k].y.toFixed(1)}`;
+      }
+
+      var areaMarkup = '';
+      if (type !== 'isochore') {
+        var poly = `${pts[0].x.toFixed(1)},${sy(0).toFixed(1)} ` +
+          pts.map(function(pt) { return `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`; }).join(' ') +
+          ` ${pts[pts.length - 1].x.toFixed(1)},${sy(0).toFixed(1)}`;
+        areaMarkup = `<polygon points="${poly}" fill="var(--area-fill-1)"/>`;
+      }
+
+      // Reference isotherm ghost when comparing adiabatic
+      var ghostMarkup = '';
+      if (type === 'adiabatique') {
+        var gPts = [];
+        for (var j = 0; j <= N; j++) {
+          var vg = V1 + (V2 - V1) * (j / N);
+          var pg = P1 * (V1 / vg);
+          gPts.push(`${sx(vg).toFixed(1)},${sy(pg).toFixed(1)}`);
+        }
+        ghostMarkup = `<polyline points="${gPts.join(' ')}" fill="none" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+      }
+
+      var x1 = pts[0].x, y1 = pts[0].y;
+      var x2 = pts[pts.length - 1].x, y2 = pts[pts.length - 1].y;
+
+      svg.innerHTML = `
+        <line x1="${padL}" y1="${sy(0)}" x2="${W - padR}" y2="${sy(0)}" stroke="var(--on-surface)" stroke-width="1.5"/>
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${sy(0)}" stroke="var(--on-surface)" stroke-width="1.5"/>
+        <text x="${W - padR}" y="${sy(0) + 22}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">V / V₁</text>
+        <text x="${padL - 8}" y="${padT + 4}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">P (bar)</text>
+        ${areaMarkup}
+        ${ghostMarkup}
+        <path d="${pathStr}" fill="none" stroke="var(--data-1)" stroke-width="3"/>
+        <circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="5" fill="var(--on-surface)"/>
+        <text x="${(x1 + 8).toFixed(1)}" y="${(y1 - 8).toFixed(1)}" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="600">A (${P1.toFixed(1)} bar)</text>
+        <circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="5" fill="var(--data-2)"/>
+        <text x="${(x2 + 8).toFixed(1)}" y="${(y2 + 14).toFixed(1)}" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="600">B (${P2.toFixed(2)} bar)</text>
+      `;
+    }
+
+    // =========================================================================
+    // ATELIER 4 : SIMULATEUR DE CARNOT
+    // =========================================================================
+    function setCarnotMode(mode) {
+      appState.carnot.mode = mode;
+      updateCarnotLab();
+      saveState();
+    }
+    function syncCarnotTcSlider(val) {
+      var tc = parseFloat(val);
+      if (isNaN(tc)) return;
+      if (tc <= appState.carnot.tf + 20) tc = appState.carnot.tf + 20;
+      appState.carnot.tc = tc;
+      var numInput = document.getElementById('clab-tc-num');
+      if (numInput) numInput.value = tc;
+      var slider = document.getElementById('clab-tc-slider');
+      if (slider) slider.value = tc;
+      updateCarnotLab();
+      saveState();
+    }
+    function syncCarnotTcNum(val) {
+      var tc = parseFloat(val);
+      if (isNaN(tc)) return;
+      if (tc > 1000) tc = 1000;
+      if (tc <= appState.carnot.tf + 20) tc = appState.carnot.tf + 20;
+      appState.carnot.tc = tc;
+      var slider = document.getElementById('clab-tc-slider');
+      if (slider) slider.value = tc;
+      updateCarnotLab();
+      saveState();
+    }
+    function syncCarnotTfSlider(val) {
+      var tf = parseFloat(val);
+      if (isNaN(tf)) return;
+      if (tf >= appState.carnot.tc - 20) tf = appState.carnot.tc - 20;
+      appState.carnot.tf = tf;
+      var numInput = document.getElementById('clab-tf-num');
+      if (numInput) numInput.value = tf;
+      var slider = document.getElementById('clab-tf-slider');
+      if (slider) slider.value = tf;
+      updateCarnotLab();
+      saveState();
+    }
+    function syncCarnotTfNum(val) {
+      var tf = parseFloat(val);
+      if (isNaN(tf)) return;
+      if (tf < 150) tf = 150;
+      if (tf >= appState.carnot.tc - 20) tf = appState.carnot.tc - 20;
+      appState.carnot.tf = tf;
+      var slider = document.getElementById('clab-tf-slider');
+      if (slider) slider.value = tf;
+      updateCarnotLab();
+      saveState();
+    }
+    function syncCarnotRSlider(val) {
+      var r = parseFloat(val);
+      if (isNaN(r)) return;
+      appState.carnot.r = r;
+      var numInput = document.getElementById('clab-r-num');
+      if (numInput) numInput.value = r.toFixed(1);
+      updateCarnotLab();
+      saveState();
+    }
+    function syncCarnotRNum(val) {
+      var r = parseFloat(val);
+      if (isNaN(r)) return;
+      if (r < 1.2) r = 1.2;
+      if (r > 5.0) r = 5.0;
+      appState.carnot.r = r;
+      var slider = document.getElementById('clab-r-slider');
+      if (slider) slider.value = r;
+      updateCarnotLab();
+      saveState();
+    }
+
+    function updateCarnotLab() {
+      var mode = appState.carnot.mode;
+      var Tc = appState.carnot.tc;
+      var Tf = appState.carnot.tf;
+      var r = appState.carnot.r;
+
+      var bm = document.getElementById('clab-mode-moteur');
+      var bf = document.getElementById('clab-mode-frigo');
+      var bp = document.getElementById('clab-mode-pac');
+      if (bm) bm.classList.toggle('active', mode === 'moteur');
+      if (bf) bf.classList.toggle('active', mode === 'frigo');
+      if (bp) bp.classList.toggle('active', mode === 'pac');
+
+      var tcVal = document.getElementById('clab-tc-val');
+      var tfVal = document.getElementById('clab-tf-val');
+      var rVal = document.getElementById('clab-r-val');
+      if (tcVal) tcVal.textContent = `${Tc.toFixed(0)} K`;
+      if (tfVal) tfVal.textContent = `${Tf.toFixed(0)} K`;
+      if (rVal) rVal.textContent = r.toFixed(1).replace('.', ',');
+
+      var qcMag = R_GAS * Tc * Math.log(r); // J
+      var qfMag = R_GAS * Tf * Math.log(r); // J
+      var wMag = qcMag - qfMag; // J
+
+      var Qc = (mode === 'moteur') ? qcMag : -qcMag;
+      var Qf = (mode === 'moteur') ? -qfMag : qfMag;
+      var Wc = (mode === 'moteur') ? -wMag : wMag;
+
+      var perfLabelEl = document.getElementById('clab-perf-label');
+      var perfValEl = document.getElementById('clab-perf-val');
+      var wEl = document.getElementById('clab-w');
+      var qcEl = document.getElementById('clab-qc');
+      var qfEl = document.getElementById('clab-qf');
+
+      if (mode === 'moteur') {
+        var eta = (1 - Tf / Tc) * 100;
+        if (perfLabelEl) perfLabelEl.textContent = `Rendement Carnot η`;
+        if (perfValEl) perfValEl.textContent = `${eta.toFixed(1).replace('.', ',')} %`;
+      } else if (mode === 'frigo') {
+        var copF = Tf / (Tc - Tf);
+        if (perfLabelEl) perfLabelEl.textContent = `Efficacité COP (Frigo)`;
+        if (perfValEl) perfValEl.textContent = copF.toFixed(2).replace('.', ',');
+      } else {
+        var copP = Tc / (Tc - Tf);
+        if (perfLabelEl) perfLabelEl.textContent = `Efficacité COP (PAC)`;
+        if (perfValEl) perfValEl.textContent = copP.toFixed(2).replace('.', ',');
+      }
+
+      if (wEl) wEl.textContent = `${Wc >= 0 ? '+' : ''}${(Wc / 1000).toFixed(2).replace('.', ',')} kJ`;
+      if (qcEl) qcEl.textContent = `${Qc >= 0 ? '+' : ''}${(Qc / 1000).toFixed(2).replace('.', ',')} kJ`;
+      if (qfEl) qfEl.textContent = `${Qf >= 0 ? '+' : ''}${(Qf / 1000).toFixed(2).replace('.', ',')} kJ`;
+
+      drawCarnotSvgs(mode, Tc, Tf, r);
+    }
+
+    function drawCarnotSvgs(mode, Tc, Tf, r) {
+      var gamma = 1.4;
+      var vA = 1.0;
+      var vB = vA * r;
+      var ratioAdiab = Math.pow(Tc / Tf, 1 / (gamma - 1));
+      var vC = vB * ratioAdiab;
+      var vD = vA * ratioAdiab;
+
+      var pA = Tc / vA;
+      var pB = Tc / vB;
+      var pC = Tf / vC;
+      var pD = Tf / vD;
+
+      var svgPV = document.getElementById('svg-carnot-pv');
+      if (svgPV) {
+        var W = 420, H = 210;
+        var padL = 44, padR = 20, padT = 18, padB = 28;
+        var pw = W - padL - padR, ph = H - padT - padB;
+        var maxV = Math.max(vC * 1.1, 4.0);
+        var maxP = pA * 1.12;
+        function sx(v) { return padL + (v / maxV) * pw; }
+        function sy(p) { return padT + ph - (p / maxP) * ph; }
+
+        var ptsAB = [], ptsBC = [], ptsCD = [], ptsDA = [];
+        var N = 24;
+        for (var i = 0; i <= N; i++) {
+          var t = i / N;
+          var v1 = vA + (vB - vA) * t;
+          ptsAB.push(`${sx(v1).toFixed(1)},${sy(Tc / v1).toFixed(1)}`);
+
+          var v2 = vB + (vC - vB) * t;
+          ptsBC.push(`${sx(v2).toFixed(1)},${sy(pB * Math.pow(vB / v2, gamma)).toFixed(1)}`);
+
+          var v3 = vC + (vD - vC) * t;
+          ptsCD.push(`${sx(v3).toFixed(1)},${sy(Tf / v3).toFixed(1)}`);
+
+          var v4 = vD + (vA - vD) * t;
+          ptsDA.push(`${sx(v4).toFixed(1)},${sy(pD * Math.pow(vD / v4, gamma)).toFixed(1)}`);
+        }
+        var polyAll = ptsAB.concat(ptsBC, ptsCD, ptsDA).join(' ');
+        var senseText = (mode === 'moteur') ? `Sens horaire (W < 0)` : `Sens anti-horaire (W > 0)`;
+
+        svgPV.innerHTML = `
+          <line x1="${padL}" y1="${sy(0)}" x2="${W - padR}" y2="${sy(0)}" stroke="var(--on-surface)" stroke-width="1.3"/>
+          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${sy(0)}" stroke="var(--on-surface)" stroke-width="1.3"/>
+          <text x="${W - padR}" y="${sy(0) + 18}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">V</text>
+          <text x="${padL - 8}" y="${padT + 4}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">P</text>
+          <polygon points="${polyAll}" fill="var(--area-fill-1)"/>
+          <polyline points="${ptsAB.join(' ')}" fill="none" stroke="var(--data-4)" stroke-width="2.6"/>
+          <polyline points="${ptsBC.join(' ')}" fill="none" stroke="var(--data-1)" stroke-width="2.2" stroke-dasharray="4 2"/>
+          <polyline points="${ptsCD.join(' ')}" fill="none" stroke="var(--data-3)" stroke-width="2.6"/>
+          <polyline points="${ptsDA.join(' ')}" fill="none" stroke="var(--data-1)" stroke-width="2.2" stroke-dasharray="4 2"/>
+          <circle cx="${sx(vA).toFixed(1)}" cy="${sy(pA).toFixed(1)}" r="4" fill="var(--on-surface)"/>
+          <text x="${(sx(vA) + 6).toFixed(1)}" y="${(sy(pA) - 4).toFixed(1)}" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10" font-weight="600">A</text>
+          <circle cx="${sx(vB).toFixed(1)}" cy="${sy(pB).toFixed(1)}" r="4" fill="var(--data-4)"/>
+          <text x="${(sx(vB) + 6).toFixed(1)}" y="${(sy(pB) - 4).toFixed(1)}" fill="var(--data-4)" font-family="var(--font-label)" font-size="10" font-weight="600">B (T_C)</text>
+          <circle cx="${sx(vC).toFixed(1)}" cy="${sy(pC).toFixed(1)}" r="4" fill="var(--data-3)"/>
+          <text x="${(sx(vC) + 6).toFixed(1)}" y="${(sy(pC) - 4).toFixed(1)}" fill="var(--data-3)" font-family="var(--font-label)" font-size="10" font-weight="600">C</text>
+          <circle cx="${sx(vD).toFixed(1)}" cy="${sy(pD).toFixed(1)}" r="4" fill="var(--on-surface)"/>
+          <text x="${(sx(vD) - 14).toFixed(1)}" y="${(sy(pD) + 12).toFixed(1)}" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10" font-weight="600">D (T_F)</text>
+          <text x="${W - padR}" y="${padT + 10}" text-anchor="end" fill="var(--secondary)" font-family="var(--font-label)" font-size="10" font-weight="600">${senseText}</text>
+        `;
+      }
+
+      var svgTS = document.getElementById('svg-carnot-ts');
+      if (svgTS) {
+        var W2 = 420, H2 = 155;
+        var pL = 44, pR = 20, pT = 16, pB = 26;
+        var pw2 = W2 - pL - pR, ph2 = H2 - pT - pB;
+        var dS = R_GAS * Math.log(r);
+        var maxS = R_GAS * Math.log(5.2) * 1.15;
+        var maxT = 1050;
+        function tx(s) { return pL + 30 + (s / maxS) * (pw2 - 50); }
+        function ty(t) { return pT + ph2 - (t / maxT) * ph2; }
+
+        var x0 = tx(0), x1 = tx(dS);
+        var yC = ty(Tc), yF = ty(Tf);
+
+        svgTS.innerHTML = `
+          <line x1="${pL}" y1="${pT + ph2}" x2="${W2 - pR}" y2="${pT + ph2}" stroke="var(--on-surface)" stroke-width="1.3"/>
+          <line x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + ph2}" stroke="var(--on-surface)" stroke-width="1.3"/>
+          <text x="${W2 - pR}" y="${pT + ph2 + 18}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">S (J/K)</text>
+          <text x="${pL - 8}" y="${pT + 6}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">T (K)</text>
+          <rect x="${x0.toFixed(1)}" y="${yC.toFixed(1)}" width="${(x1 - x0).toFixed(1)}" height="${(yF - yC).toFixed(1)}" fill="var(--area-fill-2)" stroke="var(--data-2)" stroke-width="2"/>
+          <line x1="${x0.toFixed(1)}" y1="${yC.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${yC.toFixed(1)}" stroke="var(--data-4)" stroke-width="2.6"/>
+          <line x1="${x0.toFixed(1)}" y1="${yF.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${yF.toFixed(1)}" stroke="var(--data-3)" stroke-width="2.6"/>
+          <text x="${(x0 - 6).toFixed(1)}" y="${(yC + 4).toFixed(1)}" text-anchor="end" fill="var(--data-4)" font-family="var(--font-label)" font-size="10" font-weight="600">${Tc} K</text>
+          <text x="${(x0 - 6).toFixed(1)}" y="${(yF + 4).toFixed(1)}" text-anchor="end" fill="var(--data-3)" font-family="var(--font-label)" font-size="10" font-weight="600">${Tf} K</text>
+          <text x="${((x0 + x1) / 2).toFixed(1)}" y="${((yC + yF) / 2 + 4).toFixed(1)}" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10" font-weight="600">ΔS = ${dS.toFixed(1)} J/K</text>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // AUTO-ÉVALUATION INTERACTIVE
+    // =========================================================================
+    function computeQuizScore() {
+      var correct = 0;
+      var answered = 0;
+      for (var i = 0; i < QUIZ_DATA.length; i++) {
+        var q = QUIZ_DATA[i];
+        if (typeof appState.quizAnswers[q.id] === 'number') {
+          answered++;
+          if (appState.quizAnswers[q.id] === q.correct) correct++;
+        }
+      }
+      return { correct: correct, answered: answered };
+    }
+
+    function selectQuizOption(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      saveState();
+    }
+
+    function renderQuiz() {
+      var container = document.getElementById('quiz-container');
+      if (!container) return;
+      var html = '';
+      for (var i = 0; i < QUIZ_DATA.length; i++) {
+        var q = QUIZ_DATA[i];
+        var chosen = appState.quizAnswers[q.id];
+        var hasChosen = typeof chosen === 'number';
+        var optsHtml = '';
+        for (var j = 0; j < q.options.length; j++) {
+          var cls = 'quiz-opt';
+          if (hasChosen) {
+            if (j === q.correct) cls += ' correct';
+            else if (j === chosen && chosen !== q.correct) cls += ' wrong';
+          }
+          optsHtml += `<button type="button" class="${cls}" onclick="selectQuizOption('${q.id}', ${j})">${q.options[j]}</button>`;
+        }
+        var fbCls = 'quiz-feedback';
+        var fbText = '';
+        if (hasChosen) {
+          var isRight = chosen === q.correct;
+          fbCls += ' visible ' + (isRight ? 'ok' : 'ko');
+          fbText = (isRight ? `Exact. ` : `À revoir. `) + q.explanation;
+        }
+        html += `
+          <div class="quiz-card">
+            <p class="prose" style="font-weight: 600;">${q.question}</p>
+            <div class="quiz-options">${optsHtml}</div>
+            <div class="${fbCls}">${fbText}</div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+
+      var score = computeQuizScore();
+      var scoreEl = document.getElementById('kpi-quiz-score');
+      var statusEl = document.getElementById('kpi-quiz-status');
+      if (scoreEl) scoreEl.textContent = `${score.correct} / ${QUIZ_DATA.length}`;
+      if (statusEl) {
+        if (score.answered === 0) statusEl.textContent = `En attente`;
+        else if (score.answered < QUIZ_DATA.length) statusEl.textContent = `${score.answered}/${QUIZ_DATA.length} répondues`;
+        else statusEl.textContent = `Terminé`;
+      }
+    }
+
+    // =========================================================================
+    // INITIALISATION
+    // =========================================================================
+    function applyRestoredControls() {
+      var gasSel = document.getElementById('vdw-gas');
+      if (gasSel && appState.vdw.gas) gasSel.value = appState.vdw.gas;
+      var vtS = document.getElementById('vdw-temp-slider');
+      var vtN = document.getElementById('vdw-temp-num');
+      if (vtS) vtS.value = appState.vdw.temp;
+      if (vtN) vtN.value = appState.vdw.temp;
+
+      var vvS = document.getElementById('vdw-vol-slider');
+      var vvN = document.getElementById('vdw-vol-num');
+      if (vvS) vvS.value = appState.vdw.vol;
+      if (vvN) vvN.value = appState.vdw.vol.toFixed(2);
+
+      var wrS = document.getElementById('wlab-ratio-slider');
+      var wrN = document.getElementById('wlab-ratio-num');
+      if (wrS) wrS.value = appState.wlab.ratio;
+      if (wrN) wrN.value = appState.wlab.ratio.toFixed(1);
+
+      var tg = document.getElementById('tlab-gamma');
+      if (tg) tg.value = String(appState.tlab.gamma);
+      var tpS = document.getElementById('tlab-param-slider');
+      var tpN = document.getElementById('tlab-param-num');
+      if (tpS) tpS.value = appState.tlab.param;
+      if (tpN) tpN.value = appState.tlab.param.toFixed(1);
+
+      var ctcS = document.getElementById('clab-tc-slider');
+      var ctcN = document.getElementById('clab-tc-num');
+      if (ctcS) ctcS.value = appState.carnot.tc;
+      if (ctcN) ctcN.value = appState.carnot.tc;
+
+      var ctfS = document.getElementById('clab-tf-slider');
+      var ctfN = document.getElementById('clab-tf-num');
+      if (ctfS) ctfS.value = appState.carnot.tf;
+      if (ctfN) ctfN.value = appState.carnot.tf;
+
+      var crS = document.getElementById('clab-r-slider');
+      var crN = document.getElementById('clab-r-num');
+      if (crS) crS.value = appState.carnot.r;
+      if (crN) crN.value = appState.carnot.r.toFixed(1);
+    }
+
+    function renderKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '\\(', right: '\\)', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.masteredIds)) appState.masteredIds = saved.masteredIds;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.proofsExpanded === 'boolean') appState.proofsExpanded = saved.proofsExpanded;
+            if (saved.vdw) appState.vdw = Object.assign(appState.vdw, saved.vdw);
+            if (saved.wlab) appState.wlab = Object.assign(appState.wlab, saved.wlab);
+            if (saved.tlab) appState.tlab = Object.assign(appState.tlab, saved.tlab);
+            if (saved.carnot) appState.carnot = Object.assign(appState.carnot, saved.carnot);
+          }
+        }
+      } catch (err) {
+        // Fallback to default state cleanly
+      }
+
+      applyRestoredControls();
+      applyProofsState();
+      renderMasteryUI();
+      updateVdwLab();
+      updateWLab();
+      updateTLab();
+      updateCarnotLab();
+      renderQuiz();
+      renderKaTeX();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      initApp();
+    });
+  </script>
+</body>
+</html>

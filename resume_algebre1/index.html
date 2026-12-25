@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=G-8BZT5VSZS3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Algèbre 1 — Manuel de Survie Ultra-Vulgarisé</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --error-bg: #f8d7da;
+      --on-error: #ffffff;
+      --positive: #00703c;
+      --positive-bg: #e6f4ec;
+      --warning: #b54708;
+      --warning-bg: #fef3c7;
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-positive: 5px solid var(--positive);
+      --inset-warning: 5px solid var(--data-2);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+      --focus: var(--primary);
+      --display-size: clamp(2.1rem, 1.4rem + 3vw, 3.4rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.38rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: 0.78rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.5rem;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(240px, 280px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Index Rule */
+    .masthead {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-md);
+    }
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    h1.doc-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin: var(--space-md) 0 var(--space-sm);
+      max-width: 24ch;
+    }
+    .doc-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-md) 0;
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    /* Buttons & Inputs */
+    .button {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: 0.65rem 1rem;
+      min-height: 44px;
+      cursor: pointer;
+      box-shadow: var(--button-ground);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .button:hover { background: var(--on-primary-container); }
+    .button:active { transform: translateY(2px); box-shadow: none; }
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .button--secondary:hover { background: var(--surface-container); }
+    .button--sm { min-height: 44px; padding: 0.5rem 0.85rem; font-size: 0.88rem; }
+
+    .button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+    a { color: var(--tertiary); text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 3px; }
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    .search-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 220px;
+      max-width: 320px;
+    }
+    .field-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .text-input {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      padding: 0.5rem 0.75rem;
+      min-height: 44px;
+      border: 2px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      border-radius: 0;
+      width: 100%;
+    }
+
+    /* Sidebar TOC */
+    .toc-aside {
+      align-self: start;
+      position: sticky;
+      top: var(--space-md);
+      border-top: 4px solid var(--primary);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+    .toc-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin: 0 0 var(--space-sm);
+    }
+    .progress-box {
+      background: var(--background);
+      border-left: var(--inset-rule);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .progress-bar-track {
+      height: 8px;
+      background: var(--surface-container);
+      margin-top: var(--space-xs);
+      width: 100%;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--positive);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .toc-chapter {
+      margin-bottom: var(--space-md);
+    }
+    .toc-chap-btn {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: 0;
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-xs) 0;
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+    }
+    .toc-list {
+      list-style: none;
+      margin: var(--space-xs) 0 0;
+      padding: 0;
+    }
+    .toc-list li { margin: 2px 0; }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      padding: 0.35rem 0.25rem;
+      font-size: 0.85rem;
+      text-decoration: none;
+      color: var(--on-surface);
+      border-left: 3px solid transparent;
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-left-color: var(--tertiary);
+    }
+    .toc-link.is-done { color: var(--positive); font-weight: 700; }
+    .toc-dot {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .toc-link.is-done .toc-dot {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    /* Chapter Sections */
+    .chapter-block {
+      margin-bottom: var(--space-2xl);
+      border-top: var(--top-index-rule);
+      padding-top: var(--space-md);
+    }
+    .chapter-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.55rem;
+      margin-bottom: var(--space-xs);
+    }
+    h2.chapter-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+    .chapter-intro {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-xs) 0 0;
+    }
+    .chapter-body.is-collapsed { display: none; }
+
+    /* Sub-part Accordion / Cardless Handbook Flow */
+    .subpart {
+      border-top: 2px solid var(--on-surface);
+      padding: var(--space-lg) 0 var(--space-xl);
+    }
+    .subpart.is-hidden { display: none; }
+    .subpart-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .subpart-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex: 1 1 300px;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      height: 32px;
+      padding: 0 0.4rem;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    h3.subpart-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0;
+      line-height: 1.2;
+    }
+    .subpart-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .mastered-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0.4rem 0.7rem;
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+    }
+    .mastered-toggle input { width: 18px; height: 18px; accent-color: var(--positive); cursor: pointer; }
+    .mastered-toggle.is-checked {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .subpart-content.is-collapsed { display: none; }
+
+    /* 7-Part Rigorous Grid */
+    .seven-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      max-width: 72ch;
+    }
+    .block-row {
+      padding: var(--space-sm) var(--space-md);
+    }
+    .block-def {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+    }
+    .block-props {
+      border-left: 5px solid var(--on-surface);
+      background: var(--background);
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .block-formulas {
+      border-left: 5px solid var(--data-2);
+      background: var(--surface-container-low);
+    }
+    .block-exo {
+      border: 2px solid var(--primary);
+      background: var(--background);
+      padding: var(--space-md);
+    }
+    .block-corrige {
+      border-left: 5px solid var(--positive);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+    .block-deep {
+      border-left: 5px solid var(--secondary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-md);
+    }
+
+    .rubric-label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 800;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .block-formulas .rubric-label { color: var(--data-2); }
+    .block-corrige .rubric-label { color: var(--positive); }
+    .block-deep .rubric-label { color: var(--on-primary-container); }
+
+    .rubric-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      background: var(--on-surface);
+      color: var(--background);
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .block-corrige .rubric-num { background: var(--positive); }
+    .block-formulas .rubric-num { background: var(--data-2); }
+    .block-deep .rubric-num { background: var(--on-primary-container); }
+
+    ul.clean-list {
+      margin: var(--space-xs) 0 0;
+      padding-left: 1.25rem;
+    }
+    ul.clean-list li { margin-bottom: 0.35rem; }
+
+    /* Math Typography (100% Native HTML/CSS, zero external failure) */
+    .math {
+      font-family: 'Public Sans', sans-serif;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .formula-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .formula-pill {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: 0.45rem 0.75rem;
+      font-weight: 700;
+      font-size: 0.96rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.15em;
+      font-size: 0.9em;
+      line-height: 1.1;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 0.2em 1px;
+    }
+    .frac > span:last-child { padding: 1px 0.2em 0; }
+    .mat {
+      display: inline-grid;
+      gap: 0.15rem 0.55rem;
+      border-left: 2px solid currentColor;
+      border-right: 2px solid currentColor;
+      padding: 0.15rem 0.45rem;
+      vertical-align: middle;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .mat-1 { grid-template-columns: 1fr; }
+    .mat-3 { grid-template-columns: repeat(3, auto); }
+    .over { text-decoration: overline; }
+
+    .corrige-toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .corrige-drawer.is-hidden { display: none; }
+    .step-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-xs) 0 0;
+      counter-reset: stepc;
+    }
+    .step-list li {
+      counter-increment: stepc;
+      position: relative;
+      padding: var(--space-xs) 0 var(--space-xs) 2.1rem;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .step-list li:last-child { border-bottom: 0; }
+    .step-list li::before {
+      content: counter(stepc);
+      position: absolute;
+      left: 0;
+      top: 0.35rem;
+      width: 22px;
+      height: 22px;
+      background: var(--positive);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Interactive Mini-Labs */
+    .lab-panel {
+      container-type: inline-size;
+      border: 2px solid var(--on-surface);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      margin: var(--space-md) 0 var(--space-xl);
+      max-width: 72ch;
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) minmax(220px, 280px);
+      gap: var(--space-md);
+      align-items: center;
+      margin-top: var(--space-sm);
+    }
+    @container (max-width: 480px) {
+      .lab-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .lab-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .slider-row label {
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .slider-row input[type="range"] {
+      width: 100%;
+      min-height: 36px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .lab-svg-box {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs);
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lab-readout {
+      background: var(--background);
+      border-left: var(--inset-rule);
+      padding: var(--space-sm);
+      font-size: 0.92rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .empty-search {
+      display: none;
+      border-left: 5px solid var(--error);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .empty-search.is-visible { display: block; }
+
+    footer.doc-footer {
+      border-top: var(--top-index-rule);
+      padding: var(--space-lg) 0;
+      margin-top: var(--space-xl);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 900px) {
+      .page-grid { grid-template-columns: minmax(0, 1fr); }
+      .toc-aside { position: static; }
+    }
+    @media (max-width: 640px) {
+      .masthead, .page-grid { padding: var(--space-md); }
+      .lab-grid { grid-template-columns: 1fr; }
+      .subpart-head { align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="index-header">
+      <span>Filière PC / P1 — Algèbre 1 (Université Ibn Zohr)</span>
+      <span>Guide de révision pas à pas · 4 chapitres · 18 fiches</span>
+    </div>
+    <h1 class="doc-title">Algèbre 1 : L'essentiel sans jargon, expliqué de zéro</h1>
+    <p class="doc-lede">
+      Chaque notion du cours de Pr. Fatima-Ezzahra Farah est découpée selon le même parcours en 7 étapes : une image concrète, les règles vitales, les formules réflexes, un vrai exercice de TD/Contrôle, son corrigé pas à pas et le décryptage du « pourquoi ».
+    </p>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <label class="field-label" for="search-input">Filtrer une notion (ex. : Moivre, PGCD, pôle, base)</label>
+        <input class="text-input" type="search" id="search-input" placeholder="Tapez un mot-clé…" oninput="filterSubparts(this.value)">
+      </div>
+      <button type="button" class="button" onclick="toggleAllSubparts(true)">Tout déplier</button>
+      <button type="button" class="button button--secondary" onclick="toggleAllSubparts(false)">Tout replier</button>
+      <button type="button" class="button button--secondary" onclick="toggleAllCorriges(true)">Révéler tous les corrigés</button>
+      <button type="button" class="button button--secondary" onclick="resetProgress(this)">Réinitialiser la progression</button>
+    </div>
+  </header>
+
+  <div class="page-grid">
+    <aside class="toc-aside" aria-label="Sommaire interactif">
+      <h2 class="toc-title">Sommaire de révision</h2>
+      <div class="progress-box">
+        <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.88rem;">
+          <span>Fiches maîtrisées</span>
+          <span id="progress-label">0 / 18</span>
+        </div>
+        <div class="progress-bar-track"><div class="progress-bar-fill" id="progress-fill"></div></div>
+      </div>
+      <nav id="toc-nav"></nav>
+    </aside>
+
+    <main id="main-content">
+      <div id="empty-search-msg" class="empty-search" role="status">
+        <strong>Aucune fiche ne correspond à votre recherche.</strong>
+        Effacez le filtre pour retrouver les 18 fiches des 4 chapitres.
+        <div style="margin-top:0.5rem;">
+          <button type="button" class="button button--sm" onclick="clearSearch()">Effacer le filtre</button>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           CHAPITRE 1 : NOMBRES COMPLEXES
+      ========================================================== -->
+      <section class="chapter-block" id="chap-1" data-chapter="1">
+        <div class="chapter-header">
+          <div>
+            <span class="status-tag">Chapitre 1</span>
+            <h2 class="chapter-title">Nombres complexes (ℂ)</h2>
+            <p class="chapter-intro">Pourquoi inventer un nombre dont le carré vaut −1 ? Pour passer de la simple droite des réels à une carte en 2 dimensions où toute équation a une solution.</p>
+          </div>
+          <button type="button" class="button button--secondary button--sm" onclick="toggleChapterBody('chap-1-body', this)" aria-expanded="true">Replier le chapitre</button>
+        </div>
+
+        <div class="chapter-body" id="chap-1-body">
+          <!-- 1.1 -->
+          <article class="subpart" id="sub-1-1" data-chap="1" data-title="1.1 Forme algébrique, opérations et conjugué">
+            <div class="subpart-head">
+              <div class="subpart-title-wrap">
+                <span class="step-badge">1.1</span>
+                <h3 class="subpart-title">Forme algébrique, opérations et conjugué</h3>
+              </div>
+              <div class="subpart-actions">
+                <label class="mastered-toggle" id="lbl-1-1">
+                  <input type="checkbox" onchange="toggleMastered('1-1', this.checked)"> Notion comprise
+                </label>
+                <button type="button" class="button button--secondary button--sm" onclick="toggleSubpart('1-1', this)">Replier</button>
+              </div>
+            </div>
+            <div class="subpart-content" id="content-1-1">
+              <div class="seven-grid">
+                <div class="block-row block-def">
+                  <div class="rubric-label"><span class="rubric-num">2</span> Définition simple et imagée</div>
+                  <p>Imaginez une adresse GPS à deux coordonnées : <em>a</em> vous dit de combien avancer à l'horizontale (<strong>partie réelle</strong> Re(<em>z</em>)), et <em>b</em> de combien monter à la verticale (<strong>partie imaginaire</strong> Im(<em>z</em>)), grâce au symbole <em>i</em> tel que <em>i</em>² = −1. On écrit <em>z</em> = <em>a</em> + <em>ib</em>. Son <strong>conjugué</strong> <span class="over"><em>z</em></span> = <em>a</em> − <em>ib</em> est simplement son reflet dans un miroir posé sur l'axe horizontal.</p>
+                </div>
+                <div class="block-row block-props">
+                  <div class="rubric-label"><span class="rubric-num">3</span> Propriétés clés</div>
+                  <ul class="clean-list">
+                    <li><strong>Égalité stricte :</strong> <em>a</em> + <em>ib</em> = <em>a'</em> + <em>ib'</em> ⇔ <em>a</em> = <em>a'</em> ET <em>b</em> = <em>b'</em> (on ne mélange jamais le réel et l'imaginaire).</li>
+                    <li><strong>Réel vs Imaginaire pur :</strong> <em>z</em> ∈ ℝ ⇔ Im(<em>z</em>) = 0 ⇔ <span class="over"><em>z</em></span> = <em>z</em> ; et <em>z</em> ∈ <em>i</em>ℝ ⇔ Re(<em>z</em>) = 0 ⇔ <span class="over"><em>z</em></span> = −<em>z</em>.</li>
+                    <li><strong>Le conjugué traverse tout :</strong> conjugué d'une somme = somme des conjugués ; idem pour produit et quotient.</li>
+                    <li><strong>Puissances cycliques de <em>i</em> :</strong> <em>i</em>⁰ = 1, <em>i</em>¹ = <em>i</em>, <em>i</em>² = −1, <em>i</em>³ = −<em>i</em>, puis ça recommence tous les 4 pas (<em>i</em>⁴ = 1).</li>
+                  </ul>
+                </div>
+                <div class="block-row block-formulas">
+                  <div class="rubric-label"><span class="rubric-num">4</span> Relations utiles &amp; formules réflexes</div>
+                  <div class="formula-box">
+                    <span class="formula-pill"><em>z</em> · <span class="over"><em>z</em></span> = <em>a</em>² + <em>b</em>²</span>
+                    <span class="formula-pill"><span class="frac"><span>1</span><span><em>z</em></span></span> = <span class="frac"><span><span class="over"><em>z</em></span></span><span><em>a</em>² + <em>b</em>²</span></span></span>
+                    <span class="formula-pill">Re(<em>z</em>) = <span class="frac"><span><em>z</em> + <span class="over"><em>z</em></span></span><span>2</span></span></span>
+                    <span class="formula-pill">Im(<em>z</em>) = <span class="frac"><span><em>z</em> − <span class="over"><em>z</em></span></span><span>2<em>i</em></span></span></span>
+                  </div>
+                </div>
+                <div class="block-row block-exo">
+                  <div class="rubric-label"><span class="rubric-num">5</span> Exercice d'application (Série 1 — Ex. 1)</div>
+                  <p>Mettre sous la forme algébrique <em>a</em> + <em>ib</em> le nombre complexe suivant :</p>
+                  <p class="math"><em>Z</em> = <span class="frac"><span>1 + <em>i</em></span><span>2 − <em>i</em></span></span> + <span class="frac"><span>3 + 6<em>i</em></span><span>3 − 4<em>i</em></span></span></p>
+                  <div class="corrige-toggle-row">
+                    <button type="button" class="button button--sm" onclick="toggleCorrige('1-1', this)">Afficher le corrigé &amp; l'explication</button>
+                  </div>
+                </div>
+                <div class="corrige-drawer is-hidden" id="corrige-1-1">
+                  <div class="block-row block-corrige">
+                    <div class="rubric-label"><span class="rubric-num">6</span> Corrigé détaillé pas à pas</div>
+                    <ol class="step-list">
+                      <li><strong>Chasser le <em>i</em> du premier dénominateur :</strong> on multiplie haut et bas par le conjugué (2 + <em>i</em>) :<br>
+                        <span class="frac"><span>(1 + <em>i</em>)(2 + <em>i</em>)</span><span>(2 − <em>i</em>)(2 + <em>i</em>)</span></span> = <span class="frac"><span>2 + <em>i</em> + 2<em>i</em> + <em>i</em>²</span><span>2² + 1²</span></span> = <span class="frac"><span>1 + 3<em>i</em></span><span>5</span></span>.</li>
+                      <li><strong>Chasser le <em>i</em> du second dénominateur :</strong> on multiplie par (3 + 4<em>i</em>) :<br>
+                        <span class="frac"><span>(3 + 6<em>i</em>)(3 + 4<em>i</em>)</span><span>3² + 4²</span></span> = <span class="frac"><span>9 + 12<em>i</em> + 18<em>i</em> + 24<em>i</em>²</span><span>25</span></span> = <span class="frac"><span>−15 + 30<em>i</em></span><span>25</span></span> = <span class="frac"><span>−3 + 6<em>i</em></span><span>5</span></span>.</li>
+                      <li><strong>Additionner les deux morceaux :</strong><br>
+                        <em>Z</em> = <span class="frac"><span>1 + 3<em>i</em> − 3 + 6<em>i</em></span><span>5</span></span> = <span class="frac"><span>−2 + 9<em>i</em></span><span>5</span></span> = −<span class="frac"><span>2</span><span>5</span></span> + <span class="frac"><span>9</span><span>5</span></span><em>i</em>.</li>
+                    </ol>
+                  </div>
+                  <div class="block-row block-deep">
+                    <div class="rubric-label"><span class="rubric-num">7</span> Explication approfondie du corrigé</div>
+                    <p><strong>Pourquoi multiplier par le conjugué ?</strong> On ne sait pas diviser par un nombre avec du <em>i</em> au dénominateur. L'astuce magique est que (<em>a</em> − <em>ib</em>)(<em>a</em> + <em>ib</em>) = <em>a</em>² + <em>b</em>², ce qui élimine totalement le <em>i</em> en bas ! Ensuite, on simplifie la deuxième fraction par 5 avant d'additionner : les deux fractions ont alors le même dénominateur 5, ce qui évite de gros calculs inutiles.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 1.2 -->
+          <article class="subpart" id="sub-1-2" data-chap="1" data-title="1.2 Module, distance et inégalité triangulaire">
+            <div class="subpart-head">
+              <div class="subpart-title-wrap">
+                <span class="step-badge">1.2</span>
+                <h3 class="subpart-title">Module, distance et inégalité triangulaire</h3>
+              </div>
+              <div class="subpart-actions">
+                <label class="mastered-toggle" id="lbl-1-2">
+                  <input type="checkbox" onchange="toggleMastered('1-2', this.checked)"> Notion comprise
+                </label>
+                <button type="button" class="button button--secondary button--sm" onclick="toggleSubpart('1-2', this)">Replier</button>
+              </div>
+            </div>
+            <div class="subpart-content" id="content-1-2">
+              <div class="seven-grid">
+                <div class="block-row block-def">
+                  <div class="rubric-label"><span class="rubric-num">2</span> Définition simple et imagée</div>
+                  <p>Le <strong>module</strong> |<em>z</em>| = √(<em>a</em>² + <em>b</em>²) est tout simplement la longueur à vol d'oiseau entre l'origine (0, 0) et le point <em>M</em>(<em>a</em>, <em>b</em>), calculée avec le théorème de Pythagore. Ce n'est jamais négatif : c'est une distance.</p>
+                </div>
+                <div class="block-row block-props">
+                  <div class="rubric-label"><span class="rubric-num">3</span> Propriétés clés</div>
+                  <ul class="clean-list">
+                    <li>|<em>z</em>| = 0 ⇔ <em>z</em> = 0 ; et |<em>z</em>| = 1 ⇔ <em>z</em><span class="over"><em>z</em></span> = 1 (le point est sur le cercle de rayon 1).</li>
+                    <li>|<em>z</em>| = |<span class="over"><em>z</em></span>| (un reflet dans le miroir garde la même longueur).</li>
+                    <li><strong>Le module coupe les produits et divisions :</strong> |<em>zz'</em>| = |<em>z</em>|·|<em>z'</em>| et |<em>z</em>/<em>z'</em>| = |<em>z</em>|/|<em>z'</em>|.</li>
+                    <li><strong>Mais il ne coupe PAS l'addition !</strong> Le raccourci direct est toujours plus court que le détour : |<em>z</em> + <em>z'</em>| ≤ |<em>z</em>| + |<em>z'</em>|.</li>
+                  </ul>
+                </div>
+                <div class="block-row block-formulas">
+                  <div class="rubric-label"><span class="rubric-num">4</span> Relations utiles &amp; formules réflexes</div>
+                  <div class="formula-box">
+                    <span class="formula-pill">|<em>z</em>| = √(<em>a</em>² + <em>b</em>²) = √(<em>z</em><span class="over"><em>z</em></span>)</span>
+                    <span class="formula-pill">|<em>z</em>ⁿ| = |<em>z</em>|ⁿ</span>
+                    <span class="formula-pill">|<em>z</em> + <em>z'</em>| ≤ |<em>z</em>| + |<em>z'</em>|</span>
+                    <span class="formula-pill">|Re(<em>z</em>)| ≤ |<em>z</em>|</span>
+                  </div>
+                </div>
+                <div class="block-row block-exo">
+                  <div class="rubric-label"><span class="rubric-num">5</span> Exercice d'application (Série 1 — Ex. 7.1 &amp; propriété)</div>
+                  <p>Soient <em>u</em> = 1 + <em>i</em> et <em>v</em> = −1 + <em>i</em>√3. Calculer |<em>u</em>|, |<em>v</em>|, |<em>uv</em>| et vérifier que |<em>u</em> + <em>v</em>| &lt; |<em>u</em>| + |<em>v</em>|.</p>
+                  <div class="corrige-toggle-row">
+                    <button type="button" class="button button--sm" onclick="toggleCorrige('1-2', this)">Afficher le corrigé &amp; l'explication</button>
+                  </div>
+                </div>
+                <div class="corrige-drawer is-hidden" id="corrige-1-2">
+                  <div class="block-row block-corrige">
+                    <div class="rubric-label"><span class="rubric-num">6</span> Corrigé détaillé pas à pas</div>
+                    <ol class="step-list">
+                      <li>|<em>u</em>| = √(1² + 1²) = √2.</li>
+                      <li>|<em>v</em>| = √((−1)² + (√3)²) = √(1 + 3) = √4 = 2.</li>
+                      <li>|<em>uv</em>| = |<em>u</em>| · |<em>v</em>| = 2√2 (sans même développer le produit !).</li>
+                      <li>Pour la somme : <em>u</em> + <em>v</em> = 0 + (1 + √3)<em>i</em>, donc |<em>u</em> + <em>v</em>| = 1 + √3 ≈ 2,732. Or |<em>u</em>| + |<em>v</em>| = √2 + 2 ≈ 3,414. On a bien 2,732 &lt; 3,414.</li>
+                    </ol>
+                  </div>
+                  <div class="block-row block-deep">
+                    <div class="rubric-label"><span class="rubric-num">7</span> Explication approfondie du corrigé</div>
+                    <p><strong>Piège classique évité :</strong> quand on calcule |−1 + <em>i</em>√3|, on prend la partie imaginaire <em>b</em> = √3 (SANS le <em>i</em> !). Si vous mettez le <em>i</em> dans le carré, vous obtiendrez 1 − 3 = −2, ce qui est impossible sous une racine ! Autre réflexe : ne développez jamais <em>uv</em> pour trouver |<em>uv</em>|, multipliez directement les modules.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 1.3 + Labo Plan Complexe -->
+          <article class="subpart" id="sub-1-3" data-chap="1" data-title="1.3 Forme polaire, exponentielle, Euler et Moivre">
+            <div class="subpart-head">
+              <div class="subpart-title-wrap">
+                <span class="step-badge">1.3</span>
+                <h3 class="subpart-title">Forme polaire, exponentielle, Euler &amp; Moivre</h3>
+              </div>
+              <div class="subpart-actions">
+                <label class="mastered-toggle" id="lbl-1-3">
+                  <input type="checkbox" onchange="toggleMastered('1-3', this.checked)"> Notion comprise
+                </label>
+                <button type="button" class="button button--secondary button--sm" onclick="toggleSubpart('1-3', this)">Replier</button>
+              </div>
+            </div>
+            <div class="subpart-content" id="content-1-3">
+              <div class="seven-grid">
+                <div class="block-row block-def">
+                  <div class="rubric-label"><span class="rubric-num">2</span> Définition simple et imagée</div>
+                  <p>Pour repérer un avion au radar, on n'utilise pas « 3 km à l'est, 4 km au nord », mais « <strong>à 5 km, cap à 53°</strong> » ! La <strong>forme polaire</strong> <em>z</em> = <em>r</em>·<em>e</em><sup><em>iθ</em></sup> donne la distance <em>r</em> = |<em>z</em>| et l'angle <em>θ</em> = arg(<em>z</em>), où <em>e</em><sup><em>iθ</em></sup> = cos(<em>θ</em>) + <em>i</em> sin(<em>θ</em>) désigne la direction sur le cercle de rayon 1.</p>
+                </div>
+                <div class="block-row block-props">
+                  <div class="rubric-label"><span class="rubric-num">3</span> Propriétés clés</div>
+                  <ul class="clean-list">
+                    <li><strong>L'angle est défini à un tour complet près :</strong> arg(<em>z</em>) = <em>θ</em> [2π]. L'argument principal est l'unique angle dans ]−π, π].</li>
+                    <li><strong>La magie des multiplications :</strong> les longueurs se multiplient, les angles s'additionnent !</li>
+                    <li><strong>Formule de Moivre :</strong> élever à la puissance <em>n</em> multiplie simplement l'angle par <em>n</em>.</li>
+                    <li><strong>Formules d'Euler :</strong> transforment cos et sin en exponentielles pour « linéariser » (casser les puissances de cos et sin).</li>
+                  </ul>
+                </div>
+                <div class="block-row block-formulas">
+                  <div class="rubric-label"><span class="rubric-num">4</span> Relations utiles &amp; formules réflexes</div>
+                  <div class="formula-box">
+                    <span class="formula-pill">cos <em>θ</em> = <span class="frac"><span><em>a</em></span><span>|<em>z</em>|</span></span>, sin <em>θ</em> = <span class="frac"><span><em>b</em></span><span>|<em>z</em>|</span></span></span>
+                    <span class="formula-pill">arg(<em>zz'</em>) = arg(<em>z</em>) + arg(<em>z'</em>)</span>
+                    <span class="formula-pill">(<em>e</em><sup><em>iθ</em></sup>)ⁿ = <em>e</em><sup><em>inθ</em></sup></span>
+                    <span class="formula-pill">cos <em>θ</em> = <span class="frac"><span><em>e</em><sup><em>iθ</em></sup> + <em>e</em><sup>−<em>iθ</em></sup></span><span>2</span></span></span>
+                    <span class="formula-pill">sin <em>θ</em> = <span class="frac"><span><em>e</em><sup><em>iθ</em></sup> − <em>e</em><sup>−<em>iθ</em></sup></span><span>2<em>i</em></span></span></span>
+                  </div>
+                </div>
+
+                <!-- Mini-Labo Plan Complexe -->
+                <div class="lab-panel" aria-label="Simulateur du plan complexe">
+                  <div class="rubric-label">Laboratoire visuel · Voir algébrique ↔ polaire en direct</div>
+                  <div class="lab-grid">
+                    <div class="lab-controls">
+                      <div class="slider-row">
+                        <label for="c-a">Partie réelle <em>a</em> <span id="val-c-a">1.0</span></label>
+                        <input type="range" id="c-a" min="-4" max="4" step="0.5" value="1" oninput="updateComplexLab()">
+                      </div>
+                      <div class="slider-row">
+                        <label for="c-b">Partie imaginaire <em>b</em> <span id="val-c-b">1.5</span></label>
+                        <input type="range" id="c-b" min="-4" max="4" step="0.5" value="1.5" oninput="updateComplexLab()">
+                      </div>
+                      <div class="lab-readout" id="complex-readout"></div>
+                    </div>
+                    <div class="lab-svg-box">
+                      <svg id="complex-svg" viewBox="-110 -110 220 220" width="210" height="210" role="img" aria-label="Vecteur complexe z et son conjugué">
+                        <line x1="-100" y1="0" x2="100" y2="0" stroke="var(--data-context)" stroke-width="1"/>
+                        <line x1="0" y1="-100" x2="0" y2="100" stroke="var(--data-context)" stroke-width="1"/>
+                        <circle cx="0" cy="0" r="22" fill="none" stroke="var(--data-context)" stroke-dasharray="3,3"/>
+                        <line id="c-conj-line" x1="0" y1="0" x2="22" y2="33" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="4,3"/>
+                        <circle id="c-conj-pt" cx="22" cy="33" r="4" fill="var(--data-4)"/>
+                        <text id="c-conj-lbl" x="26" y="38" font-size="11" font-weight="700" fill="var(--data-4)">z̄</text>
+                        <line id="c-vec-line" x1="0" y1="0" x2="22" y2="-33" stroke="var(--data-1)" stroke-width="3"/>
+                        <circle id="c-vec-pt" cx="22" cy="-33" r="5" fill="var(--data-1)"/>
+                        <text id="c-vec-lbl" x="26" y="-35" font-size="12" font-weight="800" fill="var(--data-1)">z</text>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="block-row block-exo">
+                  <div class="rubric-label"><span class="rubric-num">5</span> Exercice d'application (Série 1 — Ex. 2.5 &amp; 5)</div>
+                  <p>Écrire sous forme polaire <em>z</em> = <span class="frac"><span>(1 + <em>i</em>√3)³</span><span>(1 − <em>i</em>)⁵</span></span>, puis calculer sa forme algébrique (variante Ex. 4/5).</p>
+                  <div class="corrige-toggle-row">
+                    <button type="button" class="button button--sm" onclick="toggleCorrige('1-3', this)">Afficher le corrigé &amp; l'explication</button>
+                  </div>
+                </div>
+                <div class="corrige-drawer is-hidden" id="corrige-1-3">
+                  <div class="block-row block-corrige">
+                    <div class="rubric-label"><span class="rubric-num">6</span> Corrigé détaillé pas à pas</div>
+                    <ol class="step-list">
+                      <li><strong>Mettre le haut en polaire :</strong> pour 1 + <em>i</em>√3, le module est √(1+3) = 2 ; cos <em>θ</em> = 1/2 et sin <em>θ</em> = √3/2 ⇒ <em>θ</em> = π/3. Donc 1 + <em>i</em>√3 = 2<em>e</em><sup><em>i</em>π/3</sup>.</li>
+                      <li><strong>Élever au cube (Moivre) :</strong> (2<em>e</em><sup><em>i</em>π/3</sup>)³ = 2³<em>e</em><sup><em>i</em>π</sup> = 8<em>e</em><sup><em>i</em>π</sup>.</li>
+                      <li><strong>Mettre le bas en polaire :</strong> pour 1 − <em>i</em>, module = √2 ; cos <em>θ</em> = 1/√2 et sin <em>θ</em> = −1/√2 ⇒ <em>θ</em> = −π/4. À la puissance 5 : (√2)⁵<em>e</em><sup>−<em>i</em>5π/4</sup> = 4√2·<em>e</em><sup>−<em>i</em>5π/4</sup>.</li>
+                      <li><strong>Diviser (quotient des modules, soustraction des angles) :</strong><br>
+                        |<em>z</em>| = <span class="frac"><span>8</span><span>4√2</span></span> = √2, et arg(<em>z</em>) = π − (−<span class="frac"><span>5π</span><span>4</span></span>) = <span class="frac"><span>9π</span><span>4</span></span> ≡ <span class="frac"><span>π</span><span>4</span></span> [2π].<br>
+                        Donc <strong><em>z</em> = √2·<em>e</em><sup><em>i</em>π/4</sup></strong> = √2(cos π/4 + <em>i</em> sin π/4) = <strong>1 + <em>i</em></strong>.</li>
+                    </ol>
+                  </div>
+                  <div class="block-row block-deep">
+                    <div class="rubric-label"><span class="rubric-num">7</span> Explication approfondie du corrigé</div>
+                    <p><strong>Le super-pouvoir de la forme polaire :</strong> si vous aviez développé (1 − <em>i</em>)⁵ à la main avec le binôme de Newton puis multiplié par le conjugué, cela aurait pris 15 lignes avec un risque énorme d'erreur de signe. Avec la forme polaire, une puissance devient une simple multiplication de l'angle et une division devient une soustraction d'angles. Notez aussi : 9π/4 = 8π/4 + π/4 = 2π + π/4, on enlève un tour complet (2π) pour revenir à l'angle principal π/4 !</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 1.4 -->
+          <article class="subpart" id="sub-1-4" data-chap="1" data-title="1.4 Racines n-ièmes et racines carrées">
+            <div class="subpart-head">
+              <div class="subpart-title-wrap">
+                <span class="step-badge">1.4</span>
+                <h3 class="subpart-title">Racines <em>n</em>-ièmes et racines carrées d'un complexe</h3>
+              </div>
+              <div class="subpart-actions">
+                <label class="mastered-toggle" id="lbl-1-4">
+                  <input type="checkbox" onchange="toggleMastered('1-4', this.checked)"> Notion comprise
+                </label>
+                <button type="button" class="button button--secondary button--sm" onclick="toggleSubpart('1-4', this)">Replier</button>
+              </div>
+            </div>
+            <div class="subpart-content" id="content-1-4">
+              <div class="seven-grid">
+                <div class="block-row block-def">
+                  <div class="rubric-label"><span class="rubric-num">2</span> Définition simple et imagée</div>
+                  <p>Chercher les racines <em>n</em>-ièmes d'un nombre <em>z</em>, c'est se demander : « quels nombres <em>w</em>, multipliés <em>n</em> fois par eux-mêmes (<em>w</em>ⁿ = <em>z</em>), retombent sur <em>z</em> ? ». Géométriquement, ces <em>n</em> solutions forment toujours les sommets d'un polygone régulier (triangle pour <em>n</em>=3, carré pour <em>n</em>=4) centré en 0.</p>
+                </div>
+                <div class="block-row block-props">
+                  <div class="rubric-label"><span class="rubric-num">3</span> Propriétés clés</div>
+                  <ul class="clean-list">
+                    <li>Tout complexe non nul possède exactement <strong><em>n</em> racines <em>n</em>-ièmes distinctes</strong>.</li>
+                    <li><strong>Deux méthodes pour les racines carrées (<em>n</em> = 2) :</strong> méthode polaire si l'angle est joli (ex : π/3), ou méthode algébrique à 3 équations si l'angle est inconnu (ex : 8 − 6<em>i</em>).</li>
+                    <li>Les deux racines carrées sont toujours opposées : <em>w</em>₂ = −<em>w</em>₁.</li>
+                  </ul>
+                </div>
+                <div class="block-row block-formulas">
+                  <div class="rubric-label"><span class="rubric-num">4</span> Relations utiles &amp; formules réflexes</div>
+                  <div class="formula-box">
+                    <span class="formula-pill">Si <em>z</em> = <em>ρe</em><sup><em>iθ</em></sup> ⇒ <em>Z</em><sub><em>k</em></sub> = <sup><em>n</em></sup>√<em>ρ</em> · <em>e</em><sup><em>i</em>(<em>θ</em>+2<em>k</em>π)/<em>n</em></sup> (<em>k</em> = 0…<em>n</em>−1)</span>
+                    <span class="formula-pill">Méthode algébrique (<em>x</em>+<em>iy</em>)² = <em>a</em>+<em>ib</em> : <em>x</em>²+<em>y</em>² = √(<em>a</em>²+<em>b</em>²), <em>x</em>²−<em>y</em>² = <em>a</em>, 2<em>xy</em> = <em>b</em></span>
+                  </div>
+                </div>
+                <div class="block-row block-exo">
+                  <div class="rubric-label"><span class="rubric-num">5</span> Exercice d'application (Cours &amp; Série 1 — Ex. 8)</div>
+                  <p>Calculer par la méthode algébrique les racines carrées de <em>z</em> = 8 − 6<em>i</em> (c'est-à-dire résoudre <em>ω</em>² = 8 − 6<em>i</em>).</p>
+                  <div class="corrige-toggle-row">
+                    <button type="button" class="button button--sm" onclick="toggleCorrige('1-4', this)">Afficher le corrigé &amp; l'explication</button>
+                  </div>
+                </div>
+                <div class="corrige-drawer is-hidden" id="corrige-1-4">
+                  <div class="block-row block-corrige">
+                    <div class="rubric-label"><span class="rubric-num">6</span> Corrigé détaillé pas à pas</div>
+                    <ol class="step-list">
+                      <li>On pose <em>ω</em> = <em>x</em> + <em>iy</em> avec <em>x</em>, <em>y</em> réels. On calcule |<em>z</em>| = √(8² + (−6)²) = √100 = 10.</li>
+                      <li>On écrit le système réflexe :<br>
+                        (1) <em>x</em>² + <em>y</em>² = 10 (égalité des modules)<br>
+                        (2) <em>x</em>² − <em>y</em>² = 8 (partie réelle)<br>
+                        (3) 2<em>xy</em> = −6 (partie imaginaire).</li>
+                      <li>Addition (1)+(2) : 2<em>x</em>² = 18 ⇒ <em>x</em>² = 9 ⇒ <em>x</em> = ±3. Soustraction (1)−(2) : 2<em>y</em>² = 2 ⇒ <em>y</em>² = 1 ⇒ <em>y</em> = ±1.</li>
+                      <li>L'équation (3) donne <em>xy</em> = −3 &lt; 0 : <strong><em>x</em> et <em>y</em> sont de signes opposés</strong>. D'où les deux solutions : <strong><em>ω</em>₁ = 3 − <em>i</em></strong> et <strong><em>ω</em>₂ = −3 + <em>i</em></strong>.</li>
+                    </ol>
+                  </div>
+                  <div class="block-row block-deep">
+                    <div class="rubric-label"><span class="rubric-num">7</span> Explication approfondie du corrigé</div>
+                    <p><strong>Pourquoi ajouter l'équation du module <em>x</em>² + <em>y</em>² = |<em>z</em>| ?</strong> Sans elle, vous n'avez que deux équations difficiles (<em>x</em>²−<em>y</em>²=8 et 2<em>xy</em>=−6) qui mèneraient au 4e degré ! En ajoutant l'égalité des modules |<em>ω</em>|² = |<em>z</em>|, on obtient <em>x</em>²+<em>y</em>² et <em>x</em>²−<em>y</em>², qui s'éliminent instantanément par addition/soustraction. Attention : à la fin, ne prenez pas les 4 combinaisons de signes (±3, ±1), il n'y en a que 2 dictées par le signe de <em>b</em> = 2<em>xy</em> !</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 1.5 -->
+          <article class="subpart" id="sub-1-5" data-chap="1" data-title="1.5 Équations du second degré dans ℂ">
+            <div class="subpart-head">
+              <div class="subpart-title-wrap">
+                <span class="step-badge">1.5</span>
+                <h3 class="subpart-title">Équations du second degré dans ℂ</h3>
+              </div>
+              <div class="subpart-actions">
+                <label class="mastered-toggle" id="lbl-1-5">
+                  <input type="checkbox" onchange="toggleMastered('1-5', this.checked)"> Notion comprise
+                </label>
+                <button type="button" class="button button--secondary button--sm" onclick="toggleSubpart('1-5', this)">Replier</button>
+              </div>
+            </div>
+            <div class="subpart-content" id="content-1-5">
+              <div class="seven-grid">
+                <div class="block-row block-def">
+                  <div class="rubric-label"><span class="rubric-num">2</span> Définition simple et imagée</div>
+                  <p>Au lycée, quand le discriminant Δ était négatif, on disait « pas de solution ». Dans ℂ, il n'y a plus jamais d'impasse : toute équation <em>az</em>² + <em>bz</em> + <em>c</em> = 0 possède toujours 1 (racine double) ou 2 solutions !</p>
+                </div>
+                <div class="block-row block-props">
+                  <div class="rubric-label"><span class="rubric-num">3</span> Propriétés clés</div>
+                  <ul class="clean-list">
+                    <li><strong>Interdiction absolue d'écrire √Δ si Δ est complexe ou négatif !</strong> Le symbole √ est réservé aux réels ≥ 0.</li>
+                    <li>À la place, on cherche un complexe <em>δ</em> tel que <strong><em>δ</em>² = Δ</strong> (via la fiche 1.4).</li>
+                    <li>Si <em>a</em>, <em>b</em>, <em>c</em> sont tous réels et Δ &lt; 0, alors <em>δ</em> = <em>i</em>√(−Δ) et les deux solutions sont conjuguées l'une de l'autre.</li>
+                  </ul>
+                </div>
+                <div class="block-row block-formulas">
+                  <div class="rubric-label"><span class="rubric-num">4</span> Relations utiles &amp; formules réflexes</div>
+                  <div class="formula-box">
+                    <span class="formula-pill">Δ = <em>b</em>² − 4<em>ac</em></span>
+                    <span class="formula-pill">Trouver <em>δ</em> tel que <em>δ</em>² = Δ</span>
+                    <span class="formula-pill"><em>z</em>₁ = <span class="frac"><span>−<em>b</em> − <em>δ</em></span><span>2<em>a</em></span></span>, <em>z</em>₂ = <span class="frac"><span>−<em>b</em> + <em>δ</em></span><span>2<em>a</em></span></span></span>
+                  </div>
+                </div>
+                <div class="block-row block-exo">
+                  <div class="rubric-label"><span class="rubric-num">5</span> Exercice d'application (Cours &amp; Série 1 — Ex. 9)</div>
+                  <p>Résoudre dans ℂ l'équation (<em>E</em>) : <em>z</em>² − (1 + <em>i</em>)<em>z</em> + <em>i</em> = 0.</p>
+                  <div class="corrige-toggle-row">
+                    <button type="button" class="button button--sm" onclick="toggleCorrige('1-5', this)">Afficher le corrigé &amp; l'explication</button>
+                  </div>
+                </div>
+                <div class="corrige-drawer is-hidden" id="corrige-1-5">
+                  <div class="block-row block-corrige">
+                    <div class="rubric-label"><span class="rubric-num">6</span> Corrigé détaillé pas à pas</div>
+                    <ol class="step-list">
+                      <li><strong>Calculer Δ :</strong> <em>a</em> = 1, <em>b</em> = −(1 + <em>i</em>), <em>c</em> = <em>i</em>.<br>
+                        Δ = [−(1 + <em>i</em>)]² − 4(1)(<em>i</em>) = (1 + 2<em>i</em> − 1) − 4<em>i</em> = −2<em>i</em>.</li>
+                      <li><strong>Trouver une racine carrée <em>δ</em> de Δ = −2<em>i</em> :</strong><br>
+                        En forme polaire : −2<em>i</em> = 2<em>e</em><sup>−<em>i</em>π/2</sup>, donc <em>δ</em> = √2·<em>e</em><sup>−<em>i</em>π/4</sup> = √2(<span class="frac"><span>√2</span><span>2</span></span> − <em>i</em><span class="frac"><span>√2</span><span>2</span></span>) = <strong>1 − <em>i</em></strong>.<br>
+                        (Vérification rapide : (1 − <em>i</em>)² = 1 − 2<em>i</em> − 1 = −2<em>i</em> !)</li>
+                      <li><strong>Appliquer les formules :</strong><br>
+                        <em>z</em>₁ = <span class="frac"><span>(1 + <em>i</em>) − (1 − <em>i</em>)</span><span>2</span></span> = <span class="frac"><span>2<em>i</em></span><span>2</span></span> = <strong><em>i</em></strong> ;<br>
+                        <em>z</em>₂ = <span class="frac"><span>(1 + <em>i</em>) + (1 − <em>i</em>)</span><span>2</span></span> = <span class="frac"><span>2</span><span>2</span></span> = <strong>1</strong>.</li>
+                    </ol>
+                  </div>
+                  <div class="block-row block-deep">
+                    <div class="rubric-label"><span class="rubric-num">7</span> Explication approfondie du corrigé</div>
+                    <p><strong>Pourquoi n'a-t-on besoin que d'une seule des deux racines <em>δ</em> ?</strong> Parce que la formule contient déjà ±<em>δ</em> (−<em>b</em> − <em>δ</em> et −<em>b</em> + <em>δ</em>). Si vous choisissez −<em>δ</em> au lieu de +<em>δ</em>, vous inversez simplement l'ordre de <em>z</em>₁ et <em>z</em>₂, l'ensemble des solutions {1, <em>i</em>} reste identique ! Astuce de vérification : la somme des racines vaut toujours −<em>b</em>/<em>a</em> = 1 + <em>i</em> et leur produit <em>c</em>/<em>a</em> = <em>i</em>. Ici 1 + <em>i</em> = 1 + <em>i</em> et 1 × <em>i</em> = <em>i</em> : zéro doute possible.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           CHAPITRE 2 : FONCTIONS POLYNÔMES
+      ========================================================== -->
+      <section class="chapter-block" id="chap-2" data-chapter="2">
+        <div class="chapter-header">
+          <div>
+            <span class="status-tag">Chapitre 2</span>
+            <h2 class="chapter-title">Fonctions polynômes (𝕂[<em>X</em>])</h2>
+            <p class="chapter-intro">Les polynômes se comportent exactement comme les nombres entiers : on peut les additionner, les diviser avec un reste, chercher leur PGCD et les factoriser en briques élémentaires.</p>
+          </div>
+          <button type="button" class="button button--secondary button--sm" onclick="toggleChapterBody('chap-2-body', this)" aria-expanded="true">Replier le chapitre</button>
+        </div>
+
+        <div class="chapter-body" id="chap-2-body">
+          <!-- 2.1 -->
+          <article class="subpart" id="sub-2-1" data-chap="2" data-title="2.1 Définition, degré et opérations">
+            <div class="subpart-head">
+              <div class="subpart-title-wrap">
+                <span class="step-badge">2.1</span>
+                <h3 class="subpart-title">Définition, degré et opérations</h3>
+              </div>
+              <div class="subpart-actions">
+                <label class="mastered-toggle" id="lbl-2-1">
+                  <input type="checkbox" onchange="toggleMastered('2-1', this.checked)"> Notion comprise
+                </label>
+                <button type="button" class="button button--secondary button--sm" onclick="toggleSubpart('2-1', this)">Replier</button>
+              </div>
+            </div>
+            <div class="subpart-content" id="content-2-1">
+              <div class="seven-grid">
+                <div class="block-row block-def">
+                  <div class="rubric-label"><span class="rubric-num">2</span> Définition simple et imagée</div>
+                  <p>Un polynôme <em>P</em>(<em>X</em>) = <em>a</em>₀ + <em>a</em>₁<em>X</em> + … + <em>a</em><sub><em>n</em></sub><em>X</em>ⁿ est une recette de cuisine dont les ingrédients sont uniquement des puissances entières positives de <em>X</em> (jamais de √<em>X</em>, ni de 1/<em>X</em>). Le <strong>degré</strong> deg(<em>P</em>) est tout simplement l'exposant le plus élevé dont le coefficient devant n'est pas zéro.</p>
+                </div>
+                <div class="block-row block-props">
+                  <div class="rubric-label"><span class="rubric-num">3</span> Propriétés clés</div>
+                  <ul class="clean-list">
+                    <li><strong>Polynôme nul :</strong> <em>P</em> = 0 ⇔ tous ses coefficients sont nuls. Par convention, deg(0) = −∞.</li>
+                    <li><strong>Égalité :</strong> deux polynômes sont égaux si et seulement si ils ont exactement les mêmes coefficients (terme par terme).</li>
+                    <li><strong>Piège de la somme :</strong> si deg(<em>P</em>) = deg(<em>Q</em>), les termes de plus haut degré peuvent s'annuler entre eux ! Le degré peut donc baisser.</li>
+                  </ul>
+                </div>
+                <div class="block-row block-formulas">
+                  <div class="rubric-label"><span class="rubric-num">4</span> Relations utiles &amp; formules réflexes</div>
+                  <div class="formula-box">
+                    <span class="formula-pill">deg(<em>P</em> + <em>Q</em>) ≤ max(deg <em>P</em>, deg <em>Q</em>)</span>
+                    <span class="formula-pill">deg(<em>P</em> × <em>Q</em>) = deg(<em>P</em>) + deg(<em>Q</em>)</span>
+                    <span class="formula-pill">deg(<em>P</em> ∘ <em>Q</em>) = deg(<em>P</em>) × deg(<em>Q</em>)</span>
+                  </div>
+                </div>
+                <div class="block-row block-exo">
+                  <div class="rubric-label"><span class="rubric-num">5</span> Exercice d'application (Contrôle 2023-2024 &amp; degrés)</div>
+                  <p>Soient <em>P</em>(<em>X</em>) = 2<em>X</em>³ + <em>X</em> − 1 et <em>Q</em>(<em>X</em>) = −2<em>X</em>³ + 3<em>X</em>² + 5. Déterminer deg(<em>P</em> + <em>Q</em>), deg(<em>P</em> × <em>Q</em>) et deg(<em>P</em> ∘ <em>Q</em>).</p>
+                  <div class="corrige-toggle-row">
+                    <button type="button" class="button button--sm" onclick="toggleCorrige('2-1', this)">Afficher le corrigé &amp; l'explication</button>
+                  </div>
+                </div>
+                <div class="corrige-drawer is-hidden" id="corrige-2-1">
+                  <div class="block-row block-corrige">
+                    <div class="rubric-label"><span class="rubric-num">6</span> Corrigé détaillé pas à pas</div>
+                    <ol class="step-list">
+                      <li>deg(<em>P</em>) = 3 et deg(<em>Q</em>) = 3.</li>
+                      <li><strong>Somme :</strong> (<em>P</em> + <em>Q</em>)(<em>X</em>) = (2 − 2)<em>X</em>³ + 3<em>X</em>² + <em>X</em> + 4 = 3<em>X</em>² + <em>X</em> + 4 ⇒ <strong>deg(<em>P</em> + <em>Q</em>) = 2</strong>.</li>
+                      <li><strong>Produit :</strong> deg(<em>P</em> × <em>Q</em>) = 3 + 3 = <strong>6</strong> (terme dominant : −4<em>X</em>⁶).</li>
+                      <li><strong>Composition :</strong> deg(<em>P</em> ∘ <em>Q</em>) = 3 × 3 = <strong>9</strong>.</li>
+                    </ol>
+                  </div>
+                  <div class="block-row block-deep">
+                    <div class="rubric-label"><span class="rubric-num">7</span> Explication approfondie du corrigé</div>
+                    <p><strong>Pourquoi ≤ pour la somme et = pour le produit ?</strong> Dans la somme, +2<em>X</em>³ et −2<em>X</em>³ se neutralisent, faisant chuter le degré de 3 à 2. Dans un produit sur ℝ ou ℂ, le produit de deux nombres non nuls (2 × (−2) = −4) n'est jamais nul, donc le terme <em>X</em>⁶ survit à coup sûr !</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2.2 -->
+          <article class="subpart" id="sub-2-2" data-chap="2" data-title="2.2 Division euclidienne, divisibilité et PGCD">
+            <div class="subpart-head">
+              <div class="subpart-title-wrap">
+                <span class="step-badge">2.2</span>
+                <h3 class="subpart-title">Division euclidienne, divisibilité et PGCD</h3>
+              </div>
+              <div class="subpart-actions">
+                <label class="mastered-toggle" id="lbl-2-2">
+                  <input type="checkbox" onchange="toggleMastered('2-2', this.checked)"> Notion comprise
+                </label>
+                <button type="button" class="button button--secondary button--sm" onclick="toggleSubpart('2-2', this)">Replier</button>
+              </div>
+            </div>
+            <div class="subpart-content" id="content-2-2">
+              <div class="seven-grid">
+                <div class="block-row block-def">
+                  <div class="rubric-label"><span class="rubric-num">2</span> Définition simple et imagée</div>
+                  <p>La division euclidienne de <em>A</em> par <em>B</em> fonctionne comme la division posée de CM2 : on cherche combien de fois <em>B</em> rentre dans <em>A</em> (le quotient <em>Q</em>) jusqu'à ce que le reste <em>R</em> soit « plus petit » que <em>B</em>, c'est-à-dire <strong>deg(<em>R</em>) &lt; deg(<em>B</em>)</strong>. Si <em>R</em> = 0, <em>B</em> divise <em>A</em>. Le <strong>PGCD</strong> est le plus grand diviseur commun rendu unitaire (coefficient devant le plus grand <em>X</em> égal à 1).</p>
+                </div>
+                <div class="block-row block-props">
+                  <div class="rubric-label"><span class="rubric-num">3</span> Propriétés clés</div>
+                  <ul class="clean-list">
+                    <li>Le couple (<em>Q</em>, <em>R</em>) est toujours <strong>unique</strong>.</li>
+                    <li><strong>Algorithme d'Euclide :</strong> on enchaîne les divisions (on divise le diviseur par le reste) jusqu'à tomber sur un reste nul.</li>
+                    <li>Le PGCD est le <strong>dernier reste NON nul</strong>, divisé par son coefficient dominant pour qu'il soit unitaire.</li>
+                    <li>Si PGCD(<em>A</em>, <em>B</em>) = 1, on dit que <em>A</em> et <em>B</em> sont <strong>premiers entre eux</strong>.</li>
+                  </ul>
+                </div>
+                <div class="block-row block-formulas">
+                  <div class="rubric-label"><span class="rubric-num">4</span> Relations utiles &amp; formules réflexes</div>
+                  <div class="formula-box">
+                    <span class="formula-pill"><em>A</em> = <em>BQ</em> + <em>R</em> avec deg(<em>R</em>) &lt; deg(<em>B</em>)</span>
+                    <span class="formula-pill"><em>C</em>|<em>A</em> et <em>C</em>|<em>B</em> ⇒ <em>C</em>|(<em>AU</em> + <em>BV</em>)</span>
+                    <span class="formula-pill">PGCD(<em>A</em>, <em>B</em>) = PGCD(<em>B</em>, <em>R</em>)</span>
+                  </div>
+                </div>
+                <div class="block-row block-exo">
+                  <div class="rubric-label"><span class="rubric-num">5</span> Exercice d'application (Cours Chap. 2 — Ex. 2)</div>
+                  <p>Calculer PGCD(<em>A</em>, <em>B</em>) avec <em>A</em> = <em>X</em>⁵ − 2<em>X</em>⁴ + <em>X</em>² − <em>X</em> − 2 et <em>B</em> = <em>X</em>³ − <em>X</em>² − <em>X</em> − 2.</p>
+                  <div class="corrige-toggle-row">
+                    <button type="button" class="button button--sm" onclick="toggleCorrige('2-2', this)">Afficher le corrigé &amp; l'explication</button>
+                  </div>
+                </div>
+                <div class="corrige-drawer is-hidden" id="corrige-2-2">
+                  <div class="block-row block-corrige">
+                    <div class="rubric-label"><span class="rubric-num">6</span> Corrigé détaillé pas à pas</div>
+                    <ol class="step-list">
+                      <li><strong>Division 1 :</strong> <em>A</em> ÷ <em>B</em> donne quotient <em>X</em>² − <em>X</em> et reste <em>R</em>₁ = 2<em>X</em>² − 3<em>X</em> − 2.</li>
+                      <li><strong>Division 2 :</strong> <em>B</em> ÷ <em>R</em>₁ donne quotient <span class="frac"><span>1</span><span>2</span></span><em>X</em> + <span class="frac"><span>1</span><span>4</span></span> et reste <em>R</em>₂ = <span class="frac"><span>3</span><span>4</span></span><em>X</em> − <span class="frac"><span>3</span><span>2</span></span>.</li>
+                      <li><strong>Astuce :</strong> on peut multiplier <em>R</em>₂ par 4/3 sans changer le PGCD : <em>R</em>₂' = <em>X</em> − 2.</li>
+                      <li><strong>Division 3 :</strong> 2<em>X</em>² − 3<em>X</em> − 2 = (<em>X</em> − 2)(2<em>X</em> + 1) + 0. Le reste est nul !</li>
+                      <li>Le dernier reste non nul unitaire est donc <strong>PGCD(<em>A</em>, <em>B</em>) = <em>X</em> − 2</strong>.</li>
+                    </ol>
+                  </div>
+                  <div class="block-row block-deep">
+                    <div class="rubric-label"><span class="rubric-num">7</span> Explication approfondie du corrigé</div>
+                    <p><strong>Le réflexe anti-fractions :</strong> à l'étape 2, on obtient le reste pénible (3/4)<em>X</em> − 3/2. Comme un PGCD est défini à une constante multiplicatrice près (on veut juste un polynôme unitaire à la fin), vous avez parfaitement le droit de factoriser 3/4 pour travailler avec <em>X</em> − 2 à l'étape suivante ! Cela évite 90 % des erreurs de calcul.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2.3 -->
+          <article class="subpart" id="sub-2-3" data-chap="2" data-title="2.3 Racines, ordre de multiplicité et dérivées">
+            <div class="subpart-head">
+              <div class="subpart-title-wrap">
+                <span class="step-badge">2.3</span>
+                <h3 class="subpart-title">Racines, multiplicité et dérivées</h3>
+              </div>
+              <div class="subpart-actions">
+                <label class="mastered-toggle" id="lbl-2-3">
+                  <input type="checkbox" onchange="toggleMastered('2-3', this.checked)"> Notion comprise
+                </label>
+                <button type="button" class="button button--secondary button--sm" onclick="toggleSubpart('2-3', this)">Replier</button>
+              </div>
+            </div>
+            <div class="subpart-content" id="content-2-3">
+              <div class="seven-grid">
+                <div class="block-row block-def">
+                  <div class="rubric-label"><span class="rubric-num">2</span> Définition simple et imagée</div>
+                  <p>Une <strong>racine</strong> <em>α</em> est une valeur où le polynôme s'écrase à zéro : <em>P</em>(<em>α</em>) = 0. L'<strong>ordre de multiplicité</strong> <em>r</em> dit « combien de fois » le facteur (<em>X</em> − <em>α</em>) est caché dans <em>P</em> : racine simple (<em>r</em>=1, la courbe traverse l'axe), racine double (<em>r</em>=2, la courbe rebondit juste sur l'axe comme une balle).</p>
+                </div>
+                <div class="block-row block-props">
+                  <div class="rubric-label"><span class="rubric-num">3</span> Propriétés clés</div>
+                  <ul class="clean-list">
+                    <li>Un polynôme de degré <em>n</em> (non nul) possède <strong>au plus <em>n</em> racines</strong> (s'il en a <em>n</em>+1, c'est le polynôme nul !).</li>
+                    <li><strong>Théorème de d'Alembert-Gauss :</strong> dans ℂ, tout polynôme non constant a <strong>au moins une racine</strong>.</li>
+                    <li><strong>Symétrie des polynômes réels :</strong> si <em>P</em> ∈ ℝ[<em>X</em>] a une racine complexe <em>α</em> de multiplicité <em>m</em>, son conjugué <span class="over"><em>α</em></span> est aussi racine de multiplicité <em>m</em>.</li>
+                  </ul>
+                </div>
+                <div class="block-row block-formulas">
+                  <div class="rubric-label"><span class="rubric-num">4</span> Relations utiles &amp; formules réflexes</div>
+                  <div class="formula-box">
+                    <span class="formula-pill"><em>P</em>(<em>α</em>) = 0 ⇔ (<em>X</em> − <em>α</em>) | <em>P</em></span>
+                    <span class="formula-pill"><em>α</em> d'ordre <em>r</em> ⇔ <em>P</em>(<em>α</em>) = <em>P'</em>(<em>α</em>) = … = <em>P</em><sup>(<em>r</em>−1)</sup>(<em>α</em>) = 0 et <em>P</em><sup>(<em>r</em>)</sup>(<em>α</em>) ≠ 0</span>
+                  </div>
+                </div>
+                <div class="block-row block-exo">
+                  <div class="rubric-label"><span class="rubric-num">5</span> Exercice d'application (Cours Chap. 3 — Dénominateur)</div>
+                  <p>Vérifier que 1 est une racine double du polynôme <em>Q</em>(<em>X</em>) = <em>X</em>³ − 3<em>X</em> + 2, puis le factoriser complètement.</p>
+                  <div class="corrige-toggle-row">
+                    <button type="button" class="button button--sm" onclick="toggleCorrige('2-3', this)">Afficher le corrigé &amp; l'explication</button>
+                  </div>
+                </div>
+                <div class="corrige-drawer is-hidden" id="corrige-2-3">
+                  <div class="block-row block-corrige">
+                    <div class="rubric-label"><span class="rubric-num">6</span> Corrigé détaillé pas à pas</div>
+                    <ol class="step-list">
+                      <li><em>Q</em>(1) = 1³ − 3(1) + 2 = 0 ⇒ 1 est racine.</li>
+                      <li>On dérive : <em>Q'</em>(<em>X</em>) = 3<em>X</em>² − 3 ⇒ <em>Q'</em>(1) = 3 − 3 = 0.</li>
+                      <li>On redérive : <em>Q''</em>(<em>X</em>) = 6<em>X</em> ⇒ <em>Q''</em>(1) = 6 ≠ 0. Donc 1 est exactement <strong>racine d'ordre 2 (double)</strong>.</li>
+                      <li>On divise <em>Q</em>(<em>X</em>) par (<em>X</em> − 1)² = <em>X</em>² − 2<em>X</em> + 1 : on trouve <strong><em>Q</em>(<em>X</em>) = (<em>X</em> − 1)²(<em>X</em> + 2)</strong>.</li>
+                    </ol>
+                  </div>
+                  <div class="block-row block-deep">
+                    <div class="rubric-label"><span class="rubric-num">7</span> Explication approfondie du corrigé</div>
+                    <p><strong>Pourquoi tester les dérivées ?</strong> Au lieu de faire deux divisions successives par (<em>X</em> − 1) à l'aveugle, dériver prend 3 secondes ! Tant que la dérivée s'annule en <em>α</em>, la racine se répète. Dès que <em>Q''</em>(1) ≠ 0, le compteur s'arrête : ordre = 2.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2.4 -->
+          <article class="subpart" id="sub-2-4" data-chap="2" data-title="2.4 Irréductibilité et factorisation dans ℂ[X] et ℝ[X]">
+            <div class="subpart-head">
+              <div class="subpart-title-wrap">
+                <span class="step-badge">2.4</span>
+                <h3 class="subpart-title">Irréductibilité et factorisation dans ℂ[<em>X</em>] et ℝ[<em>X</em>]</h3>
+              </div>
+              <div class="subpart-actions">
+                <label class="mastered-toggle" id="lbl-2-4">
+                  <input type="checkbox" onchange="toggleMastered('2-4', this.checked)"> Notion comprise
+                </label>
+                <button type="button" class="button button--secondary button--sm" onclick="toggleSubpart('2-4', this)">Replier</button>
+              </div>
+            </div>
+            <div class="subpart-content" id="content-2-4">
+              <div class="seven-grid">
+                <div class="block-row block-def">
+                  <div class="rubric-label"><span class="rubric-num">2</span> Définition simple et imagée</div>
+                  <p>Un polynôme <strong>irréductible</strong> est l'équivalent d'un <strong>nombre premier</strong> (comme 7 ou 13) : on ne peut plus le casser en deux polynômes plus petits. Factoriser un polynôme, c'est le décomposer en ses briques atomiques — qui dépendent du terrain de jeu (ℝ ou ℂ).</p>
+                </div>
+                <div class="block-row block-props">
+                  <div class="rubric-label"><span class="rubric-num">3</span> Propriétés clés</div>
+                  <ul class="clean-list">
+                    <li><strong>Dans ℂ[<em>X</em>] :</strong> les seuls polynômes irréductibles sont ceux de <strong>degré 1</strong> (<em>X</em> − <em>α</em>). Tout polynôme se casse intégralement en facteurs de degré 1.</li>
+                    <li><strong>Dans ℝ[<em>X</em>] :</strong> les briques irréductibles sont soit de <strong>degré 1</strong> (<em>X</em> − <em>α</em>), soit de <strong>degré 2 à discriminant Δ &lt; 0</strong> (ex : <em>X</em>² + 1).</li>
+                    <li><strong>Passerelle ℂ → ℝ :</strong> on regroupe par paires conjuguées (<em>X</em> − <em>α</em>)(<em>X</em> − <span class="over"><em>α</em></span>) pour fabriquer un facteur réel de degré 2 !</li>
+                  </ul>
+                </div>
+                <div class="block-row block-formulas">
+                  <div class="rubric-label"><span class="rubric-num">4</span> Relations utiles &amp; formules réflexes</div>
+                  <div class="formula-box">
+                    <span class="formula-pill">Sur ℂ : <em>P</em> = <em>λ</em> ∏ (<em>X</em> − <em>α</em><sub><em>k</em></sub>)<sup><em>m</em><sub><em>k</em></sub></sup></span>
+                    <span class="formula-pill">(<em>X</em> − <em>α</em>)(<em>X</em> − <span class="over"><em>α</em></span>) = <em>X</em>² − 2·Re(<em>α</em>)<em>X</em> + |<em>α</em>|²</span>
+                  </div>
+                </div>
+                <div class="block-row block-exo">
+                  <div class="rubric-label"><span class="rubric-num">5</span> Exercice d'application (Cours Chap. 2)</div>
+                  <p>Factoriser le polynôme <em>P</em>(<em>X</em>) = <em>X</em>⁴ + 1 dans ℝ[<em>X</em>].</p>
+                  <div class="corrige-toggle-row">
+                    <button type="button" class="button button--sm" onclick="toggleCorrige('2-4', this)">Afficher le corrigé &amp; l'explication</button>
+                  </div>
+                </div>
+                <div class="corrige-drawer is-hidden" id="corrige-2-4">
+                  <div class="block-row block-corrige">
+                    <div class="rubric-label"><span class="rubric-num">6</span> Corrigé détaillé pas à pas</div>
+                    <ol class="step-list">
+                      <li><strong>Astuce de l'identité remarquable (compléter le carré) :</strong><br>
+                        <em>X</em>⁴ + 1 = (<em>X</em>⁴ + 2<em>X</em>² + 1) − 2<em>X</em>² = (<em>X</em>² + 1)² − (√2<em>X</em>)².</li>
+                      <li><strong>Appliquer <em>A</em>² − <em>B</em>² = (<em>A</em> − <em>B</em>)(<em>A</em> + <em>B</em>) :</strong><br>
+                        <em>X</em>⁴ + 1 = <strong>(<em>X</em>² − √2<em>X</em> + 1)(<em>X</em>² + √2<em>X</em> + 1)</strong>.</li>
+                      <li><strong>Vérifier l'irréductibilité sur ℝ :</strong> Δ = (±√2)² − 4 = 2 − 4 = −2 &lt; 0 pour les deux facteurs. On ne peut plus factoriser dans ℝ[<em>X</em>].</li>
+                    </ol>
+                  </div>
+                  <div class="block-row block-deep">
+                    <div class="rubric-label"><span class="rubric-num">7</span> Explication approfondie du corrigé</div>
+                    <p><strong>Piège à éviter :</strong> beaucoup pensent que <em>X</em>⁴ + 1 est irréductible sur ℝ parce qu'il n'a aucune racine réelle ! C'est FAUX : au-delà du degré 2, un polynôme sans racine réelle est TOUJOURS factorisable en blocs de degré 2. La méthode alternative via ℂ consiste à trouver les 4 racines de <em>X</em>⁴ = −1 puis à grouper les conjuguées avec la formule <em>X</em>² − 2Re(<em>α</em>)<em>X</em> + |<em>α</em>|².</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2.5 -->
+          <article class="subpart" id="sub-2-5" data-chap="2" data-title="2.5 Division selon les puissances croissantes">
+            <div class="subpart-head">
+              <div class="subpart-title-wrap">
+                <span class="step-badge">2.5</span>
+                <h3 class="subpart-title">Division selon les puissances croissantes</h3>
+              </div>
+              <div class="subpart-actions">
+                <label class="mastered-toggle" id="lbl-2-5">
+                  <input type="checkbox" onchange="toggleMastered('2-5', this.checked)"> Notion comprise
+                </label>
+                <button type="button" class="button button--secondary button--sm" onclick="toggleSubpart('2-5', this)">Replier</button>
+              </div>
+            </div>
+            <div class="subpart-content" id="content-2-5">
+              <div class="seven-grid">
+                <div class="block-row block-def">
+                  <div class="rubric-label"><span class="rubric-num">2</span> Définition simple et imagée</div>
+                  <p>C'est la division euclidienne… <strong>à l'envers</strong> ! Au lieu d'attaquer par les plus grandes puissances (<em>X</em>⁵, <em>X</em>⁴…), on range les polynômes du plus petit terme constant jusqu'au plus grand (1 + <em>aX</em> + <em>bX</em>²…) et on élimine d'abord les constantes, puis les <em>X</em>, jusqu'à l'ordre <em>n</em> voulu.</p>
+                </div>
+                <div class="block-row block-props">
+                  <div class="rubric-label"><span class="rubric-num">3</span> Propriétés clés</div>
+                  <ul class="clean-list">
+                    <li>Condition vitale : le terme constant du diviseur <em>B</em> doit être non nul (<strong><em>B</em>(0) ≠ 0</strong>).</li>
+                    <li>On ne s'arrête pas quand le degré baisse, on s'arrête quand le reste commence par <strong><em>X</em><sup><em>n</em>+1</sup></strong> (tous les petits termes jusqu'à <em>X</em>ⁿ ont disparu).</li>
+                    <li>Utilité n° 1 : trouver en 2 minutes la partie polaire d'un pôle d'ordre 3 ou 4 au Chapitre 3 !</li>
+                  </ul>
+                </div>
+                <div class="block-row block-formulas">
+                  <div class="rubric-label"><span class="rubric-num">4</span> Relations utiles &amp; formules réflexes</div>
+                  <div class="formula-box">
+                    <span class="formula-pill"><em>A</em> = <em>BQ</em><sub><em>n</em></sub> + <em>X</em><sup><em>n</em>+1</sup><em>R</em><sub><em>n</em></sub> avec deg(<em>Q</em><sub><em>n</em></sub>) ≤ <em>n</em></span>
+                  </div>
+                </div>
+                <div class="block-row block-exo">
+                  <div class="rubric-label"><span class="rubric-num">5</span> Exercice d'application (Cours Chap. 2 &amp; 3)</div>
+                  <p>Effectuer la division selon les puissances croissantes de <em>A</em> = 3 + 2<em>Y</em> + <em>Y</em>² par <em>B</em> = 3 + <em>Y</em> à l'ordre <em>n</em> = 3.</p>
+                  <div class="corrige-toggle-row">
+                    <button type="button" class="button button--sm" onclick="toggleCorrige('2-5', this)">Afficher le corrigé &amp; l'explication</button>
+                  </div>
+                </div>
+                <div class="corrige-drawer is-hidden" id="corrige-2-5">
+                  <div class="block-row block-corrige">
+                    <div class="rubric-label"><span class="rubric-num">6</span> Corrigé détaillé pas à pas</div>
+                    <ol class="step-list">
+                      <li><strong>Éliminer 3 :</strong> on prend <strong>1</strong> dans le quotient. Reste₁ = (3 + 2<em>Y</em> + <em>Y</em>²) − 1·(3 + <em>Y</em>) = <em>Y</em> + <em>Y</em>².</li>
+                      <li><strong>Éliminer <em>Y</em> :</strong> <em>Y</em> ÷ 3 = <strong>(1/3)<em>Y</em></strong>. Reste₂ = (<em>Y</em> + <em>Y</em>²) − (1/3)<em>Y</em>(3 + <em>Y</em>) = (2/3)<em>Y</em>².</li>
+                      <li><strong>Éliminer (2/3)<em>Y</em>² :</strong> (2/3)<em>Y</em>² ÷ 3 = <strong>(2/9)<em>Y</em>²</strong>. Reste₃ = (2/3)<em>Y</em>² − (2/9)<em>Y</em>²(3 + <em>Y</em>) = −(2/9)<em>Y</em>³.</li>
+                      <li><strong>Éliminer −(2/9)<em>Y</em>³ :</strong> (−2/9)<em>Y</em>³ ÷ 3 = <strong>−(2/27)<em>Y</em>³</strong>. Reste₄ = (2/27)<em>Y</em>⁴. On a <em>Y</em>⁴ en facteur, stop !</li>
+                      <li>Conclusion : 3 + 2<em>Y</em> + <em>Y</em>² = (3 + <em>Y</em>)(<strong>1 + <span class="frac"><span>1</span><span>3</span></span><em>Y</em> + <span class="frac"><span>2</span><span>9</span></span><em>Y</em>² − <span class="frac"><span>2</span><span>27</span></span><em>Y</em>³</strong>) + <em>Y</em>⁴(<span class="frac"><span>2</span><span>27</span></span>).</li>
+                    </ol>
+                  </div>
+                  <div class="block-row block-deep">
+                    <div class="rubric-label"><span class="rubric-num">7</span> Explication approfondie du corrigé</div>
+                    <p><strong>Comment ne jamais se perdre ?</strong> Regardez uniquement le premier terme tout à gauche du reste actuel, et divisez-le par le premier terme tout à gauche de <em>B</em> (ici 3). L'ordre 3 signifie qu'on autorise le quotient à monter jusqu'à <em>Y</em>³, et le reste final doit obligatoirement être divisible par <em>Y</em>⁴.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           CHAPITRE 3 : FRACTIONS RATIONNELLES
+      ========================================================== -->
+      <section class="chapter-block" id="chap-3" data-chapter="3">
+        <div class="chapter-header">
+          <div>
+            <span class="status-tag">Chapitre 3</span>
+            <h2 class="chapter-title">Fractions rationnelles (𝕂(<em>X</em>))</h2>
+            <p class="chapter-intro">Comment découper une grosse fraction de polynômes impossible à intégrer en une somme de petites briques toutes simples ? Grâce à la décomposition en éléments simples.</p>
+          </div>
+          <button type="button" class="button button--secondary button--sm" onclick="toggleChapterBody('chap-3-body', this)" aria-expanded="true">Replier le chapitre</button>
+        </div>
+
+        <div class="chapter-body" id="chap-3-body">
+          <!-- 3.1 -->
+          <article class="subpart" id="sub-3-1" data-chap="3" data-title="3.1 Forme irréductible, pôles et partie entière">
+            <div class="subpart-head">
+              <div class="subpart-title-wrap">
+                <span class="step-badge">3.1</span>
+                <h3 class="subpart-title">Forme irréductible, pôles et partie entière</h3>
+              </div>
+              <div class="subpart-actions">
+                <label class="mastered-toggle" id="lbl-3-1">
+                  <input type="checkbox" onchange="toggleMastered('3-1', this.checked)"> Notion comprise
+                </label>
+                <button type="button" class="button button--secondary button--sm" onclick="toggleSubpart('3-1', this)">Replier</button>
+              </div>
+            </div>
+            <div class="subpart-content" id="content-3-1">
+              <div class="seven-grid">
+                <div class="block-row block-def">
+                  <div class="rubric-label"><span class="rubric-num">2</span> Définition simple et imagée</div>
+                  <p>Une fraction rationnelle <em>F</em> = <em>P</em>/<em>Q</em> est un quotient de deux polynômes (<em>Q</em> ≠ 0). Une fois simplifiée au maximum (PGCD(<em>P</em>,<em>Q</em>) = 1), les valeurs qui annulent le bas s'appellent des <strong>pôles</strong> (des « zones interdites » où la fraction explose vers l'infini). La <strong>partie entière</strong> <em>E</em> est le quotient de la division euclidienne de <em>P</em> par <em>Q</em>.</p>
+                </div>
+                <div class="block-row block-props">
+                  <div class="rubric-label"><span class="rubric-num">3</span> Propriétés clés</div>
+                  <ul class="clean-list">
+                    <li><strong>Réflexe n° 1 avant tout calcul :</strong> vérifier que la fraction est bien simplifiée (sinon une fausse racine du bas n'est pas un pôle !).</li>
+                    <li><strong>Réflexe n° 2 (le degré) :</strong> si deg(<em>P</em>) &lt; deg(<em>Q</em>), alors deg(<em>F</em>) &lt; 0 et la partie entière vaut immédiatement <strong><em>E</em> = 0</strong>.</li>
+                    <li>Si deg(<em>P</em>) ≥ deg(<em>Q</em>), il faut OBLIGATOIREMENT faire la division euclidienne <em>P</em> ÷ <em>Q</em> pour extraire <em>E</em> avant toute décomposition.</li>
+                  </ul>
+                </div>
+                <div class="block-row block-formulas">
+                  <div class="rubric-label"><span class="rubric-num">4</span> Relations utiles &amp; formules réflexes</div>
+                  <div class="formula-box">
+                    <span class="formula-pill">deg(<em>F</em>) = deg(<em>P</em>) − deg(<em>Q</em>)</span>
+                    <span class="formula-pill"><em>F</em> = <em>E</em> + <span class="frac"><span><em>R</em></span><span><em>Q</em></span></span> avec deg(<em>R</em>) &lt; deg(<em>Q</em>)</span>
+                  </div>
+                </div>
+                <div class="block-row block-exo">
+                  <div class="rubric-label"><span class="rubric-num">5</span> Exercice d'application (Cours Chap. 3)</div>
+                  <p>Trouver la partie entière <em>E</em> et les pôles (avec leur ordre) de <em>F</em>(<em>X</em>) = <span class="frac"><span><em>X</em>⁴ + <em>X</em>² + <em>X</em> + 1</span><span><em>X</em>³ − <em>X</em>² − 1</span></span>, puis les pôles de <em>G</em>(<em>X</em>) = <span class="frac"><span>(<em>X</em>+1)²</span><span><em>X</em>³(<em>X</em>−1)²</span></span>.</p>
+                  <div class="corrige-toggle-row">
+                    <button type="button" class="button button--sm" onclick="toggleCorrige('3-1', this)">Afficher le corrigé &amp; l'explication</button>
+                  </div>
+                </div>
+                <div class="corrige-drawer is-hidden" id="corrige-3-1">
+                  <div class="block-row block-corrige">
+                    <div class="rubric-label"><span class="rubric-num">6</span> Corrigé détaillé pas à pas</div>
+                    <ol class="step-list">
+                      <li>Pour <em>F</em> : deg(<em>P</em>) = 4 ≥ deg(<em>Q</em>) = 3, donc deg(<em>F</em>) = 1.</li>
+                      <li>Division euclidienne : <em>X</em>⁴ + <em>X</em>² + <em>X</em> + 1 = (<em>X</em>³ − <em>X</em>² − 1)(<em>X</em> + 1) + (2<em>X</em>² + 2<em>X</em> + 2).</li>
+                      <li>Donc <strong><em>E</em>(<em>X</em>) = <em>X</em> + 1</strong>, et <em>F</em> = <em>X</em> + 1 + <span class="frac"><span>2<em>X</em>² + 2<em>X</em> + 2</span><span><em>X</em>³ − <em>X</em>² − 1</span></span>.</li>
+                      <li>Pour <em>G</em> : ni 0 ni 1 n'annulent le haut (<em>X</em>+1)², donc <em>G</em> est irréductible. <strong>0 est pôle d'ordre 3</strong> et <strong>1 est pôle d'ordre 2</strong>.</li>
+                    </ol>
+                  </div>
+                  <div class="block-row block-deep">
+                    <div class="rubric-label"><span class="rubric-num">7</span> Explication approfondie du corrigé</div>
+                    <p><strong>Pourquoi extraire la partie entière dès le début ?</strong> Si vous oubliez <em>E</em> quand deg(<em>P</em>) ≥ deg(<em>Q</em>), votre décomposition en éléments simples sera mathématiquement fausse (la limite à l'infini ne collera pas). C'est exactement comme écrire 7/3 = 2 + 1/3 pour isoler la partie entière 2.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3.2 -->
+          <article class="subpart" id="sub-3-2" data-chap="3" data-title="3.2 Décomposition en éléments simples sur ℂ(X)">
+            <div class="subpart-head">
+              <div class="subpart-title-wrap">
+                <span class="step-badge">3.2</span>
+                <h3 class="subpart-title">Décomposition en éléments simples sur ℂ(<em>X</em>)</h3>
+              </div>
+              <div class="subpart-actions">
+                <label class="mastered-toggle" id="lbl-3-2">
+                  <input type="checkbox" onchange="toggleMastered('3-2', this.checked)"> Notion comprise
+                </label>
+                <button type="button" class="button button--secondary button--sm" onclick="toggleSubpart('3-2', this)">Replier</button>
+              </div>
+            </div>
+            <div class="subpart-content" id="content-3-2">
+              <div class="seven-grid">
+                <div class="block-row block-def">
+                  <div class="rubric-label"><span class="rubric-num">2</span> Définition simple et imagée</div>
+                  <p>Sur ℂ, tout dénominateur se casse en facteurs (<em>X</em> − <em>α</em>)<sup><em>m</em></sup>. Décomposer en éléments simples, c'est éclater <em>F</em> en sa partie entière <em>E</em> plus une pile de fractions très simples (des « parties polaires »), une par pôle : si <em>α</em> est d'ordre <em>m</em>, il crée exactement <em>m</em> étages de 1/(<em>X</em>−<em>α</em>)¹ jusqu'à 1/(<em>X</em>−<em>α</em>)<sup><em>m</em></sup>.</p>
+                </div>
+                <div class="block-row block-props">
+                  <div class="rubric-label"><span class="rubric-num">3</span> Propriétés clés</div>
+                  <ul class="clean-list">
+                    <li><strong>Technique du « cache-cache » (pôle simple ou terme le plus haut d'un pôle multiple) :</strong> pour trouver le coefficient devant 1/(<em>X</em>−<em>α</em>)<sup><em>m</em></sup>, on multiplie toute l'égalité par (<em>X</em>−<em>α</em>)<sup><em>m</em></sup> (ce qui le « cache » au dénominateur) puis on remplace <em>X</em> par <em>α</em>.</li>
+                    <li><strong>Formule éclair pour un pôle simple <em>α</em> :</strong> <em>a</em> = <em>P</em>(<em>α</em>) / <em>Q'</em>(<em>α</em>).</li>
+                    <li><strong>Pôle d'ordre ≥ 3 :</strong> on pose <em>Y</em> = <em>X</em> − <em>α</em> et on fait une division selon les puissances croissantes (voir fiche 2.5) : tous les coefficients sortent d'un coup !</li>
+                  </ul>
+                </div>
+                <div class="block-row block-formulas">
+                  <div class="rubric-label"><span class="rubric-num">4</span> Relations utiles &amp; formules réflexes</div>
+                  <div class="formula-box">
+                    <span class="formula-pill">Pôle simple <em>α</em> : <em>a</em> = <span class="frac"><span><em>P</em>(<em>α</em>)</span><span><em>Q'</em>(<em>α</em>)</span></span></span>
+                    <span class="formula-pill">Pôle d'ordre <em>m</em> : <span class="frac"><span><em>a</em>₁</span><span><em>X</em>−<em>α</em></span></span> + … + <span class="frac"><span><em>a</em><sub><em>m</em></sub></span><span>(<em>X</em>−<em>α</em>)<sup><em>m</em></sup></span></span></span>
+                  </div>
+                </div>
+                <div class="block-row block-exo">
+                  <div class="rubric-label"><span class="rubric-num">5</span> Exercice d'application (Cours Chap. 3)</div>
+                  <p>Décomposer sur ℂ(<em>X</em>) la fraction <em>F</em>(<em>X</em>) = <span class="frac"><span><em>X</em>⁴ − 8<em>X</em>² + 9<em>X</em> − 7</span><span><em>X</em>³ − 3<em>X</em> + 2</span></span>.</p>
+                  <div class="corrige-toggle-row">
+                    <button type="button" class="button button--sm" onclick="toggleCorrige('3-2', this)">Afficher le corrigé &amp; l'explication</button>
+                  </div>
+                </div>
+                <div class="corrige-drawer is-hidden" id="corrige-3-2">
+                  <div class="block-row block-corrige">
+                    <div class="rubric-label"><span class="rubric-num">6</span> Corrigé détaillé pas à pas</div>
+                    <ol class="step-list">
+                      <li><strong>Partie entière :</strong> <em>X</em>⁴ − 8<em>X</em>² + 9<em>X</em> − 7 = (<em>X</em>³ − 3<em>X</em> + 2)·<em>X</em> + (−5<em>X</em>² + 7<em>X</em> − 7) ⇒ <strong><em>E</em> = <em>X</em></strong>.</li>
+                      <li><strong>Factorisation du bas (cf. fiche 2.3) :</strong> <em>Q</em> = (<em>X</em> − 1)²(<em>X</em> + 2).</li>
+                      <li><strong>Forme théorique :</strong> <em>F</em> = <em>X</em> + <span class="frac"><span><em>a</em></span><span><em>X</em> − 1</span></span> + <span class="frac"><span><em>b</em></span><span>(<em>X</em> − 1)²</span></span> + <span class="frac"><span><em>c</em></span><span><em>X</em> + 2</span></span>.</li>
+                      <li><strong>Trouver <em>b</em> (cache-cache en 1) :</strong> on multiplie par (<em>X</em>−1)² et on évalue en <em>X</em> = 1 :<br>
+                        <em>b</em> = <span class="frac"><span>1 − 8 + 9 − 7</span><span>1 + 2</span></span> = <strong>−5/3</strong>.</li>
+                      <li><strong>Trouver <em>c</em> (cache-cache en −2) :</strong> on multiplie par (<em>X</em>+2) et on évalue en <em>X</em> = −2 :<br>
+                        <em>c</em> = <span class="frac"><span>16 − 32 − 18 − 7</span><span>(−2 − 1)²</span></span> = <strong>−41/9</strong>.</li>
+                      <li><strong>Trouver <em>a</em> (valeur test en <em>X</em> = 0) :</strong> <em>F</em>(0) = −7/2 = 0 − <em>a</em> + <em>b</em> + <em>c</em>/2 ⇒ −7/2 = −<em>a</em> − 5/3 − 41/18 ⇒ <strong><em>a</em> = −4/9</strong>.</li>
+                    </ol>
+                  </div>
+                  <div class="block-row block-deep">
+                    <div class="rubric-label"><span class="rubric-num">7</span> Explication approfondie du corrigé</div>
+                    <p><strong>Pourquoi le cache-cache marche-t-il sur <em>b</em> et <em>c</em> mais pas directement sur <em>a</em> ?</strong> Quand on multiplie par (<em>X</em>−1)², les autres termes gardent un facteur (<em>X</em>−1) devant eux et s'annulent en <em>X</em> = 1 ! Pour le dernier coefficient isolé <em>a</em>, plutôt que de tout remettre au même dénominateur, il suffit d'évaluer l'égalité en un point simple qui n'est pas un pôle (ici <em>X</em> = 0).</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3.3 -->
+          <article class="subpart" id="sub-3-3" data-chap="3" data-title="3.3 Décomposition sur ℝ(X) et techniques rapides">
+            <div class="subpart-head">
+              <div class="subpart-title-wrap">
+                <span class="step-badge">3.3</span>
+                <h3 class="subpart-title">Décomposition sur ℝ(<em>X</em>) et astuces (parité, limites)</h3>
+              </div>
+              <div class="subpart-actions">
+                <label class="mastered-toggle" id="lbl-3-3">
+                  <input type="checkbox" onchange="toggleMastered('3-3', this.checked)"> Notion comprise
+                </label>
+                <button type="button" class="button button--secondary button--sm" onclick="toggleSubpart('3-3', this)">Replier</button>
+              </div>
+            </div>
+            <div class="subpart-content" id="content-3-3">
+              <div class="seven-grid">
+                <div class="block-row block-def">
+                  <div class="rubric-label"><span class="rubric-num">2</span> Définition simple et imagée</div>
+                  <p>Sur ℝ, on n'a pas le droit d'utiliser <em>i</em>. Quand le dénominateur contient un bloc irréductible de degré 2 (Δ &lt; 0, comme <em>X</em>² + 1), son numérateur dans la décomposition est de degré 1 : on écrit <strong>(<em>cX</em> + <em>d</em>) / (<em>X</em>² + 1)</strong> au lieu d'une simple constante.</p>
+                </div>
+                <div class="block-row block-props">
+                  <div class="rubric-label"><span class="rubric-num">3</span> Propriétés clés (les 3 super-astuces)</div>
+                  <ul class="clean-list">
+                    <li><strong>Astuce 1 — Parité :</strong> si <em>F</em>(−<em>X</em>) = <em>F</em>(<em>X</em>) (paire) ou −<em>F</em>(<em>X</em>) (impaire), l'unicité de la décomposition divise par deux le nombre d'inconnues !</li>
+                    <li><strong>Astuce 2 — Limite en +∞ :</strong> si <em>E</em> = 0, calculer <strong>lim<sub><em>x</em>→∞</sub> <em>x</em>·<em>F</em>(<em>x</em>)</strong> donne immédiatement la somme des coefficients devant les termes en 1/<em>X</em>.</li>
+                    <li><strong>Astuce 3 — Évaluation complexe rapide :</strong> pour trouver <em>cX</em> + <em>d</em> sur <em>X</em>² + 1, on multiplie par (<em>X</em>² + 1) et on évalue en <em>X</em> = <em>i</em>, puis on identifie parties réelle et imaginaire !</li>
+                  </ul>
+                </div>
+                <div class="block-row block-formulas">
+                  <div class="rubric-label"><span class="rubric-num">4</span> Relations utiles &amp; formules réflexes</div>
+                  <div class="formula-box">
+                    <span class="formula-pill">Facteur <em>Q</em><sub><em>k</em></sub> (deg 2, Δ&lt;0) ⇒ <span class="frac"><span><em>bX</em> + <em>c</em></span><span><em>Q</em><sub><em>k</em></sub><sup><em>j</em></sup></span></span></span>
+                    <span class="formula-pill">lim<sub><em>x</em>→+∞</sub> <em>x</em> · <span class="frac"><span>1</span><span><em>x</em>−<em>α</em></span></span> = 1</span>
+                  </div>
+                </div>
+                <div class="block-row block-exo">
+                  <div class="rubric-label"><span class="rubric-num">5</span> Exercice d'application (Contrôle 2023-2024 &amp; Cours)</div>
+                  <p>Décomposer en éléments simples sur ℝ(<em>X</em>) : <em>F</em>(<em>X</em>) = <span class="frac"><span>1</span><span><em>X</em>⁴ − 1</span></span>.</p>
+                  <div class="corrige-toggle-row">
+                    <button type="button" class="button button--sm" onclick="toggleCorrige('3-3', this)">Afficher le corrigé &amp; l'explication</button>
+                  </div>
+                </div>
+                <div class="corrige-drawer is-hidden" id="corrige-3-3">
+                  <div class="block-row block-corrige">
+                    <div class="rubric-label"><span class="rubric-num">6</span> Corrigé détaillé pas à pas</div>
+                    <ol class="step-list">
+                      <li>deg(<em>F</em>) = −4 &lt; 0 ⇒ <strong><em>E</em> = 0</strong>. Factorisation sur ℝ : <em>X</em>⁴ − 1 = (<em>X</em> − 1)(<em>X</em> + 1)(<em>X</em>² + 1).</li>
+                      <li><strong>Forme théorique :</strong> <em>F</em> = <span class="frac"><span><em>a</em></span><span><em>X</em> − 1</span></span> + <span class="frac"><span><em>b</em></span><span><em>X</em> + 1</span></span> + <span class="frac"><span><em>cX</em> + <em>d</em></span><span><em>X</em>² + 1</span></span>.</li>
+                      <li><strong>Pôles simples (ou parité <em>F</em>(−<em>X</em>)=<em>F</em>(<em>X</em>) ⇒ <em>b</em>=−<em>a</em>, <em>c</em>=0) :</strong><br>
+                        <em>a</em> = <span class="frac"><span>1</span><span>(1+1)(1+1)</span></span> = <strong>1/4</strong> ; <em>b</em> = <span class="frac"><span>1</span><span>(−1−1)(1+1)</span></span> = <strong>−1/4</strong>.</li>
+                      <li><strong>Limite de <em>xF</em>(<em>x</em>) en +∞ :</strong> 0 = <em>a</em> + <em>b</em> + <em>c</em> = 1/4 − 1/4 + <em>c</em> ⇒ <strong><em>c</em> = 0</strong>.</li>
+                      <li><strong>Évaluation en <em>X</em> = 0 :</strong> <em>F</em>(0) = −1 = −<em>a</em> + <em>b</em> + <em>d</em> = −1/2 + <em>d</em> ⇒ <strong><em>d</em> = −1/2</strong>.</li>
+                      <li>Résultat : <em>F</em>(<em>X</em>) = <span class="frac"><span>1</span><span>4(<em>X</em> − 1)</span></span> − <span class="frac"><span>1</span><span>4(<em>X</em> + 1)</span></span> − <span class="frac"><span>1</span><span>2(<em>X</em>² + 1)</span></span>.</li>
+                    </ol>
+                  </div>
+                  <div class="block-row block-deep">
+                    <div class="rubric-label"><span class="rubric-num">7</span> Explication approfondie du corrigé</div>
+                    <p><strong>La puissance des astuces combinées :</strong> en remplaçant <em>X</em> par −<em>X</em>, on voit que <em>F</em> est paire, ce qui impose tout de suite <em>c</em> = 0 et <em>b</em> = −<em>a</em> ! Même sans voir la parité, le trio « cache-cache + limite en ∞ + évaluation en 0 » résout le système sans jamais poser d'équation à 4 inconnues.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           CHAPITRE 4 : ESPACES VECTORIELS
+      ========================================================== -->
+      <section class="chapter-block" id="chap-4" data-chapter="4">
+        <div class="chapter-header">
+          <div>
+            <span class="status-tag">Chapitre 4</span>
+            <h2 class="chapter-title">Espaces vectoriels (𝕂-ev)</h2>
+            <p class="chapter-intro">Oubliez les 8 axiomes abstraits : un espace vectoriel est simplement un terrain de jeu où l'on a le droit d'additionner deux objets et de les multiplier par un nombre, sans jamais sortir du terrain.</p>
+          </div>
+          <button type="button" class="button button--secondary button--sm" onclick="toggleChapterBody('chap-4-body', this)" aria-expanded="true">Replier le chapitre</button>
+        </div>
+
+        <div class="chapter-body" id="chap-4-body">
+          <!-- 4.1 -->
+          <article class="subpart" id="sub-4-1" data-chap="4" data-title="4.1 Espace vectoriel et sous-espace vectoriel (SEV)">
+            <div class="subpart-head">
+              <div class="subpart-title-wrap">
+                <span class="step-badge">4.1</span>
+                <h3 class="subpart-title">Espace vectoriel et sous-espace vectoriel (SEV)</h3>
+              </div>
+              <div class="subpart-actions">
+                <label class="mastered-toggle" id="lbl-4-1">
+                  <input type="checkbox" onchange="toggleMastered('4-1', this.checked)"> Notion comprise
+                </label>
+                <button type="button" class="button button--secondary button--sm" onclick="toggleSubpart('4-1', this)">Replier</button>
+              </div>
+            </div>
+            <div class="subpart-content" id="content-4-1">
+              <div class="seven-grid">
+                <div class="block-row block-def">
+                  <div class="rubric-label"><span class="rubric-num">2</span> Définition simple et imagée</div>
+                  <p>Un <strong>espace vectoriel</strong> <em>E</em> est une grande maison (comme ℝ³, ou l'ensemble des polynômes ℝ[<em>X</em>]) dotée de deux règles : additionner des « vecteurs » et les étirer par un nombre (scalaire). Un <strong>sous-espace vectoriel (SEV)</strong> <em>F</em> est une pièce sécurisée à l'intérieur de <em>E</em> : elle contient toujours le point de départ (le vecteur nul 0<sub><em>E</em></sub>), et aucune addition ou multiplication ne peut vous en faire sortir.</p>
+                </div>
+                <div class="block-row block-props">
+                  <div class="rubric-label"><span class="rubric-num">3</span> Propriétés clés (méthode en 3 réflexes)</div>
+                  <ul class="clean-list">
+                    <li><strong>Test n° 1 (instantané) :</strong> est-ce que <strong>0<sub><em>E</em></sub> ∈ <em>F</em></strong> ? Si 0 n'est pas dedans (ex : <em>x</em> + <em>y</em> = 2), ce n'est PAS un SEV, stop immédiat !</li>
+                    <li><strong>Test n° 2 :</strong> si <em>u</em>, <em>v</em> ∈ <em>F</em>, alors <em>u</em> + <em>v</em> ∈ <em>F</em> (attention aux « OU » dans les définitions : la réunion de deux droites n'est presque jamais un SEV !).</li>
+                    <li><strong>Test n° 3 :</strong> si <em>u</em> ∈ <em>F</em> et <em>λ</em> ∈ 𝕂, alors <em>λu</em> ∈ <em>F</em> (attention aux conditions strictes comme <em>x</em> &gt; 0, car avec <em>λ</em> = −1 on passe en négatif !).</li>
+                  </ul>
+                </div>
+                <div class="block-row block-formulas">
+                  <div class="rubric-label"><span class="rubric-num">4</span> Relations utiles &amp; formules réflexes</div>
+                  <div class="formula-box">
+                    <span class="formula-pill"><em>F</em> SEV ⇔ (0<sub><em>E</em></sub> ∈ <em>F</em>) ET (∀<em>u</em>,<em>v</em>∈<em>F</em>, ∀<em>α</em>,<em>β</em>∈𝕂 : <em>αu</em> + <em>βv</em> ∈ <em>F</em>)</span>
+                  </div>
+                </div>
+                <div class="block-row block-exo">
+                  <div class="rubric-label"><span class="rubric-num">5</span> Exercice d'application (Série 3 — Ex. 1 &amp; 2)</div>
+                  <p>Parmi ces ensembles, lesquels sont des sous-espaces vectoriels ?<br>
+                    1) <em>E</em>₁ = {(<em>x</em>, <em>y</em>, <em>z</em>) ∈ ℝ³ ; <em>x</em> + <em>y</em> + 3<em>z</em> = 0}<br>
+                    2) <em>E</em>₂ = {<em>P</em> ∈ ℝ[<em>X</em>] ; <em>P'</em>(0) = 2}<br>
+                    3) <em>E</em>₃ = {(<em>x</em>, <em>y</em>, <em>z</em>) ∈ ℝ³ ; 2<em>x</em> + 3<em>y</em> − 5<em>z</em> = 0} ∪ {(<em>x</em>, <em>y</em>, <em>z</em>) ∈ ℝ³ ; <em>x</em> − <em>y</em> + <em>z</em> = 0}.</p>
+                  <div class="corrige-toggle-row">
+                    <button type="button" class="button button--sm" onclick="toggleCorrige('4-1', this)">Afficher le corrigé &amp; l'explication</button>
+                  </div>
+                </div>
+                <div class="corrige-drawer is-hidden" id="corrige-4-1">
+                  <div class="block-row block-corrige">
+                    <div class="rubric-label"><span class="rubric-num">6</span> Corrigé détaillé pas à pas</div>
+                    <ol class="step-list">
+                      <li><strong><em>E</em>₁ : OUI.</strong> (0,0,0) vérifie 0+0+0 = 0. Si <em>u</em> = (<em>x</em>,<em>y</em>,<em>z</em>) et <em>v</em> = (<em>x'</em>,<em>y'</em>,<em>z'</em>) sont dans <em>E</em>₁, alors pour <em>α</em>,<em>β</em> ∈ ℝ : (<em>αx</em>+<em>βx'</em>) + (<em>αy</em>+<em>βy'</em>) + 3(<em>αz</em>+<em>βz'</em>) = <em>α</em>(0) + <em>β</em>(0) = 0.</li>
+                      <li><strong><em>E</em>₂ : NON.</strong> Le polynôme nul <em>P</em> = 0 a pour dérivée <em>P'</em>(0) = 0 ≠ 2. Donc 0 ∉ <em>E</em>₂.</li>
+                      <li><strong><em>E</em>₃ : NON (réunion de 2 plans).</strong> Contre-exemple : <em>u</em> = (1, 1, 1) vérifie 2(1)+3(1)−5(1) = 0 ⇒ <em>u</em> ∈ <em>E</em>₃ ; <em>v</em> = (1, 1, 0) vérifie 1−1+0 = 0 ⇒ <em>v</em> ∈ <em>E</em>₃. Mais <em>u</em> + <em>v</em> = (2, 2, 1) ne vérifie ni 4+6−5 = 5 ≠ 0, ni 2−2+1 = 1 ≠ 0 !</li>
+                    </ol>
+                  </div>
+                  <div class="block-row block-deep">
+                    <div class="rubric-label"><span class="rubric-num">7</span> Explication approfondie du corrigé</div>
+                    <p><strong>Le détecteur visuel instantané :</strong> dès que vous voyez une équation linéaire « homogène » (tout à droite vaut <strong>= 0</strong>, sans carrés ni produits <em>xy</em>), c'est un SEV ! Dès que vous voyez « = 2 » ou une réunion « ∪ », c'est presque toujours faux : cherchez tout de suite un contre-exemple chiffré, un seul suffit pour prouver que ce n'est pas un SEV !</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4.2 -->
+          <article class="subpart" id="sub-4-2" data-chap="4" data-title="4.2 Combinaison linéaire et Vect(V)">
+            <div class="subpart-head">
+              <div class="subpart-title-wrap">
+                <span class="step-badge">4.2</span>
+                <h3 class="subpart-title">Combinaison linéaire et famille génératrice Vect(<em>V</em>)</h3>
+              </div>
+              <div class="subpart-actions">
+                <label class="mastered-toggle" id="lbl-4-2">
+                  <input type="checkbox" onchange="toggleMastered('4-2', this.checked)"> Notion comprise
+                </label>
+                <button type="button" class="button button--secondary button--sm" onclick="toggleSubpart('4-2', this)">Replier</button>
+              </div>
+            </div>
+            <div class="subpart-content" id="content-4-2">
+              <div class="seven-grid">
+                <div class="block-row block-def">
+                  <div class="rubric-label"><span class="rubric-num">2</span> Définition simple et imagée</div>
+                  <p>Une <strong>combinaison linéaire</strong> est une recette de cocktail : « <em>λ</em>₁ doses du vecteur <em>v</em>₁ + <em>λ</em>₂ doses de <em>v</em>₂ + … ». L'ensemble de tous les cocktails possibles fabricables avec les ingrédients <em>V</em> s'appelle <strong>Vect(<em>V</em>)</strong>. Si ces ingrédients suffisent à fabriquer tout l'espace <em>E</em>, on dit que <em>V</em> est une <strong>famille génératrice</strong>.</p>
+                </div>
+                <div class="block-row block-props">
+                  <div class="rubric-label"><span class="rubric-num">3</span> Propriétés clés</div>
+                  <ul class="clean-list">
+                    <li>Vect(<em>v</em>₁, …, <em>v</em><sub><em>m</em></sub>) est toujours le plus petit SEV contenant <em>v</em>₁, …, <em>v</em><sub><em>m</em></sub>.</li>
+                    <li>Pour passer d'une équation cartésienne (ex : <em>x</em> − 2<em>y</em> + <em>z</em> = 0) à un Vect, il suffit d'exprimer une variable en fonction des autres et de factoriser les paramètres !</li>
+                  </ul>
+                </div>
+                <div class="block-row block-formulas">
+                  <div class="rubric-label"><span class="rubric-num">4</span> Relations utiles &amp; formules réflexes</div>
+                  <div class="formula-box">
+                    <span class="formula-pill">Vect(<em>v</em>₁,…,<em>v</em><sub><em>m</em></sub>) = {∑ <em>λ</em><sub><em>i</em></sub><em>v</em><sub><em>i</em></sub> ; <em>λ</em><sub><em>i</em></sub> ∈ 𝕂}</span>
+                  </div>
+                </div>
+                <div class="block-row block-exo">
+                  <div class="rubric-label"><span class="rubric-num">5</span> Exercice d'application (Série 3 — Ex. 4.1)</div>
+                  <p>Écrire sous forme de Vect(…) l'espace <em>F</em> = {(<em>x</em>, <em>y</em>, <em>z</em>) ∈ ℝ³ ; <em>x</em> − 2<em>y</em> + <em>z</em> = 0} pour trouver sa famille génératrice.</p>
+                  <div class="corrige-toggle-row">
+                    <button type="button" class="button button--sm" onclick="toggleCorrige('4-2', this)">Afficher le corrigé &amp; l'explication</button>
+                  </div>
+                </div>
+                <div class="corrige-drawer is-hidden" id="corrige-4-2">
+                  <div class="block-row block-corrige">
+                    <div class="rubric-label"><span class="rubric-num">6</span> Corrigé détaillé pas à pas</div>
+                    <ol class="step-list">
+                      <li>On isole la variable la plus simple : <em>x</em> = 2<em>y</em> − <em>z</em>.</li>
+                      <li>On remplace <em>x</em> dans le triplet : (<em>x</em>, <em>y</em>, <em>z</em>) = (2<em>y</em> − <em>z</em>, <em>y</em>, <em>z</em>).</li>
+                      <li>On sépare le terme en <em>y</em> et le terme en <em>z</em> :<br>
+                        (2<em>y</em> − <em>z</em>, <em>y</em>, <em>z</em>) = <em>y</em>(<strong>2, 1, 0</strong>) + <em>z</em>(<strong>−1, 0, 1</strong>).</li>
+                      <li>Donc <strong><em>F</em> = Vect((2, 1, 0), (−1, 0, 1))</strong>.</li>
+                    </ol>
+                  </div>
+                  <div class="block-row block-deep">
+                    <div class="rubric-label"><span class="rubric-num">7</span> Explication approfondie du corrigé</div>
+                    <p><strong>La méthode infaillible :</strong> vous partez d'une contrainte (= 0) sur 3 variables, donc 3 − 1 = 2 variables restent libres (<em>y</em> et <em>z</em>). En séparant les coefficients devant <em>y</em> et devant <em>z</em>, les deux vecteurs générateurs apparaissent tout seuls — et comme ils ne sont pas proportionnels, ils forment automatiquement une base de <em>F</em> !</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4.3 -->
+          <article class="subpart" id="sub-4-3" data-chap="4" data-title="4.3 Intersection, somme et somme directe">
+            <div class="subpart-head">
+              <div class="subpart-title-wrap">
+                <span class="step-badge">4.3</span>
+                <h3 class="subpart-title">Intersection, somme et sous-espaces supplémentaires</h3>
+              </div>
+              <div class="subpart-actions">
+                <label class="mastered-toggle" id="lbl-4-3">
+                  <input type="checkbox" onchange="toggleMastered('4-3', this.checked)"> Notion comprise
+                </label>
+                <button type="button" class="button button--secondary button--sm" onclick="toggleSubpart('4-3', this)">Replier</button>
+              </div>
+            </div>
+            <div class="subpart-content" id="content-4-3">
+              <div class="seven-grid">
+                <div class="block-row block-def">
+                  <div class="rubric-label"><span class="rubric-num">2</span> Définition simple et imagée</div>
+                  <p>L'intersection <em>F</em> ∩ <em>G</em> contient les vecteurs qui respectent les règles de <em>F</em> ET de <em>G</em> en même temps. La somme <em>F</em> + <em>G</em> contient tous les mélanges <em>u</em> + <em>v</em>. On dit que <em>F</em> et <em>G</em> sont <strong>supplémentaires</strong> (<em>F</em> ⊕ <em>G</em> = <em>E</em>) s'ils ne se chevauchent nulle part sauf en zéro, et qu'à eux deux ils couvrent tout <em>E</em> (comme le sol 2D et l'axe vertical 1D couvrent l'espace 3D).</p>
+                </div>
+                <div class="block-row block-props">
+                  <div class="rubric-label"><span class="rubric-num">3</span> Propriétés clés</div>
+                  <ul class="clean-list">
+                    <li><em>F</em> ∩ <em>G</em> et <em>F</em> + <em>G</em> sont toujours des sous-espaces vectoriels (contrairement à la réunion <em>F</em> ∪ <em>G</em> !).</li>
+                    <li><strong>Somme directe (<em>F</em> ⊕ <em>G</em>)</strong> ⇔ <strong><em>F</em> ∩ <em>G</em> = {0<sub><em>E</em></sub>}</strong> ⇔ décomposition unique <em>w</em> = <em>u</em> + <em>v</em>.</li>
+                    <li><strong>Supplémentaires dans <em>E</em></strong> ⇔ <em>F</em> ∩ <em>G</em> = {0<sub><em>E</em></sub>} ET <em>F</em> + <em>G</em> = <em>E</em>.</li>
+                  </ul>
+                </div>
+                <div class="block-row block-formulas">
+                  <div class="rubric-label"><span class="rubric-num">4</span> Relations utiles &amp; formules réflexes</div>
+                  <div class="formula-box">
+                    <span class="formula-pill"><em>E</em> = <em>F</em> ⊕ <em>G</em> ⇔ (<em>F</em> ∩ <em>G</em> = {0} et <em>F</em> + <em>G</em> = <em>E</em>)</span>
+                    <span class="formula-pill">En dim finie : <em>F</em> ∩ <em>G</em> = {0} et dim <em>F</em> + dim <em>G</em> = dim <em>E</em> ⇒ <em>E</em> = <em>F</em> ⊕ <em>G</em></span>
+                  </div>
+                </div>
+                <div class="block-row block-exo">
+                  <div class="rubric-label"><span class="rubric-num">5</span> Exercice d'application (Contrôle 2023-2024 — Ex. 3)</div>
+                  <p>Dans ℝ³, on pose <em>E</em> = {(<em>x</em>, <em>y</em>, <em>z</em>) ∈ ℝ³ ; <em>x</em> + <em>y</em> + <em>z</em> = 0} et <em>F</em> = Vect(<em>u</em>, <em>v</em>) avec <em>u</em> = (1, −2, 3) et <em>v</em> = (2, 1, −1). Déterminer <em>E</em> ∩ <em>F</em>. La somme <em>E</em> + <em>F</em> est-elle directe ?</p>
+                  <div class="corrige-toggle-row">
+                    <button type="button" class="button button--sm" onclick="toggleCorrige('4-3', this)">Afficher le corrigé &amp; l'explication</button>
+                  </div>
+                </div>
+                <div class="corrige-drawer is-hidden" id="corrige-4-3">
+                  <div class="block-row block-corrige">
+                    <div class="rubric-label"><span class="rubric-num">6</span> Corrigé détaillé pas à pas</div>
+                    <ol class="step-list">
+                      <li>Un vecteur <em>w</em> ∈ <em>F</em> s'écrit <em>w</em> = <em>αu</em> + <em>βv</em> = (<em>α</em> + 2<em>β</em>, −2<em>α</em> + <em>β</em>, 3<em>α</em> − <em>β</em>).</li>
+                      <li>On injecte dans la règle de <em>E</em> (<em>x</em> + <em>y</em> + <em>z</em> = 0) :<br>
+                        (<em>α</em> + 2<em>β</em>) + (−2<em>α</em> + <em>β</em>) + (3<em>α</em> − <em>β</em>) = 0 ⇔ 2<em>α</em> + 2<em>β</em> = 0 ⇔ <strong><em>β</em> = −<em>α</em></strong>.</li>
+                      <li>Donc <em>w</em> = <em>αu</em> − <em>αv</em> = <em>α</em>(<em>u</em> − <em>v</em>) = <em>α</em>(−1, −3, 4).</li>
+                      <li>Conclusion : <strong><em>E</em> ∩ <em>F</em> = Vect((−1, −3, 4)) ≠ {0}</strong>. Comme l'intersection contient autre chose que 0, <strong>la somme <em>E</em> + <em>F</em> n'est PAS directe</strong>.</li>
+                    </ol>
+                  </div>
+                  <div class="block-row block-deep">
+                    <div class="rubric-label"><span class="rubric-num">7</span> Explication approfondie du corrigé</div>
+                    <p><strong>Pourquoi était-ce prévisible sans calcul ?</strong> <em>E</em> est un plan dans ℝ³ (dimension 2) et <em>F</em> est aussi un plan engendré par 2 vecteurs non colinéaires (dimension 2). Or 2 + 2 = 4 &gt; 3 ! Deux plans dans un espace en 3D sont obligés de se couper le long d'une droite (dimension 1) : ils ne peuvent jamais être en somme directe dans ℝ³ !</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4.4 + Labo Libre/Lié -->
+          <article class="subpart" id="sub-4-4" data-chap="4" data-title="4.4 Famille libre, famille liée et rang">
+            <div class="subpart-head">
+              <div class="subpart-title-wrap">
+                <span class="step-badge">4.4</span>
+                <h3 class="subpart-title">Famille libre, famille liée et rang</h3>
+              </div>
+              <div class="subpart-actions">
+                <label class="mastered-toggle" id="lbl-4-4">
+                  <input type="checkbox" onchange="toggleMastered('4-4', this.checked)"> Notion comprise
+                </label>
+                <button type="button" class="button button--secondary button--sm" onclick="toggleSubpart('4-4', this)">Replier</button>
+              </div>
+            </div>
+            <div class="subpart-content" id="content-4-4">
+              <div class="seven-grid">
+                <div class="block-row block-def">
+                  <div class="rubric-label"><span class="rubric-num">2</span> Définition simple et imagée</div>
+                  <p>Une famille de vecteurs est <strong>libre</strong> s'il n'y a aucun doublon caché : aucun vecteur ne peut être fabriqué à partir des autres (chacun apporte une direction neuve). Elle est <strong>liée</strong> si au moins un vecteur est redondant (une combinaison des autres). Le <strong>rang</strong> rg(<em>V</em>) est le vrai nombre de vecteurs indépendants utiles.</p>
+                </div>
+                <div class="block-row block-props">
+                  <div class="rubric-label"><span class="rubric-num">3</span> Propriétés clés</div>
+                  <ul class="clean-list">
+                    <li>Une famille contenant le vecteur nul 0<sub><em>E</em></sub> est <strong>toujours liée</strong>.</li>
+                    <li>Pour tester la liberté de (<em>v</em>₁, …, <em>v</em><sub><em>p</em></sub>), on résout <em>λ</em>₁<em>v</em>₁ + … + <em>λ</em><sub><em>p</em></sub><em>v</em><sub><em>p</em></sub> = 0 : si la SEULE solution est <em>λ</em>₁ = … = <em>λ</em><sub><em>p</em></sub> = 0, elle est <strong>libre</strong>.</li>
+                    <li>Pour 2 vecteurs, lié ⇔ colinéaires (l'un est un multiple de l'autre).</li>
+                  </ul>
+                </div>
+                <div class="block-row block-formulas">
+                  <div class="rubric-label"><span class="rubric-num">4</span> Relations utiles &amp; formules réflexes</div>
+                  <div class="formula-box">
+                    <span class="formula-pill">∑ <em>λ</em><sub><em>i</em></sub><em>v</em><sub><em>i</em></sub> = 0 ⇒ ∀<em>i</em>, <em>λ</em><sub><em>i</em></sub> = 0 (Libre)</span>
+                    <span class="formula-pill">rg(<em>v</em>₁,…,<em>v</em><sub><em>p</em></sub>) = dim Vect(<em>v</em>₁,…,<em>v</em><sub><em>p</em></sub>) ≤ min(<em>n</em>, <em>p</em>)</span>
+                  </div>
+                </div>
+
+                <!-- Mini-Labo Vecteurs libres vs liés -->
+                <div class="lab-panel" aria-label="Simulateur liberté de deux vecteurs">
+                  <div class="rubric-label">Laboratoire visuel · Tester libre vs liée dans ℝ²</div>
+                  <div class="lab-grid">
+                    <div class="lab-controls">
+                      <div class="slider-row">
+                        <label for="v2-x">Composante <em>x</em> de <em>v</em>₂ (avec <em>v</em>₁ = (2, 1)) <span id="val-v2-x">1</span></label>
+                        <input type="range" id="v2-x" min="-3" max="4" step="1" value="1" oninput="updateVecLab()">
+                      </div>
+                      <div class="slider-row">
+                        <label for="v2-y">Composante <em>y</em> de <em>v</em>₂ <span id="val-v2-y">2</span></label>
+                        <input type="range" id="v2-y" min="-3" max="4" step="1" value="2" oninput="updateVecLab()">
+                      </div>
+                      <div class="lab-readout" id="vec-readout"></div>
+                    </div>
+                    <div class="lab-svg-box">
+                      <svg id="vec-svg" viewBox="-100 -100 200 200" width="210" height="210" role="img" aria-label="Vecteurs v1 et v2 dans le plan">
+                        <line x1="-95" y1="0" x2="95" y2="0" stroke="var(--data-context)" stroke-width="1"/>
+                        <line x1="0" y1="-95" x2="0" y2="95" stroke="var(--data-context)" stroke-width="1"/>
+                        <polygon id="vec-para" points="0,0 44,-22 66,-66 22,-44" fill="var(--primary-container)" opacity="0.75"/>
+                        <line x1="0" y1="0" x2="44" y2="-22" stroke="var(--data-1)" stroke-width="3"/>
+                        <circle cx="44" cy="-22" r="4" fill="var(--data-1)"/>
+                        <text x="48" y="-22" font-size="11" font-weight="800" fill="var(--data-1)">v₁(2,1)</text>
+                        <line id="v2-line" x1="0" y1="0" x2="22" y2="-44" stroke="var(--data-2)" stroke-width="3"/>
+                        <circle id="v2-pt" cx="22" cy="-44" r="4" fill="var(--data-2)"/>
+                        <text id="v2-lbl" x="26" y="-44" font-size="11" font-weight="800" fill="var(--data-2)">v₂</text>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="block-row block-exo">
+                  <div class="rubric-label"><span class="rubric-num">5</span> Exercice d'application (Série 3 — Ex. 3.2 &amp; 3.3)</div>
+                  <p>Dans ℝ³, dire si la famille suivante est libre ou liée : <em>v</em>₁ = (1, 0, 0), <em>v</em>₂ = (0, 1, 1), <em>v</em>₃ = (1, 1, 1).</p>
+                  <div class="corrige-toggle-row">
+                    <button type="button" class="button button--sm" onclick="toggleCorrige('4-4', this)">Afficher le corrigé &amp; l'explication</button>
+                  </div>
+                </div>
+                <div class="corrige-drawer is-hidden" id="corrige-4-4">
+                  <div class="block-row block-corrige">
+                    <div class="rubric-label"><span class="rubric-num">6</span> Corrigé détaillé pas à pas</div>
+                    <ol class="step-list">
+                      <li>On pose <em>λ</em>₁<em>v</em>₁ + <em>λ</em>₂<em>v</em>₂ + <em>λ</em>₃<em>v</em>₃ = (0, 0, 0), ce qui donne le système :<br>
+                        <em>λ</em>₁ + <em>λ</em>₃ = 0 ; <em>λ</em>₂ + <em>λ</em>₃ = 0 ; <em>λ</em>₂ + <em>λ</em>₃ = 0.</li>
+                      <li>On choisit <em>λ</em>₃ = −1 ⇒ <em>λ</em>₁ = 1 et <em>λ</em>₂ = 1 (solution non nulle !).</li>
+                      <li>En effet : 1·<em>v</em>₁ + 1·<em>v</em>₂ − 1·<em>v</em>₃ = 0, soit <em>v</em>₃ = <em>v</em>₁ + <em>v</em>₂. La famille est donc <strong>liée</strong> (son rang est 2).</li>
+                    </ol>
+                  </div>
+                  <div class="block-row block-deep">
+                    <div class="rubric-label"><span class="rubric-num">7</span> Explication approfondie du corrigé</div>
+                    <p><strong>Le coup d'œil qui sauve :</strong> avant de résoudre un système de 3 lignes, vérifiez toujours si un des vecteurs n'est pas simplement la somme ou la différence de deux autres ! Ici (1, 0, 0) + (0, 1, 1) = (1, 1, 1) saute aux yeux : un vecteur est redondant, donc la famille est liée sans même avoir à tout poser.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4.5 -->
+          <article class="subpart" id="sub-4-5" data-chap="4" data-title="4.5 Base, dimension et théorème de Grassmann">
+            <div class="subpart-head">
+              <div class="subpart-title-wrap">
+                <span class="step-badge">4.5</span>
+                <h3 class="subpart-title">Base, dimension et formule des dimensions</h3>
+              </div>
+              <div class="subpart-actions">
+                <label class="mastered-toggle" id="lbl-4-5">
+                  <input type="checkbox" onchange="toggleMastered('4-5', this.checked)"> Notion comprise
+                </label>
+                <button type="button" class="button button--secondary button--sm" onclick="toggleSubpart('4-5', this)">Replier</button>
+              </div>
+            </div>
+            <div class="subpart-content" id="content-4-5">
+              <div class="seven-grid">
+                <div class="block-row block-def">
+                  <div class="rubric-label"><span class="rubric-num">2</span> Définition simple et imagée</div>
+                  <p>Une <strong>base</strong> est le kit d'outils parfait : ni trop petit (elle engendre tout <em>E</em>), ni trop grand (elle est libre, sans doublon). Tout vecteur de <em>E</em> s'écrit d'une façon UNIQUE dans cette base. Le nombre exact d'outils dans n'importe quelle base s'appelle la <strong>dimension</strong> de <em>E</em>.</p>
+                </div>
+                <div class="block-row block-props">
+                  <div class="rubric-label"><span class="rubric-num">3</span> Propriétés clés (les raccourcis d'examen)</div>
+                  <ul class="clean-list">
+                    <li><strong>Dimensions de référence :</strong> dim(𝕂ⁿ) = <em>n</em> ; dim(ℝ<sub><em>n</em></sub>[<em>X</em>]) = <em>n</em> + 1 (base canonique : 1, <em>X</em>, …, <em>X</em>ⁿ).</li>
+                    <li><strong>L'argument de dimension magique :</strong> si vous savez déjà que dim(<em>E</em>) = <em>n</em>, alors il suffit de prouver UNE SEULE chose sur une famille à <em>n</em> vecteurs (soit libre, soit génératrice) pour avoir automatiquement une base !</li>
+                    <li>Si <em>F</em> ⊂ <em>E</em> et dim(<em>F</em>) = dim(<em>E</em>), alors <strong><em>F</em> = <em>E</em></strong>.</li>
+                  </ul>
+                </div>
+                <div class="block-row block-formulas">
+                  <div class="rubric-label"><span class="rubric-num">4</span> Relations utiles &amp; formules réflexes</div>
+                  <div class="formula-box">
+                    <span class="formula-pill">dim(<em>F</em> + <em>G</em>) = dim(<em>F</em>) + dim(<em>G</em>) − dim(<em>F</em> ∩ <em>G</em>)</span>
+                    <span class="formula-pill"><em>F</em> ⊕ <em>G</em> = <em>E</em> ⇔ <em>F</em> ∩ <em>G</em> = {0} et dim <em>F</em> + dim <em>G</em> = dim <em>E</em></span>
+                  </div>
+                </div>
+                <div class="block-row block-exo">
+                  <div class="rubric-label"><span class="rubric-num">5</span> Exercice d'application (Série 3 — Ex. 4)</div>
+                  <p>Dans ℝ³, on donne <em>F</em> = {(<em>x</em>, <em>y</em>, <em>z</em>) ; <em>x</em> − 2<em>y</em> + <em>z</em> = 0} et <em>G</em> = {(<em>x</em>, <em>y</em>, <em>z</em>) ; 2<em>x</em> − <em>y</em> + 2<em>z</em> = 0}. Donner dim(<em>F</em>), dim(<em>G</em>), une base de <em>F</em> ∩ <em>G</em>, puis dire si <em>F</em> et <em>G</em> sont supplémentaires.</p>
+                  <div class="corrige-toggle-row">
+                    <button type="button" class="button button--sm" onclick="toggleCorrige('4-5', this)">Afficher le corrigé &amp; l'explication</button>
+                  </div>
+                </div>
+                <div class="corrige-drawer is-hidden" id="corrige-4-5">
+                  <div class="block-row block-corrige">
+                    <div class="rubric-label"><span class="rubric-num">6</span> Corrigé détaillé pas à pas</div>
+                    <ol class="step-list">
+                      <li><strong>Bases et dimensions de <em>F</em> et <em>G</em> :</strong> comme vu en 4.2, <em>F</em> = Vect((2,1,0), (−1,0,1)) ⇒ <strong>dim(<em>F</em>) = 2</strong>. Pour <em>G</em> : <em>y</em> = 2<em>x</em> + 2<em>z</em> ⇒ <em>G</em> = Vect((1,2,0), (0,2,1)) ⇒ <strong>dim(<em>G</em>) = 2</strong>.</li>
+                      <li><strong>Base de <em>F</em> ∩ <em>G</em> :</strong> on résout le système {<em>x</em> − 2<em>y</em> + <em>z</em> = 0 ; 2<em>x</em> − <em>y</em> + 2<em>z</em> = 0}. En faisant L₂ − 2L₁ : 3<em>y</em> = 0 ⇒ <em>y</em> = 0, donc <em>x</em> = −<em>z</em>.</li>
+                      <li>Donc <em>F</em> ∩ <em>G</em> = {(−<em>z</em>, 0, <em>z</em>) ; <em>z</em> ∈ ℝ} = <strong>Vect((−1, 0, 1))</strong>, d'où <strong>dim(<em>F</em> ∩ <em>G</em>) = 1</strong>.</li>
+                      <li><strong>Supplémentaires ?</strong> Non ! Car <em>F</em> ∩ <em>G</em> ≠ {0} (et dim <em>F</em> + dim <em>G</em> = 4 ≠ 3).</li>
+                    </ol>
+                  </div>
+                  <div class="block-row block-deep">
+                    <div class="rubric-label"><span class="rubric-num">7</span> Explication approfondie du corrigé</div>
+                    <p><strong>Vérification par la formule de Grassmann :</strong> dim(<em>F</em> + <em>G</em>) = dim(<em>F</em>) + dim(<em>G</em>) − dim(<em>F</em> ∩ <em>G</em>) = 2 + 2 − 1 = 3. Comme <em>F</em> + <em>G</em> ⊂ ℝ³ et dim(<em>F</em> + <em>G</em>) = 3 = dim(ℝ³), on a <em>F</em> + <em>G</em> = ℝ³ ! Les 4 vecteurs des bases de <em>F</em> et <em>G</em> réunis engendrent donc tout ℝ³, mais forment une famille liée (car 4 vecteurs en dimension 3 ne peuvent jamais être libres).</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="doc-footer">
+        <strong>Sources du cours :</strong> Supports Algèbre 1 (Chapitres 1 à 4), Pr. FARAH Fatima-Ezzahra ; Fiches de TD Séries 1 &amp; 3 et Contrôle 2023-2024 (Université Ibn Zohr, Faculté des Sciences d'Agadir).
+      </footer>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const SUBPARTS = [
+      { id: '1-1', chap: 1, title: `1.1 Forme algébrique & conjugué` },
+      { id: '1-2', chap: 1, title: `1.2 Module & inégalité triangulaire` },
+      { id: '1-3', chap: 1, title: `1.3 Forme polaire, Euler & Moivre` },
+      { id: '1-4', chap: 1, title: `1.4 Racines n-ièmes & carrées` },
+      { id: '1-5', chap: 1, title: `1.5 Équations du 2nd degré` },
+      { id: '2-1', chap: 2, title: `2.1 Définition, degré & opérations` },
+      { id: '2-2', chap: 2, title: `2.2 Division euclidienne & PGCD` },
+      { id: '2-3', chap: 2, title: `2.3 Racines, multiplicité & dérivées` },
+      { id: '2-4', chap: 2, title: `2.4 Irréductibilité & factorisation` },
+      { id: '2-5', chap: 2, title: `2.5 Puissances croissantes` },
+      { id: '3-1', chap: 3, title: `3.1 Pôles & partie entière` },
+      { id: '3-2', chap: 3, title: `3.2 DES sur C(X)` },
+      { id: '3-3', chap: 3, title: `3.3 DES sur R(X) & astuces` },
+      { id: '4-1', chap: 4, title: `4.1 Espace & sous-espace vectoriel` },
+      { id: '4-2', chap: 4, title: `4.2 Combinaisons linéaires & Vect` },
+      { id: '4-3', chap: 4, title: `4.3 Somme, intersection & suppl.` },
+      { id: '4-4', chap: 4, title: `4.4 Famille libre, liée & rang` },
+      { id: '4-5', chap: 4, title: `4.5 Base, dimension & Grassmann` }
+    ];
+
+    const CHAPTER_NAMES = {
+      1: `Chap. 1 · Nombres complexes`,
+      2: `Chap. 2 · Polynômes`,
+      3: `Chap. 3 · Fractions rationnelles`,
+      4: `Chap. 4 · Espaces vectoriels`
+    };
+
+    let masteredMap = {};
+
+    function buildToc() {
+      const nav = document.getElementById('toc-nav');
+      if (!nav) return;
+      let html = '';
+      for (let c = 1; c <= 4; c++) {
+        const items = SUBPARTS.filter(s => s.chap === c);
+        html += `<div class="toc-chapter">
+          <button type="button" class="toc-chap-btn" onclick="scrollToEl('chap-${c}')">
+            <span>${CHAPTER_NAMES[c]}</span>
+            <span>${items.length}</span>
+          </button>
+          <ul class="toc-list">`;
+        for (const it of items) {
+          const done = !!masteredMap[it.id];
+          html += `<li><a class="toc-link ${done ? 'is-done' : ''}" id="toc-${it.id}" href="#sub-${it.id}" onclick="openSubpartOnly('${it.id}')">
+            <span>${it.title}</span>
+            <span class="toc-dot">${done ? 'OK' : 'À voir'}</span>
+          </a></li>`;
+        }
+        html += `</ul></div>`;
+      }
+      nav.innerHTML = html;
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const total = SUBPARTS.length;
+      const doneCount = SUBPARTS.filter(s => !!masteredMap[s.id]).length;
+      const lbl = document.getElementById('progress-label');
+      const fill = document.getElementById('progress-fill');
+      if (lbl) lbl.textContent = `${doneCount} / ${total}`;
+      if (fill) fill.style.width = `${Math.round((doneCount / total) * 100)}%`;
+
+      for (const s of SUBPARTS) {
+        const isDone = !!masteredMap[s.id];
+        const tocLink = document.getElementById(`toc-${s.id}`);
+        if (tocLink) {
+          tocLink.classList.toggle('is-done', isDone);
+          const dot = tocLink.querySelector('.toc-dot');
+          if (dot) dot.textContent = isDone ? 'OK' : 'À voir';
+        }
+        const wrap = document.getElementById(`lbl-${s.id}`);
+        if (wrap) {
+          wrap.classList.toggle('is-checked', isDone);
+          const cb = wrap.querySelector('input');
+          if (cb) cb.checked = isDone;
+        }
+      }
+    }
+
+    function scrollToEl(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function openSubpartOnly(id) {
+      const el = document.getElementById(`content-${id}`);
+      if (el && el.classList.contains('is-collapsed')) {
+        el.classList.remove('is-collapsed');
+      }
+      const art = document.getElementById(`sub-${id}`);
+      if (art) {
+        const subBtn = art.querySelector('.subpart-actions button');
+        if (subBtn) subBtn.textContent = 'Replier';
+        const chapBody = art.closest('.chapter-body');
+        if (chapBody && chapBody.classList.contains('is-collapsed')) {
+          chapBody.classList.remove('is-collapsed');
+          const chapSec = chapBody.closest('.chapter-block');
+          const chapBtn = chapSec ? chapSec.querySelector('.chapter-header button') : null;
+          if (chapBtn) {
+            chapBtn.textContent = 'Replier le chapitre';
+            chapBtn.setAttribute('aria-expanded', 'true');
+          }
+        }
+      }
+    }
+
+    function toggleChapterBody(bodyId, btn) {
+      const body = document.getElementById(bodyId);
+      if (!body) return;
+      const collapsed = body.classList.toggle('is-collapsed');
+      if (btn) {
+        btn.setAttribute('aria-expanded', String(!collapsed));
+        btn.textContent = collapsed ? 'Déplier le chapitre' : 'Replier le chapitre';
+      }
+    }
+
+    function toggleSubpart(id, btn) {
+      const content = document.getElementById(`content-${id}`);
+      if (!content) return;
+      const collapsed = content.classList.toggle('is-collapsed');
+      if (btn) btn.textContent = collapsed ? 'Déplier' : 'Replier';
+    }
+
+    function toggleAllSubparts(expand) {
+      document.querySelectorAll('.chapter-body').forEach(b => b.classList.toggle('is-collapsed', !expand));
+      document.querySelectorAll('.subpart-content').forEach(c => c.classList.toggle('is-collapsed', !expand));
+      document.querySelectorAll('.subpart-actions button').forEach(btn => {
+        btn.textContent = expand ? 'Replier' : 'Déplier';
+      });
+      document.querySelectorAll('.chapter-header button').forEach(btn => {
+        btn.textContent = expand ? 'Replier le chapitre' : 'Déplier le chapitre';
+        btn.setAttribute('aria-expanded', String(expand));
+      });
+    }
+
+    function toggleCorrige(id, btn) {
+      const drawer = document.getElementById(`corrige-${id}`);
+      if (!drawer) return;
+      const hidden = drawer.classList.toggle('is-hidden');
+      if (btn) {
+        btn.textContent = hidden
+          ? `Afficher le corrigé & l'explication`
+          : `Masquer le corrigé & l'explication`;
+      }
+    }
+
+    function toggleAllCorriges(show) {
+      document.querySelectorAll('.corrige-drawer').forEach(d => d.classList.toggle('is-hidden', !show));
+      document.querySelectorAll('.corrige-toggle-row button').forEach(b => {
+        b.textContent = show
+          ? `Masquer le corrigé & l'explication`
+          : `Afficher le corrigé & l'explication`;
+      });
+    }
+
+    function filterSubparts(query) {
+      const q = (query || '').trim().toLowerCase();
+      let visibleCount = 0;
+      document.querySelectorAll('.subpart').forEach(art => {
+        const text = (art.dataset.title + ' ' + art.textContent).toLowerCase();
+        const match = !q || text.includes(q);
+        art.classList.toggle('is-hidden', !match);
+        if (match) {
+          visibleCount++;
+          if (q) {
+            const c = art.querySelector('.subpart-content');
+            if (c) c.classList.remove('is-collapsed');
+          }
+        }
+      });
+      document.querySelectorAll('.chapter-block').forEach(sec => {
+        const anyVis = sec.querySelector('.subpart:not(.is-hidden)');
+        sec.style.display = anyVis ? '' : 'none';
+      });
+      const emptyMsg = document.getElementById('empty-search-msg');
+      if (emptyMsg) emptyMsg.classList.toggle('is-visible', visibleCount === 0);
+    }
+
+    function clearSearch() {
+      const inp = document.getElementById('search-input');
+      if (inp) inp.value = '';
+      filterSubparts('');
+    }
+
+    async function toggleMastered(id, checked) {
+      masteredMap[id] = checked;
+      updateProgressUI();
+      await saveAppState();
+    }
+
+    async function resetProgress(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Cliquer encore pour confirmer';
+        return;
+      }
+      masteredMap = {};
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Réinitialiser la progression';
+      }
+      updateProgressUI();
+      await saveAppState();
+    }
+
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({ masteredMap });
+        } catch (e) {}
+      }
+    }
+
+    /* Labo 1 : Plan Complexe */
+    function updateComplexLab() {
+      const aEl = document.getElementById('c-a');
+      const bEl = document.getElementById('c-b');
+      if (!aEl || !bEl) return;
+      const a = parseFloat(aEl.value);
+      const b = parseFloat(bEl.value);
+      const va = document.getElementById('val-c-a');
+      const vb = document.getElementById('val-c-b');
+      if (va) va.textContent = a.toFixed(1);
+      if (vb) vb.textContent = b.toFixed(1);
+
+      const mod = Math.hypot(a, b);
+      const rad = Math.atan2(b, a);
+      const deg = (rad * 180 / Math.PI).toFixed(0);
+      const ro = document.getElementById('complex-readout');
+      const signB = b >= 0 ? `+ ${b.toFixed(1)}i` : `− ${Math.abs(b).toFixed(1)}i`;
+      const signConj = b >= 0 ? `− ${b.toFixed(1)}i` : `+ ${Math.abs(b).toFixed(1)}i`;
+      if (ro) {
+        ro.innerHTML = mod === 0
+          ? `<strong>z = 0</strong> (origine : pas d'argument)`
+          : `<strong>Algébrique :</strong> z = ${a.toFixed(1)} ${signB}<br>
+             <strong>Conjugué :</strong> z̄ = ${a.toFixed(1)} ${signConj}<br>
+             <strong>Module :</strong> |z| = ${mod.toFixed(2)}<br>
+             <strong>Angle :</strong> θ = ${rad.toFixed(2)} rad (${deg}°)`;
+      }
+
+      const scale = 22;
+      const px = a * scale;
+      const py = -b * scale;
+      const pyConj = b * scale;
+
+      const setAttrs = (id, attrs) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      };
+      setAttrs('c-vec-line', { x2: px, y2: py });
+      setAttrs('c-vec-pt', { cx: px, cy: py });
+      setAttrs('c-vec-lbl', { x: px + 5, y: py - 5 });
+      setAttrs('c-conj-line', { x2: px, y2: pyConj });
+      setAttrs('c-conj-pt', { cx: px, cy: pyConj });
+      setAttrs('c-conj-lbl', { x: px + 5, y: pyConj + 12 });
+    }
+
+    /* Labo 2 : Vecteurs libres / liés */
+    function updateVecLab() {
+      const xEl = document.getElementById('v2-x');
+      const yEl = document.getElementById('v2-y');
+      if (!xEl || !yEl) return;
+      const x2 = parseInt(xEl.value, 10);
+      const y2 = parseInt(yEl.value, 10);
+      const vx = document.getElementById('val-v2-x');
+      const vy = document.getElementById('val-v2-y');
+      if (vx) vx.textContent = String(x2);
+      if (vy) vy.textContent = String(y2);
+
+      const det = 2 * y2 - 1 * x2;
+      const isFree = det !== 0;
+      const ro = document.getElementById('vec-readout');
+      if (ro) {
+        ro.innerHTML = isFree
+          ? `<strong style="color:var(--positive);">Famille LIBRE (base de ℝ²)</strong><br>
+             v₂ = (${x2}, ${y2}) n'est pas aligné avec v₁ = (2, 1).<br>
+             Déterminant = ${det} ≠ 0 : le parallélogramme a une aire non nulle.`
+          : `<strong style="color:var(--error);">Famille LIÉE (colinéaires !)</strong><br>
+             v₂ = (${x2}, ${y2}) est sur la même droite que v₁ = (2, 1).<br>
+             Déterminant = 0 : aire écrasée à zéro, rang = 1.`;
+      }
+
+      const s = 22;
+      const x1p = 2 * s, y1p = -1 * s;
+      const x2p = x2 * s, y2p = -y2 * s;
+      const para = document.getElementById('vec-para');
+      if (para) {
+        para.setAttribute('points', `0,0 ${x1p},${y1p} ${x1p + x2p},${y1p + y2p} ${x2p},${y2p}`);
+        para.setAttribute('fill', isFree ? 'var(--primary-container)' : 'var(--error-bg)');
+      }
+      const line = document.getElementById('v2-line');
+      if (line) { line.setAttribute('x2', x2p); line.setAttribute('y2', y2p); }
+      const pt = document.getElementById('v2-pt');
+      if (pt) { pt.setAttribute('cx', x2p); pt.setAttribute('cy', y2p); }
+      const lbl = document.getElementById('v2-lbl');
+      if (lbl) {
+        lbl.setAttribute('x', x2p + 5);
+        lbl.setAttribute('y', y2p - 5);
+        lbl.textContent = `v₂(${x2},${y2})`;
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && saved.masteredMap && typeof saved.masteredMap === 'object') {
+            masteredMap = saved.masteredMap;
+          }
+        } catch (e) {}
+      }
+      buildToc();
+      updateComplexLab();
+      updateVecLab();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
